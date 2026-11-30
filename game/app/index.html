@@ -507,7 +507,7 @@ Paladin:{a:'#e8e0c0',b:'#a89a60',c:'#d4a017',X:'#ffe9a0'},Ranger:{a:'#5a8a3a',b:
 const MS=[[0,4,15,'h'],[0,2,3,'X'],[1,2,3,'X']],WS=[[15,2,8,'X']],RS=[[15,9,12,'X'],[0,9,12,'X']];
 const POV={Warrior:WS,Mage:MS,Rogue:RS,Paladin:[...WS,[0,6,10,'m'],[1,6,10,'m']],Ranger:[[0,5,13,'X'],[1,5,5,'X'],[1,13,13,'X']],Necromancer:MS,Shaman:MS};
 const OVS={grunt:[[15,6,12,'m']],brute:[[15,5,13,'h'],[14,5,6,'h']],archer:[[0,6,13,'h'],[1,6,6,'h'],[1,13,13,'h']],mage:[[0,7,15,'h'],[0,5,6,'o'],[1,5,6,'o']]};
-const mx=(h,h2,t)=>{const a=parseInt(h.slice(1),16),b=parseInt(h2.slice(1),16),f=q=>Math.round((a>>q&255)*(1-t)+(b>>q&255)*t);return'#'+((1<<24)+(f(16)<<16)+(f(8)<<8)+f(0)).toString(16).slice(1)};
+const mx=(h,h2,t)=>{if(typeof h!='string')h=typeof h2=='string'?h2:'#888888';if(typeof h2!='string')h2=h;const a=parseInt(h.slice(1),16),b=parseInt(h2.slice(1),16),f=q=>Math.round((a>>q&255)*(1-t)+(b>>q&255)*t);return'#'+((1<<24)+(f(16)<<16)+(f(8)<<8)+f(0)).toString(16).slice(1)};
 function pspr(){const e=P.eq,ra=q=>e[q]?e[q].r:-1,k=P.cls+P.sub.n+['Weapon','Armor','Helm','Ring'].map(ra).join('');if(SC[k])return SC[k];
 const pal={...PP[P.cls],...(P.sub.pal||{})},ov=[...POV[P.cls]].filter(o=>!e.Weapon||(o[3]!='X'&&o[3]!='h'));
 if(e.Armor){const c=RC[ra('Armor')];pal.c=c;pal.a=mx(pal.a,c,.25+.1*ra('Armor'));pal.b=mx(pal.b,c,.15)}
@@ -15527,6 +15527,8 @@ function VSC(e){if(e._vsc!==undefined&&e._vr==e.r)return e._vsc;const base=RHB[e
 {const _em=enemyMesh;enemyMesh=function(e,uh,dp){const r=_em.call(this,e,uh*VSC(e),dp);
  try{if(dp===undefined&&e.wu>0&&!e.rng&&window.SPG&&SPG.ring){const w0=e._wu0||.32,p=Math.max(0,Math.min(1,1-e.wu/w0)),R_=EENG(e);
   SPG.ring(e.x,e.y,R_*(.35+.65*p),.6,1.3+1.2*p,.4,CHM.K('#ff3a22'),.55+.45*p,Math.max(16,Math.round(R_/4)),0,.9)}}catch(_){}return r}}
+/* race colours for the races that lacked one (guards of these races crashed the drawing) */
+try{if(typeof CMC!='undefined'){if(!CMC.gobtaur)CMC.gobtaur='#8a5a2a';if(!CMC.dragon)CMC.dragon='#a83a2a'}}catch(e){}
 /* ================= STATS II: stats stop adding damage; skills scale with the stat that powers them =================
    Approved in the Stats & Skill Trees Redesign. Each attribute now gives every hero survival or utility:
      Strength  +0.4 Armor, +2 Health, +0.15% block with a shield
