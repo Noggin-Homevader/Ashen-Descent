@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.20.1
+
+- Followers (the people you rescue) have health that grows with your level instead of a fixed 100, so one ranged hit no longer drops them and your heals and wards on them matter.
+- Your single-target heals go to a hurt follower, group heals and healing zones cover them, and party wards and buffs now reach them when you play alone too (they used to need a party).
+- About two in five followers are armed (a guard or sellsword with sword and shield): they close on the nearest foe, trade blows, and fall back to you when badly hurt.
+- Unarmed followers keep their distance: they keep you between themselves and the nearest foe, back away from anything that gets close, and drift around you when it is quiet instead of standing on your heels.
+
 ## 2.20.0
 
 - Skill trees rebuilt per subclass: every subclass now has its own **Main Element** tree (8 skills, ultimates last), **Sub Element** tree (6 skills) and **Dual Stat** tree (6 skills: three for each of its two recommended stats). Element trees only hold skills of that element (a Guardian's trees are Earth, Primal, and Vitality & Strength). 420 skills, none shared between subclasses - mages no longer share one tree.

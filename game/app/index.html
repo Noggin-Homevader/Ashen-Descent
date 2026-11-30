@@ -1238,7 +1238,7 @@ function MH(e,dt,q){const f=MFIND(e,190);if(!f)return false;const b=f.b,bd=f.bd,
 if(e.wu>0){e.wu-=dt;if(e.wu<=0){e.at=.18;hurtM(b,e.dm*(e.wk>0?.6:1))}}else if(e.cd<=0){e.cd=1*(e.cdm||1);e.wu=EWU(e)}return true}
 function mvm(m,tx,ty,sp,dt){const d=Math.hypot(tx-m.x,ty-m.y)||1;if(d<3)return;m.x+=(tx-m.x)/d*sp*dt;m.y+=(ty-m.y)/d*sp*dt;m.mv=1}
 function MNU(dt){if(!MIN.length)return;
-for(const m of MIN){m.life-=dt;m.cd-=dt;m.fl-=dt;m.at-=dt;m.mv=0;const T=MT[m.t];
+for(const m of MIN){m.life-=dt;m.cd-=dt;m.fl-=dt;m.at-=dt;m.mv=0;const T=MT[m.t];if(m.t=='escort'&&window.escAI){try{escAI(m,T,dt)}catch(_){}continue}
 if(m.t=='banner'){if(dist(m,P)<135){P.bf.bnr=.3;P.hp=Math.min(mxh(),P.hp+mxh()*.008*dt);if(Math.random()<.3)pt(m.x+R(-60,60),m.y+R(-20,20),'#ffb347',2,.8,0,-30)}continue}
 if(T.wd&&m.cd<=0){m.cd=5;shAdd('minionward',mxh()*.14*T.wd,6);FT.push({x:P.x,y:P.y-30,t:.7,s:'Ward',c:'#8fe3ff'});burst(P.x,P.y,8,'#8fe3ff',60,.5,2,-25);m.at=.25}
 if(T.heal&&m.cd<=0){m.cd=2.4;let b=null,br=.92;if(P.hp/mxh()<br){b=P;br=P.hp/mxh()}for(const o of MIN){if(o!=m&&o.t!='banner'&&o.hp<o.mh&&o.hp/o.mh<br&&dist(o,m)<240){b=o;br=o.hp/o.mh}}if(b){if(b==P)P.hp=Math.min(mxh(),P.hp+mxh()*.07*(T.heal||1));else b.hp=Math.min(b.mh,b.hp+b.mh*.18*(T.heal||1));FT.push({x:b.x,y:b.y-(b.r||14)-10,t:.7,s:'+',c:'#ffe9a0'});burst(b.x,b.y,8,'#ffe9a0',60,.5,2,-25);m.at=.25}}
@@ -1743,7 +1743,7 @@ else if(s.k=='bar'){mkBar('p',P.x,P.y,{r:s.r,dur:s.dur,t:s.t,id,red:Math.min(.75
 else if(s.k=='buff'&&s.bx){for(const k in s.bx){P.bf[k]=Math.max(P.bf[k]||0,s.bx[k]);try{BFSET(k,sl(id),s.bx[k])}catch(_){}}toast(s.n+'!')}else if(s.k=='buff'){{let bm_=s.bm||1.2;const up_=Math.random()<.22;if(up_)bm_=1+(bm_-1)*1.5;P.buff=s.dur||8;P.bm=bm_;toast(up_?'Surge! Empowered: +'+Math.round((bm_-1)*100)+'% damage':'Empowered: +'+Math.round((bm_-1)*100)+'% damage');if(up_)try{FT.push({x:P.x,y:P.y-40,t:.9,s:'SURGE',c:'#ffd23a'})}catch(e){}}}else if(s.k=='ward'){shAdd(id,(20+HREF()*.3)*(s.wm||1),s.dur||10);toast('Ward raised ('+(s.dur||10)+'s)');if(s.sh)try{mpBuffOut(id)}catch(e){}}else if(s.k=='haste'){P.bf.spd=10}else if(s.k=='regen'){try{P.regEl=s.t}catch(_){}const ht=mpHealTgt(300);if(ht){if(ht._m){ht._m.rgT=performance.now()+1e4;FT.push({x:ht.x,y:ht.y-24,t:.8,s:'Renew',c:'#9be39b'})}else mpEmit('evt',{k:'hl',to:ht.ghost,a:0,rg:10});FX.push({k:'bolt',a:{x:P.x,y:P.y},b:{x:ht.x,y:ht.y},t:.35,T:.35,c:'#9be39b'});FT.push({x:ht.x,y:ht.y-24,t:.8,s:'Renew',c:'#9be39b'})}else{P.bf.reg=s.dur||10;try{BFSET('reg',sl(id),s.dur||10)}catch(_){}}}else if(s.k=='mana'){P.mp=Math.min(mxm(),P.mp+mxm()*(s.mf||.4))}else if(s.k=='mark'){E.forEach(e=>{if(dist(e,n||P)<(s.mr||150))e.mk=Math.max(e.mk||0,s.md||8)});toast('Targets marked: +30% damage taken')}else if(s.k=='fear'){E.forEach(e=>{if(dist(e,P)<130)e.st=2.5});fx(P.x,P.y,130,c)}else if(s.k=='revive'){mpRevive(id)}else if(s.k=='heal'){const ht=s.f>=1||s.ar?null:mpHealTgt(300);if(ht){mpHealSend(ht,s.f||.3);FX.push({k:'bolt',a:{x:P.x,y:P.y},b:{x:ht.x,y:ht.y},t:.35,T:.35,c:'#9be39b'})}else{P.hp=Math.min(mxh(),P.hp+HREF()*(s.f||.3));FT.push({x:P.x,y:P.y-20,t:.8,s:'Heal',c:'#9be39b'});if(s.f>=1||s.ar)mpHealA(s.f||.3,s.ar||380,P.x,P.y)}}
 else if(s.k=='summon'){SUM(s,id)}else if(s.k=='lust'){P.bf.lust=s.dur||10;toast('Bloodlust: heal when you hit')}
 else if(s.k=='dash'){if(s.tp&&n&&!n.ps){P.x=Math.max(14,Math.min(W-14,n.x-f.x*(n.r+14)));P.y=Math.max(50,Math.min(H-14,n.y-f.y*(n.r+14)))}else{const ds=s.ch?170:110,sx0=P.x,sy0=P.y;P.x=Math.max(14,Math.min(W-14,P.x+f.x*ds));P.y=Math.max(50,Math.min(H-14,P.y+f.y*ds));if(s.ch)SEG(sx0,sy0,P.x,P.y,s,id,m)}P.iv=.4;at(P.x,P.y,s.tp?70:55);fx(P.x,P.y,55,c)}
-if(s.sh&&MP.run)try{mpBuffOut(id)}catch(e){}
+if(s.sh)try{mpBuffOut(id)}catch(e){}
 vfx(id,f)};{const q={t:ct,fn:()=>{CK=s;BS=bsf;run()},int:ct>=.2};if(ct>0){SCH.push(q);P.cs=q}else run()}const a=mlx(P.uses[id]||0),b=ml(P.tu[s.t]||0);P.uses[id]=(P.uses[id]||0)+1;P.tu[s.t]=(P.tu[s.t]||0)+1;
 if(mlx(P.uses[id])>a){const nm=mlx(P.uses[id]);toast(s.n+' mastery '+nm+(UPM.includes(nm)?': choose an upgrade in Skills!':'!'));buildBar()}if(ml(P.tu[s.t])>b){toast(s.t+' mastery '+ml(P.tu[s.t])+'!');buildBar()}}
 function buildBar(){rptStop();const b=$('bar');b.innerHTML='';P.bar.forEach((id,i)=>{const s=S[id],x=document.createElement('button');x.id='k'+id;x.innerHTML=`<img class="hk" src="${skIco(id)}" alt=""><b>${i+1}</b> <span>${s.n}</span><br><small>${s.mp?mc(id)+' MP':'free'}${AFF(s)<1?', off-el.':''} M${mlx(P.uses[id]||0)}${UPA(id)?' &#11014;':''}</small><i class="cdo"></i><em class="cdt"></em>`;x.style.borderColor=TC[s.t];x.style.borderWidth=skTier(s)+1+'px';x.onpointerdown=e=>{e.preventDefault();cast(id);if(TCH.on){rptStart(e.pointerId,()=>cast(id))}else showTip(id)};x.onpointerenter=()=>{if(!TCH.on)showTip(id)};x.onpointerleave=()=>{if(!TCH.on)hideTip()};x.onpointerup=()=>{setTimeout(hideTip,1500)};b.appendChild(x)})}
@@ -15670,6 +15670,35 @@ function k2Migrate(){if(!k2On()||P.k2v==3)return;const k0=P.sk0||[];let pts=P.sp
  try{buildBar()}catch(e){}
  if(pts>0||P.lv>1)setTimeout(()=>{try{toast('Skill trees rebuilt: your subclass now has its own Main Element, Sub Element and Dual Stat trees. All '+pts+' skill point'+(pts==1?'':'s')+' returned - open Skills to spend them.')}catch(e){}},4200)}
 setInterval(()=>{try{if(P&&P.cls&&P.sub)k2Migrate()}catch(e){console.warn(e)}},600);
+/* ================= FOLLOWERS WHO LOOK AFTER THEMSELVES =================
+   The person you rescue used to orbit a step from your shoulder and stand there, with a fixed 100 health that one
+   ranged hit at higher levels could take away. Now:
+   - their health grows with your level, so heals and wards on them matter;
+   - armed followers (a guard, a sellsword - about two in five, shown with a sword and shield) fight: they close on
+     the nearest foe, trade blows, and pull back to you when badly hurt;
+   - unarmed followers keep their distance: they keep you between themselves and the nearest foe, back away from
+     anything that gets close, and drift around you when the coast is clear instead of standing on your heels;
+   - your party wards and buffs now reach them when you play alone too. */
+function escArmed(){const e=P.esc;if(!e)return false;if(e.arm===undefined)e.arm=Math.random()<.42?1:0;return!!e.arm}
+function escNear(m,r){let b=null,bd=r;for(const x of E){if(!(x.hp>0)||x.ally||x.dead)continue;const d=dist(x,m);if(d<bd&&(!DGG||los(m,x))){bd=d;b=x}}return b?{e:b,d:bd}:null}
+function escAI(m,T,dt){const arm=escArmed(),e=P.esc||{};
+ /* health scales with your level */
+ const want=Math.max(100,Math.round(HPREF(P.lv)*(arm?.9:.65)));if(m.mh<want){m.hp=m.hp/m.mh*want;m.mh=want;e.mh=want;e.hp=m.hp}
+ m.ar=arm?.35:.2;m.o=(m.o||0)+dt*.22;
+ const sp=(T.sp||150)*(arm?1:1.08),thr=escNear(m,arm?300:340),pn=escNear(P,320);
+ let tx=null,ty=null,fast=0;
+ if(arm&&thr&&m.hp/m.mh>.35&&dist(m,P)<420){const f=thr.e,reach=m.r+f.r+10;if(thr.d>reach){tx=f.x;ty=f.y}else{if(m.cd>1.2)m.cd=1.2;if(m.cd<=0){m.cd=1.15;m.at=.22;QT=1;try{hurt(f,.55,'Blade')}catch(_){}QT=0}}}
+ else if(thr&&thr.d<130){const f=thr.e,d=thr.d||1;tx=m.x+(m.x-f.x)/d*120;ty=m.y+(m.y-f.y)/d*120;fast=1}
+ else if(pn){const f=pn.e,d=pn.d||1;tx=P.x+(P.x-f.x)/d*95;ty=P.y+(P.y-f.y)/d*95}
+ else{tx=P.x+Math.cos(m.o)*88;ty=P.y+Math.sin(m.o)*64}
+ if(tx!=null){if(DGG&&!los(m,{x:tx,y:ty})&&!los(m,P)){const w=stepTo(m,pfield());if(w){tx=w.x;ty=w.y}}
+  if(Math.hypot(tx-m.x,ty-m.y)>12){const ox=m.x,oy=m.y;mvm(m,tx,ty,sp*(fast?1.25:1),dt);if(DGG&&typeof cellAt=='function'&&cellAt(m.x,m.y)==1){m.x=ox;m.y=oy}}}
+ if(dist(m,P)>520){m.x=P.x+R(-40,40);m.y=P.y+R(-40,40)}
+ m.x=Math.max(10,Math.min(W-10,m.x));m.y=Math.max(50,Math.min(H-10,m.y));try{push(m,m.r*.6)}catch(_){}}
+/* armed followers carry a sword and shield and swing it */
+{const _mm=minionMesh;minionMesh=function(m,uh){if(m.t!='escort'||!escArmed())return _mm.apply(this,arguments);const t=Date.now(),e=P.esc||{},f=MIN.find(x=>x.t=='escort')===m?escNear(m,80):null;
+ const yaw=f?Math.atan2(f.e.x-m.x,f.e.y-m.y):Math.atan2(P.x-m.x,P.y-m.y),lk=Object.assign({},ESCLK[e.lk||0],{shield:'#6a5a48',shieldc:'#c8a040',helm:1,plate:1,pm:'#8a929a'});
+ CHM.setF(m.x,0,m.y,54,yaw,0,0,null,m.fl>0?1:0);try{(window.HERO3D||CHM.human)(lk,{mv:m.mv?1:0,ph:t/170,bob:m.mv?Math.abs(Math.sin(t/170))*.02:Math.sin(t/400)*.01,id:31,t,ws:1,wt:'sword',wb:'#c8ccd2',atk:m.at>0?{sw:Math.sin((1-m.at/.22)*Math.PI)*2}:null,cast:0})}catch(_e){}}}
 
 function ovIsBook(){try{const f=$('ovc').firstElementChild;return!!(f&&f.classList.contains('tome2'))}catch(e){return false}}
 
