@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.20.4
+
+- Set bonuses now grow with the item level of the set pieces you wear (their average).
+- Flat bonuses (Health, Mana, Damage, Armor, attributes) scale like gear: about x1 at item level 30, x2 at 60, x3.3 at 100.
+- Percent bonuses (crit, cooldown, element damage, lifesteal, mana on kill) grow more gently, from x0.8 up to x1.8.
+- The Sets page and item tooltips show the bonuses at your pieces' item level.
+
 ## 2.20.3
 
 - Phoenix Feathers now ride in their own belt slot (carry up to 2). Found or bought feathers go there automatically, and nothing else fits in it.
