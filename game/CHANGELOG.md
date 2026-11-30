@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.19.2
+
+- Fixed the "Cannot read properties of undefined (reading 'slice')" crash: guard gobtaurs and guard dragons had no race colour. Colour mixing can no longer throw on a missing colour.
+
 ## 2.19.1
 
 - Account Stash: a Sort button next to the stash count orders stored items - gear first by slot (weapon, offhand, helm, shoulders, armour, hands, legs, feet, cape, amulet, rings), best rarity and highest item level first, then potions and everything else by name.
