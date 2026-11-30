@@ -2,6 +2,19 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.21.2
+
+- Every class now has both melee and ranged subclasses:
+  - Warrior: the Skald now fights at range with thrown axes (Throwing Axe, Hurled Anvil, Ricochet Axe).
+  - Paladin: the Hearthkeeper now casts at range with fire (Ember Bolt, Kindling Burst, Searing Ray).
+  - Mage: the Tidebinder now fights up close with a trident (Trident Thrust).
+  - Ranger, Rogue, Necromancer and Shaman already mixed both styles.
+- Necromancer trees reworked around skeletons, with one in the first two skills of every tree:
+  - Lich: Raise Bone Mages, Raise Skeletons, Frost Archers, Deathshot.
+  - Plaguebearer: Bone Bulwark, Shambling Guard (taunts), Rotting Horde, Bone Fortress.
+  - Soulbinder: Raise Bone Priest, Raise Reavers, Bone Warden, Choir of Bones (ultimate).
+  - Rimeseer: Rime Priest, Bone Warden, Drowned Archers.
+
 ## 2.21.1
 
 - Fixed: new Ironclad, Duskwarden, Stormwall and Beastwarden characters crashed in town ("Cannot read properties of undefined (reading 'mp')"). Their first skill slot pointed at a skill that was never made. Characters that already have the bad slot are repaired automatically.
