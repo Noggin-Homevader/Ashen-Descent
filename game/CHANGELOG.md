@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.20.2
+
+- Hovering a tome shows the full skill: what it does, its damage or healing, cooldown and mana, the stat it scales with, the level it needs, and whether it is already in your trees.
+- Party members now see your area skills in full: zones (Healing Rain, Wild Growth fields, poison clouds, whirlpools, consecrated ground), storms (Bladestorm, Tempest, Rain of Arrows), domes, and party heals with a glow on everyone they reach. These are visuals on their screens; your game still does the damage and healing.
+
 ## 2.20.1
 
 - Followers (the people you rescue) have health that grows with your level instead of a fixed 100, so one ranged hit no longer drops them and your heals and wards on them matter.
