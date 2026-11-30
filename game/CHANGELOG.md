@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.20.3
+
+- Phoenix Feathers now ride in their own belt slot (carry up to 2). Found or bought feathers go there automatically, and nothing else fits in it.
+- The Return Scroll has its own belt slot (1 per hero). Press T or click it on the action bar to read it.
+- Both slots show on the action bar next to your Q/E potions, with counts and tooltips.
+- Old saves: feathers and scrolls move out of the bag into the belt; any extras over the limit are sold back for Cinders.
+
 ## 2.20.2
 
 - Hovering a tome shows the full skill: what it does, its damage or healing, cooldown and mana, the stat it scales with, the level it needs, and whether it is already in your trees.
