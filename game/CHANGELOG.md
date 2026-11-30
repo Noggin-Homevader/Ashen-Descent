@@ -2,6 +2,16 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.21.3
+
+- Fixed: monsters flickered in and out, sometimes showing only their health bars. A speed-up from 2.20.5 that reused last frame's models skipped the monster models, so it is turned off.
+- Every role now covers all 13 elements:
+  - Damage gains Water: Black Mage is now Shadow + Water (Riptide, Crushing Depths, Undertow, Drowning Lance, Abyssal Orb, Tidal Burst).
+  - Support gains Blade: Skald is now Primal + Blade, to suit its thrown axes (Marked for Steel, Ringing Blades, Ricochet Blades, Caltrop Verse, Whirling Blades, Whetstone Song).
+  - Support had Holy four times: Soulbinder is now Death + Shadow (Shade Mending, Shadowed Bones, Dark Communion, Return from Shadow, Umbral Soul Ward, Night Renewal).
+  - Skill points you already spent carry over.
+- New character: the class list now opens right under the role you picked.
+
 ## 2.21.2
 
 - Every class now has both melee and ranged subclasses:
