@@ -2,6 +2,14 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.21.1
+
+- Fixed: new Ironclad, Duskwarden, Stormwall and Beastwarden characters crashed in town ("Cannot read properties of undefined (reading 'mp')"). Their first skill slot pointed at a skill that was never made. Characters that already have the bad slot are repaired automatically.
+- **Hunter companions:** choose a Wolf, a War Bear (tank) or a Lynx (damage) in camp, and name it if you like. It follows you, fights, takes your heals and shields, and returns 25s after it falls. The Hunter's old Wolf Companion skill now heals your companion and sends it into a frenzy, or calls it back. Change it anytime in camp from your character sheet.
+- Companions have their own tamed models (harness, collar, saddle, armour, war paint), so they never look like the wild wolves and bears.
+- **New subclass: Beastwarden** (Ranger tank, Primal/Nature), always with a War Bear.
+- **Dual Stat trees now mix both elements:** the first column leads with your Main element, the second with your Sub element, and the last skill in each column is a fused capstone that strikes with both at once (for example Sacred Flame, Fire and Holy).
+
 ## 2.21.0
 
 - New tanks: **Ironclad** (Warrior, Blade/Ice), **Duskwarden** (Rogue, Shadow/Arcane), **Stormwall** (Shaman, Lightning/Wind).
