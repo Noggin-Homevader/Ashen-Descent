@@ -2,6 +2,15 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.20.5
+
+- The game no longer lowers your Graphics setting on its own during a heavy fight. Your choice stays.
+- Your perf reports showed frames spent rebuilding character models and sending 10 to 24 MB a frame to the graphics card. Monsters, summons and allies are now rebuilt every second frame (every third when far away or when frames run slow), reusing the last model in between. Summoned skeletons cost about half as much.
+- Character data now goes into reused graphics buffers instead of a new one each time.
+- Fixed a bug where, in big fights, part of the characters on screen could be overwritten before they were drawn.
+- The automatic smoothness no longer swaps nearby characters to the light model. Low graphics keep full detail up close; only far characters are thinned out.
+- Killing monsters no longer scans the whole skill list on every kill (a small hitch on each death).
+
 ## 2.20.4
 
 - Set bonuses now grow with the item level of the set pieces you wear (their average).
