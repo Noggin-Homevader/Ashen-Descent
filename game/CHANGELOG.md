@@ -2,6 +2,14 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.21.0
+
+- New tanks: **Ironclad** (Warrior, Blade/Ice), **Duskwarden** (Rogue, Shadow/Arcane), **Stormwall** (Shaman, Lightning/Wind).
+- New supports: **Hexweaver** (Rogue, Arcane/Wind), **Windwalker** (Ranger, Wind/Nature), **Hearthkeeper** (Paladin, Fire/Holy), **Stonemender** (Shaman, Earth/Nature), **Rimeseer** (Necromancer, Ice/Water).
+- New damage: **Inquisitor** (Paladin, Holy/Arcane), who brands foes and smites the branded for double damage.
+- Each has its own Main Element, Sub Element and Dual Stat trees (20 skills), starting kits, an auto-attack and a look.
+- Every class now has at least one tank, support and damage subclass.
+
 ## 2.20.6
 
 - Ore veins, timber and flowers now glow: a slow ring on the floor in their colour, a faint beam with rising motes, and a soft light.
