@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.20.0
+
+- Skill trees rebuilt per subclass: every subclass now has its own **Main Element** tree (8 skills, ultimates last), **Sub Element** tree (6 skills) and **Dual Stat** tree (6 skills: three for each of its two recommended stats). Element trees only hold skills of that element (a Guardian's trees are Earth, Primal, and Vitality & Strength). 420 skills, none shared between subclasses - mages no longer share one tree.
+- Every skill point is returned once more so you can rebuild.
+- Level-ups add 5 attribute points at random: 40% chance each to your subclass's main stat, 30% to its sub stat, 10% to each other stat. The level-up window shows what each level gave. Placing points by hand is gone; your attributes are rebuilt from your level.
+
 ## 2.19.2
 
 - Fixed the "Cannot read properties of undefined (reading 'slice')" crash: guard gobtaurs and guard dragons had no race colour. Colour mixing can no longer throw on a missing colour.
