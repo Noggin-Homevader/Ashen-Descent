@@ -818,7 +818,7 @@ window.WTRL={pts:[],k:null};
 const KF=(p,k)=>{if(p<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++){if(p<=k[i][0]){const a=k[i-1],b=k[i],u=(p-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*(u*u*(3-2*u))}}return k[k.length-1][1]};
 const SWW={sword:[.28,.64],greatsword:[.55,.82],axe:[.45,.74],mace:[.45,.74],dagger:[.12,.72],spear:[.35,.72],scythe:[.3,.82]};
 const WA=(t,c,p,alt)=>{const sn=Math.sin(p*Math.PI);t=t||'sword';const f=alt?-1:1;
-if(t.endsWith('bow')){if(t=='crossbow')return[0,p<.35?0:-6*Math.exp(-(p-.35)*7),0,0,0];return[0,p<.55?0:-3*Math.exp(-(p-.55)*9),0,p<.55?p/.55:0,0]}
+if(t.endsWith('bow')){if(t=='crossbow')return[0,p<.35?0:-6*Math.exp(-(p-.35)*7),0,0,0];return[0,p<.55?0:-3*Math.exp(-(p-.55)*9),0,p<.55?Math.max(0,(p/.55-.38)/.62):0,0,p<.55?p/.55:1+(p-.55)/.45]}
 if(c=='magic'||(c=='range'&&(t=='staff'||t=='wand'))){const hv=t=='staff';return[KF(p,[[0,.3],[.16,hv?1.3:.9],[.36,-.9],[1,.2]]),KF(p,[[0,0],[.16,-3],[.4,hv?13:9],[1,0]]),0,0,KF(p,[[0,.2],[.3,1],[.6,.6],[1,0]]),0,0,0]}
 if(c=='range')return[1.3-2.4*ez(Math.min(1,p*1.5)),5*sn,-3*sn,0,0];
 const w=SWW[t]||SWW.sword,st=p>=w[0]&&p<=w[1]?1:0;let r;
@@ -5532,6 +5532,7 @@ function TPmv(){const ix=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1
   if(window.SHOPIN){const d=Math.hypot(P.x-SRW/2,P.y-SRH);if(d<160)off(d<90?d-40:d,{k:'exit',t:'Leave',s:'Back to '+townName()})}
   if(window.SHOPIN&&window.STNOF){for(const d of shopDisp()){const L=STNOF(d);if(!L)continue;const dd=Math.hypot(P.x-d.x,P.y-d.z)-(d.k=='bench'?40:d.k=='qbd'||d.k=='mbd'?50:16);if(dd<70)off(dd*.9,{k:'stn',d,t:L[0],s:L[1]})}}
   if(camp&&!window.SHOPIN&&window.FOUNT&&FOUNT.built){const d=Math.hypot(P.x-FOUNT.x,P.y-FOUNT.z)-FOUNT.R;if(d<60)off(d+10,{k:'ftn',t:'Drink',s:'Healing Fountain'})}
+  if(camp&&!window.SHOPIN&&window.COMP&&COMP.m&&window.compOk&&compOk()){const d=dist(P,COMP.m);if(d<110)off(d+25,{k:'comp',t:'Tend '+compName(),s:'Your companion'})}
   if(portal){const d=dist(P,portal);if(d<IR)off(d,{k:'go',x:portal.x,y:portal.y,t:camp?'Leave camp':'Descend',s:camp?'Into the dungeon':'Floor '+(fl+1)})}
   for(const c of CH){if(c.open||c.vault)continue;if(DGG&&!EXP[Math.floor(c.y/CSZ)*DGW+Math.floor(c.x/CSZ)])continue;const d=dist(P,c);if(d<IR)off(d,{k:'go',x:c.x,y:c.y,t:'Open chest',s:(CHT[c.tier]||{}).n||''})}
   for(const c of CH){if(!c.vault)continue;const d=dist(P,c);if(d<IR)off(d,{k:'vault',t:'Open stash',s:'Account stash'})}
@@ -5544,6 +5545,7 @@ function TPmv(){const ix=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1
   if(a.k=='stn'){unlock();window.SHBENCH=1;dispAct(a.d);return}
   if(a.k=='vault'){unlock();try{vaultGo()}catch(e){}return}
   if(a.k=='ftn'){try{FTNDRINK()}catch(e){}return}
+  if(a.k=='comp'){try{compTend()}catch(e){}return}
   if(a.k=='gath'){if(window.gathStart)gathStart(a.n);return}
   if(a.k=='full'){toast('Your bag is full. Make room to pick up '+a.s);return}
   P.tgt=null;P.mv={x:a.x,y:a.y}}
@@ -6208,7 +6210,11 @@ var HERO3D=(()=>{
    if(st.cast){J[sd]=FK(sd,-1.15+Math.sin(t*9)*.07,-.25,.13);continue}
    if(DPZ&&DPZ.spear&&sd==os&&shd<=0){J[sd]=IK(sd,DPZ.oT);continue}
    if(wt&&sd==os&&twoH&&!offFree&&J[ws]){const PZ=(WSTANCE=wst,WPOSEOF(wt,a?a.sw:0,a?a.wa:null,ws,J[ws].Hd));WSTANCE=null;const ax_=WAXIS(PZ.ax,PZ.az);J[sd]=IK(sd,add(PZ.o,mul(ax_,(wt=='spear'?(HALB?-.36:-.12):OFFY[wt])*SK_)));continue}
-   if(wt&&st.bow&&shd<.5){J[sd]=a?FK(sd,-1.4,-.06,-.12):FK(sd,-.75,-.5,-.05);continue}
+   if(wt&&st.bow&&shd<.5){/* the drawing hand: reach back to the quiver, nock the arrow on the string, draw to the cheek, loose */
+    if(a&&a.wa&&a.wa[5]!=null&&J[ws]){const ph=a.wa[5],bh=J[ws].Hd,SH=U([sd*.138*B,.795,-.004]),nock=add(bh,mul(sub(SH,bh),.1)),anc=U([sd*.03*B,.9,.075]),quiv=U([sd*.085*B,.99,-.14]),E3=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+     let T;if(ph<.18)T=lerp(anc,quiv,E3(ph/.18));else if(ph<.38){const k=E3((ph-.18)/.2),mid=add(lerp(quiv,nock,.5),U([0,.05,0]).map((v,i)=>v-U([0,0,0])[i]));T=k<.5?lerp(quiv,mid,k*2):lerp(mid,nock,(k-.5)*2)}
+     else if(ph<=1)T=lerp(nock,anc,E3((ph-.38)/.62));else{const k=Math.min(1,ph-1),bk=sub(anc,nock),L=Math.hypot(bk[0],bk[1],bk[2])||1,fl=Math.exp(-k*6)*(1-Math.exp(-k*40));T=add(anc,mul(bk,(.09*fl+.03*(1-k))/L))}
+     J[sd]=IK(sd,T)}else J[sd]=a?FK(sd,-1.4,-.06,-.12):FK(sd,-.75,-.5,-.05);continue}
    if(DPZ&&!offAway&&shd<=0&&!st.cast&&dead===undefined){J[sd]=IK(sd,DPZ.oT);continue}
    if((st.off||o.shield)&&!(st.wt&&st.bow)&&!offAway){/* a shield is strapped along the forearm, carried across the body; other off-hands are held out */J[sd]=(st.off&&st.off.ot=='shield'&&window.SHKEY)?IK(sd,U([sd*.1*B,.665+Math.sin(t*1.6+id)*.006,.27*B])):FK(sd,-.55,-.95,.08);continue}
    J[sd]=relaxed(sd)}
@@ -15920,12 +15926,12 @@ var COMP3D={cwolf:(o,st)=>BEAST3D.wolf(Object.assign(o,{pk:window.SKCWOLF?'SKCWO
  cbear:(o,st)=>BEAST3D.bear(Object.assign(o,{pk:window.SKCBEAR?'SKCBEAR':null,xp:COMPK.bear.xp}),st),
  clynx:(o,st)=>BEAST3D.wolf(Object.assign(o,{pk:window.SKCLYNX?'SKCLYNX':null,xp:COMPK.lynx.xp}),st)};
 /* ---- keeping it with you ---- */
-function compSpawn(){const k=compKind();if(!k||camp||!started||over)return;const T=COMPK[k],a=Math.random()*6.28,s={life:1e9,t:'Nature'};
+function compSpawn(){const k=compKind();if(!k||!started||over||(typeof SHOPIN!='undefined'&&SHOPIN))return;const T=COMPK[k],a=Math.random()*6.28,s={life:1e9,t:'Nature'};
  const m=newMin(T.t,P.x+Math.cos(a)*40,P.y+Math.sin(a)*40,s,COMP.ID);if(!m)return;m.comp=1;m.life=1e9;m.cnm=compName();COMP.m=m;
  const L=Math.max(1,P.lv||1);m.hp=m.mh=Math.round(m.mh*(1+L*.02));FT.push({x:m.x,y:m.y-26,t:1,s:compName()+'!',c:'#8bd17c'})}
 setInterval(()=>{try{if(!P||!started||over)return;const k=compKind();
  if(!k){if(COMP.m){MIN=MIN.filter(q=>q!==COMP.m);COMP.m=null}return}
- if(camp){COMP.m=null;return}
+ if(typeof SHOPIN!='undefined'&&SHOPIN){if(COMP.m){MIN=MIN.filter(q=>q!==COMP.m);COMP.m=null}return}
  const m=COMP.m;
  if(m&&m.t!==COMPK[k].t){MIN=MIN.filter(q=>q!==m);COMP.m=null;compSpawn();return}
  if(m&&m.hp<=0){COMP.m=null;COMP.cd=25;toast(compName()+' fell. It will be back in 25 seconds.');return}
@@ -15941,13 +15947,13 @@ setInterval(()=>{try{if(!P||!started||over)return;const k=compKind();
 function compFixSkill(){try{const s=S[COMP.ID];if(!s)return;if(compKind()){s.n='Call '+compName();s.ds='Heal your '+COMPK[compKind()].nm.toLowerCase()+' to full and send it into a frenzy (+50% damage for 8s), or bring it back at once if it has fallen.';s.tx=s.ds}else{s.n='Wolf Companion'}}catch(e){}}
 setInterval(compFixSkill,2000);
 /* ---- choosing ---- */
-function compPick(){if(!compPicks())return;let ov=document.getElementById('compov');if(ov)ov.remove();ov=document.createElement('div');ov.id='compov';
+function compPick(){if(!compOk())return;const pk=compPicks();let ov=document.getElementById('compov');if(ov)ov.remove();ov=document.createElement('div');ov.id='compov';
  const cur=compKind();
- ov.innerHTML=`<div class="cpbox"><h2>Choose your companion</h2><p>It travels with you, fights beside you, and returns 25 seconds after it falls. You can change it any time in camp from your character sheet.</p><div class="cprow">`+
- Object.entries(COMPK).map(([k,T])=>`<button class="cpc${cur==k?' on':''}" onclick="compSet('${k}')"><b>${T.nm}</b><i>${T.st}</i><span>${T.d}</span></button>`).join('')+
- `</div><label class="cpnm">Name <input id="cpname" maxlength="16" placeholder="(optional)" value="${(P.comp&&P.comp.nm)||''}"></label><button class="cpx" onclick="document.getElementById('compov').remove()">${cur?'Keep '+compName():'Later'}</button></div>`;
+ ov.innerHTML=`<div class="cpbox"><h2>${pk?'Choose your companion':'Your companion'}</h2><p>It follows you through town and the dungeon, fights beside you, and returns 25 seconds after it falls. ${pk?'In town, walk up to it and press F (or use your character sheet) to change it.':'Beastwardens always fight beside their war bear. You can give it a name.'}</p><div class="cprow">`+
+ Object.entries(COMPK).filter(([k])=>pk||k==cur).map(([k,T])=>`<button class="cpc${cur==k?' on':''}" onclick="compSet('${k}')"><b>${T.nm}</b><i>${T.st}</i><span>${T.d}</span></button>`).join('')+
+ `</div><label class="cpnm">Name <input id="cpname" maxlength="16" placeholder="(optional)" value="${(P.comp&&P.comp.nm)||''}"></label>${!pk&&cur?`<button class="cpx" style="margin-left:8px" onclick="compSet('${cur}')">Save name</button>`:''}<button class="cpx" onclick="document.getElementById('compov').remove()">${cur?'Keep '+compName():'Later'}</button></div>`;
  document.body.appendChild(ov)}
-function compSet(k){if(!COMPK[k])return;const nm=((document.getElementById('cpname')||{}).value||'').replace(/[<>"'&]/g,'').trim().slice(0,16);
+function compSet(k){if(!COMPK[k]||!compOk())return;const nm=((document.getElementById('cpname')||{}).value||'').replace(/[<>"'&]/g,'').trim().slice(0,16);
  P.comp={k,nm:nm||''};COMP.cd=0;if(COMP.m){MIN=MIN.filter(q=>q!==COMP.m);COMP.m=null}const o=document.getElementById('compov');if(o)o.remove();toast(compName()+' is your companion now.');try{saveGame()}catch(e){}compFixSkill()}
 setInterval(()=>{try{if(P&&started&&camp&&compPicks()&&!P.comp&&!COMP.asked&&!document.getElementById('compov')){COMP.asked=1;setTimeout(compPick,1200)}}catch(e){}},1000);
 /* character sheet: who your companion is, and a button to change it */
@@ -15964,6 +15970,8 @@ setInterval(()=>{try{if(P&&started&&camp&&compPicks()&&!P.comp&&!COMP.asked&&!do
 var COMPREADY=!!(window.SKCWOLF&&window.SKCBEAR&&window.SKCLYNX);
 if(!COMPREADY){try{SUB.Ranger=SUB.Ranger.filter(q=>q.n!='Beastwarden')}catch(e){}
  const _ok=compOk;compOk=function(){return false};compPicks=function(){return false}}
+/* in town: walk up to your companion and press F to tend it */
+function compTend(){const m=COMP.m;if(m){try{for(let i=0;i<6;i++)FT.push({x:m.x+R(-14,14),y:m.y-20-i*6,t:.9,s:'\u2665',c:'#ff8aa0'})}catch(e){}}compPick()}
 
 /* ================= ELEMENT REBALANCE (2.21.3) =================
    Every role now covers all thirteen elements: Damage gains Water (Black Mage: Shadow + Water), Support gains Blade

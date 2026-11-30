@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.21.4
+
+- Bows: archers now reach back to the quiver, nock the arrow on the string, draw it to the cheek and loose, and the drawing hand snaps back after the shot. Before, the drawing hand stayed frozen at the bow.
+- Companions now follow you around town as well as the dungeon.
+- In town, walk up to your companion and press F to tend it: Hunters can change or rename their companion, and Beastwardens can name their war bear.
+
 ## 2.21.3
 
 - Fixed: monsters flickered in and out, sometimes showing only their health bars. A speed-up from 2.20.5 that reused last frame's models skipped the monster models, so it is turned off.
