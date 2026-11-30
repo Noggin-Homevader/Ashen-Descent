@@ -2,6 +2,15 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.20.6
+
+- Ore veins, timber and flowers now glow: a slow ring on the floor in their colour, a faint beam with rising motes, and a soft light.
+- A badge floats over each node (pick, hatchet or flower, with rank pips). It turns red, and names the tool you need, when your tool is too weak.
+- You sense nodes as you walk within about a room of them. A note pops up and the node goes on your minimap, even behind walls.
+- Each floor tells you how many ore veins, timber and flowers it has when you arrive.
+- Loot pops out of the corpse with a bounce. Magic and better items get a light beam, taller for better items, with sparks and a ground ring for Legendary and Set. Rare and better items show their name from further away.
+- The loot satchel is now a slouched, rope-tied cloth sack with a rarity-coloured tag, instead of the old jar.
+
 ## 2.20.5
 
 - The game no longer lowers your Graphics setting on its own during a heavy fight. Your choice stays.

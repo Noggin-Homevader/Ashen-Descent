@@ -15786,6 +15786,69 @@ EHQ=function(e){const d=dist(e,P),n=CHM.n,L=PERF.lv,B=PBUD[L]*(GFX>=3?1.2:1),key
  return GFX>=3?(d<150?1:d<300?0:-1):d<90?(GFX>=1?1:0):d<240?0:-1};
 MHQ=function(m){const L=PERF.lv;let d=0;try{d=Math.hypot(m.x-P.x,m.y-P.y)}catch(e){}if(L>=3)return d<140?0:-1;return L>=1?0:(GFX>=3?1:0)};
 
+/* ================= FINDING THINGS: gathering nodes you can spot, loot that pops, a proper sack =================
+   - Ore veins, timber and flowers now glow: a slow ring on the floor in their colour, a soft light, motes rising, and a
+     badge over them (pick, hatchet or flower, with rank pips) that turns red when your tool is too weak.
+   - You sense nodes as you walk near them (about a room away): a note pops up and the node goes on your minimap, even
+     behind walls. Each floor says how many nodes it has when you arrive.
+   - Dropped loot pops out of the corpse with a little bounce, every rarity from Magic up gets a light beam (taller for
+     better items, with sparks for Legendary and Set items), and Rare or better shows its name from further away.
+   - The loot satchel is now a slouched, rope-tied cloth sack with a rarity-coloured tag, instead of a jar. */
+var LFX={sense:380};
+function g2Live(){try{return(QN||[]).filter(n=>n.g2&&!n.got&&n.fl===fl)}catch(e){return[]}}
+const G2GLY={ore:'⛏',wood:'\u{1FA93}',flower:'✿'},G2WRD={ore:'ore',wood:'timber',flower:'flowers'};
+function g2ToolOk(n){try{g2Init();return(P.tl[G2T[n.gk].tool]||1)>=n.tr}catch(e){return true}}
+/* ---- sensing ---- */
+setInterval(()=>{try{if(!P||camp||!started||over)return;for(const n of g2Live()){if(n.seen)continue;if(Math.hypot(n.x-P.x,n.y-P.y)<LFX.sense){n.seen=1;FT.push({x:P.x,y:P.y-46,t:1.6,s:'You sense '+G2WRD[n.gk]+' nearby',c:n.c});try{AUD.ui()}catch(e){}}}}catch(e){}},300);
+{const _gp=g2Place;g2Place=function(){const r=_gp.apply(this,arguments);try{const L=g2Live();if(L.length){const c={ore:0,wood:0,flower:0};L.forEach(n=>c[n.gk]++);setTimeout(()=>{try{if(!camp)toast(`Gathering on this floor: ${c.ore} ore vein${c.ore==1?'':'s'}, ${c.wood} timber, ${c.flower} flower${c.flower==1?'':'s'}. They glow, and go on your minimap when you get close.`)}catch(e){}},1800)}}catch(e){}return r}}
+/* ---- in the world: ring, beam of motes, light ---- */
+{const _wd=window.WORLDDRAW;WORLDDRAW=function(vis){const r=_wd?_wd.apply(this,arguments):undefined;try{if(!camp&&typeof SPG!='undefined'){const K=CHM.K,Q=CHM.P,t=Date.now()/1000;
+  for(const n of g2Live()){if(!vis(n.x,n.y,40))continue;if(DGG&&EXP&&!EXP[Math.floor(n.y/CSZ)*DGW+Math.floor(n.x/CSZ)]&&!n.seen)continue;
+   const ok=g2ToolOk(n),c=ok?n.c:'#ff4a3a',C=K(c),ph=n.ph||0,pul=.5+.5*Math.sin(t*2.2+ph),R=(n.gk=='flower'?15:n.gk=='wood'?32:25)+pul*2;
+   SPG.ring(n.x,n.y,R,.6,1.2,.3,C,.55+.4*pul,44,t*.5+ph,.82);SPG.ring(n.x,n.y,R*.72,.5,.6,.25,K(mx(c,'#ffffff',.35)),.35+.3*(1-pul),30,-t*.8,.45);
+   CHM.setF(n.x,0,n.y,1,0,0,0,null,0);
+   for(let k=0;k<4;k++){const u=(t*.45+k/4+ph)%1,a=ph+k*1.7+t*.7,rr=(n.gk=='wood'?14:n.gk=='ore'?10:5)+k*2.5;Q(Math.cos(a)*rr,6+u*46,Math.sin(a)*rr,.8,.8,.8,C,{em:1-u*.5,lo:1})}
+   Q(0,30,0,.35,30,.35,K(mx(c,'#ffffff',.3)),{em:.18+.15*pul,lo:1})}}}catch(e){if(!LFX.err)LFX.err=String(e.stack||e)}return r}}
+{const _l=lights3;lights3=function(){const L=_l.apply(this,arguments);try{if(!camp){const ns=g2Live().filter(n=>!(DGG&&EXP&&!EXP[Math.floor(n.y/CSZ)*DGW+Math.floor(n.x/CSZ)])).map(n=>[n,Math.hypot(n.x-P.x,n.y-P.y)]).filter(q=>q[1]<420).sort((a,b)=>a[1]-b[1]).slice(0,2);
+  const t=Date.now()/1000;for(const[n]of ns){const c=CHM.K(n.c),k=.75+.2*Math.sin(t*2.2+(n.ph||0));L.push({x:n.x,y:n.y,h:26,r:150,c:[c[0]*k*.9+.15,c[1]*k*.9+.15,c[2]*k*.9+.15]})}}}catch(e){}return L}}
+/* ---- badges over nodes, and loot names further out (HUD layer) ---- */
+{const _pl=plaque;plaque=function(tt){try{if(G3.on&&!camp){const now=Date.now();
+  for(const n of g2Live()){if(DGG&&EXP&&!EXP[Math.floor(n.y/CSZ)*DGW+Math.floor(n.x/CSZ)]&&!n.seen)continue;const d=Math.hypot(P.x-n.x,P.y-n.y);if(d>620)continue;const s=scr3(n.x,n.y,n.gk=='flower'?30:n.gk=='wood'?44:40);if(!s||s.x<-30||s.x>VW+30||s.y<-30||s.y>VH+30)continue;
+   const ok=g2ToolOk(n),c=ok?n.c:'#ff4a3a',bob=Math.sin(now/500+(n.ph||0)*3)*2.5,sz=d<120?15:12,y=s.y-6+bob;
+   g.save();g.globalAlpha=Math.min(1,(640-d)/160);g.fillStyle='#120c08e0';g.beginPath();g.arc(s.x,y,sz,0,7);g.fill();g.lineWidth=2.5;g.strokeStyle=c;g.shadowColor=c;g.shadowBlur=10;g.stroke();g.shadowBlur=0;
+   g.font=(sz+1)+'px system-ui,"Segoe UI Emoji"';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#f4ead6';g.fillText(G2GLY[n.gk],s.x,y+1);
+   for(let k=0;k<n.tr;k++){g.fillStyle=c;g.beginPath();g.arc(s.x-(n.tr-1)*3.5+k*7,y+sz+5,2.2,0,7);g.fill()}
+   if(d<130){g.font='600 11px system-ui';g.textBaseline='alphabetic';g.lineWidth=3;g.strokeStyle='#000c';const T=ok?n.nm:`${n.nm} · needs ${TOOLR[n.tr]} ${TOOLN[G2T[n.gk].tool]}`;g.strokeText(T,s.x,y-sz-6);g.fillStyle=ok?'#f4ead6':'#ff8a7a';g.fillText(T,s.x,y-sz-6)}
+   g.restore()}
+  for(const o of GR){const i=o.i;if(!(i.k=='gear'&&i.r>=2)&&i.k!='book')continue;if(DGG&&EXP&&!EXP[Math.floor(o.y/CSZ)*DGW+Math.floor(o.x/CSZ)])continue;const d=Math.hypot(P.x-o.x,P.y-o.y);if(d<70||d>300)continue;const s=scr3(o.x,o.y,11);if(!s)continue;
+   const nm=(NAMEOF?NAMEOF(i):i.n)||'';g.save();g.globalAlpha=Math.min(1,(300-d)/80);g.font='600 10.5px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#000c';g.strokeText(nm,s.x,s.y-36);g.fillStyle=DCOL(i);g.fillText(nm,s.x,s.y-36);g.restore()}}}catch(e){}return _pl.apply(this,arguments)}}
+/* ---- minimap pins for sensed nodes ---- */
+{const _mp=window.mmParty;window.mmParty=function(mp,o){try{if(!camp&&o){g.save();g.beginPath();g.arc(o.cx,o.cy,o.R-2,0,7);g.clip();const t=Date.now()/1000;
+  for(const n of g2Live()){if(!n.seen)continue;const[x,y]=mp(n),c=g2ToolOk(n)?n.c:'#ff4a3a';g.fillStyle='#120c08';g.beginPath();g.arc(x,y,4.4,0,7);g.fill();g.fillStyle=c;g.globalAlpha=.75+.25*Math.sin(t*3+(n.ph||0));
+   if(n.gk=='ore'){g.beginPath();g.moveTo(x,y-3.4);g.lineTo(x+3.4,y);g.lineTo(x,y+3.4);g.lineTo(x-3.4,y);g.fill()}else if(n.gk=='wood'){g.fillRect(x-2.6,y-2.6,5.2,5.2)}else{g.beginPath();g.arc(x,y,3,0,7);g.fill()}g.globalAlpha=1}
+  g.restore()}}catch(e){}return _mp?_mp.apply(this,arguments):undefined}}
+/* ---- dropped loot ---- */
+function sackMesh(Q,K,c,near,t,ph){const cl=mx('#8a6a44',c,.12),lc=K(cl),sh=K(mx(cl,'#000000',.32)),hi=K(mx(cl,'#ffffff',.12)),rope=K('#c8a466'),rk=K('#8a6a3a');
+ /* slouched body with two lumps, a cinched neck, a ruffled top, a rope tie with a hanging tail and a rarity tag */
+ Q(0,.12,0,.16,.12,.14,lc,{n:.85});Q(-.075,.07,.05,.095,.07,.085,sh,{n:.9});Q(.08,.08,-.045,.09,.08,.085,lc,{n:.9});Q(.025,.07,.095,.075,.055,.045,hi,{n:.9});
+ Q(0,.215,0,.11,.06,.095,lc,{n:.85,az:.08});Q(0,.282,0,.048,.032,.044,sh,{n:.8});
+ Q(0,.292,0,.056,.014,.05,rope,{n:.8});Q(0,.272,0,.054,.011,.048,rk,{n:.8});
+ const fl=[[0,.34,.04,.05,.045,.016,{n:.9,ax:-.6}],[0,.34,-.04,.05,.045,.016,{n:.9,ax:.6}],[.04,.34,0,.016,.045,.05,{n:.9,az:.6}],[-.04,.34,0,.016,.045,.05,{n:.9,az:-.6}],[0,.335,0,.036,.02,.036,{n:.9}]];for(const f of fl)Q(f[0],f[1],f[2],f[3],f[4],f[5],f===fl[4]?sh:lc,f[6]);
+ Q(.05,.24,.05,.008,.05,.008,rope,{az:.35,ax:-.25});Q(.07,.19,.065,.014,.014,.014,rk,{n:.5});
+ const sw=Math.sin(t/600+ph)*.12;Q(-.06,.22,.065,.028,.036,.004,K(c),{em:near?.8:.45,az:.25+sw});Q(-.06,.25,.065,.006,.006,.006,K('#e8d8b0'))}
+DROPDRAW=function(vis){if(!GR||!GR.length)return;const K=CHM.K,Q=CHM.P,t=Date.now(),pn=performance.now();
+ for(const o of GR){if(!vis(o.x,o.y,30))continue;if(DGG&&EXP&&!EXP[Math.floor(o.y/CSZ)*DGW+Math.floor(o.x/CSZ)])continue;const i=o.i,c=DCOL(i),ph=(o.x*.37+o.y*.11)%6.283,near=Math.hypot(P.x-o.x,P.y-o.y)<70;
+  if(o.t0===undefined)o.t0=pn;const k=(pn-o.t0)/520,pop=k<1?Math.sin(Math.PI*k)*22*(1-k*.35):k<1.35?Math.sin(Math.PI*(k-1)/.35)*4:0,spin=k<1?(1-k)*6:0,sq=k>=1&&k<1.35?1-.12*Math.sin(Math.PI*(k-1)/.35):1;
+  const tier=i.k=='gear'?i.r:i.k=='book'?2:-1;
+  CHM.setF(o.x,0,o.y,54,0,0,0,null,0);Q(0,.005,0,tier>=2?.19:.13,.004,tier>=2?.19:.13,K(mx(c,'#000000',.4)),{em:near?.7:.3,lo:1});
+  if(tier>=1&&k>.6){const H=[0,.55,1.05,1.6,2.1][Math.min(4,tier)],pul=.7+.3*Math.sin(t/300+ph),gr=Math.min(1,(k-.6)/.6);
+   Q(0,H*gr/2,0,.005+tier*.0015,H*gr/2,.005+tier*.0015,K(c),{em:pul,lo:1});Q(0,H*gr*.3,0,.02,H*gr*.3,.02,K(c),{em:.25*pul,lo:1});
+   if(tier>=3){for(let q=0;q<3;q++){const a=t/600+q*2.09,u=(t/1100+q/3)%1;Q(Math.cos(a)*.07,u*H*.7+.08,Math.sin(a)*.07,.008,.008,.008,K(c),{em:1,lo:1})}
+    try{SPG.ring(o.x,o.y,10+3*pul,.4,.8,.2,K(c),.5*pul,20,t/800,.55)}catch(e){}}}
+  try{if(i.k=='pot'){CHM.setF(o.x,2+pop,o.y,46,ph+t/2400+spin,0,0,null,near?.2:0);potMesh2(i.t,qOf(i),Q,K);continue}
+   if(i.k=='feather'){CHM.setF(o.x,4+pop+Math.sin(t/420+ph)*1.5,o.y,52,t/1600+ph,0,0,null,.2);potMesh('fe',Q,K);continue}
+   CHM.setF(o.x,pop,o.y,40*sq,ph+spin,0,0,null,near?.18:0);sackMesh(Q,K,c,near,t,ph)}catch(e){}}};
+
 function ovIsBook(){try{const f=$('ovc').firstElementChild;return!!(f&&f.classList.contains('tome2'))}catch(e){return false}}
 
 </script></body></html>
