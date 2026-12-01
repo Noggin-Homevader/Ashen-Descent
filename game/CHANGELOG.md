@@ -2,6 +2,16 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.26.2
+
+- Wolves get the same treatment as the bears:
+  - Body: sculpted shoulder blades, forearm and thigh muscles, a fuller ruff and a defined stop between the eyes.
+  - Fur: about 26,000 strands that run back along the body and down the legs. They are short on the muzzle and lower legs, long in the ruff and brush.
+  - Colour: a dark grizzled saddle, a pale belly, legs and cheeks, a darker muzzle bridge and a black-tipped tail.
+- The wolf companion shares the new wolf body, a size larger, and keeps its collar, harness, saddle pad and pouches.
+- The lynx companion has new fur with a long cheek ruff and furry snowshoe paws, a pale underside, a spotted coat and a black-tipped bobbed tail.
+- Wolf summons and elemental wolves use the new wolf too.
+
 ## 2.26.0
 
 - Bears are rebuilt to look like real grizzlies:
