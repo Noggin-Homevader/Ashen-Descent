@@ -16450,6 +16450,31 @@ function TOWN4(m,J,H_,Q,T,rects,tor,snowcap,BR,FL){try{const W=TW4,H=TH4,EX=T.ex
  /* ---- banners strung across the main avenue ---- */
  for(const z of[GZ2+260,PZ.z-PZ.r-60,PZ.z+PZ.r+80]){for(const s of[-1,1]){m.cyl(cx+s*110,0,z,3,110,6,H_('#2a2018'));ob(cx+s*110,z,6)}for(let k=0;k<9;k++){const x=cx-100+k*25,sag=Math.sin(k/8*Math.PI)*10;m.box(x,96-sag,z,1,1,1,H_('#2a2018'));m.cone(x,94-sag,z,6,-16,3,H_(k%2?T.ban:'#e8dcc0'),0,0)}}
  T4.built=1;T4.roads=roads;window.TOWNR=rects}catch(e){console.warn('town4',e)}}
+/* ================= v2.30: compact shop tiles =================
+   Shop item tiles had 72px icons in 112px columns, so after picking an item its Buy buttons sat below the fold.
+   In every shop window the tiles are now smaller (48px icons, narrower columns, tighter text), more fit on a row,
+   and picking an item brings its Buy panel into view if it is still off screen. Bags, the stash and the gallery keep
+   their own sizes. */
+{
+ const st=document.createElement('style');st.id='icsz';
+ st.textContent=`
+ #ovc .shopw .bg.bg{grid-template-columns:repeat(auto-fill,minmax(90px,1fr))!important;gap:7px!important}
+ #ovc .shopw .bg.bg>.bt,.shopw .bg .bt{min-height:0!important;padding:15px 4px 4px!important;font-size:10px!important}
+ #ovc .shopw .bg.bg>.bt>.bn{min-height:24px!important;margin-top:2px!important}
+ #ovc .shopw .bg.bg>.bt>img.ic,#ovc .shopw .bg .bt .ic{width:48px!important;height:48px!important;margin:1px auto 2px!important}
+ #ovc .shopw .bg.bg>.bt>.bs,.shopw .bg .bt .bs{font-size:8px!important;letter-spacing:.04em}
+ #ovc .shopw .bg.bg>.bt>.bn,.shopw .bg .bt .bn{font-size:10px!important;line-height:1.12!important;min-height:0!important}
+ .shopw .bg .bt .bf{font-size:9.5px!important}
+ .shopw .bg .bt .bf .pr{padding:0 5px!important}
+ @media (max-height:760px){#ovc .shopw .bg.bg>.bt>img.ic,#ovc .shopw .bg .bt .ic{width:42px!important;height:42px!important}}`;
+ document.head.appendChild(st);
+ const _ss=showShop;
+ showShop=function(){const y=($('ovc')||{}).scrollTop,r=_ss.apply(this,arguments);
+  try{const c=$('ovc'),hp=c&&c.querySelector('.shopw #hp');
+   if(hp&&typeof SHS!='undefined'&&SHS&&hp.querySelector('button')){const b=hp.getBoundingClientRect();
+    if(b.bottom>innerHeight-8||b.top<0)hp.scrollIntoView({block:'end',behavior:'smooth'})}}catch(e){}
+  return r}
+}
 
 function ovIsBook(){try{const f=$('ovc').firstElementChild;return!!(f&&f.classList.contains('tome2'))}catch(e){return false}}
 

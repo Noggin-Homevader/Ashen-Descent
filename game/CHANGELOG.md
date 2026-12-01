@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.30.0
+
+- **Smaller shop icons:** in every shop window the item tiles are smaller (48px icons instead of 72px, narrower columns, tighter text). More items fit on each row, and the Buy buttons sit on screen without scrolling.
+- **Buy panel scrolls into view:** if the window is short and the panel is still below the fold after you pick an item, it scrolls into view.
+- Bags, the stash and the gallery keep their current tile sizes.
+- **Textured gear re-checked:** the chestpiece, longbow, quiver, kite shield, plate and mail all render correctly in game and match the old silhouettes.
+
 ## 2.29.0
 
 - **Spiders rebuilt in Blender:** a hairy hunting spider with a carapace and raised head, a heavy abdomen with chevron markings and a heart mark, eight eyes in two rows, chelicerae with curved fangs, folded pedipalps, spinnerets and paired claws on every foot.
