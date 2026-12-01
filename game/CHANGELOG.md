@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.32.6
+
+- **Personal Chest fix:** the chest wouldn't open (neither F nor clicking it) if your bag or stash held an empty or broken slot from an old save. Those slots are now cleared out, and any item the window can't draw shows a plain ? marker instead of blocking it. If the chest still can't open, it now tells you why instead of doing nothing.
+- **Dragon hides:** all four dragons (the great dragon, drake, wyvern and wyrm) have fine overlapping scales between their armour plates. Their plates are pitted and ridged, their backs are darker, their bellies paler, and their colour is mottled. The horns, claws, teeth, eyes, wings and animations are unchanged.
+- **Far view:** distant dragons use lighter models with the same textures.
+
 ## 2.32.5
 
 - **Gobtaur war-horse:** a short, sleek coat of hair that follows the body, soft dapples over the barrel and croup, darker legs and a paler belly. The hooves, feathers, barding and goblin rider are unchanged.
