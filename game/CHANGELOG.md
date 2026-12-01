@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.29.0
+
+- **Spiders rebuilt in Blender:** a hairy hunting spider with a carapace and raised head, a heavy abdomen with chevron markings and a heart mark, eight eyes in two rows, chelicerae with curved fangs, folded pedipalps, spinnerets and paired claws on every foot.
+- **Real legs:** each leg is jointed (coxa, femur, knee, tibia, metatarsus, tarsus) with pale rings at the joints, and moves on the same gait as before.
+- **Baked detail:** hair, ambient shading and colour variation are baked into the shared textures. Elemental spiders (fire, ice, storm, venom, shadow) keep their colours and glow on the new model.
+- **Far view:** distant spiders use a lighter model, which helps when a whole swarm is on screen.
+
 ## 2.28.0
 
 - **Plate armour, sculpted and baked:** the breastplate, gorget and first two lames are now one piece modelled in Blender. Detail is baked into it: rolled edges, a raised centre keel, etched borders, riveted side seams, buckled leather side straps and lightly hammered steel. Dyes, rarity metal and the third lame and tassets on heavier plate still apply.
