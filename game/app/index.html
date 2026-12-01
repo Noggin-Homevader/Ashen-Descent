@@ -2869,7 +2869,7 @@ for(const n of CNP){const L=TLAY[n.id];if(L){if(!(window.SHOP3&&SHOP3(n,L,{m,J,H
   m.cyl(n.x,0,n.y,40,6,16,J(stone2,.05),BR);for(let k=0;k<4;k++){const a=k*1.5708+.785,x=n.x+Math.cos(a)*36,z=n.y+Math.sin(a)*36;m.cyl(x,6,z,3,30,6,H_('#3a3a40'));m.blob(x,40,z,3.6,4.4,3.6,H_('#9fd8ff'),0,6,3,1);tor.push({x,y:z,nx:0,ny:0,_y:40})}continue}
  if(n.id=='mus'){rects.push([n.x+30,n.y-36,n.x+86,n.y+20]);continue}}
 for(const[cx,cz,fx,fz]of[[180,110,0,1],[460,110,0,1],[W/2-430,110,0,1],[W/2+430,110,0,1],[W-460,110,0,1],[W-180,110,0,1],[180,H-110,0,-1],[470,H-110,0,-1],[760,H-110,0,-1],[W-760,H-110,0,-1],[W-470,H-110,0,-1],[W-180,H-110,0,-1],[90,370,1,0],[90,870,1,0],[90,1370,1,0],[W-90,370,-1,0],[W-90,870,-1,0],[W-90,1370,-1,0],[W/2-420,380,0,1],[W/2+420,380,0,1]])house(cx,cz,42,40,fx,fz);
-if(window.FOUNTAIN)FOUNTAIN(m,J,H_,rects,tor,T);
+if(window.FOUNTAIN)FOUNTAIN(m,J,H_,rects,tor,T);if(window.KENNEL)KENNEL(m,J,H_,rects,tor,T);
 /* theme dressing across the town */
 const far=(x,z)=>rects.every(r=>x<r[0]-30||x>r[2]+30||z<r[1]-30||z>r[3]+30)&&Math.abs(x-W/2)>110&&Math.hypot(x-FP.x,z-FP.y)>240;
 for(let k=0;k<130;k++){const x=R(60,W-60),z=R(160,H-160);if(!far(x,z))continue;
@@ -15929,13 +15929,14 @@ function compKind(){if(!compOk())return null;if(P.sub.n=='Beastwarden')return'be
 function compPicks(){try{return!!(P&&P.sub&&P.sub.n=='Hunter')}catch(e){return false}}
 function compName(){const k=compKind();return k?((P.comp&&P.comp.nm)||COMPK[k].nm):''}
 /* ---- drawing ---- */
-var COMP3D={cwolf:(o,st)=>BEAST3D.wolf(Object.assign(o,{pk:window.SKCWOLF?'SKCWOLF':null,xp:COMPK.wolf.xp}),st),
- cbear:(o,st)=>BEAST3D.bear(Object.assign(o,{pk:window.SKCBEAR?'SKCBEAR':null,xp:COMPK.bear.xp}),st),
- clynx:(o,st)=>BEAST3D.wolf(Object.assign(o,{pk:window.SKCLYNX?'SKCLYNX':null,xp:COMPK.lynx.xp}),st)};
+const CXP=k=>{try{return window.compXP?compXP(k):COMPK[k].xp}catch(e){return COMPK[k].xp}};
+var COMP3D={cwolf:(o,st)=>BEAST3D.wolf(Object.assign(o,{pk:window.SKCWOLF?'SKCWOLF':null,xp:CXP('wolf')}),st),
+ cbear:(o,st)=>BEAST3D.bear(Object.assign(o,{pk:window.SKCBEAR?'SKCBEAR':null,xp:CXP('bear')}),st),
+ clynx:(o,st)=>BEAST3D.wolf(Object.assign(o,{pk:window.SKCLYNX?'SKCLYNX':null,xp:CXP('lynx')}),st)};
 /* ---- keeping it with you ---- */
 function compSpawn(){const k=compKind();if(!k||!started||over||(typeof SHOPIN!='undefined'&&SHOPIN))return;const T=COMPK[k],a=Math.random()*6.28,s={life:1e9,t:'Nature'};
  const m=newMin(T.t,P.x+Math.cos(a)*40,P.y+Math.sin(a)*40,s,COMP.ID);if(!m)return;m.comp=1;m.life=1e9;m.cnm=compName();COMP.m=m;
- const L=Math.max(1,P.lv||1);m.hp=m.mh=Math.round(m.mh*(1+L*.02));FT.push({x:m.x,y:m.y-26,t:1,s:compName()+'!',c:'#8bd17c'})}
+ try{if(window.compApply)compApply(m);else{const L=Math.max(1,P.lv||1);m.hp=m.mh=Math.round(m.mh*(1+L*.02))}}catch(e){}FT.push({x:m.x,y:m.y-26,t:1,s:compName()+'!',c:'#8bd17c'})}
 setInterval(()=>{try{if(!P||!started||over)return;const k=compKind();
  if(!k){if(COMP.m){MIN=MIN.filter(q=>q!==COMP.m);COMP.m=null}return}
  if(typeof SHOPIN!='undefined'&&SHOPIN){if(COMP.m){MIN=MIN.filter(q=>q!==COMP.m);COMP.m=null}return}
@@ -15998,8 +15999,7 @@ rebalSync();setInterval(rebalSync,1500);
    recover quickly when no enemy is near (slowly while fighting). */
 var CMB={mcd:0,hot:0,hl:0,MCD:10,MP:8};
 function compLow(){const L=Math.max(1,(P&&P.lv)||1);return Math.max(0,1-(L-1)/14)}
-/* hardier early companions */
-{const _sp=compSpawn;compSpawn=function(){const had=COMP.m;const r=_sp.apply(this,arguments);try{const m=COMP.m;if(m&&m!==had&&!m._hard){m._hard=1;const lo=compLow();m.hp=m.mh=Math.round(m.mh*(1+.6*lo));m.ar=Math.min(.75,(m.ar||0)+.2*lo+(m.t=='cbear'?.1:0))}}catch(e){}return r}}
+/* hardier early companions: now part of compApply (comp2.js) */
 function compMend(){try{if(!compOk()||!compKind())return;const m=COMP.m;
  if(!m||m.hp<=0){toast(compName()+' has fallen and returns in '+Math.ceil(COMP.cd||0)+'s.');return}
  if(CMB.mcd>0){toast('Mend is ready in '+Math.ceil(CMB.mcd)+'s.');return}
@@ -16025,7 +16025,7 @@ function compBarEl(){let b=document.getElementById('compbar');if(b)return b;b=do
 const CBICO={wolf:'<svg viewBox="0 0 32 32"><path d="M5 26l3-14-3-8 7 5h8l7-5-3 8 3 14-7-4h-8z" fill="#b89a78"/><circle cx="12.5" cy="15" r="1.6" fill="#ffd26a"/><circle cx="19.5" cy="15" r="1.6" fill="#ffd26a"/><path d="M14 21h4l-2 2z" fill="#2a1a10"/></svg>',
  bear:'<svg viewBox="0 0 32 32"><circle cx="8" cy="9" r="4" fill="#6a4a30"/><circle cx="24" cy="9" r="4" fill="#6a4a30"/><ellipse cx="16" cy="18" rx="11" ry="10" fill="#6a4a30"/><ellipse cx="16" cy="22" rx="5" ry="3.6" fill="#c8a07a"/><circle cx="12" cy="16" r="1.5" fill="#ffb040"/><circle cx="20" cy="16" r="1.5" fill="#ffb040"/><ellipse cx="16" cy="20.5" rx="1.8" ry="1.2" fill="#1a100a"/></svg>',
  lynx:'<svg viewBox="0 0 32 32"><path d="M6 4l5 7h10l5-7 1 10-2 9-9 5-9-5-2-9z" fill="#c8a06a"/><path d="M6 4l1 6M26 4l-1 6" stroke="#2a1a10" stroke-width="1.5"/><path d="M10 16l4 1M22 16l-4 1" stroke="#c8ff6a" stroke-width="2"/><path d="M14 22h4l-2 2z" fill="#2a1a10"/></svg>'};
-function compBar(){try{const on=P&&started&&!over&&compOk()&&compKind()&&!(window.GAL&&GAL.on);let b=document.getElementById('compbar');
+function compBar(){try{const on=P&&started&&!over&&compOk()&&compKind()&&!(window.GAL&&GAL.on)&&$('ov').hidden;let b=document.getElementById('compbar');
  if(!on){if(b)b.style.display='none';return}b=compBarEl();b.style.display='';const k=compKind(),m=COMP.m,up=m&&m.hp>0;
  if(b._k!==k){b._k=k;b.querySelector('.cbp').innerHTML=CBICO[k]||''}
  b.querySelector('.cbn').textContent=compName()+((P.comp&&P.comp.nm)?' · '+COMPK[k].nm:'');
@@ -16068,6 +16068,143 @@ setInterval(compBar,200);
   ['mousedown','click','contextmenu'].forEach(t=>b.addEventListener(t,ev=>ev.stopPropagation()));
   addEventListener('resize',()=>{try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s&&(s.x>innerWidth-60||s.y>innerHeight-30))localStorage.removeItem(K)}catch(e){}apply()})}
  const iv=setInterval(()=>{if(el()){init();clearInterval(iv)}},500)})();
+
+/* ================= RAISING COMPANIONS (2.22.0): growth, bond, favourite foods, gear, the Beast Pen =================
+   - Growth: a companion's health and damage rise with your level (+5% health and +3.5% damage per level).
+   - Bond (0-20): feeding raises it. Every bond level: +4% health, +3% damage, +0.8% armour, plus a trait of its own
+     (wolf: faster; war bear: extra armour; lynx: extra damage).
+   - Favourite foods: Bone Broth (wolf), Wild Honeycomb (war bear), Hunter's Jerky (lynx). A favourite meal gives four
+     times the bond of plain Trail Kibble and leaves the companion Well Fed (+10% health and damage for 15 minutes).
+     Buy them at the Beast Pen, or have the keeper cook them from what you bring back from the dungeon.
+   - Gear: Barding (health and armour) and Collars (damage), four tiers each, unlocked by level; they change the colours
+     of the harness, plates and paint on the companion's model.
+   - The Beast Pen in town: a fenced yard with a shelter, kennel, troughs and hay, kept by Maren Thistle, who sells all of
+     it and keeps the Companion Keeper's Guide. */
+var CFOOD={
+ kibble:{n:'Trail Kibble',ic:'\u{1F963}',c:40,xp:10,d:'Dried meat and grain. Any companion eats it.',fav:null},
+ broth:{n:'Bone Broth',ic:'\u{1F372}',c:160,xp:40,d:'Rich broth simmered from marrow bones. The wolf\'s favourite.',fav:'wolf',mk:{bone:3},mkd:'3 Bone'},
+ honey:{n:'Wild Honeycomb',ic:'\u{1F36F}',c:160,xp:40,d:'Comb dripping with dark honey. The war bear\'s favourite.',fav:'bear',mk:{wing:1,herb:2},mkd:'1 Wing + 2 wild flowers'},
+ jerky:{n:'Hunter\'s Jerky',ic:'\u{1F969}',c:160,xp:40,d:'Strips of smoked, spiced meat. The lynx\'s favourite.',fav:'lynx',mk:{hide:2,tusk:1},mkd:'2 Hide + 1 Tusk'}};
+var CGEAR={
+ bard:[{n:'Leather Barding',lv:1,c:250,hp:.12,ar:.05,col:['#6a4a2a','#8a7a60']},{n:'Studded Barding',lv:15,c:1500,hp:.25,ar:.1,col:['#4a3220','#b0b4b8']},
+  {n:'Iron Barding',lv:35,c:6000,hp:.4,ar:.15,col:['#3a3a40','#c8ccd2']},{n:'Gilded Warplate',lv:60,c:20000,hp:.6,ar:.2,col:['#2a1a10','#e8c060']}],
+ coll:[{n:'Leather Collar',lv:1,c:200,dm:.1,col:['#8a2a22','#e8e0c8']},{n:'Spiked Collar',lv:15,c:1200,dm:.2,col:['#5a1a14','#d8dce0']},
+  {n:'Runed Collar',lv:35,c:5000,dm:.32,col:['#2e4a8a','#9fd8ff']},{n:'Emberbound Collar',lv:60,c:18000,dm:.45,col:['#7a2a0a','#ffb040']}]};
+const CBMAX=20,CTRAIT={wolf:{t:'Swift',d:'+1.5% speed per bond level'},bear:{t:'Bulwark',d:'+1% extra armour per bond level'},lynx:{t:'Keen',d:'+2% extra damage per bond level'}};
+function cInit(){if(!P)return;P.cbond=P.cbond||{};P.cgear=P.cgear||{};P.cfood=P.cfood||{};for(const k of['wolf','bear','lynx']){P.cbond[k]=P.cbond[k]||{lv:0,xp:0};P.cgear[k]=P.cgear[k]||{bard:0,coll:0}}P.cfed=P.cfed||{}}
+function cNeed(lv){return 60+20*lv}
+function cPrice(c){return Math.round(c*(1+Math.max(1,P.lv||1)/25))}
+/* every number that makes up a companion */
+function compStatsFor(k){cInit();const L=Math.max(1,P.lv||1),b=P.cbond[k].lv,g=P.cgear[k],B=g.bard?CGEAR.bard[g.bard-1]:null,C=g.coll?CGEAR.coll[g.coll-1]:null,lo=Math.max(0,1-(L-1)/14),fed=(P.cfed[k]||0)>Date.now();
+ const hp=(1+.05*(L-1))*(1+.04*b)*(1+(B?B.hp:0))*(1+.6*lo)*(fed?1.1:1),dm=(1+.035*(L-1))*(1+.03*b+(k=='lynx'?.02*b:0))*(1+(C?C.dm:0))*(fed?1.1:1),
+  ar=.008*b+(k=='bear'?.01*b:0)+(B?B.ar:0)+.2*lo+(k=='bear'?.1:0),sp=1+(k=='wolf'?.015*b:0);return{hp,dm,ar,sp,fed,lo}}
+function compApply(m){try{if(!m)return;const k=Object.keys(COMPK).find(q=>COMPK[q].t==m.t);if(!k)return;if(!m._b)m._b={mh:m.mh,k:m.k,ar:m.ar||0,sp:m.sp||0};
+ const S=compStatsFor(k),f=m.mh?m.hp/m.mh:1;m.mh=Math.round(m._b.mh*S.hp);m.hp=Math.max(1,Math.round(m.mh*Math.min(1,f)));m.k=m._b.k*S.dm;if(m.k0)m.k0=m.k;m.ar=Math.min(.75,m._b.ar+S.ar);if(m._b.sp)m.sp=m._b.sp*S.sp;m._hard=1}catch(e){}}
+function compRefresh(){try{if(COMP.m&&COMP.m.hp>0)compApply(COMP.m)}catch(e){}}
+setInterval(()=>{try{if(COMP.m&&COMP.m.hp>0){const k=compKind();if(k&&!!((P.cfed||{})[k]>Date.now())!==!!COMP.m._fed){COMP.m._fed=!COMP.m._fed;compApply(COMP.m)}}}catch(e){}},2000);
+/* the model wears its gear: harness leather and metal from the barding, collar and paint from the collar */
+function compXP(k){cInit();const x=COMPK[k].xp.slice(),g=P.cgear[k];if(g.bard){const c=CGEAR.bard[g.bard-1].col;x[0]=c[0];x[1]=c[1]}if(g.coll){const c=CGEAR.coll[g.coll-1].col;x[2]=c[0];x[3]=c[1]}return x}
+/* ---- feeding ---- */
+function compFeed(f){cInit();const k=compKind(),F=CFOOD[f];if(!k||!F)return;if(!(P.cfood[f]>0))return toast('You have no '+F.n+'.');
+ const B=P.cbond[k];if(B.lv>=CBMAX&&F.fav!==k)return toast(compName()+' is fully bonded. Favourite meals still make it Well Fed.');
+ P.cfood[f]--;const xp=F.fav==null?F.xp:F.fav==k?F.xp:Math.round(F.xp*.375);let up=0;
+ if(B.lv<CBMAX){B.xp+=xp;while(B.lv<CBMAX&&B.xp>=cNeed(B.lv)){B.xp-=cNeed(B.lv);B.lv++;up++}if(B.lv>=CBMAX)B.xp=0}
+ if(F.fav==k){P.cfed[k]=Date.now()+15*60*1000}
+ const m=COMP.m;if(m){try{FT.push({x:m.x,y:m.y-30,t:1.2,s:F.fav==k?'Yum! Well Fed':'+'+xp+' bond',c:'#ffd27a'});for(let i=0;i<5;i++)FT.push({x:m.x+R(-12,12),y:m.y-24-i*5,t:.8,s:'♥',c:'#ff8aa0'})}catch(e){}}
+ toast(up?compName()+' reached bond level '+B.lv+'!':F.fav==k?compName()+' loved the '+F.n+'. Well Fed for 15 minutes.':compName()+' ate the '+F.n+'.');
+ compRefresh();try{saveGame()}catch(e){}if(document.getElementById('cfeedov'))compFeedMenu();if(KN.on)kennelDraw()}
+function compFeedMenu(){cInit();const k=compKind();if(!k)return;let ov=document.getElementById('cfeedov');if(!ov){ov=document.createElement('div');ov.id='cfeedov';document.body.appendChild(ov)}
+ const B=P.cbond[k],L=Object.entries(CFOOD).filter(([f])=>P.cfood[f]>0);
+ ov.innerHTML=`<div class="cfb"><b>Feed ${compName()}</b><small>Bond ${B.lv}/${CBMAX}${B.lv<CBMAX?` · ${B.xp}/${cNeed(B.lv)}`:''}</small>`+(L.length?L.map(([f,F])=>`<button onclick="compFeed('${f}')"><span>${F.ic}</span>${F.n}${F.fav==k?' <i>favourite</i>':''}<em>×${P.cfood[f]}</em></button>`).join(''):'<p>No food. Buy or cook some at the Beast Pen in town.</p>')+`<button class="x" onclick="document.getElementById('cfeedov').remove()">Close</button></div>`;
+ const bar=document.getElementById('compbar');if(bar){const r=bar.getBoundingClientRect();ov.style.left=Math.min(innerWidth-260,r.left)+'px';ov.style.top=Math.min(innerHeight-260,r.bottom+6)+'px'}}
+/* a feed button and a bond line on the Companion Bar */
+setInterval(()=>{try{const b=document.getElementById('compbar');if(!b)return;if(!b.querySelector('.cbf')){const f=document.createElement('button');f.className='cbb cbf';f.title='Feed your companion';f.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 12h18a9 6 0 0 1-18 0z" fill="#c8a060"/><ellipse cx="12" cy="12" rx="9" ry="2.2" fill="#6a4a2a"/><circle cx="9" cy="10.6" r="1.6" fill="#d06a4a"/><circle cx="13" cy="10.4" r="1.7" fill="#b85a3a"/><circle cx="15.5" cy="11" r="1.3" fill="#d88a5a"/></svg>';f.onclick=e=>{e.stopPropagation();compFeedMenu()};b.appendChild(f)}
+ const k=compKind();if(!k)return;cInit();const s=b.querySelector('.cbs');if(s&&!s.querySelector('.cbl')){}const B=P.cbond[k],fed=(P.cfed[k]||0)>Date.now();b.title='Bond '+B.lv+'/'+CBMAX+(fed?' · Well Fed':'');
+ let t=b.querySelector('.cbt');if(!t){t=document.createElement('small');t.className='cbt';b.querySelector('.cbm').appendChild(t)}const tx=`Bond ${B.lv}/${CBMAX}${fed?' · Well Fed '+Math.ceil(((P.cfed[k]||0)-Date.now())/60000)+'m':''}`;if(t.textContent!==tx)t.textContent=tx}catch(e){}},500);
+/* ---- the Beast Pen: its keeper, and her shop ---- */
+var KN={on:false,tab:'pantry',x:1330,z:800};
+try{if(!CNP.find(n=>n.id=='kennel'))CNP.push({id:'kennel',x:KN.x-112,y:KN.z+20,s:-1,ti:'The Beast Pen',nm:'Maren Thistle',rl:'Beast Keeper',ac:'#8bd17c',a1:'#3a5a2a',a2:'#c8a060',lt:[.7,1,.55],tabs:['kennel'],
+ d:'Food, barding and collars for your companion, and the Companion Keeper\'s Guide.',q:'"Feed them well and they will follow you into the fire."',
+ lk:{hd:'hoodface',hv:'antler',hcl:'#5a4a2a',sk:'#d8a880',hr:'#6a3a1a',cl:'#4a5a2a',cl2:'#3a2a1a',tr:'#c8a060',fur:'#8a7050',cape:'#3a4a22',hs:1,ey:'#b8ff8a'}})}catch(e){}
+{const _ss=showShop;showShop=function(id){if((id||SHN)=='kennel'&&(id=='kennel'||SHN=='kennel')){SHN='kennel';return kennelOpen()}return _ss.apply(this,arguments)}}
+{const _ng=window.NPCGO;if(typeof _ng=='function')NPCGO=function(id){if(id=='kennel')return kennelOpen();return _ng.apply(this,arguments)}}
+function kennelOpen(t){cInit();if(t)KN.tab=t;KN.on=true;kennelDraw();$('ov').hidden=false;try{AUD.ui()}catch(e){}}
+setInterval(()=>{try{if(KN.on&&$('ov').hidden)KN.on=false}catch(e){}},400);
+function kMats(nm){let n=0;for(const s of['','2','3'])n+=P.mats[nm+s]|0;return n}
+function kTake(nm,c){for(const s of['','2','3']){const t=Math.min(c,P.mats[nm+s]|0);P.mats[nm+s]-=t;c-=t;if(!c)break}}
+function kHerbs(){return(P.inv||[]).filter(i=>i&&i.k=='herb').reduce((a,i)=>a+Math.max(1,i.n|0||1),0)}
+function kTakeHerbs(c){for(let j=P.inv.length-1;j>=0&&c>0;j--){const i=P.inv[j];if(!i||i.k!='herb')continue;const n=Math.max(1,i.n|0||1);if(n>c){i.n=n-c;c=0}else{P.inv.splice(j,1);c-=n}}}
+function kCanMake(f){const M=CFOOD[f].mk;if(!M)return false;for(const m in M){if(m=='herb'){if(kHerbs()<M[m])return false}else if(kMats(m)<M[m])return false}return P.gold>=25}
+function kBuy(f,n){cInit();const c=cPrice(CFOOD[f].c)*n;if(P.gold<c)return toast('Not enough Cinders.');P.gold-=c;P.cfood[f]=(P.cfood[f]|0)+n;toast('Bought '+n+' '+CFOOD[f].n+'.');try{saveGame()}catch(e){}kennelDraw()}
+function kMake(f){cInit();if(!kCanMake(f))return toast('You need '+CFOOD[f].mkd+' and 25 Cinders.');const M=CFOOD[f].mk;for(const m in M){if(m=='herb')kTakeHerbs(M[m]);else kTake(m,M[m])}P.gold-=25;P.cfood[f]=(P.cfood[f]|0)+1;toast('Maren cooks you a '+CFOOD[f].n+'.');try{saveGame()}catch(e){}kennelDraw()}
+function kGear(k,sl,t){cInit();const G=CGEAR[sl][t-1];if(!G)return;if((P.lv||1)<G.lv)return toast('Requires level '+G.lv+'.');if(P.cgear[k][sl]>=t)return;if(P.gold<G.c)return toast('Not enough Cinders.');P.gold-=G.c;P.cgear[k][sl]=t;toast(G.n+' fitted to your '+COMPK[k].nm.toLowerCase()+'.');compRefresh();try{saveGame()}catch(e){}kennelDraw()}
+function kStatLine(k){const S=compStatsFor(k),T=MT[COMPK[k].t],p=x=>Math.round(x*100);return`<div class="kst"><span>Health <b>×${S.hp.toFixed(2)}</b></span><span>Damage <b>×${S.dm.toFixed(2)}</b></span><span>Armour <b>${p(Math.min(.75,(T.tank?.25:0)+S.ar))}%</b></span>${k=='wolf'?`<span>Speed <b>+${p(S.sp-1)}%</b></span>`:''}${S.fed?'<span class="fed">Well Fed</span>':''}</div>`}
+function kennelDraw(){cInit();const k=compKind(),own=compOk(),tabs=[['pantry','Pantry'],['gear','Gear'],['bond','Bond'],['guide','Keeper\'s Guide']];
+ let body='';const kk=k||'wolf';
+ if(KN.tab=='pantry')body=`<p class="kn">Favourite meals give four times the bond of kibble and make your companion <b>Well Fed</b> (+10% health and damage for 15 minutes). Bring materials and Maren cooks them for 25 Cinders.</p><div class="kgrid">`+Object.entries(CFOOD).map(([f,F])=>`<div class="kc${F.fav&&F.fav==k?' fav':''}"><div class="ki">${F.ic}</div><b>${F.n}</b><small>${F.d}</small><small>Bond +${F.xp}${F.fav?' to the '+COMPK[F.fav].nm.toLowerCase()+', less to others':''} · you have <b>${P.cfood[f]|0}</b></small>
+  <div class="kb"><button onclick="kBuy('${f}',1)" ${P.gold<cPrice(F.c)?'disabled':''}>Buy ${cPrice(F.c)}c</button><button onclick="kBuy('${f}',5)" ${P.gold<cPrice(F.c)*5?'disabled':''}>×5</button>${F.mk?`<button onclick="kMake('${f}')" ${kCanMake(f)?'':'disabled'} title="${F.mkd} + 25 Cinders">Cook (${F.mkd})</button>`:''}${own&&k?`<button class="pri" onclick="compFeed('${f}')" ${P.cfood[f]>0?'':'disabled'}>Feed</button>`:''}</div></div>`).join('')+`</div><p class="kn"><small>You carry: Bone ${kMats('bone')}, Hide ${kMats('hide')}, Wing ${kMats('wing')}, Tusk ${kMats('tusk')}, wild flowers ${kHerbs()}.</small></p>`;
+ else if(KN.tab=='gear'){const kinds=compPicks()?['wolf','bear','lynx']:k?[k]:['wolf','bear','lynx'];
+  body=`<p class="kn">Barding adds health and armour, collars add damage. Each companion has its own gear, and it shows on them.</p>`+kinds.map(q=>`<h3 class="kh">${COMPK[q].nm}${q==k?' <small>(yours)</small>':''}</h3><div class="kgrid">`+['bard','coll'].map(sl=>CGEAR[sl].map((G,i)=>{const t=i+1,have=P.cgear[q][sl]>=t,lock=(P.lv||1)<G.lv;return`<div class="kc${have?' own':''}"><div class="ksw" style="background:linear-gradient(135deg,${G.col[0]},${G.col[1]})"></div><b>${G.n}</b><small>${sl=='bard'?`+${Math.round(G.hp*100)}% health, +${Math.round(G.ar*100)}% armour`:`+${Math.round(G.dm*100)}% damage`} · level ${G.lv}</small><div class="kb">${have?'<span class="ok">Fitted</span>':`<button onclick="kGear('${q}','${sl}',${t})" ${lock||P.gold<G.c||P.cgear[q][sl]>=t?'disabled':''}>${lock?'Level '+G.lv:G.c+'c'}</button>`}</div></div>`}).join('')).join('')+'</div>').join('')}
+ else if(KN.tab=='bond'){body=['wolf','bear','lynx'].map(q=>{const B=P.cbond[q];return`<div class="kbond${q==k?' me':''}"><b>${COMPK[q].nm}</b> <i>${CTRAIT[q].t}: ${CTRAIT[q].d}</i><div class="kbar"><i style="width:${B.lv>=CBMAX?100:B.xp/cNeed(B.lv)*100}%"></i><span>Bond ${B.lv}/${CBMAX}${B.lv<CBMAX?' · '+B.xp+'/'+cNeed(B.lv):' · max'}</span></div>${kStatLine(q)}</div>`}).join('')+`<p class="kn"><small>Stats grow with your level too: +5% health and +3.5% damage per level. Bond adds +4% health, +3% damage and +0.8% armour per level.</small></p>`}
+ else body=kGuide();
+ $('ovc').innerHTML=`<div class="stall kennel" style="--a1:#3a5a2a;--a2:#c8a060"><div class="awn"></div><h1 class="shopm">The Beast Pen</h1><p style="margin:0 0 4px"><small><b style="color:#8bd17c">Maren Thistle</b>, Beast Keeper. <i>"Feed them well and they will follow you into the fire."</i></small></p><p>Cinders: <b>${P.gold}</b>.${k?` Your companion: <b>${compName()}</b> (${COMPK[k].nm}), bond ${P.cbond[k].lv}/${CBMAX}.`:own?' Choose a companion first (walk up to it in town, or use your character sheet).':' Only Hunters and Beastwardens keep companions, but anyone may read the Guide.'}</p><div class="tabs">${tabs.map(([t,n])=>`<button class="${KN.tab==t?'on':''}" onclick="KN.tab='${t}';kennelDraw()">${n}</button>`).join('')}</div>${body}<div class="it" style="margin-top:8px"><button onclick="KN.on=false;campMenu()">◂ Other stalls</button><button class="pri" onclick="KN.on=false;$('ov').hidden=true">Back to camp</button></div></div>`}
+function kGuide(){const ch=[
+ ['Choosing a companion','Hunters choose a <b>Wolf</b> (balanced), a <b>War Bear</b> (tank: draws enemies onto itself) or a <b>Lynx</b> (hits hardest, most fragile). Beastwardens always fight beside their War Bear. In town, walk up to your companion and press <b>F</b> to change or rename it.'],
+ ['Keeping it alive','Your companion follows you everywhere. Watch it on the <b>Companion Bar</b> (drag it wherever you like). Press <b>H</b> to <b>Mend</b>: 35% health at once and 25% more over 5 seconds. Out of a fight it recovers quickly on its own. If it falls, it comes back after 25 seconds, or at once with your Call skill.'],
+ ['Growing stronger','Companions grow with you: every level you gain adds 5% health and 3.5% damage. Young companions (below level 15) are extra hardy so they survive the early floors.'],
+ ['Bond','Feeding builds <b>bond</b>, up to level 20. Every bond level adds 4% health, 3% damage and 0.8% armour, plus a trait: the wolf grows <b>Swift</b>, the bear a <b>Bulwark</b>, the lynx <b>Keen</b>. Bond is kept separately for each kind of companion.'],
+ ['Favourite foods','<b>Bone Broth</b> for the wolf (cook from 3 Bone), <b>Wild Honeycomb</b> for the war bear (1 Wing and 2 wild flowers), <b>Hunter\'s Jerky</b> for the lynx (2 Hide and 1 Tusk). Maren cooks them for 25 Cinders, or you can buy them. A favourite meal gives four times the bond of kibble and makes your companion <b>Well Fed</b> for 15 minutes (+10% health and damage). Feed from the bowl button on the Companion Bar, anywhere.'],
+ ['Gear','<b>Barding</b> adds health and armour; <b>collars</b> add damage. Four tiers each, unlocked at levels 1, 15, 35 and 60. Gear shows on the model: the harness, plates and war paint change colour.'],
+ ['Keeper\'s tips','Let the war bear go in first and shoot from behind it. Keep the lynx out of big packs and Mend it early. Feed a favourite meal before a hard floor or a boss.']];
+ return`<div class="kbook"><div class="kpg"><h2>The Companion Keeper's Guide</h2><p><i>by Maren Thistle, Beast Keeper of Ashen Hollow</i></p>`+ch.map((c,i)=>`<h3>${['I','II','III','IV','V','VI','VII'][i]}. ${c[0]}</h3><p>${c[1]}</p>`).join('')+`</div></div>`}
+/* ---- the pen itself, built with the town ---- */
+function KENNEL(m,J,H_,rects,tor,T){try{const x0=KN.x,z0=KN.z,wd='#6a4a2a',wd2='#4a321c',wd3='#8a6a44',straw='#c8a050',roof='#5a3a22';
+ /* dirt yard and straw */
+ m.box(x0,0,z0,190,.6,150,J('#4a3a2a',.05));for(let i=0;i<14;i++)m.blob(x0+R(-80,80),.6,z0+R(-60,60),R(10,22),R(1.5,3),R(8,18),J(straw,.12),.3,8,3);
+ /* fence: posts and two rails, open at the front (west) */
+ const post=(x,z)=>{m.cyl(x,0,z,2.6,30,6,J(wd2,.06));m.cone(x,30,z,2.8,3,6,J(wd2,.05))};
+ const rail=(xa,za,xb,zb)=>{const L=Math.hypot(xb-xa,zb-za),a=Math.atan2(zb-za,xb-xa);for(const y of[10,22])m.box((xa+xb)/2,y,(za+zb)/2,L,2.6,2,J(wd,.06),0,-a)};
+ const C=[[x0-95,z0-75],[x0+95,z0-75],[x0+95,z0+75],[x0-95,z0+75]];
+ for(let i=0;i<4;i++){const a=C[i],b=C[(i+1)%4];if(i==3){rail(a[0],a[1],a[0],z0+22);rail(a[0],z0-22,b[0],b[1]);post(a[0],z0+22);post(a[0],z0-22)}else rail(a[0],a[1],b[0],b[1]);post(a[0],a[1]);
+  const n=Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/38);for(let k=1;k<n;k++){const u=k/n,px=a[0]+(b[0]-a[0])*u,pz=a[1]+(b[1]-a[1])*u;if(i==3&&Math.abs(pz-z0)<26)continue;post(px,pz)}}
+ /* the shelter: four posts, a gabled shingle roof, a feed rack and hanging lanterns */
+ const sx=x0+52,sz=z0-30,sw=70,sd=56;for(const[dx,dz]of[[-1,-1],[1,-1],[1,1],[-1,1]])m.box(sx+dx*sw/2,0,sz+dz*sd/2,5,46,5,J(wd2,.05));
+ m.box(sx,44,sz,sw+6,4,sd+6,J(wd,.05));for(const s of[-1,1])m.box(sx,50,sz+s*sd*.27,sw+14,4,sd*.62,J(roof,.06),0,0);
+ for(let k=0;k<7;k++)for(const s of[-1,1])m.box(sx-sw/2-4+k*(sw+8)/6,52+(k%2)*.6,sz+s*sd*.27,(sw+8)/6.5,2,sd*.62,J(mx(roof,'#000000',.15+(k%2)*.1),.05));
+ m.box(sx,58,sz,sw+16,4,6,J(wd2,.05));
+ m.box(sx,0,sz-sd/2+6,sw-8,20,8,J(wd3,.05));for(let k=0;k<6;k++)m.box(sx-sw/2+12+k*9,20,sz-sd/2+6,2,14,7,J(wd2,.05));m.blob(sx,32,sz-sd/2+6,sw/2-6,6,4,J(straw,.12),.3,10,3);
+ for(const s of[-1,1]){m.cyl(sx+s*sw/2,38,sz+sd/2+3,1.2,6,4,H_('#2a2a2a'));m.box(sx+s*sw/2,30,sz+sd/2+3,5,8,5,H_('#3a2a1a'));m.blob(sx+s*sw/2,34,sz+sd/2+3,2,3,2,H_('#ffcf6a'),0,6,3,1);tor.push({x:sx+s*sw/2,y:sz+sd/2+3,nx:0,ny:0,_y:34})}
+ /* a kennel with a gabled roof and a dark doorway */
+ const kx=x0+60,kz=z0+45;m.box(kx,0,kz,40,22,30,J(wd3,.06));for(const s of[-1,1])m.box(kx,24,kz+s*8,46,3,19,J(roof,.06),0,0);m.box(kx,30,kz,48,3,4,J(wd2,.05));m.box(kx-20.5,2,kz,1,14,12,H_('#120c08'));
+ for(let k=0;k<4;k++)m.box(kx,4+k*5,kz-15.2,40,.6,.6,J(wd2,.05));
+ /* troughs: water and feed */
+ for(const[tx,tz,c]of[[x0-10,z0+52,'#2e5a6a'],[x0-48,z0+52,'#8a5a3a']]){m.box(tx,0,tz,30,10,12,J(wd,.05));m.box(tx,9,tz,26,1.5,8,H_(c));for(const s of[-1,1])m.box(tx+s*15,0,tz,3,12,14,J(wd2,.05))}
+ /* hay bales, a chopping block, a meat rack and a sack of kibble */
+ for(const[hx,hz,ry]of[[x0-70,z0-50,.2],[x0-55,z0-58,-.3],[x0-63,z0-52,0]]){m.box(hx,hz==z0-52?14:0,hz,22,14,16,J(straw,.1),0,ry);for(const s of[-1,1])m.box(hx+s*5,hz==z0-52?14:0,hz,1,14.4,16.4,J('#8a6a2a',.05),0,ry)}
+ m.cyl(x0-20,0,z0-40,7,10,10,J(wd3,.05));m.box(x0-18,10,z0-40,1,8,6,H_('#9aa0a6'),0,.4);
+ m.box(x0+5,0,z0-62,3,34,3,J(wd2,.05));m.box(x0+35,0,z0-62,3,34,3,J(wd2,.05));m.box(x0+20,34,z0-62,34,2.4,2.4,J(wd2,.05));
+ for(let k=0;k<3;k++){m.cyl(x0+10+k*10,22,z0-62,.4,12,4,H_('#3a2a1a'));m.blob(x0+10+k*10,19,z0-62,3,6,2.2,J('#8a3a2a',.1),.2,8,3)}
+ m.blob(x0-80,7,z0+20,8,8,7,J('#9a7a52',.06),.25,10,4);m.cyl(x0-80,14,z0+20,3,2,6,H_('#cdb07a'));
+ /* the sign at the gate: a board with a paw print */
+ const gx=x0-105,gz=z0-30;m.box(gx,0,gz,4,52,4,J(wd2,.05));m.box(gx+8,52,gz,22,3,3,J(wd2,.05));m.box(gx+12,36,gz,2,14,26,J(wd3,.05));
+ m.blob(gx+10.8,40,gz,.6,5,6,H_('#2a1a10'),0,8,3);for(const[a,b]of[[-6,6],[-2,8.5],[2,8.5],[6,6]])m.blob(gx+10.8,40+b*.9,gz+a,.6,1.8,1.6,H_('#2a1a10'),0,6,3);
+ rects.push([x0-98,z0-78,x0+98,z0-70],[x0+90,z0-78,x0+98,z0+78],[x0-98,z0+70,x0+98,z0+78],[x0-98,z0-78,x0-90,z0-24],[x0-98,z0+24,x0-90,z0+78],[sx-sw/2,sz-sd/2,sx+sw/2,sz+sd/2],[kx-22,kz-16,kx+22,kz+16])
+ }catch(e){console.warn('kennel',e)}}
+{const st=document.createElement('style');st.textContent=`#cfeedov{position:fixed;z-index:31;background:linear-gradient(#2a2016f2,#140e09f6);border:1.5px solid #6a5232;border-radius:10px;box-shadow:0 6px 18px #000a;color:#f1e3c4;font:12px system-ui,sans-serif;width:250px}
+#cfeedov .cfb{display:flex;flex-direction:column;gap:5px;padding:8px}#cfeedov b{font:700 14px Almendra,Georgia,serif;color:#8bd17c}#cfeedov small{opacity:.75}
+#cfeedov button{display:flex;align-items:center;gap:6px;text-align:left;background:#2a1d12;border:1px solid #5a4028;border-radius:7px;color:inherit;padding:5px 7px;cursor:pointer;font:12px system-ui}#cfeedov button:hover{border-color:#8bd17c}
+#cfeedov button span{font-size:16px}#cfeedov button i{font-style:normal;color:#ffd27a;font-size:10px}#cfeedov button em{margin-left:auto;font-style:normal;opacity:.8}#cfeedov button.x{justify-content:center}#cfeedov p{margin:2px 0;opacity:.8}
+#compbar .cbf{border-color:#a07a40;background:linear-gradient(#33281a,#1a120a)}#compbar .cbt{font-size:10.5px;color:#ffd27a;opacity:.85}
+.kennel .kn{margin:6px 0;font-size:13px;opacity:.9}.kennel .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.kennel .kc{background:#1a120bcc;border:1.5px solid #5a4028;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:4px}.kennel .kc.fav{border-color:#8bd17c;box-shadow:0 0 0 2px #8bd17c33}.kennel .kc.own{border-color:#c8a060}
+.kennel .kc b{font:700 15px Almendra,Georgia,serif;color:#f1d79a}.kennel .kc small{opacity:.8;font-size:11.5px}.kennel .ki{font-size:26px}.kennel .ksw{height:16px;border-radius:5px;border:1px solid #0006}
+.kennel .kb{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}.kennel .kb button{font-size:11.5px;padding:3px 7px}.kennel .kb .ok{color:#8bd17c;font-weight:700;font-size:12px}
+.kennel .kh{margin:10px 0 4px;font:700 17px Almendra,Georgia,serif;color:#8bd17c}.kennel .kh small{font:12px system-ui;opacity:.7}
+.kennel .kbond{background:#1a120bcc;border:1.5px solid #5a4028;border-radius:10px;padding:8px 10px;margin:6px 0}.kennel .kbond.me{border-color:#8bd17c}.kennel .kbond b{font:700 16px Almendra,Georgia,serif;color:#f1d79a}.kennel .kbond i{font-size:12px;opacity:.75}
+.kennel .kbar{position:relative;height:14px;border-radius:7px;background:#0d0906;border:1px solid #5a4028;overflow:hidden;margin:5px 0}.kennel .kbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#5aa84a,#a8e07a)}.kennel .kbar span{position:absolute;inset:0;text-align:center;font-size:10.5px;line-height:13px;color:#fff;text-shadow:0 1px 2px #000}
+.kennel .kst{display:flex;flex-wrap:wrap;gap:10px;font-size:12px}.kennel .kst .fed{color:#ffd27a;font-weight:700}
+.kennel .kbook{background:linear-gradient(90deg,#d8c49a,#efe2c0 8%,#efe2c0 92%,#cdb88a);color:#2a1d10;border-radius:6px;padding:14px 20px;box-shadow:inset 0 0 30px #8a6a3a66,0 4px 12px #0008;max-height:52vh;overflow:auto;font:14px Georgia,serif;line-height:1.45}
+.kennel .kbook h2{margin:0;font:700 22px Almendra,Georgia,serif;color:#4a2a10!important;text-shadow:none!important;text-align:center;-webkit-text-fill-color:#4a2a10;background:none!important}.kennel .kbook h2::after,.kennel .kbook h2::before{display:none!important}.kennel .kbook h3{margin:12px 0 3px;font:700 16px Almendra,Georgia,serif;color:#6a3a14;border-bottom:1px solid #8a6a3a55}.kennel .kbook p{margin:4px 0}.kennel .kbook>div>p:first-of-type{text-align:center;opacity:.75}`;document.head.appendChild(st)}
 
 function ovIsBook(){try{const f=$('ovc').firstElementChild;return!!(f&&f.classList.contains('tome2'))}catch(e){return false}}
 

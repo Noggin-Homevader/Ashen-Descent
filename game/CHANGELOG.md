@@ -2,6 +2,15 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.22.0
+
+- Companions grow with you: +5% health and +3.5% damage for every level you gain.
+- Bond (0-20) is built by feeding. Each bond level gives +4% health, +3% damage and +0.8% armour, plus a trait: the wolf grows Swift, the war bear a Bulwark, the lynx Keen.
+- Favourite foods: Bone Broth (wolf, cook from 3 Bone), Wild Honeycomb (war bear, 1 Wing + 2 wild flowers), Hunter's Jerky (lynx, 2 Hide + 1 Tusk). A favourite meal gives four times the bond of Trail Kibble and makes your companion Well Fed (+10% health and damage for 15 minutes). Feed from the new bowl button on the Companion Bar.
+- Companion gear: Barding (health and armour) and Collars (damage), four tiers each, unlocked at levels 1, 15, 35 and 60. Gear changes the colours of the harness, plates and paint on your companion.
+- New in town: The Beast Pen, a fenced yard with a shelter, kennel, troughs and hay, kept by Maren Thistle. She sells food, cooks favourite meals from your materials, fits gear, shows each companion's bond and stats, and keeps the Companion Keeper's Guide, which anyone can read.
+- The Companion Bar now shows bond and Well Fed time, and hides while a shop window is open.
+
 ## 2.21.5
 
 - Companion Bar for Hunters and Beastwardens: your companion's name, health and state (Following, Fighting, Returns in Ns), and Mend. Drag it anywhere and it stays there.
