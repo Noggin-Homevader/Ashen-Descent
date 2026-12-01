@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.32.3
+
+- **Wraith shroud:** heavy, rotting cloth with hanging folds that deepen toward the frayed hem, soft creases over the hood and shoulders, and a coarse woven grain. It's darker and grimier at the hem, with faded patches and mould stains. The claws, eyes, void face and gliding animation are unchanged.
+- **Texture atlas fix:** textures are now packed so none can fall off the edge of the shared atlas. This fixes the wraith texture, which would have been missing, and leaves room for more creatures.
+
 ## 2.32.2
 
 - **Imp hide:** cracked, leathery skin with fine wrinkles and pores. The back, limbs and hands are darker, and the chest and face are paler and smouldering. The wings, horns, claws and face are unchanged.
