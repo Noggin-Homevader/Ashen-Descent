@@ -5532,14 +5532,14 @@ function TPmv(){const ix=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1
   if(window.SHOPIN){const d=Math.hypot(P.x-SRW/2,P.y-SRH);if(d<160)off(d<90?d-40:d,{k:'exit',t:'Leave',s:'Back to '+townName()})}
   if(window.SHOPIN&&window.STNOF){for(const d of shopDisp()){const L=STNOF(d);if(!L)continue;const dd=Math.hypot(P.x-d.x,P.y-d.z)-(d.k=='bench'?40:d.k=='qbd'||d.k=='mbd'?50:16);if(dd<70)off(dd*.9,{k:'stn',d,t:L[0],s:L[1]})}}
   if(camp&&!window.SHOPIN&&window.FOUNT&&FOUNT.built){const d=Math.hypot(P.x-FOUNT.x,P.y-FOUNT.z)-FOUNT.R;if(d<60)off(d+10,{k:'ftn',t:'Drink',s:'Healing Fountain'})}
-  if(camp&&!window.SHOPIN&&window.COMP&&COMP.m&&window.compOk&&compOk()){const d=dist(P,COMP.m);if(d<110)off(d+25,{k:'comp',t:'Tend '+compName(),s:'Your companion'})}
+  if(camp&&!window.SHOPIN&&window.COMP&&COMP.m&&window.compOk&&compOk()){const d=dist(P,COMP.m);if(d<75)off(d+400,{k:'comp',t:'Tend '+compName(),s:'Your companion'})}
   if(portal){const d=dist(P,portal);if(d<IR)off(d,{k:'go',x:portal.x,y:portal.y,t:camp?'Leave camp':'Descend',s:camp?'Into the dungeon':'Floor '+(fl+1)})}
   for(const c of CH){if(c.open||c.vault)continue;if(DGG&&!EXP[Math.floor(c.y/CSZ)*DGW+Math.floor(c.x/CSZ)])continue;const d=dist(P,c);if(d<IR)off(d,{k:'go',x:c.x,y:c.y,t:'Open chest',s:(CHT[c.tier]||{}).n||''})}
   for(const c of CH){if(!c.vault)continue;const d=dist(P,c);if(d<IR)off(d,{k:'vault',t:'Open stash',s:'Account stash'})}
   for(const o of GR){const d=dist(P,o);if(d<IR){let nm='item';try{nm=INAME(o.i)}catch(e){}let ok=true;try{ok=room(o.i)}catch(e){}if(ok)off(d,{k:'go',x:o.x,y:o.y,t:'Pick up',s:nm.slice(0,40)});else off(d+90,{k:'full',t:(window.relKind&&relKind(o.i))?'Belt slot full':'Bag full',s:nm.slice(0,40)})}}
   if(!camp&&window.QN)for(const n of QN){if(n.got||n.fl!==fl||(n.k!='herb'&&n.k!='ore'&&n.k!='lost'))continue;if(DGG&&EXP&&!EXP[Math.floor(n.y/CSZ)*DGW+Math.floor(n.x/CSZ)])continue;const d=Math.hypot(P.x-n.x,P.y-n.y);if(d<IR+10){const q=(P.qa||[]).find(x=>x.id==n.q);off(d-5,{k:'gath',n,t:n.g2&&window.G2T?G2T[n.gk].vb:n.k=='lost'?'Talk':n.k=='ore'?'Mine':'Pick',s:n.g2?n.nm+' (rank '+n.tr+')':n.k=='lost'?(q?q.who:'Someone lost'):(q?q.inm:'')})}}
   return b}
- window.TPINTERACT=()=>interact();
+ window.TPINTERACT=()=>interact();window.TPIA=()=>interactable();
  function interact(){const a=interactable();if(!a)return toast('Nothing to interact with nearby');
   if(a.k=='npc'){unlock();(window.NPCGO||showShop)(a.n.id);return}
   if(a.k=='exit'){exitShop();return}
@@ -15924,9 +15924,9 @@ var COMPK={wolf:{t:'cwolf',nm:'Wolf',pk:'SKCWOLF',xp:['#6a4a2a','#c8a050','#2e6a
  lynx:{t:'clynx',nm:'Lynx',pk:'SKCLYNX',xp:['#5a3a22','#c8a050','#3a7a3a','#e8e0c8'],d:'A silent hunter with quick, hard strikes but little health.',st:'Damage: hits hardest, fastest, most fragile'}};
 var COMP={m:null,cd:0,asked:0,ID:'k3hunterm_wolfcompanion'};
 try{SKLOP.SKCWOLF='SKCWOLF_LO';SKLOP.SKCBEAR='SKCBEAR_LO';SKLOP.SKCLYNX='SKCLYNX_LO'}catch(e){}
-function compOk(){try{return!!(P&&P.sub&&(P.sub.n=='Hunter'||P.sub.n=='Beastwarden'))}catch(e){return false}}
+function compOk(){try{return!!(P&&P.sub&&(P.cls=='Ranger'||P.sub.n=='Hunter'||P.sub.n=='Beastwarden'))}catch(e){return false}}
 function compKind(){if(!compOk())return null;if(P.sub.n=='Beastwarden')return'bear';return P.comp&&COMPK[P.comp.k]?P.comp.k:null}
-function compPicks(){try{return!!(P&&P.sub&&P.sub.n=='Hunter')}catch(e){return false}}
+function compPicks(){try{return!!(compOk()&&P.sub.n!='Beastwarden')}catch(e){return false}}
 function compName(){const k=compKind();return k?((P.comp&&P.comp.nm)||COMPK[k].nm):''}
 /* ---- drawing ---- */
 const CXP=k=>{try{return window.compXP?compXP(k):COMPK[k].xp}catch(e){return COMPK[k].xp}};
@@ -15974,6 +15974,8 @@ setInterval(()=>{try{if(P&&started&&camp&&compPicks()&&!P.comp&&!COMP.asked&&!do
 #compov .cpnm{display:block;margin:12px 0 0}#compov .cpnm input{margin-left:6px;background:#0d0906;border:1px solid #5a4028;color:#f1e3c4;border-radius:6px;padding:4px 8px}
 #compov .cpx{margin-top:12px;float:right;background:#3a2a1a;border:1px solid #8a6a40;color:#f1e3c4;border-radius:8px;padding:6px 14px;cursor:pointer}
 .cpsheet{margin-top:8px;padding:6px 8px;border:1px solid #5a4028;border-radius:8px;display:flex;gap:8px;align-items:center}.cpsheet button{margin-left:auto}`;document.head.appendChild(st)}
+/* every Ranger has a companion: anyone who has not chosen by the time they go down gets a wolf (changeable in town) */
+setInterval(()=>{try{if(P&&started&&!over&&!camp&&compPicks()&&!(P.comp&&COMPK[P.comp.k])){P.comp={k:'wolf',nm:''};COMP.cd=0;toast('A wolf joins you. In town, walk up to it and press F to choose another companion.')}}catch(e){}},1000);
 /* until the tamed models are packed in, companions and the Beastwarden stay hidden */
 var COMPREADY=!!(window.SKCWOLF&&window.SKCBEAR&&window.SKCLYNX);
 if(!COMPREADY){try{SUB.Ranger=SUB.Ranger.filter(q=>q.n!='Beastwarden')}catch(e){}
@@ -16147,9 +16149,9 @@ function kennelDraw(){cInit();const k=compKind(),own=compOk(),tabs=[['pantry','P
   body=`<p class="kn">Barding adds health and armour, collars add damage. Each companion has its own gear, and it shows on them.</p>`+kinds.map(q=>`<h3 class="kh">${COMPK[q].nm}${q==k?' <small>(yours)</small>':''}</h3><div class="kgrid">`+['bard','coll'].map(sl=>CGEAR[sl].map((G,i)=>{const t=i+1,have=P.cgear[q][sl]>=t,lock=(P.lv||1)<G.lv;return`<div class="kc${have?' own':''}"><div class="ksw" style="background:linear-gradient(135deg,${G.col[0]},${G.col[1]})"></div><b>${G.n}</b><small>${sl=='bard'?`+${Math.round(G.hp*100)}% health, +${Math.round(G.ar*100)}% armour`:`+${Math.round(G.dm*100)}% damage`} · level ${G.lv}</small><div class="kb">${have?'<span class="ok">Fitted</span>':`<button onclick="kGear('${q}','${sl}',${t})" ${lock||P.gold<G.c||P.cgear[q][sl]>=t?'disabled':''}>${lock?'Level '+G.lv:G.c+'c'}</button>`}</div></div>`}).join('')).join('')+'</div>').join('')}
  else if(KN.tab=='bond'){body=['wolf','bear','lynx'].map(q=>{const B=P.cbond[q];return`<div class="kbond${q==k?' me':''}"><b>${COMPK[q].nm}</b> <i>${CTRAIT[q].t}: ${CTRAIT[q].d}</i><div class="kbar"><i style="width:${B.lv>=CBMAX?100:B.xp/cNeed(B.lv)*100}%"></i><span>Bond ${B.lv}/${CBMAX}${B.lv<CBMAX?' · '+B.xp+'/'+cNeed(B.lv):' · max'}</span></div>${kStatLine(q)}</div>`}).join('')+`<p class="kn"><small>Stats grow with your level too: +5% health and +3.5% damage per level. Bond adds +4% health, +3% damage and +0.8% armour per level.</small></p>`}
  else body=kGuide();
- $('ovc').innerHTML=`<div class="stall kennel" style="--a1:#3a5a2a;--a2:#c8a060"><div class="awn"></div><h1 class="shopm">The Beast Pen</h1><p style="margin:0 0 4px"><small><b style="color:#8bd17c">Maren Thistle</b>, Beast Keeper. <i>"Feed them well and they will follow you into the fire."</i></small></p><p>Cinders: <b>${P.gold}</b>.${k?` Your companion: <b>${compName()}</b> (${COMPK[k].nm}), bond ${P.cbond[k].lv}/${CBMAX}.`:own?' Choose a companion first (walk up to it in town, or use your character sheet).':' Only Hunters and Beastwardens keep companions, but anyone may read the Guide.'}</p><div class="tabs">${tabs.map(([t,n])=>`<button class="${KN.tab==t?'on':''}" onclick="KN.tab='${t}';kennelDraw()">${n}</button>`).join('')}</div>${body}<div class="it" style="margin-top:8px"><button onclick="KN.on=false;campMenu()">◂ Other stalls</button><button class="pri" onclick="KN.on=false;$('ov').hidden=true">Back to camp</button></div></div>`}
+ $('ovc').innerHTML=`<div class="stall kennel" style="--a1:#3a5a2a;--a2:#c8a060"><div class="awn"></div><h1 class="shopm">The Beast Pen</h1><p style="margin:0 0 4px"><small><b style="color:#8bd17c">Maren Thistle</b>, Beast Keeper. <i>"Feed them well and they will follow you into the fire."</i></small></p><p>Cinders: <b>${P.gold}</b>.${k?` Your companion: <b>${compName()}</b> (${COMPK[k].nm}), bond ${P.cbond[k].lv}/${CBMAX}.`:own?' Choose a companion first (walk up to it in town, or use your character sheet).':' Only Rangers keep companions, but anyone may read the Guide.'}</p><div class="tabs">${tabs.map(([t,n])=>`<button class="${KN.tab==t?'on':''}" onclick="KN.tab='${t}';kennelDraw()">${n}</button>`).join('')}</div>${body}<div class="it" style="margin-top:8px"><button onclick="KN.on=false;campMenu()">◂ Other stalls</button><button class="pri" onclick="KN.on=false;$('ov').hidden=true">Back to camp</button></div></div>`}
 function kGuide(){const ch=[
- ['Choosing a companion','Hunters choose a <b>Wolf</b> (balanced), a <b>War Bear</b> (tank: draws enemies onto itself) or a <b>Lynx</b> (hits hardest, most fragile). Beastwardens always fight beside their War Bear. In town, walk up to your companion and press <b>F</b> to change or rename it.'],
+ ['Choosing a companion','Every Ranger keeps a companion. Hunters, Stormcallers and Windwalkers choose a <b>Wolf</b> (balanced), a <b>War Bear</b> (tank: draws enemies onto itself) or a <b>Lynx</b> (hits hardest, most fragile); if you have not chosen when you go down, a wolf joins you. Beastwardens always fight beside their War Bear. In town, walk up to your companion and press <b>F</b> to change or rename it.'],
  ['Keeping it alive','Your companion follows you everywhere. Watch it on the <b>Companion Bar</b> (drag it wherever you like). Press <b>H</b> to <b>Mend</b>: 35% health at once and 25% more over 5 seconds. Out of a fight it recovers quickly on its own. If it falls, it comes back after 25 seconds, or at once with your Call skill.'],
  ['Growing stronger','Companions grow with you: every level you gain adds 5% health and 3.5% damage. Young companions (below level 15) are extra hardy so they survive the early floors.'],
  ['Bond','Feeding builds <b>bond</b>, up to level 20. Every bond level adds 4% health, 3% damage and 0.8% armour, plus a trait: the wolf grows <b>Swift</b>, the bear a <b>Bulwark</b>, the lynx <b>Keen</b>. Bond is kept separately for each kind of companion.'],
