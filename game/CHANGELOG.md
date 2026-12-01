@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.31.2
+
+- **Shoulder fur:** the fur on shoulder gear (Savage and other fur-trimmed pieces) is a sculpted pelt draped over the pauldron, with baked fur and locks hanging over the outer edge, instead of a ring of round lumps.
+- **Spikes:** the shoulder spikes on Savage and spiked gear are sculpted horn spikes with growth rings and a slight curve, in bone or the gear's accent colour.
+- **Boot cuffs:** fur-trimmed boots have a shaggy sculpted fur cuff instead of a smooth tube.
+- If the textures can't load, all three fall back to the old shapes.
+
 ## 2.31.1
 
 - **Fur collars rebuilt in Blender:** the fur ruff on Skald, Savage and other fur-trimmed armour is no longer a ring of round lumps. It's now one thick sculpted ruff with baked long fur, darker underfur and paler tips, and its lower edge breaks into hanging locks.
