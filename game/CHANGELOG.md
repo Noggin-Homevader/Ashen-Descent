@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.25.0
+
+- Leather chest armour is now a sculpted, textured cuirass instead of a plain shell: moulded pec panels with tooled borders and stitching, a cross-laced front with metal eyelets, stitched side and back seams, buckled side straps, a stitched standing collar and a rolled hem.
+- It is fitted to the body in the hero's own frame, so it leans, turns and scales with every build. The swinging hip flaps stay animated, and shoulder pieces and hoods still fit over it.
+- Your chest item's colours still apply (leather tones, trim, metal fittings). Three levels of detail: 1,524 triangles up close, 761 at mid range, 335 far away.
+
 ## 2.24.0
 
 - The town is now about 60% larger each way (3400 x 3000) and laid out in districts instead of two rows of shops:
