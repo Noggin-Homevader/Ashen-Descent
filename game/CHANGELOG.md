@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.32.2
+
+- **Imp hide:** cracked, leathery skin with fine wrinkles and pores. The back, limbs and hands are darker, and the chest and face are paler and smouldering. The wings, horns, claws and face are unchanged.
+- **Giant crab shell:** a granular, pitted chitin carapace with ridged claws and legs, a darker crown and a paler rim and underside. The spines, eye stalks, pincers and teeth are unchanged.
+- **Far view:** distant imps and crabs use lighter models with the same textures.
+
 ## 2.32.1
 
 - **Minotaur hide:** short bull hair that follows the muscle, a shaggy dark mane over the neck and shoulders, shaggy dark lower legs, a pale muzzle and a lighter chest. Relief, shading and colour variation are baked into the shared textures.
