@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.27.0
+
+- Quivers are rebuilt: a tooled leather tube with a diamond pattern and a stitched back seam, a riveted brass rim, two buckled strap bands, and a bundle of seven arrows with feathered fletching and nocks. It hangs over the shoulder opposite your bow hand, where the drawing hand reaches for it.
+- Kite shields are sculpted: plank grain and seams under the paint, a hammered metal face and finish, and wear on the edges, baked onto the shield you already know. Heraldic colours still apply, and higher-tier ornaments still show on top.
+- The texture atlases are now compressed (WebP), so the download is about 7 MB smaller even with the new beasts and gear.
+
 ## 2.26.2
 
 - Wolves get the same treatment as the bears:
