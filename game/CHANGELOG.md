@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.32.5
+
+- **Gobtaur war-horse:** a short, sleek coat of hair that follows the body, soft dapples over the barrel and croup, darker legs and a paler belly. The hooves, feathers, barding and goblin rider are unchanged.
+- **Far view:** distant gobtaurs use a lighter model with the same textures.
+- **More texture room:** the shared texture sheet is now 4096×4096, so there is space for more detailed creatures.
+
 ## 2.32.4
 
 - **Skeleton bones:** old bone with a porous, pitted surface and grain running along the shafts. Stains and yellowing collect in the hollows, grave dirt creeps up the shins, and the tops are sun-bleached. The sockets, teeth, armour and every animation are unchanged.
