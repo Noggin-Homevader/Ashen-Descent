@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.23.0
+
+- New: gear can now carry baked textures. Pieces are sculpted at high detail in Blender, rebuilt as light game models, and the sculpt's surface (grain, wraps, stitching, carving) is baked into textures that light live in the game. Each piece has three levels of detail, chosen by distance and your graphics setting.
+- First piece: the longbow. Yew limbs with real wood grain, a spiral leather-wrapped grip with stitching, cord-wrapped bands, carved horn nocks with rune inlays, and a stitched leather arrow rest. Rarity colours still apply.
+- Coming next in this set: a quiver, a kite shield and a leather chestpiece.
+
 ## 2.22.1
 
 - Every Ranger now has a companion. Hunters, Stormcallers and Windwalkers choose a wolf, war bear or lynx (in town, walk up to it and press F). Beastwardens keep their war bear. Anyone who has not chosen by the time they go down gets a wolf, which they can change in town.
