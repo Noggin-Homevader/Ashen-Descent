@@ -2,6 +2,17 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.24.0
+
+- The town is now about 60% larger each way (3400 x 3000) and laid out in districts instead of two rows of shops:
+  - The Dungeon Gate's stair runs down a tree-lined main avenue to a paved central plaza around the hearth, with an inlaid compass, banners and benches.
+  - The Craft Ward (Smithy, Armory, Guild) and the Market Ward (Apothecary, Trading Post, Den of Embers) each have their own street, with door paths, lamps, carts, crates and barrels. The market street has canopied stalls.
+  - The Personal Chest and the Ashen Crystal flank the plaza. A walled fountain garden with flower beds, hedges and benches lies to the south.
+  - A canal crosses the south of town with three arched stone bridges, and the Beast Pen sits out in its own meadow.
+- More houses: timber-framed, with gabled shingle roofs, chimneys, shutters and window boxes. Statues stand at the ward crossroads, and streets have kerbs, cobbles and drains.
+- Trees match each town: pines in Rimehold, giant mushrooms in Mirefen, coral in Tidewreck, charred trees in Cinderreach and crystal trees in Starfall Sanctum.
+- Each town arranges its wards differently: they swap sides, stagger, and the canal moves.
+
 ## 2.23.0
 
 - New: gear can now carry baked textures. Pieces are sculpted at high detail in Blender, rebuilt as light game models, and the sculpt's surface (grain, wraps, stitching, carving) is baked into textures that light live in the game. Each piece has three levels of detail, chosen by distance and your graphics setting.

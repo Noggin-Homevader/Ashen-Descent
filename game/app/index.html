@@ -1604,7 +1604,7 @@ const fp=40+fl*6;h+=`<h2>Fortune <small>peer at what waits on floor ${fl}</small
 if(GM.fort){const zi=Math.floor((fl-1)/3),nb=Math.ceil(fl/10)*10;h+=`<div class="gres"><b>${ZON[zi%ZON.length].n}.</b><small>The ${RD[ZON[zi%ZON.length].r].nm[0].toLowerCase()} clans hold this place. You will find ${FHT[GM.fl]||'twisting halls'}. The next great boss waits on floor ${nb}.</small></div>`}
 else h+=`<div class="it"><button class="${P.gold>=fp?'pri':''}" onclick="gamFort()">Read my fortune (${fp}c)</button></div>`;
 return h}
-function enterCamp(first){setTimeout(()=>{try{if(ACC.cur>=0)saveGame(1)}catch(e){}},400);{const il=Math.max(1,P.lv);P.sg=[];const SGS=['Weapon','Offhand','Helm','Armor','Shoulder','Hands','Legs','Feet','Ring','Amulet','Cape'];const mkg=(sl,ilv,tr,mx)=>{let it;for(let t=0;t<70;t++){it=gear(ilv,tr,P.cls,sl);if((!sl||it.slot==sl)&&(tr?it.r==tr:it.r<=mx))break}return it};if(Math.random()<.5){const it=mkg(null,il+RI(1,2),2,2);it.ft=1;P.sg.push(it)}if(P.lv>=5&&Math.random()<.2){const it=mkg(null,il+RI(2,4),3,3);it.ft=1;P.sg.push(it)}SGS.forEach(sl=>P.sg.push(mkg(sl,il,0,fl<4?1:2)));for(let k=0;k<4;k++)P.sg.push(mkg(pick(SGS),il,0,fl<4?1:2));if(Math.random()<.25){const it=mkg(pick(SGS),il+3,2,2);it.ft=2;P.sg.push(it)}}W=2100;H=1950;DGG=null;DGW=DGH=0;DGR=[];EXP=null;FLD=FLDF=null;DGX={};camp=true;SCH=[];ZD=[];E=[];PR=[];ZN=[];WZ=[];GR=[];CH=[];EVT=null;FX=[];P.x=FP.x;P.y=H-150;P.tgt=P.mv=null;CP=[];MIN.forEach(m=>{m.x=P.x+R(-40,40);m.y=P.y+R(-40,40)});P.hp=mxh();P.mp=mxm();OB=[];CH=[];VC.vault=1;CH.push(VC);CPO=[{x:FP.x,y:FP.y,r:30}];for(const n of CNP){CPO.push({x:n.x-24,y:n.y+8,r:22},{x:n.x,y:n.y+8,r:22},{x:n.x+24,y:n.y+8,r:22},{x:n.x,y:n.y-14,r:24})}P.fs=1;P.stk={...SK0};P.tm=Math.random()<.35?mkTome():null;BG=mkBg(BK='camp',[]);portal={x:FP.x,y:110};toast(first?'Welcome to Ashen Hollow. Tap a stall to shop, or take the gate north':fl%10==0?'Camp before the boss: prepare!':fl%10==5?'Checkpoint camp: rest, resupply, and prepare for the deeper floors':'Camp after the boss: rest up');GM={c:{},last:null,dice:null,str:0,fort:0};P.sdl=pick(['hp0','mp0','hp','mp','hp2','mp2','sp','ar','fu','rg']);SHN='tra';NXL=null}
+function enterCamp(first){setTimeout(()=>{try{if(ACC.cur>=0)saveGame(1)}catch(e){}},400);{const il=Math.max(1,P.lv);P.sg=[];const SGS=['Weapon','Offhand','Helm','Armor','Shoulder','Hands','Legs','Feet','Ring','Amulet','Cape'];const mkg=(sl,ilv,tr,mx)=>{let it;for(let t=0;t<70;t++){it=gear(ilv,tr,P.cls,sl);if((!sl||it.slot==sl)&&(tr?it.r==tr:it.r<=mx))break}return it};if(Math.random()<.5){const it=mkg(null,il+RI(1,2),2,2);it.ft=1;P.sg.push(it)}if(P.lv>=5&&Math.random()<.2){const it=mkg(null,il+RI(2,4),3,3);it.ft=1;P.sg.push(it)}SGS.forEach(sl=>P.sg.push(mkg(sl,il,0,fl<4?1:2)));for(let k=0;k<4;k++)P.sg.push(mkg(pick(SGS),il,0,fl<4?1:2));if(Math.random()<.25){const it=mkg(pick(SGS),il+3,2,2);it.ft=2;P.sg.push(it)}}W=TW4;H=TH4;DGG=null;DGW=DGH=0;DGR=[];EXP=null;FLD=FLDF=null;DGX={};camp=true;SCH=[];ZD=[];E=[];PR=[];ZN=[];WZ=[];GR=[];CH=[];EVT=null;FX=[];P.x=FP.x;P.y=H-150;P.tgt=P.mv=null;CP=[];MIN.forEach(m=>{m.x=P.x+R(-40,40);m.y=P.y+R(-40,40)});P.hp=mxh();P.mp=mxm();OB=[];CH=[];VC.vault=1;CH.push(VC);CPO=[{x:FP.x,y:FP.y,r:30}];for(const n of CNP){CPO.push({x:n.x-24,y:n.y+8,r:22},{x:n.x,y:n.y+8,r:22},{x:n.x+24,y:n.y+8,r:22},{x:n.x,y:n.y-14,r:24})}P.fs=1;P.stk={...SK0};P.tm=Math.random()<.35?mkTome():null;BG=mkBg(BK='camp',[]);portal={x:FP.x,y:110};toast(first?'Welcome to Ashen Hollow. Tap a stall to shop, or take the gate north':fl%10==0?'Camp before the boss: prepare!':fl%10==5?'Checkpoint camp: rest, resupply, and prepare for the deeper floors':'Camp after the boss: rest up');GM={c:{},last:null,dice:null,str:0,fort:0};P.sdl=pick(['hp0','mp0','hp','mp','hp2','mp2','sp','ar','fu','rg']);SHN='tra';NXL=null}
 function campFx(dt){if(!camp||!started)return;const Z=v=>G3.on?v:0;
 if(Math.random()<dt*26)pz(FP.x+R(-12,12),FP.y+R(-10,10),Z(16),Math.random()<.5?'#ffb347':'#ffd890',2,R(1.2,2.4),R(-10,10),R(-8,8),R(40,90),0,1);
 if(Math.random()<dt*7)pz(114+R(-3,3),286+R(-3,3),Z(34),'#ffc060',1.6,R(.5,1),R(-14,14),R(-10,10),R(30,60),-120,1);
@@ -2756,7 +2756,7 @@ for(const sd of[-1,1]){m.box(gx+sd*62,0,Z0+2,14,122,12,J(stone2,.05),BR);m.box(g
 m.box(gx,152,Z0+3,40,22,2,H_('#2a2018'));m.box(gx,156,Z0+4,30,14,1,H_(T.fire[0]),.9);
 /* streets and plaza */
 const pave=(x0,z0,x1,z1,c)=>Q(m,[x0,.1,z0],[x0,.1,z1],[x1,.1,z1],[x1,.1,z0],H_(c),FL,[0,1,0]);
-pave(W/2-80,GZ2-10,W/2+80,H,T.sv);for(const[a,b]of[['smi','sup'],['arm','tra'],['gld','gam']]){const A=TLAY[a],B=TLAY[b],zz=(A.cz+B.cz)/2;pave(A.cx+A.D/2,zz-60,B.cx-B.D/2,zz+60,T.sv)}
+if(!window.TOWN4){pave(W/2-80,GZ2-10,W/2+80,H,T.sv);for(const[a,b]of[['smi','sup'],['arm','tra'],['gld','gam']]){const A=TLAY[a],B=TLAY[b],zz=(A.cz+B.cz)/2;pave(A.cx+A.D/2,zz-60,B.cx-B.D/2,zz+60,T.sv)}}
 GATEB(m,J,H_,Q,T,stone,stone2,slate,BR,FL,tor,rects,snowcap);
 {/* the hearth floor: a dark, ash-stained ring of packed earth rather than a bright sand disc */const mxh_=(h,t,k)=>{const A=parseInt(h.slice(1),16),B=parseInt(t.slice(1),16),c=s=>Math.round(((A>>s)&255)*(1-k)+((B>>s)&255)*k);return'#'+((c(16)<<16)|(c(8)<<8)|c(0)).toString(16).padStart(6,'0')};m.cyl(FP.x,0,FP.y,210,.16,28,H_(mxh_(EX=='stars'?'#e8e2d4':T.sv,'#2a2320',.35)),FL);m.cyl(FP.x,0,FP.y,216,.12,28,H_(stone2))}
 if(EX=='stars')for(let k=0;k<24;k++){const a=k/24*6.2832;m.box(FP.x+Math.cos(a)*190,.2,FP.y+Math.sin(a)*190,10,.4,3,H_(T.cr[1]),.8,-a)}
@@ -2869,7 +2869,7 @@ for(const n of CNP){const L=TLAY[n.id];if(L){if(!(window.SHOP3&&SHOP3(n,L,{m,J,H
   m.cyl(n.x,0,n.y,40,6,16,J(stone2,.05),BR);for(let k=0;k<4;k++){const a=k*1.5708+.785,x=n.x+Math.cos(a)*36,z=n.y+Math.sin(a)*36;m.cyl(x,6,z,3,30,6,H_('#3a3a40'));m.blob(x,40,z,3.6,4.4,3.6,H_('#9fd8ff'),0,6,3,1);tor.push({x,y:z,nx:0,ny:0,_y:40})}continue}
  if(n.id=='mus'){rects.push([n.x+30,n.y-36,n.x+86,n.y+20]);continue}}
 for(const[cx,cz,fx,fz]of[[180,110,0,1],[460,110,0,1],[W/2-430,110,0,1],[W/2+430,110,0,1],[W-460,110,0,1],[W-180,110,0,1],[180,H-110,0,-1],[470,H-110,0,-1],[760,H-110,0,-1],[W-760,H-110,0,-1],[W-470,H-110,0,-1],[W-180,H-110,0,-1],[90,370,1,0],[90,870,1,0],[90,1370,1,0],[W-90,370,-1,0],[W-90,870,-1,0],[W-90,1370,-1,0],[W/2-420,380,0,1],[W/2+420,380,0,1]])house(cx,cz,42,40,fx,fz);
-if(window.FOUNTAIN)FOUNTAIN(m,J,H_,rects,tor,T);if(window.KENNEL)KENNEL(m,J,H_,rects,tor,T);
+if(window.FOUNTAIN)FOUNTAIN(m,J,H_,rects,tor,T);if(window.KENNEL)KENNEL(m,J,H_,rects,tor,T);if(window.TOWN4)TOWN4(m,J,H_,Q,T,rects,tor,snowcap,BR,FL);
 /* theme dressing across the town */
 const far=(x,z)=>rects.every(r=>x<r[0]-30||x>r[2]+30||z<r[1]-30||z>r[3]+30)&&Math.abs(x-W/2)>110&&Math.hypot(x-FP.x,z-FP.y)>240;
 for(let k=0;k<130;k++){const x=R(60,W-60),z=R(160,H-160);if(!far(x,z))continue;
@@ -16263,6 +16263,148 @@ function TGX_shadow(){const gl=TGX.gl;for(const q of TGX.pend){TGX_bind(q.b,fals
 function TGX_begin(){TGX.pend.length=0;TGX.n=0;TGX.st.tri=0;TGX.st.lod=[0,0,0]}
 try{if(window.TGXO&&!TGX.ok)TGX_init(TGXO)}catch(e){}
 setInterval(()=>{try{if(!TGX.ok&&window.TGXO&&!TGX.err)TGX_init(TGXO);if(TGX.ok&&!TGX.ready)TGX_tex()}catch(e){}},1000);
+
+/* ================= TOWN v4: a bigger town with wards, streets and room to breathe (2.24.0) =================
+   The town is now about 3400 x 3000 (it was 2100 x 1950) and laid out in districts:
+   - the Dungeon Gate at the north end, its grand stair running down the main avenue to a paved central plaza and hearth;
+   - the Craft Ward (Smithy, Armory, Guild) and the Market Ward (Apothecary, Trading Post, Den of Embers) each on their own
+     street, with door paths, market stalls, carts and lamps;
+   - the Personal Chest and the Ashen Crystal flanking the plaza, a walled fountain garden to the south, a canal with three
+     arched bridges, and the Beast Pen out in its own meadow;
+   - paved streets with kerbs, cobbles and drains, trees along every avenue (pines in the snow town, giant mushrooms in the
+     fen, coral in the wreck town, charred trees in the lava town, crystal trees under the stars), more houses with gabled
+     roofs, chimneys, shutters and window boxes, statues, benches, wells, flower beds and banners.
+   Every town arranges its wards differently: the wards swap sides, stagger, and the canal moves. */
+var TW4=3400,TH4=3000,T4={v:0,obs:[],built:0};
+function t4Rng(seed){let s=seed>>>0||1;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function t4Var(){try{return townIdx()%3}catch(e){return 0}}
+/* where everything goes, for this town */
+function t4Layout(){const v=t4Var(),W=TW4,H=TH4,cx=W/2;T4.v=v;
+ const craftX=v==1?W-760:760,mktX=v==1?760:W-760,cf=v==1?-1:1,mf=-cf;
+ const rowsC=v==2?[780,1380,2000]:[820,1420,2060],rowsM=v==2?[1060,1660,2260]:[820,1420,2060];
+ Object.assign(TLAY.smi,{cx:craftX,cz:rowsC[0],fx:cf});Object.assign(TLAY.arm,{cx:craftX,cz:rowsC[1],fx:cf});if(TLAY.gld)Object.assign(TLAY.gld,{cx:craftX,cz:rowsC[2],fx:cf});
+ Object.assign(TLAY.sup,{cx:mktX,cz:rowsM[0],fx:mf});Object.assign(TLAY.tra,{cx:mktX,cz:rowsM[1],fx:mf});Object.assign(TLAY.gam,{cx:mktX,cz:rowsM[2],fx:mf});
+ T4.craftSt=craftX+cf*240;T4.mktSt=mktX+mf*240;T4.plaza={x:cx,z:1150,r:300};T4.canalZ=v==2?1780:2330;T4.garden={x:cx,z:v==2?2300:1880};
+ T4.vault={x:cx-430,z:1520};T4.save={x:cx+430,z:1500};T4.pen={x:cx+(v==1?-620:620),z:2620};T4.rows=[...new Set(rowsC.concat(rowsM))]}
+t4Layout();
+/* the town's size comes from here when you enter camp (patched in place of the old 2100 x 1950) */
+TW3=TW4;
+{const _tl=townLayout;townLayout=function(){t4Layout();const r=_tl.apply(this,arguments);try{const W=TW4;FP.x=W/2;FP.y=T4.plaza.z;
+ for(const n of(CNPALL||CNP)){const L=TLAY[n.id];if(L){n.x=L.cx+L.fx*(L.D/2+38);n.y=L.cz;n.s=L.fx}
+  else if(n.id=='vault'){n.x=T4.vault.x;n.y=T4.vault.z;n.s=1}else if(n.id=='kennel'){n.x=T4.pen.x-112*(T4.v==1?-1:1);n.y=T4.pen.z+20;n.s=T4.v==1?1:-1}}
+ try{VC.x=T4.vault.x;VC.y=T4.vault.z}catch(e){}
+ try{SCP.x=T4.save.x;SCP.y=T4.save.z;for(const L of[CNPALL||[],CNP]){const sv=L.find(n=>n.id=='save');if(sv){sv.x=SCP.x;sv.y=SCP.y+56}}}catch(e){}
+ try{FOUNT.x=T4.garden.x;FOUNT.z=T4.garden.z}catch(e){}
+ try{KN.x=T4.pen.x;KN.z=T4.pen.z}catch(e){}}catch(e){console.warn('town4',e)}return r}}
+try{townLayout()}catch(e){}
+/* obstacles for the new props (trees, statues, stalls, the canal) */
+setInterval(()=>{try{if(T4.built&&typeof camp!='undefined'&&camp&&typeof CPO!='undefined'&&CPO&&!CPO._t4&&!(typeof SHOPIN!='undefined'&&SHOPIN)){CPO._t4=1;for(const o of T4.obs)CPO.push(o)}}catch(e){}},300);
+/* ---- building the town (called from inside the town builder, after the shops) ---- */
+function TOWN4(m,J,H_,Q,T,rects,tor,snowcap,BR,FL){try{const W=TW4,H=TH4,EX=T.ex,rn=t4Rng(911+(typeof townIdx=='function'?townIdx():0)*7919),Rr=(a,b)=>a+rn()*(b-a),Pk=a=>a[Math.floor(rn()*a.length)];
+ const stone=T.st,stone2=T.st2,slate=T.rf,timber=T.tb,pl=T.pl,pl2=T.pl2,sv=T.sv;T4.obs=[];const ob=(x,y,r)=>T4.obs.push({x,y,r});
+ const free=(x,z,pad)=>rects.every(r=>x<r[0]-pad||x>r[2]+pad||z<r[1]-pad||z>r[3]+pad);
+ const roads=[];
+ /* ---- streets: paving, kerbs, cobbles, drains ---- */
+ const road=(x0,z0,x1,z1,w)=>{const hx=Math.abs(x1-x0)>Math.abs(z1-z0),a=hx?[Math.min(x0,x1),z0-w/2,Math.max(x0,x1),z0+w/2]:[x0-w/2,Math.min(z0,z1),x0+w/2,Math.max(z0,z1)];roads.push(a);
+  Q(m,[a[0],.14,a[1]],[a[0],.14,a[3]],[a[2],.14,a[3]],[a[2],.14,a[1]],H_(sv),FL,[0,1,0]);
+  const L=hx?a[2]-a[0]:a[3]-a[1];for(const s of[-1,1]){if(hx)m.box((a[0]+a[2])/2,0,s<0?a[1]:a[3],L,2.2,5,J(stone2,.05));else m.box(s<0?a[0]:a[2],0,(a[1]+a[3])/2,5,2.2,L,J(stone2,.05))}
+  const n=Math.floor(L*w/2600);for(let k=0;k<n;k++){const x=Rr(a[0]+6,a[2]-6),z=Rr(a[1]+6,a[3]-6),s=Rr(5,11);m.box(x,.15,z,s,.22,s*Rr(.7,1.3),J(rn()<.5?stone2:stone,.08),0,Rr(0,1.6))}
+  for(let u=120;u<L-60;u+=260){const x=hx?a[0]+u:a[0]+8,z=hx?a[1]+8:a[1]+u;m.box(x,.16,z,hx?14:5,.2,hx?5:14,H_('#141210'))}};
+ const cx=W/2,PZ=T4.plaza;
+ road(cx,GZ2-6,cx,H-260,190);
+ road(T4.craftSt,PZ.z,T4.mktSt,PZ.z,160);
+ road(T4.craftSt,560,T4.craftSt,2400,140);road(T4.mktSt,560,T4.mktSt,2400,140);
+ road(T4.craftSt,T4.garden.z,T4.mktSt,T4.garden.z,120);road(Math.min(T4.craftSt,T4.mktSt),600,Math.max(T4.craftSt,T4.mktSt),600,110);
+ for(const id of['smi','arm','gld','sup','tra','gam']){const L=TLAY[id];if(!L)continue;const dx=L.cx+L.fx*(L.D/2+10),st=L.cx==T4.craftSt-(T4.craftSt-L.cx)?0:0,tx=Math.abs(L.cx-T4.craftSt)<Math.abs(L.cx-T4.mktSt)?T4.craftSt:T4.mktSt;road(dx,L.cz,tx,L.cz,90)}
+ road(T4.pen.x,T4.pen.z-80,T4.pen.x,T4.garden.z,80);road(cx,T4.pen.z-150,T4.pen.x,T4.pen.z-150,80);
+ /* ---- the central plaza: a ring of paving, an inlaid compass, benches and banners ---- */
+ m.cyl(PZ.x,0,PZ.z,PZ.r,.3,40,J(sv,.04));m.cyl(PZ.x,0,PZ.z,PZ.r+6,.26,40,J(stone2,.05));for(const r of[PZ.r-30,PZ.r-120])m.cyl(PZ.x,.31,PZ.z,r,.1,40,J(stone2,.05));
+ for(let k=0;k<16;k++){const a=k/16*6.2832;m.box(PZ.x+Math.cos(a)*(PZ.r-75),.4,PZ.z+Math.sin(a)*(PZ.r-75),k%4?24:40,.2,4,H_(k%4?stone2:T.ban),k%4?0:.15,-a)}
+ for(let k=0;k<8;k++){const a=k/8*6.2832+.39,x=PZ.x+Math.cos(a)*(PZ.r-18),z=PZ.z+Math.sin(a)*(PZ.r-18);if(Math.abs(Math.cos(a))>.92||Math.abs(Math.sin(a))>.92)continue;
+  m.cyl(x,0,z,2.4,96,6,H_('#2a2018'));m.box(x,92,z,30,2.4,2.4,H_('#2a2018'),0,-a+1.57);m.box(x,50,z,1.4,40,22,H_(T.ban),0,-a);m.box(x,90,z,1.8,2,24,H_('#c8a040'),.25,-a);ob(x,z,8)}
+ /* ---- trees by theme ---- */
+ const tree=(x,z,s)=>{s=s||1;ob(x,z,12*s);
+  if(EX=='snow'){m.cyl(x,0,z,5*s,30*s,6,J('#4a3020',.1));for(let k=0;k<4;k++)m.cone(x,24*s+k*20*s,z,(40-k*8)*s,34*s,8,J('#1e3a2c',.12));snowcap(x,94*s,z,12*s);for(let k=0;k<3;k++)m.blob(x,30*s+k*20*s,z,(36-k*8)*s,4*s,(36-k*8)*s,J('#eef4fa',.03),.3,8,2);return}
+  if(EX=='mush'){const h=Rr(60,120)*s;m.cyl(x,0,z,Rr(5,8)*s,h,8,J('#d8d0b8',.06));m.blob(x,h,z,Rr(30,46)*s,Rr(10,16)*s,Rr(30,46)*s,H_(Pk(T.cr)),.25,10,3,.4);for(let k=0;k<5;k++)m.blob(x+Rr(-20,20)*s,h-2,z+Rr(-20,20)*s,3,3,3,H_('#fff8e0'),0,5,3,.5);return}
+  if(EX=='lava'){m.cyl(x,0,z,6*s,70*s,6,J('#1a1414',.1),0,2*s);for(let k=0;k<4;k++){const a=k*1.6+Rr(0,1);m.box(x+Math.cos(a)*12*s,50*s+k*6,z+Math.sin(a)*12*s,30*s,3*s,3*s,J('#1a1414',.1),0,-a)}m.box(x,0,z,24*s,.3,24*s,H_('#ff6a1a'),.6,Rr(0,1));return}
+  if(EX=='coral'){for(let k=0;k<6;k++){const a=k/6*6.2832;m.cone(x+Math.cos(a)*8*s,0,z+Math.sin(a)*8*s,4*s,Rr(50,110)*s,5,J(Pk(['#3a7a4a','#2a6a5a','#4a8a3a']),.15))}m.blob(x,10*s,z,22*s,10*s,22*s,H_(Pk(['#ff8aa0','#ffb07a','#c070c0'])),.4,8,3,.15);return}
+  if(EX=='stars'){m.cyl(x,0,z,4*s,60*s,6,J('#d8d4cc',.04));for(let k=0;k<5;k++){const a=k/5*6.2832;m.box(x+Math.cos(a)*14*s,50*s+k*4,z+Math.sin(a)*14*s,4*s,Rr(30,50)*s,4*s,H_(Pk(T.cr)),.8,-a)}m.blob(x,82*s,z,10*s,14*s,10*s,H_(T.cr[0]),0,6,3,.9);return}
+  m.cyl(x,0,z,5*s,44*s,7,J('#4a3424',.1),0,3.6*s);for(let k=0;k<5;k++){const a=k*1.3+Rr(0,.5);m.blob(x+Math.cos(a)*16*s,58*s+Rr(0,22)*s,z+Math.sin(a)*16*s,Rr(22,30)*s,Rr(18,26)*s,Rr(22,30)*s,J(Pk(['#2e4a26','#3a5a2a','#26401e']),.12),.35,8,4)}m.blob(x,84*s,z,24*s,20*s,24*s,J('#3a5a2a',.12),.35,8,4)};
+ const onRoad=(x,z,p)=>roads.some(a=>x>a[0]-p&&x<a[2]+p&&z>a[1]-p&&z<a[3]+p);
+ /* lines of trees along the avenues, and clusters in open ground */
+ for(let z=GZ2+140;z<H-300;z+=170){if(Math.abs(z-PZ.z)<PZ.r+40)continue;for(const s of[-1,1]){const x=cx+s*150;if(free(x,z,20)&&!onRoad(x,z,6))tree(x,z,Rr(.85,1.1))}}
+ for(const st of[T4.craftSt,T4.mktSt])for(let z=640;z<2380;z+=210)for(const s of[-1,1]){const x=st+s*104;if(free(x,z,24)&&!onRoad(x,z,4)&&rn()<.75)tree(x,z,Rr(.75,1))}
+ for(let k=0;k<70;k++){const x=Rr(180,W-180),z=Rr(560,H-200);if(free(x,z,60)&&!onRoad(x,z,40)&&Math.hypot(x-PZ.x,z-PZ.z)>PZ.r+80&&Math.hypot(x-T4.garden.x,z-T4.garden.z)>260&&Math.abs(z-T4.canalZ)>70)tree(x,z,Rr(.8,1.25))}
+ /* ---- lamps along the side streets ---- */
+ const lamp=(x,z)=>{ob(x,z,6);m.cyl(x,0,z,2.2,66,6,H_('#2a2018'));m.box(x,64,z,10,3,10,H_('#2a2018'));for(const[a_,b_]of[[-3.6,-3.6],[3.6,-3.6],[3.6,3.6],[-3.6,3.6]])m.box(x+a_,67,z+b_,.9,13,.9,H_('#2a2018'));m.cyl(x,67,z,2.2,1.4,8,H_('#ffb04a'),.9);m.cone(x,80,z,8,7,4,H_('#2a2018'),0,Math.PI/4);snowcap(x,84,z,6);tor.push({x,y:z,nx:0,ny:0,_y:72,f:'lamp',fy:67.5,fw:2.4,fh:8})};
+ for(const st of[T4.craftSt,T4.mktSt])for(let z=700;z<2400;z+=300)lamp(st+78,z);
+ for(let x=Math.min(T4.craftSt,T4.mktSt)+200;x<Math.max(T4.craftSt,T4.mktSt)-150;x+=320)if(Math.abs(x-cx)>PZ.r+30)lamp(x,PZ.z-88);
+ /* ---- houses: timber-framed, gabled, with chimneys, shutters and window boxes ---- */
+ const house2=(x,z,hw,hd,face)=>{rects.push([x-hw,z-hd,x+hw,z+hd]);const st=Pk([stone,stone2]),h1=Rr(48,64),h2=Rr(40,58),rf=EX=='mush'?T.rf:slate,fx=face==0?1:face==1?-1:0,fz=face==2?1:face==3?-1:0;
+  m.box(x,0,z,hw*2+6,6,hd*2+6,J(stone2,.05),BR);m.box(x,6,z,hw*2,h1,hd*2,J(st,.07),BR);m.box(x,6+h1,z,hw*2+8,4,hd*2+8,J(timber,.05));m.box(x,10+h1,z,hw*2+6,h2,hd*2+6,J(rn()<.5?pl:pl2,.06));
+  for(const u of[-1,-.33,.33,1])m.box(x+u*(hw+3),10+h1,z,3,h2,hd*2+8,J(timber,.05));m.box(x,10+h1+h2*.5,z,hw*2+8,3,hd*2+8,J(timber,.05));
+  const top=10+h1+h2,rh=hw*.9+Rr(10,30),along=hw>=hd;
+  {const p=(a,y,b)=>along?[x+a,y,z+b]:[x+b,y,z+a],A=along?hw+10:hd+10,B=along?hd+12:hw+12;Q(m,p(-A,top,-B),p(A,top,-B),p(A,top+rh,0),p(-A,top+rh,0),J(rf,.06),0,along?[0,1,-1]:[-1,1,0]);Q(m,p(-A,top+rh,0),p(A,top+rh,0),p(A,top,B),p(-A,top,B),J(rf,.06),0,along?[0,1,1]:[1,1,0]);
+   for(const s of[-1,1]){const g=s*(A-10);if(along)m.box(x+g,top,z,2,rh*.98,(B-12)*1.6,J(rn()<.5?pl:pl2,.05));else m.box(x,top,z+g,(B-12)*1.6,rh*.98,2,J(pl,.05))}
+   for(let k=0;k<6;k++){const t=k/6;for(const s of[-1,1]){const b=s*B*(1-t),y=top+rh*t;if(along)m.box(x,y,z+b,A*2+1,1.2,3,J(mx(rf,'#000000',.2),.05));else m.box(x+b,y,z,3,1.2,A*2+1,J(mx(rf,'#000000',.2),.05))}}
+   m.box(x,top+rh-1,z,along?A*2+4:4,4,along?4:A*2+4,J(timber,.05))}
+  snowcap(x,top+rh*.6,z,Math.max(hw,hd));
+  {const chx=x+(along?hw*.55:0),chz=z+(along?0:hd*.55);m.box(chx,top,chz,12,rh+22,12,J(stone2,.06),BR);m.box(chx,top+rh+22,chz,15,4,15,J(stone,.05));if(rn()<.6)tor.push({x:chx,y:chz,nx:0,ny:0,_y:top+rh+30,smoke:1})}
+  const fw=(fx?hd:hw);for(const u of[-.55,.55]){const wx=x+fx*(hw+3)+(fz?u*hw:0),wz=z+fz*(hd+3)+(fx?u*hd:0),lit=rn()<.7;
+   m.box(wx,24+h1*.1,wz,fx?1.5:12,14,fz?1.5:12,lit?H_(T.lamp):J('#1a1410',.05),lit?.8:0);m.box(wx,10+h1+h2*.2,wz,fx?1.5:12,16,fz?1.5:12,lit?H_(T.lamp):J('#1a1410',.05),lit?.75:0);
+   for(const s of[-1,1]){const sx=wx+(fz?s*10:0),sz=wz+(fx?s*10:0);m.box(sx+fx*.8,10+h1+h2*.2,sz+fz*.8,fx?1.5:6,17,fz?1.5:6,J(Pk(['#3a5a3a','#5a2a2a','#2a3a5a','#5a4a2a']),.06))}
+   m.box(wx+fx*4,8+h1+h2*.2,wz+fz*4,fx?7:16,4,fz?7:16,J(timber,.05));for(let k=0;k<4;k++)m.blob(wx+fx*5+(fz?(k-1.5)*3.6:0),13+h1+h2*.2,wz+fz*5+(fx?(k-1.5)*3.6:0),2.4,2.4,2.4,H_(Pk(['#e05a5a','#ffd23a','#e0e0ff','#ff9ad0'])),.3,5,3,.15)}
+  {const dx=x+fx*(hw+1.5),dz=z+fz*(hd+1.5);m.box(dx,6,dz,fx?3:20,36,fz?3:20,J(timber,.05));m.box(dx+fx*3,40,dz+fz*3,fx?6:28,3,fz?6:28,J(timber,.05));m.box(dx+fx*6,0,dz+fz*6,fx?10:26,6,fz?10:26,J(stone2,.05))}};
+ const lots=[];for(let x=300;x<W-300;x+=175)for(let z=600;z<H-280;z+=165)lots.push([x+Rr(-25,25),z+Rr(-20,20)]);for(let i=lots.length-1;i>0;i--){const j=Math.floor(rn()*(i+1));[lots[i],lots[j]]=[lots[j],lots[i]]}let nh=0;
+ for(const[x,z]of lots){if(nh>=48)break;const hw=Rr(38,56),hd=Rr(34,52);if(x<200||x>W-200)continue;if(!free(x,z,30+Math.max(hw,hd)))continue;if(onRoad(x,z,Math.max(hw,hd)+12))continue;
+  if(Math.hypot(x-PZ.x,z-PZ.z)<PZ.r+120||Math.hypot(x-T4.garden.x,z-T4.garden.z)<300||Math.hypot(x-T4.pen.x,z-T4.pen.z)<220||Math.hypot(x-T4.vault.x,z-T4.vault.z)<170||Math.hypot(x-T4.save.x,z-T4.save.z)<170)continue;
+  if(Math.abs(z-T4.canalZ)<90)continue;
+  const near=roads.map(a=>[a,Math.max(a[0]-x,0,x-a[2])+Math.max(a[1]-z,0,z-a[3])]).sort((p,q)=>p[1]-q[1])[0],a=near[0];let face=0;
+  if(x<a[0])face=0;else if(x>a[2])face=1;else if(z<a[1])face=2;else face=3;house2(x,z,hw,hd,face);nh++}
+ /* ---- the market: canopied stalls along the market street ---- */
+ const stall=(x,z,f)=>{const c1=Pk(['#8a2a2a','#2a5a8a','#5a7a2a','#8a6a2a','#6a2a6a']),c2='#e8dcc0';rects.push([x-26,z-20,x+26,z+20]);
+  for(const[dx,dz]of[[-22,-16],[22,-16],[-22,16],[22,16]])m.box(x+dx,0,z+dz,3,46,3,J(timber,.05));m.box(x,22,z,48,4,34,J(timber,.05));
+  for(let k=0;k<6;k++)m.box(x-20+k*8,46,z,8,2,40,H_(k%2?c1:c2),0,f*.18);for(let k=0;k<6;k++)m.cone(x-20+k*8,46,z+f*20,4,-6,3,H_(k%2?c1:c2));
+  for(let k=0;k<7;k++)m.blob(x-18+k*6,27,z+Rr(-8,8),Rr(2.5,4),Rr(2.5,4),Rr(2.5,4),H_(Pk(['#d84a3a','#e8b040','#7ac04a','#c8a070','#a05ad0','#e8e0c8'])),.3,6,3,.08);
+  m.box(x+f*30,0,z-10,12,12,12,J('#7a5a2e',.1));m.cyl(x+f*30,0,z+12,7,16,8,J('#5a3a1a',.1))};
+ for(let k=0;k<5;k++){const z=900+k*300,x=T4.mktSt+(T4.mktSt>cx?-150:150);if(free(x,z,30)&&!onRoad(x,z,24))stall(x,z,T4.mktSt>cx?1:-1)}
+ /* ---- carts, crates, barrels, benches and wells in the wards ---- */
+ const cart=(x,z,a)=>{ob(x,z,26);m.box(x,14,z,60,10,32,J('#5a3a20',.08),0,a);for(const s of[-1,1])m.cyl(x+Math.sin(a)*s*18,0,z+Math.cos(a)*s*18,10,2.2,10,J('#3a2a18',.08),0,10);m.box(x+Math.cos(a)*44,12,z-Math.sin(a)*44,40,2,2,J(timber,.05),0,a);
+  for(let k=0;k<4;k++)m.blob(x+Rr(-18,18),28,z+Rr(-8,8),9,7,9,J(Pk(['#c8a070','#8a6a3a','#d8c8a0']),.08),.3,6,3)};
+ const bench=(x,z,a)=>{m.box(x,10,z,44,3,12,J(timber,.06),0,a);m.box(x-Math.sin(a)*5,13,z-Math.cos(a)*5,44,12,2,J(timber,.06),0,a);for(const s of[-1,1])m.box(x+Math.cos(a)*s*18,0,z-Math.sin(a)*s*18,4,10,12,J(stone2,.05),0,a)};
+ const well=(x,z)=>{ob(x,z,30);m.cyl(x,0,z,26,22,14,J(stone,.07),BR);m.cyl(x,22,z,28,4,14,J(stone2,.05));m.cyl(x,23,z,20,.5,14,H_(EX=='snow'?'#cfeeff':'#16303a'),.14);for(const s of[-1,1])m.box(x+s*24,26,z,5,50,5,H_(timber));m.box(x,74,z,58,5,8,H_(timber));m.cone(x,79,z,40,20,4,J(slate,.05),0,Math.PI/4);m.cyl(x,50,z,2,18,4,H_('#5a4a3a'));m.cyl(x,44,z,7,8,8,J('#5a3a1a',.08))};
+ for(const st of[T4.craftSt,T4.mktSt]){for(const z of[1000,1740]){const x=st+(st<cx?-110:110);if(free(x,z,40)&&!onRoad(x,z,30))cart(x,z,Rr(0,3))}}
+ for(let k=0;k<40;k++){const x=Rr(260,W-260),z=Rr(620,H-300);if(!free(x,z,20)||onRoad(x,z,10))continue;let near=false;for(const r of rects){if(x>r[0]-40&&x<r[2]+40&&z>r[1]-40&&z<r[3]+40){near=true;break}}if(!near)continue;
+  if(rn()<.5){m.box(x,0,z,Rr(10,16),Rr(10,16),Rr(10,16),J('#7a5a2e',.1),0,Rr(0,1.5));if(rn()<.5)m.box(x+4,14,z+2,10,10,10,J('#6a4a26',.1),0,Rr(0,1.5))}else{m.cyl(x,0,z,7,16,8,J('#5a3a1a',.1));m.cyl(x,4,z,7.4,1.4,8,H_('#3a3a40'));m.cyl(x,11,z,7.4,1.4,8,H_('#3a3a40'))}}
+ for(let k=0;k<6;k++){const a=k/6*6.2832+.52,x=PZ.x+Math.cos(a)*(PZ.r+40),z=PZ.z+Math.sin(a)*(PZ.r+40);if(!onRoad(x,z,10)&&free(x,z,10))bench(x,z,-a+1.57)}
+ {const x=Math.min(T4.craftSt,T4.mktSt)+120,z=T4.garden.z-160;if(free(x,z,40)&&!onRoad(x,z,30))well(x,z)}
+ /* ---- statues at the ward crossroads ---- */
+ const statue=(x,z,ry)=>{ob(x,z,22);m.box(x,0,z,40,10,40,J(stone2,.05),BR);m.box(x,10,z,28,24,28,J(stone,.06),BR);m.box(x,34,z,34,4,34,J(stone2,.05));
+  const mar=EX=='stars'?'#e8e2d4':stone;m.box(x,38,z,14,30,10,J(mar,.06),0,ry);m.box(x,68,z,22,26,12,J(mar,.06),0,ry);m.blob(x,102,z,7,8,7,J(mar,.05),0,8,4);for(const s of[-1,1])m.box(x+Math.cos(ry)*s*13,72,z-Math.sin(ry)*s*13,7,22,8,J(mar,.06),0,ry);
+  m.box(x+Math.sin(ry)*10,40,z+Math.cos(ry)*10,2.4,70,1.2,J('#9aa0a8',.04),0,ry);m.box(x+Math.sin(ry)*10,96,z+Math.cos(ry)*10,14,2.4,3,J(stone2,.04),0,ry)};
+ for(const st of[T4.craftSt,T4.mktSt]){const x=st,z=PZ.z;statue(x+(st<cx?-110:110),z-110,st<cx?1.57:-1.57)}
+ /* ---- the fountain garden: a low wall with gateways, hedges, flower beds and paths ---- */
+ {const g=T4.garden,R0=250,beds=['#e05a5a','#ffd23a','#e0e0ff','#ff9ad0','#9a7aff','#ff8a3a'];m.cyl(g.x,0,g.z,R0,.26,36,J(EX=='snow'?'#e8eef4':EX=='lava'?'#2a1a14':'#3a5a2a',.08));
+  for(let k=0;k<36;k++){const a=k/36*6.2832;if(k%9==0)continue;const x=g.x+Math.cos(a)*R0,z=g.z+Math.sin(a)*R0;m.box(x,0,z,46,16,10,J(stone2,.05),BR,-a+1.57);m.box(x,16,z,48,3,12,J(stone,.04),0,-a+1.57)}
+  for(let k=0;k<4;k++){const a=k/4*6.2832;const x=g.x+Math.cos(a)*R0,z=g.z+Math.sin(a)*R0;for(const s of[-1,1]){const px=x+Math.cos(a+1.57)*s*26,pz=z+Math.sin(a+1.57)*s*26;m.box(px,0,pz,12,40,12,J(stone2,.05),BR);m.blob(px,44,pz,6,6,6,J(stone,.04),0,6,3)}}
+  for(let k=0;k<4;k++){const a=k/4*6.2832;m.box(g.x+Math.cos(a)*(R0/2+20),.3,g.z+Math.sin(a)*(R0/2+20),k%2?28:R0-40,.2,k%2?R0-40:28,J(sv,.05))}
+  for(let k=0;k<8;k++){const a=k/8*6.2832+.39,r=R0*.62,x=g.x+Math.cos(a)*r,z=g.z+Math.sin(a)*r;m.cyl(x,0,z,40,5,10,J(stone2,.05));m.cyl(x,5,z,36,1,10,J('#3a2a1a',.1));for(let q=0;q<14;q++){const b=rn()*6.2832,rr=rn()*30;m.blob(x+Math.cos(b)*rr,9,z+Math.sin(b)*rr,3.4,3.4,3.4,H_(beds[(k+q)%beds.length]),.3,5,3,.18)}}
+  for(let k=0;k<8;k++){const a=k/8*6.2832,x=g.x+Math.cos(a)*(R0-26),z=g.z+Math.sin(a)*(R0-26);if(k%2==0)continue;m.box(x,0,z,38,18,14,J(EX=='snow'?'#2a4a3a':'#2a4a22',.12),0,-a+1.57)}
+  for(let k=0;k<4;k++){const a=k/4*6.2832+.785;bench(g.x+Math.cos(a)*(R0*.36),g.z+Math.sin(a)*(R0*.36),-a+1.57)}
+  rects.push(...[0,1,2,3].map(k=>{const a=k/4*6.2832+.785,x=g.x+Math.cos(a)*R0,z=g.z+Math.sin(a)*R0;return[x-30,z-30,x+30,z+30]}))}
+ /* ---- the canal: stone banks, dark water, and three arched bridges ---- */
+ {const cz=T4.canalZ,x0=240,x1=W-240,bw=46,brs=[cx,T4.craftSt,T4.mktSt].sort((a,b)=>a-b);
+  Q(m,[x0,.2,cz-bw],[x0,.2,cz+bw],[x1,.2,cz+bw],[x1,.2,cz-bw],H_(EX=='lava'?'#ff5a14':EX=='snow'?'#bfe4f4':'#1e3e4e'),EX=='lava'?.9:EX=='snow'?.1:.18,[0,1,0]);
+  for(const s of[-1,1]){m.box((x0+x1)/2,0,cz+s*(bw+6),x1-x0,9,12,J(stone2,.05),BR);m.box((x0+x1)/2,9,cz+s*(bw+6),x1-x0,2,14,J(stone,.04))}
+  let prev=x0;for(const bx of brs.concat([x1+200])){const a=prev,b=Math.min(x1,bx-80);if(b>a)rects.push([a,cz-bw-8,b,cz+bw+8]);prev=bx+80}
+  for(const bx of brs){for(let k=0;k<=8;k++){const t=k/8,y=Math.sin(t*Math.PI)*16,z=cz-bw-26+t*(2*bw+52);m.box(bx,0,z,150,y+4,(2*bw+52)/8+.5,J(k%2?stone:stone2,.05),BR)}
+   for(const s of[-1,1]){for(let k=0;k<=8;k++){const t=k/8,y=Math.sin(t*Math.PI)*16,z=cz-bw-26+t*(2*bw+52);m.box(bx+s*78,y+4,z,8,14,(2*bw+52)/8+.5,J(stone2,.05))}for(const zz of[cz-bw-26,cz+bw+26]){m.box(bx+s*78,0,zz,12,26,12,J(stone,.05),BR);m.blob(bx+s*78,30,zz,5,5,5,H_(T.lamp),0,6,3,.9)}}}
+  for(let k=0;k<10;k++){const x=Rr(x0+40,x1-40);if(brs.some(b=>Math.abs(x-b)<120))continue;m.blob(x,.4,cz+Rr(-bw*.6,bw*.6),Rr(6,12),.6,Rr(4,8),H_(EX=='mush'?'#4aa86a':'#2a6a3a'),.2,6,2,.1)}}
+ /* ---- the Beast Pen's meadow ---- */
+ {const p=T4.pen;m.cyl(p.x,0,p.z,260,.2,30,J(EX=='snow'?'#e8eef4':EX=='lava'?'#2a1e18':'#3e5a2a',.08));for(let k=0;k<5;k++){const a=k/5*6.2832+.3,x=p.x+Math.cos(a)*200,z=p.z+Math.sin(a)*170;if(free(x,z,20))tree(x,z,Rr(.9,1.2))}}
+ /* ---- banners strung across the main avenue ---- */
+ for(const z of[GZ2+260,PZ.z-PZ.r-60,PZ.z+PZ.r+80]){for(const s of[-1,1]){m.cyl(cx+s*110,0,z,3,110,6,H_('#2a2018'));ob(cx+s*110,z,6)}for(let k=0;k<9;k++){const x=cx-100+k*25,sag=Math.sin(k/8*Math.PI)*10;m.box(x,96-sag,z,1,1,1,H_('#2a2018'));m.cone(x,94-sag,z,6,-16,3,H_(k%2?T.ban:'#e8dcc0'),0,0)}}
+ T4.built=1;T4.roads=roads;window.TOWNR=rects}catch(e){console.warn('town4',e)}}
 
 function ovIsBook(){try{const f=$('ovc').firstElementChild;return!!(f&&f.classList.contains('tome2'))}catch(e){return false}}
 
