@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.22.1
+
+- Every Ranger now has a companion. Hunters, Stormcallers and Windwalkers choose a wolf, war bear or lynx (in town, walk up to it and press F). Beastwardens keep their war bear. Anyone who has not chosen by the time they go down gets a wolf, which they can change in town.
+- Fixed: the Personal Chest (and other things in town) could not be opened with F while your companion stood next to you, because the prompt picked the companion instead. Your companion is now only offered when nothing else is in reach.
+
 ## 2.22.0
 
 - Companions grow with you: +5% health and +3.5% damage for every level you gain.
