@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.31.0
+
+- **Bears have eyes again:** the eyes sat just inside the new head. They now sit on the surface with lids and brows, on wild bears and on companion war bears.
+- **Shaman pelts rebuilt in Blender:** the wolf, bear and stag pelts are now the beast's head worn as a hood. The hide falls past the ears onto the shoulders, and the skull and muzzle ride on top with fangs over the brow (wolf, bear). Each has proper ears, glassy eyes and a nose, ridged ritual horns (wolf, bear) or branching antlers (stag), and baked fur with shading.
+- **Rarity trappings kept:** the headband, beads, charms and glow still appear by rarity on top of the new pelts.
+- **Bigger texture atlas:** the shared texture atlas doubled in height to make room for these and future models.
+
 ## 2.30.0
 
 - **Smaller shop icons:** in every shop window the item tiles are smaller (48px icons instead of 72px, narrower columns, tighter text). More items fit on each row, and the Buy buttons sit on screen without scrolling.
