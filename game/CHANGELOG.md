@@ -2,6 +2,15 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.26.0
+
+- Bears are rebuilt to look like real grizzlies:
+  - Body: the shoulder hump is the high point, the back slopes to the rump, the belly sags, the forearms are massive and the paws are broad with long claws.
+  - Head: a broad skull, a dished brow over a long muzzle, small round ears and heavy jowls.
+  - Fur: sculpted as tens of thousands of strands flowing from head to tail and down the legs, baked into textures that catch the light as the bear moves. The colour shades naturally: darker legs, frosted hump, paler muzzle.
+- The War Bear companion shares the new body, and its armour plates are replaced by proper tack: a leather harness and girth, a studded collar, a blanket, and a saddle with horn, cantle and saddle bags. Barding and collar tiers still recolour it.
+- Animated creatures can now carry baked textures too. Wolves and lynxes are next.
+
 ## 2.25.0
 
 - Leather chest armour is now a sculpted, textured cuirass instead of a plain shell: moulded pec panels with tooled borders and stitching, a cross-laced front with metal eyelets, stitched side and back seams, buckled side straps, a stitched standing collar and a rolled hem.
