@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.32.0
+
+- **Bats rebuilt in Blender:** a furred body and head with tall ears, a nose leaf, red eyes and fangs.
+- **Real wing anatomy:** each wing has a forearm, a clawed thumb and four long fingers spreading a veined, wrinkled membrane, with a scalloped trailing edge running back to the ankle. The wings flap on the same rig as before.
+- **Baked detail:** fur, veins, shading and colour variation are baked into the shared textures. Elemental bats keep their colours and glow.
+- **Far view:** distant bats use a lighter model.
+
 ## 2.31.2
 
 - **Shoulder fur:** the fur on shoulder gear (Savage and other fur-trimmed pieces) is a sculpted pelt draped over the pauldron, with baked fur and locks hanging over the outer edge, instead of a ring of round lumps.
