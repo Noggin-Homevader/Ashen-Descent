@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.28.0
+
+- **Plate armour, sculpted and baked:** the breastplate, gorget and first two lames are now one piece modelled in Blender. Detail is baked into it: rolled edges, a raised centre keel, etched borders, riveted side seams, buckled leather side straps and lightly hammered steel. Dyes, rarity metal and the third lame and tassets on heavier plate still apply.
+- **Real chainmail:** mail shirts now show actual interlocking 4-in-1 rings over a quilted backing, instead of painted stripes. The rings come from one baked patch of real ring geometry that repeats seamlessly over the whole shirt and collar, so they stay crisp up close.
+- If the textures can't load on a machine, both armours fall back to the old built models.
+
 ## 2.27.0
 
 - Quivers are rebuilt: a tooled leather tube with a diamond pattern and a stitched back seam, a riveted brass rim, two buckled strap bands, and a bundle of seven arrows with feathered fletching and nocks. It hangs over the shoulder opposite your bow hand, where the drawing hand reaches for it.
