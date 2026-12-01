@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.32.1
+
+- **Minotaur hide:** short bull hair that follows the muscle, a shaggy dark mane over the neck and shoulders, shaggy dark lower legs, a pale muzzle and a lighter chest. Relief, shading and colour variation are baked into the shared textures.
+- **Unchanged:** the build, horns, face, hooves and gear are the same as before.
+- **Far view:** distant minotaurs use a lighter model with the same textures.
+
 ## 2.32.0
 
 - **Bats rebuilt in Blender:** a furred body and head with tall ears, a nose leaf, red eyes and fangs.
