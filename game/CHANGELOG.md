@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.31.1
+
+- **Fur collars rebuilt in Blender:** the fur ruff on Skald, Savage and other fur-trimmed armour is no longer a ring of round lumps. It's now one thick sculpted ruff with baked long fur, darker underfur and paler tips, and its lower edge breaks into hanging locks.
+- **Same colour as before:** the ruff takes the armour's trim colour, and capes and mantles still sit outside it.
+
 ## 2.31.0
 
 - **Bears have eyes again:** the eyes sat just inside the new head. They now sit on the surface with lids and brows, on wild bears and on companion war bears.
