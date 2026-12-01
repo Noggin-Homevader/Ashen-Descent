@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.32.4
+
+- **Skeleton bones:** old bone with a porous, pitted surface and grain running along the shafts. Stains and yellowing collect in the hollows, grave dirt creeps up the shins, and the tops are sun-bleached. The sockets, teeth, armour and every animation are unchanged.
+- **Far view:** distant skeletons now use a lighter model with the same textures.
+
 ## 2.32.3
 
 - **Wraith shroud:** heavy, rotting cloth with hanging folds that deepen toward the frayed hem, soft creases over the hood and shoulders, and a coarse woven grain. It's darker and grimier at the hem, with faded patches and mould stains. The claws, eyes, void face and gliding animation are unchanged.
