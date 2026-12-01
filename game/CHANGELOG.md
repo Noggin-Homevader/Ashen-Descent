@@ -2,6 +2,15 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.21.5
+
+- Companion Bar for Hunters and Beastwardens: your companion's name, health and state (Following, Fighting, Returns in Ns), and Mend. Drag it anywhere and it stays there.
+- Mend (H, or the button on the Companion Bar): heals your companion for 35% at once and 25% more over 5 seconds. 10s cooldown, 8 mana, available from level 1.
+- Companions are hardier early on: up to 60% more health and extra armour at level 1, fading out by level 15. They recover quickly when no enemy is near.
+- The F interact prompt can be dragged anywhere and stays there. Double-click it to put it back, or click it to interact.
+- Skills: pressing + on a skill now just learns it or spends a point. The detail panel only opens when you click the skill itself.
+- Loot: dropped items are now a proper Blender-modelled sack (burlap folds, rope tie with frayed tails, a stitched patch, and a leather tag in the item's rarity colour). The glowing disc and ring under drops are gone. Rare and better items keep their light beam.
+
 ## 2.21.4
 
 - Bows: archers now reach back to the quiver, nock the arrow on the string, draw it to the cheek and loose, and the drawing hand snaps back after the shot. Before, the drawing hand stayed frozen at the bow.
