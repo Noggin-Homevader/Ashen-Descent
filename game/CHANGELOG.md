@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.35.1
+
+- **Foliage instead of blobs:** tree crowns, pine boughs, garden hedges, the terrace tree and the pergola vines now show clumps of leaves with dark gaps between them. Their lighting breaks up across the leaves, so trees no longer read as smooth green balls.
+- **Bark:** tree trunks carry wood grain.
+
 ## 2.35.0
 
 - **Textured buildings:** houses and shops now show their materials instead of flat colour.
