@@ -2,6 +2,14 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.32.9
+
+- **Class-aware forging:** gear you forge now leans toward your class's main attribute. Half of any Strength, Dexterity or Energy that isn't your class's stat is converted into it (Warriors and Paladins: Strength; Rogues and Rangers: Dexterity; Mages, Necromancers and Shamans: Energy). Vitality, health and other bonuses are unchanged. Material tooltips tell you what will convert.
+- **Leathers rebalanced:** Rawhide now gives health and Dexterity, Tanned Leather more Dexterity, Hardened Leather armour and Dexterity, and Drakehide Dexterity, Vitality and health.
+- **New materials:** Shadowhide (tier III leather: Dexterity and crit), Nightleather (tier V leather: Dexterity, crit and speed) and Starsilk (tier V cloth: Energy, cooldowns, mana and some Dexterity). Tier V leather and cloth used to repeat their tier IV material.
+- **Every monster part can be infused:** Choice and Prime parts now count as their own infusions with 1.5× and 2.2× the essence of the basic part. They used to be pooled with basic parts and gave no extra. Boss Core, Mutant Essence and Dragon Scale can now be infused too. Every part you hold shows in the Infusion row (faded until you have 3), with its stats in the tooltip.
+- **Infusions rebalanced:** Bat Wing and Spider Silk add Dexterity, Ectoplasm adds Energy, Ashen Sigil adds damage, and Goblin Hide adds some Vitality.
+
 ## 2.32.8
 
 - **Lynx:** a tawny grey-brown coat covered in dark spots, smaller and denser on the legs, plus a pale cream ruff, throat and belly, black ear tufts, dark lines on the brow and a black-tipped tail.

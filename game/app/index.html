@@ -7741,14 +7741,17 @@ var CMAT={
  yew:{n:'Yew Stave',ty:'wood',t:3,c:'#b0603a',b:{crit:.06,dex:.08},d:"The bowyer's favourite: crits and dexterity."},
  ironwood:{n:'Ironwood',ty:'wood',t:4,c:'#4a3a30',b:{arm:.12,str:.08},d:'Dense as metal: armor and strength.'},
  emberwood:{n:'Emberwood',ty:'wood',t:5,c:'#d8601a',b:{dmg:.1,str:.06},fx:{burn:8},d:'It still smoulders: damage and strength, and it sets foes alight.'},
- rawhide:{n:'Rawhide',ty:'leather',t:1,c:'#b08a60',b:{hp:.4,str:.04},d:'Crude but tough: health and strength.'},
- leather:{n:'Tanned Leather',ty:'leather',t:2,c:'#7a4a2a',b:{dex:.08,spd:.03},d:'Supple leather: dexterity and speed.'},
- hardleather:{n:'Hardened Leather',ty:'leather',t:3,c:'#5a3a22',b:{arm:.1,vit:.06},d:'Boiled and waxed: armor and vitality.'},
- drakehide:{n:'Drakehide',ty:'leather',t:4,c:'#3a6a4a',b:{vit:.12,hp:.6},d:'Scaled and fireproof: vitality and health.'},
+ rawhide:{n:'Rawhide',ty:'leather',t:1,c:'#b08a60',b:{hp:.3,dex:.05},d:'Crude but tough and flexible: health and dexterity.'},
+ leather:{n:'Tanned Leather',ty:'leather',t:2,c:'#7a4a2a',b:{dex:.1,spd:.03},d:'Supple leather: dexterity and speed.'},
+ hardleather:{n:'Hardened Leather',ty:'leather',t:3,c:'#5a3a22',b:{arm:.08,dex:.05,vit:.03},d:'Boiled and waxed: armor, dexterity and a little vitality.'},
+ shadowhide:{n:'Shadowhide',ty:'leather',t:3,c:'#3a3040',b:{dex:.09,crit:.05},d:'Tanned in spider silk and soot, it moves without a whisper: dexterity and critical chance.'},
+ drakehide:{n:'Drakehide',ty:'leather',t:4,c:'#3a6a4a',b:{dex:.08,vit:.06,hp:.4},d:'Scaled, light and fireproof: dexterity, vitality and health.'},
+ nightleather:{n:'Nightleather',ty:'leather',t:5,c:'#1e1a2a',b:{dex:.12,crit:.05,spd:.04},d:'Hide of things that hunt in the dark: dexterity, critical chance and speed.'},
  linen:{n:'Linen Bolt',ty:'cloth',t:1,c:'#e8dcc0',b:{mp:.4,ene:.04},d:'Plain linen: mana and energy.'},
  wool:{n:'Wool Bolt',ty:'cloth',t:2,c:'#9a8a78',b:{hp:.5,vit:.05},d:'Warm wool: health and vitality.'},
  silk:{n:'Silk Bolt',ty:'cloth',t:3,c:'#d8a8c8',b:{cdr:.06,ene:.06},d:'Spider-spun silk: cooldowns and energy.'},
  spellweave:{n:'Spellweave',ty:'cloth',t:4,c:'#6a5ad8',b:{ene:.12,mp:.6},d:'Thread woven with runes: energy and mana.'},
+ starsilk:{n:'Starsilk',ty:'cloth',t:5,c:'#c8d8ff',b:{ene:.1,cdr:.06,dex:.04,mp:.4},d:'Spun from falling light: energy, cooldowns, mana and a little dexterity.'},
  quartz:{n:'Quartz',ty:'gem',t:1,c:'#f4f4fc',b:{mp:.4,lck:.04},d:'Clear quartz: mana and a little luck.'},
  amethyst:{n:'Amethyst',ty:'gem',t:2,c:'#b070e0',b:{ene:.1,cdr:.04},d:'Amethyst: energy and cooldown reduction.'},
  ruby:{n:'Ruby',ty:'gem',t:3,c:'#e0303a',b:{str:.06},fx:{burn:10},d:'Strength, and it sets foes alight on hit.'},
@@ -7762,7 +7765,7 @@ var CMAT={
  soul:{n:'Soul Cinder',ty:'ess',t:3,c:'#ff6a2a',d:'Salvaged from Legendary gear. As a catalyst it guarantees Legendary.'},
  primal:{n:'Primal Cinder',ty:'ess',t:4,c:'#c070ff',d:'Salvaged from Set and Unique gear. As a catalyst it guarantees Legendary with an extra affix.'}};
 var CTYN={metal:'Metal',wood:'Wood',leather:'Leather',cloth:'Cloth',gem:'Gem',ess:'Essence'};
-var CTIER={metal:{1:['copper','bronze'],2:['iron'],3:['steel','silver','gold'],4:['mithril','obsidian'],5:['starmetal']},wood:{1:['ash'],2:['oak'],3:['yew'],4:['ironwood'],5:['emberwood']},leather:{1:['rawhide'],2:['leather'],3:['hardleather'],4:['drakehide'],5:['drakehide']},cloth:{1:['linen'],2:['wool'],3:['silk'],4:['spellweave'],5:['spellweave']},gem:{1:['quartz'],2:['amethyst'],3:['ruby','sapphire','emerald','topaz'],4:['onyx'],5:['diamond']}};
+var CTIER={metal:{1:['copper','bronze'],2:['iron'],3:['steel','silver','gold'],4:['mithril','obsidian'],5:['starmetal']},wood:{1:['ash'],2:['oak'],3:['yew'],4:['ironwood'],5:['emberwood']},leather:{1:['rawhide'],2:['leather'],3:['hardleather','shadowhide'],4:['drakehide'],5:['nightleather']},cloth:{1:['linen'],2:['wool'],3:['silk'],4:['spellweave'],5:['starsilk']},gem:{1:['quartz'],2:['amethyst'],3:['ruby','sapphire','emerald','topaz'],4:['onyx'],5:['diamond']}};
 var FXN={holy:['% Holy damage vs undead','#ffe9a0'],bleed:['% chance to Bleed','#ff5a5a'],burn:['% chance to Burn','#ff8a3a'],chill:['% chance to Chill','#9fe8ff'],pois:['% chance to Poison','#8be07c'],shock:['% chance to Shock','#ffee55'],ls:['% Life steal','#ff6a8a']};
 var FXCAP={holy:45,bleed:30,burn:30,chill:30,pois:30,shock:25,ls:8};
 const CPW=[0,.85,1,1.12,1.26,1.42],CTRN=['','I','II','III','IV','V'];
@@ -7802,7 +7805,12 @@ const patKnown=(sl,id)=>!!(P.pat&&P.pat[sl+':'+id]);
 const patPrice=()=>Math.round(150+Math.max(1,P.lv)*35);
 function patBuy(sl,id){cmInit();const p=patPrice();if(P.gold<p)return toast('Not enough Cinders');P.gold-=p;P.pat[sl+':'+id]=1;const q=patList(sl).find(o=>o.id==id);toast('Learned pattern: '+(q?q.n:id));NPCSAY&&NPCSAY('learn');showShop()}
 /* ---- infusions (monster parts) and catalysts (salvage essences) ---- */
-var INF={hide:{arm:.15},pelt:{hp:.6,vit:.05},wing:{spd:.06,dex:.05},silk:{fx:{pois:6}},gel:{mp:.6,ene:.05},bone:{crit:.05,str:.06},tusk:{str:.06,fx:{bleed:6}},ecto:{fx:{ls:1.5}},sigil:{fx:{burn:6}},rune:{arm:.1,blk:.05},iron:{dmg:.1},ess:{lck:.08}};
+var INF={hide:{arm:.12,vit:.04},pelt:{hp:.4,vit:.06},wing:{spd:.06,dex:.07},silk:{dex:.05,fx:{pois:6}},gel:{mp:.5,ene:.06},bone:{crit:.05,str:.06},tusk:{str:.07,fx:{bleed:6}},ecto:{ene:.05,fx:{ls:1.5}},sigil:{dmg:.06,fx:{burn:6}},rune:{arm:.1,blk:.05},iron:{dmg:.1},
+ ess:{lck:.08,str:.03,dex:.03,ene:.03,vit:.03},core:{dmg:.08,hp:.3,crit:.04},dsc:{arm:.12,vit:.06,fx:{burn:4}}};
+/* every monster part can be infused, tier by tier: Choice (2) parts give 1.5x and Prime (3) parts 2.2x their kind's essence */
+const INFT=k=>/3$/.test(k)?2.2:/2$/.test(k)?1.5:1,INFB=k=>/[23]$/.test(k)&&INF[k.slice(0,-1)]?k.slice(0,-1):k;
+function INFS(k){const I=INF[INFB(k)];if(!I)return null;const m=INFT(k),o={};for(const q in I){if(q=='fx'){o.fx={};for(const f in I.fx)o.fx[f]=Math.round(I.fx[f]*m*10)/10}else o[q]=I[q]*m}return o}
+const INFKEYS=()=>Object.keys(MN).filter(k=>INF[INFB(k)]);
 const INFQ=3,CATS=['dust','shard','soul','primal'];
 /* ---- named discoveries: special combinations worth finding ---- */
 var DISC=[
@@ -7831,7 +7839,7 @@ const careLv=()=>FG.care===true?1:Math.max(0,Math.min(3,FG.care|0)),careOf=()=>C
 function fgReady(){const ps=partsOf(FG.sl,FG.pat);const need={};for(const p of ps){const m=FG.parts[p[0]];if(!m){if(!p[5])return{ok:0,why:'Choose a material for the '+p[1].toLowerCase()};continue}need[m]=(need[m]||0)+p[3]}
  {const cm_=careOf().m;for(const m in need)need[m]=Math.ceil(need[m]*cm_)}
  for(const m in need)if(cmHave(m)<need[m])return{ok:0,why:'Not enough '+CMAT[m].n+' ('+cmHave(m)+'/'+need[m]+')'};
- if(FG.inf&&mHave(FG.inf,1)<INFQ)return{ok:0,why:'Not enough '+MN[FG.inf]};if(FG.cat&&cmHave(FG.cat)<1)return{ok:0,why:'No '+CMAT[FG.cat].n};
+ if(FG.inf&&(P.mats[FG.inf]||0)<INFQ)return{ok:0,why:'Not enough '+MN[FG.inf]};if(FG.cat&&cmHave(FG.cat)<1)return{ok:0,why:'No '+CMAT[FG.cat].n};
  if(!patKnown(FG.sl,FG.pat))return{ok:0,why:'You have not learned this pattern yet'};if(P.gold<fgFee())return{ok:0,why:'Not enough Cinders'};return{ok:1,need}}
 function fgTiers(){const ps=partsOf(FG.sl,FG.pat);let s=0,w=0,mt=1;for(const p of ps){const m=FG.parts[p[0]];if(!m)continue;const t=CMAT[m].t;s+=t*p[3];w+=p[3];if(p[4])mt=t}return{avg:w?s/w:1,main:mt}}
 const fgIL=()=>Math.max(1,Math.min((P.lv||1)+1,(P.lv||1)+(fgTiers().avg>=ilTier(P.lv)+.5?1:0)));
@@ -7854,7 +7862,7 @@ function fgBonus(sl,pat,parts,il,hq,inf){const st={},fx={},ps=partsOf(sl,pat),ad
  for(const p of ps){const m=parts[p[0]];if(!m)continue;const M=CMAT[m],w=p[4]?1.5:p[5]?.8:1;
   if(M.b)for(const k in M.b)add(k,Math.max(1,Math.round(il*M.b[k]*w*mBon(M.t)+(['crit','spd','cdr','blk'].includes(k)?.4:0))));
   if(M.fx)for(const k in M.fx)afx(k,M.fx[k]*(p[4]?1.2:1)*mFx(M.t))}
- if(inf&&INF[inf]){const I=INF[inf];for(const k in I){if(k=='fx'){for(const q in I.fx)afx(q,I.fx[q])}else add(k,Math.max(1,Math.round(il*I[k]+(['crit','spd','cdr','blk'].includes(k)?.5:0))))}}
+ if(inf&&INFS(inf)){const I=INFS(inf);for(const k in I){if(k=='fx'){for(const q in I.fx)afx(q,I.fx[q])}else add(k,Math.max(1,Math.round(il*I[k]+(['crit','spd','cdr','blk'].includes(k)?.5:0))))}}
  for(const D of discOf(sl,pat,parts)){if(D.b)for(const k in D.b)add(k,Math.max(1,Math.round(il*D.b[k]+(['crit','spd','cdr','blk'].includes(k)?.5:0))));if(D.fx)for(const k in D.fx)afx(k,D.fx[k])}
  for(const k in fx)fx[k]=Math.min(FXCAP[k]||30,Math.round(fx[k]*(hq?1.25:1)*10)/10);return{st,fx}}
 /* generate the base item with the chosen pattern and rarity, then rebuild it from the materials */
@@ -7864,7 +7872,7 @@ function genPat(il,r,sl,pat){const f0=fl;if(r>=3&&fl<=10)try{fl=11}catch(e){}let
 function rollR(o){const x=Math.random();let a=0;for(let i=0;i<4;i++){a+=o[i];if(x<a)return i}return 0}
 function fgForge(){cmInit();const rd=fgReady();if(!rd.ok)return toast(rd.why);if(P.inv.length>=CAP())return toast('Bag full');
  const sl=FG.sl,pat=FG.pat,parts={...FG.parts},il=fgIL(),odds=fgOdds(),r=rollR(odds),hq=Math.random()<fgHQ(),key=rcpKey(sl,pat,parts),rec=P.rb[key],ml=rec?mastLv(rec.c):0;
- for(const m in rd.need)P.cm[m]-=rd.need[m];if(FG.inf)mTake(FG.inf,1,INFQ);if(FG.cat)P.cm[FG.cat]--;P.gold-=fgFee();
+ for(const m in rd.need)P.cm[m]-=rd.need[m];if(FG.inf)P.mats[FG.inf]=(P.mats[FG.inf]||0)-INFQ;if(FG.cat)P.cm[FG.cat]--;P.gold-=fgFee();
  const it=genPat(il,r,sl,pat),ps=partsOf(sl,pat),main=ps.find(p=>p[4]),mm=CMAT[parts[main[0]]],ds=discOf(sl,pat,parts),mono=ds.some(d=>d.mono);
  const mult=qStat(fgQ())*(hq?1.2:1)*(mono?1.06:1)*(1+ml*.02);for(const k in it.st)it.st[k]=Math.max(1,Math.round(it.st[k]*mult));
  if(FG.cat=='primal'){const k=pick(PLG);it.st[k]=(it.st[k]||0)+Math.max(1,Math.round(il*.8))}
@@ -7948,8 +7956,8 @@ function fgHtml(){cmInit();if(!FG.pat||!patList(FG.sl).some(p=>p.id==FG.pat))fgS
   <div class="fpm">${M?cmSw(m,26)+`<span><b>${M.n}</b><small style="color:${ok?'#7ad07a':'#e06a5a'}">${cmHave(m)}/${pq}</small></span>`:`<span class="fpe">${p[5]?'(none)':'Choose a material'}</span>`}</div>
   <div class="fpo">${opts.map(k=>{const have=cmHave(k),n=tpAdd(cmTip(k)+`<br><small>You have ${have}. This part needs ${pq}.</small>`);return`<button class="${k==m?'on':''}${have<pq?' no':''}" onmouseenter="hovr(${n})" onmouseleave="hovr(-1)" onclick="fgSet('${p[0]}','${k}')">${cmSw(k,16)}<b>${have}</b></button>`}).join('')}</div></div>`}).join('')+'</div>';
  /* infusion and catalyst */
- const infs=BASE0.filter(b=>mHave(b,1)>=INFQ||FG.inf==b);
- h+=`<div class="fopt"><div><b>Infusion</b> <small>${INFQ} monster parts of one kind add their essence</small><div class="fpo">`+(infs.length?infs.map(b=>{const I=INF[b],n=tpAdd(`<b>${MN[b]}</b><br><small>${Object.entries(I).map(([k,v])=>k=='fx'?Object.entries(v).map(([q,w])=>`<span style="color:${FXN[q][1]}">+${w}${FXN[q][0]}</span>`).join(', '):'+'+LB[k].trim()).join(', ')}</small><br><small>You have ${mHave(b,1)}.</small>`);return`<button class="${FG.inf==b?'on':''}" onmouseenter="hovr(${n})" onmouseleave="hovr(-1)" onclick="FG.inf=FG.inf=='${b}'?null:'${b}';showShop()"><img class="ic" src="${ico({k:'mat',t:b})}" alt="" style="width:20px;height:20px"><b>${mHave(b,1)}</b></button>`}).join(''):'<small>Collect 3 of a monster part to infuse it.</small>')+`</div></div>
+ const infs=INFKEYS().filter(b=>(P.mats[b]||0)>0||FG.inf==b);
+ h+=`<div class="fopt"><div><b>Infusion</b> <small>${INFQ} monster parts of one kind add their essence</small><div class="fpo">`+(infs.length?infs.map(b=>{const I=INFS(b),hv=P.mats[b]||0,ok=hv>=INFQ,tc=TCOL[(mTierOf(b)||1)-1]||TCOL[0],n=tpAdd(`<b style="color:${tc}">${MN[b]}</b>${INFT(b)>1?` <small>(${INFT(b)}× essence)</small>`:''}<br><small>${Object.entries(I).map(([k,v])=>k=='fx'?Object.entries(v).map(([q,w])=>`<span style="color:${FXN[q][1]}">+${w}${FXN[q][0]}</span>`).join(', '):'+'+LB[k].trim()).join(', ')}</small><br><small>You have ${hv}${ok?'':' (need '+INFQ+')'}.</small>`);return`<button class="${FG.inf==b?'on':''}" style="${ok?'':'opacity:.45'};border-color:${tc}" onmouseenter="hovr(${n})" onmouseleave="hovr(-1)" onclick="${ok||FG.inf==b?`FG.inf=FG.inf=='${b}'?null:'${b}';showShop()`:`toast('Collect ${INFQ} ${MN[b].replace(/'/g,'')} to infuse it')`}"><img class="ic" src="${ico({k:'mat',t:b})}" alt="" style="width:20px;height:20px"><b>${hv}</b></button>`}).join(''):'<small>Collect 3 of a monster part to infuse it.</small>')+`</div></div>
  <div><b>Catalyst</b> <small>sets the lowest rarity</small><div class="fpo">`+(CATS.filter(c=>cmHave(c)||FG.cat==c).map(c=>{const n=tpAdd(cmTip(c));return`<button class="${FG.cat==c?'on':''}" onmouseenter="hovr(${n})" onmouseleave="hovr(-1)" onclick="FG.cat=FG.cat=='${c}'?null:'${c}';showShop()">${cmSw(c,16)}<b>${cmHave(c)}</b></button>`}).join('')||'<small>Salvage Magic or better gear for essences.</small>')+`</div></div>
  <div class="fcare"><b>How carefully?</b> <small>${careLv()?`${careOf().n}: uses ${careOf().m}× the materials and ${careOf().f}× the fee for +${Math.round(careOf().h*100)}% High Quality and better rarity odds`:'Standard work: the listed materials and fee'}</small><div class="fpo seg4">${CARE.map((c,i)=>`<button class="${careLv()==i?'on':''}" onclick="FG.care=${i};showShop()">${c.n}${i?`<i>×${c.m}</i>`:''}</button>`).join('')}</div></div></div>`;
  /* preview */
@@ -16551,6 +16559,19 @@ function COMPFOL(m,T,dt){try{
  else if(Math.abs(P.x-m.x)>4)m.fx=P.x<m.x?-1:1;
  if(dp>520){m.x=P.x+bx*60+R(-20,20);m.y=P.y+by*60+R(-20,20)}
  return true}catch(e){return false}}
+/* ================= MATERIALS FOLLOW YOUR CLASS =================
+   Forged gear leans its attributes toward what your class actually uses. Half of every Strength, Dexterity or Energy
+   bonus that isn't your class's main attribute is turned into it (Warriors and Paladins: Strength; Rogues and Rangers:
+   Dexterity; Mages, Necromancers and Shamans: Energy). Vitality, health and every other bonus are left alone. The
+   workbench preview, the material tooltips and the finished item all show the result. */
+var CLSMAIN={Warrior:'str',Paladin:'str',Rogue:'dex',Ranger:'dex',Mage:'ene',Necromancer:'ene',Shaman:'ene'};
+const ATTN={str:'Strength',dex:'Dexterity',ene:'Energy'};
+function clsMain(){try{return CLSMAIN[P.cls]||null}catch(e){return null}}
+function clsShift(st){const m=clsMain();if(!m||!st)return st;let mv=0;
+ for(const k of['str','dex','ene']){if(k==m||!st[k])continue;const h=Math.floor(st[k]/2);if(h<=0)continue;st[k]-=h;mv+=h;if(!st[k])delete st[k]}
+ if(mv)st[m]=(st[m]||0)+mv;return st}
+{const _fb=window.fgBonus;if(typeof _fb=='function')fgBonus=function(){const r=_fb.apply(this,arguments);try{clsShift(r.st)}catch(e){}return r}}
+{const _ct=window.cmTip;if(typeof _ct=='function')cmTip=function(k){let h=_ct.apply(this,arguments);try{const M=CMAT[k],m=clsMain();if(m&&M&&M.b&&['str','dex','ene'].some(a=>a!=m&&M.b[a]))h+=`<br><small style="color:#8bd17c">Forged by you, half its ${['str','dex','ene'].filter(a=>a!=m&&M.b[a]).map(a=>ATTN[a]).join(' and ')} becomes ${ATTN[m]}.</small>`}catch(e){}return h}}
 
 function ovIsBook(){try{const f=$('ovc').firstElementChild;return!!(f&&f.classList.contains('tome2'))}catch(e){return false}}
 
