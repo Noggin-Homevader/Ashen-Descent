@@ -16752,6 +16752,28 @@ ENCHFX=function(el,Lt,at,t){try{if(!window.FXON||typeof FXQ=='undefined'||!FXQ.r
 }catch(e){}};
 /* bows can be enchanted */
 enchOk=function(){const w=P&&P.eq&&P.eq.Weapon;return w&&w.wt!='crossbow'?w:null};
+/* ================= GATHERING, SPREAD OUT AND RANKED BY DEPTH =================
+   Node ranks now follow the depth in steps that match the forge's material tiers: ore and timber are rank I on floors
+   1-6, II on 7-14, III on 15-24, IV on 25-36 and V from 37; flowers are rank I to floor 10, II to 24 and III below.
+   One node in four is a rank lower. Each floor works one seam: its ore nodes share a single metal (with the odd vein of
+   the rank below), so a floor reads as an iron floor or a silver floor instead of a jumble.
+   And the nodes no longer clump: each goes to its own room (rooms are dealt out in a shuffled order, so no room gets a
+   second node until every room has one), and no two nodes ever sit within 260 units of each other. */
+var G2DEP={ore:[[1,1],[7,2],[15,3],[25,4],[37,5]],flower:[[1,1],[11,2],[25,3]]};
+function g2Top(kind){const L=G2DEP[kind];let r=1;for(const[f,t]of L)if(fl>=f)r=t;return r}
+function g2Lower(t){return t>1&&Math.random()<.25?t-1:t}
+g2Place=function(){try{if(camp||typeof DGR=='undefined'||!DGR||!DGR.length||fl%10==0)return;g2Init();QN=QN.filter(n=>!n.g2);
+ const rooms=(DGR.slice(1).length?DGR.slice(1):DGR).slice();for(let i=rooms.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rooms[i],rooms[j]]=[rooms[j],rooms[i]]}
+ const taken=QN.filter(n=>n.fl===fl).map(n=>({x:n.x,y:n.y})),MIN=260;let ri=0;
+ const put=o=>{for(let a=0;a<rooms.length*2;a++){const r=rooms[(ri+a)%rooms.length],s=spot(r.px,r.py,40,0);if(taken.some(q=>Math.hypot(q.x-s.x,q.y-s.y)<MIN))continue;ri=(ri+a+1)%rooms.length;taken.push(s);QN.push(Object.assign({x:s.x,y:s.y,fl,ph:Math.random()*6,g2:1},o));return true}return false};
+ /* the floor's seam: one metal at this depth */
+ const top=g2Top('ore'),seam=pick(G2ORE[top]),low=top>1?pick(G2ORE[top-1]):seam;
+ const jobs=[];
+ for(let i=RI(2,4);i>0;i--){const lo=top>1&&Math.random()<.25,o=lo?low:seam,t=lo?top-1:top;jobs.push({k:'ore',gk:'ore',tr:t,mat:o[0],nm:o[1],it:o[2].slice(3),c:CMAT[o[0]].c})}
+ for(let i=RI(2,3);i>0;i--){const t=g2Lower(top),w=G2WOOD[t];jobs.push({k:'ore',gk:'wood',tr:t,mat:w[0],nm:w[1],it:'_wood',c:CMAT[w[0]].c})}
+ const ft=g2Top('flower');for(let i=RI(3,5);i>0;i--){const t=g2Lower(ft),L=Object.keys(HERB).filter(k=>HERB[k].t==t),k=pick(L),h=HERB[k];jobs.push({k:'herb',gk:'flower',tr:t,hb:k,nm:h.n,it:h.m.slice(3),c:h.c})}
+ /* interleave kinds so neighbouring rooms in the deal get different things */
+ jobs.sort(()=>Math.random()-.5);for(const o of jobs)put(o)}catch(e){console.warn('g2Place',e)}};
 
 function ovIsBook(){try{const f=$('ovc').firstElementChild;return!!(f&&f.classList.contains('tome2'))}catch(e){return false}}
 

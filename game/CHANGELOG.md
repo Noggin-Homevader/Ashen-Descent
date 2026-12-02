@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.33.5
+
+- **Ranks follow depth:** ore and timber are rank I on floors 1-6, II on 7-14, III on 15-24, IV on 25-36 and V from floor 37. Flowers are rank I to floor 10, II to 24 and III deeper. About one node in four is a rank lower.
+- **One seam per floor:** a floor's ore veins share a single metal, with the odd vein from the rank below. Each floor reads as an iron floor or a silver floor instead of a jumble of metals.
+- **No more clumps:** each node goes to its own room, and rooms are dealt out so none gets a second node until every room has one. No two nodes are ever within 260 units of each other, so you won't find three kinds of material piled in one spot.
+
 ## 2.33.4
 
 - **Bows can be enchanted:** shortbows and longbows can now be enchanted at Brannoch's forge. They get the same +8% damage on the first enchantment, and the element wreathes their limbs, following the curve of the bow. Crossbows still can't be enchanted.
