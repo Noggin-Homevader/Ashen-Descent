@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.35.2
+
+- **Arrows fly where you aim:** when the first thing along your shot is a bat or other flier, the arrow now climbs in a straight line from your bow to its body, pitched up along its flight. Before, it skimmed the floor and hit the bat from underneath. Shots at enemies on the ground fly as before.
+- **No glow under loot:** the coloured disc on the floor under dropped satchels is gone. The satchels and their floating emblems stay.
+
 ## 2.35.1
 
 - **Foliage instead of blobs:** tree crowns, pine boughs, garden hedges, the terrace tree and the pergola vines now show clumps of leaves with dark gaps between them. Their lighting breaks up across the leaves, so trees no longer read as smooth green balls.

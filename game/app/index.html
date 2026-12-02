@@ -1742,7 +1742,7 @@ let f=P.face;if(n){const d=dist(P,n)||1;f=P.face={x:(n.x-P.x)/d,y:(n.y-P.y)/d}}c
 const run=()=>{const n=(id=='auto'&&!TPV)?near():aim();let f=P.face;if(n){const d=dist(P,n)||1;f=P.face={x:(n.x-P.x)/d,y:(n.y-P.y)/d}}const col=(EC2[s.t]||[c])[0],at=(x,y,r,fil,o)=>{let L=E.filter(e=>dist({x,y},e)<r*(1+.02*ml(P.uses[id]||0))+e.r&&(!fil||fil(e)));if(s.tg)L=L.sort((a,b)=>dist(P,a)-dist(P,b)).slice(0,s.tg);L.forEach(e=>hitE(e,s,id,m,o||{x:P.x,y:P.y},s.d*m));return L},rp=fn=>{fn();for(let i=1;i<(s.rep||1);i++)SCH.push({t:i*(s.rd||.25),fn:()=>{CK=s;BS=bsf;fn()}})};
 if(s.k=='arc'){const cn=s.cone??-1,of=s.off||0;at(P.x+f.x*(20+of),P.y+f.y*(20+of),s.r,e=>{const d=dist(P,e)||1;return(e.x-P.x)/d*f.x+(e.y-P.y)/d*f.y>=cn});fx(P.x+f.x*25,P.y+f.y*25,s.r+of,c);if(of&&s.t=='Fire'){const a0=Math.atan2(f.y,f.x);for(let i=0;i<26;i++){const a=a0+R(-.45,.45),v=R(160,380);pt(P.x+f.x*20,P.y+f.y*20,pick(['#ffe27a','#ff9a3a','#ff6a2a','#ffffff']),R(2.5,5),R(.3,.55),Math.cos(a)*v,Math.sin(a)*v,0,1)}}if(s.t=='Wind'){const a0=Math.atan2(f.y,f.x);for(let i=0;i<18;i++){const a=a0+R(-.5,.5),v=R(150,330);pt(P.x+f.x*18,P.y+f.y*18,pick(['#ffffff','#e8fff6','#bfeee0','#8fe3c8']),R(2,3.6),R(.25,.5),Math.cos(a)*v,Math.sin(a)*v,0,1)}}}
 else if(s.k=='nova'){rp(()=>{at(P.x,P.y,s.r);fx(P.x,P.y,s.r,c);if(s.sh){P.hp=Math.min(mxh(),P.hp+HREF()*s.sh);mpHealA(s.sh,s.r,P.x,P.y)}})}
-else if(s.k=='proj'){const uc=upC(id),a0=Math.atan2(f.y,f.x),pt=BPAT[id],ux=Math.cos(a0),uy=Math.sin(a0);for(let i=0;i<s.cnt;i++){let a=a0+(!pt&&s.cnt>1?fanK(i,s.cnt):0),sp=s.spd||340,ox=0,oy=0,hx=null;const c1=s.cnt-1||1;if(pt=='helix'){hx={ph:i*Math.PI,am:13,fr:11}}else if(pt=='twin'){const o_=(i-(s.cnt-1)/2)*14;ox=-uy*o_;oy=ux*o_}else if(pt=='stream'){ox=-ux*i*26+(-uy)*R(-3,3);oy=-uy*i*26+ux*R(-3,3)}else if(pt=='swirl'){hx={ph:i*6.2832/s.cnt,am:17,fr:9}}else if(pt=='wobble'){hx={ph:i*2.1,am:20,fr:6+i*1.3};sp*=1-i*.07}else if(pt=='salvo'){sp*=1-i*.14;a+=(i-(s.cnt-1)/2)*.06}PR.push({x:P.x+ox+BOWO(0),y:P.y+oy+BOWO(1),h0:BOWO(2),t0:performance.now(),hx,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,f:'p',k:s.d*m,life:1.2,c:col,ty:s.t,sz:(3+hs(id)%2)*skSc(s),c2:(EC2[s.t]||[c,c])[1],tr:skTier(s),us:uc.s,ua:uc.a,s,id,m,pr:s.pierce?3:0,hm:s.hm,boom:s.boom?1:0})}}
+else if(s.k=='proj'){const uc=upC(id),a0=Math.atan2(f.y,f.x),pt=BPAT[id],ux=Math.cos(a0),uy=Math.sin(a0);for(let i=0;i<s.cnt;i++){let a=a0+(!pt&&s.cnt>1?fanK(i,s.cnt):0),sp=s.spd||340,ox=0,oy=0,hx=null;const c1=s.cnt-1||1;if(pt=='helix'){hx={ph:i*Math.PI,am:13,fr:11}}else if(pt=='twin'){const o_=(i-(s.cnt-1)/2)*14;ox=-uy*o_;oy=ux*o_}else if(pt=='stream'){ox=-ux*i*26+(-uy)*R(-3,3);oy=-uy*i*26+ux*R(-3,3)}else if(pt=='swirl'){hx={ph:i*6.2832/s.cnt,am:17,fr:9}}else if(pt=='wobble'){hx={ph:i*2.1,am:20,fr:6+i*1.3};sp*=1-i*.07}else if(pt=='salvo'){sp*=1-i*.14;a+=(i-(s.cnt-1)/2)*.06}PR.push({x:P.x+ox+BOWO(0),y:P.y+oy+BOWO(1),h0:BOWO(2),t0:performance.now(),...ARRAIM(P.x+ox,P.y+oy,a,sp,BOWO(2)),hx,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,f:'p',k:s.d*m,life:1.2,c:col,ty:s.t,sz:(3+hs(id)%2)*skSc(s),c2:(EC2[s.t]||[c,c])[1],tr:skTier(s),us:uc.s,ua:uc.a,s,id,m,pr:s.pierce?3:0,hm:s.hm,boom:s.boom?1:0})}}
 else if(s.k=='blast'){const x=n?n.x:P.x+f.x*120,y=n?n.y:P.y+f.y*120;VO={x,y};rp(()=>{fx(x,y,s.r,col);SCH.push({t:FALLT[s.t]||.3,fn:()=>{CK=s;at(x,y,s.r,0,{x,y});IMP(x,y,s,col)}})})}
 else if(s.k=='chain'){const hit=[];let from={x:P.x,y:P.y},q=(n&&n.ps)?(E.filter(o=>dist(o,n)<180).sort((a,b)=>dist(a,n)-dist(b,n))[0]||near()):n,k=s.d*m,i=0;if(!q)FX.push({k:'bolt',a:from,b:{x:P.x+f.x*150,y:P.y+f.y*150},t:.3,T:.3,c:col});
 while(q&&i<(s.jp||4)){FX.push({k:'bolt',a:from,b:{x:q.x,y:q.y},t:.3,T:.3,dl:i*.07,c:col});hit.push(q);const nx={x:q.x,y:q.y};hitE(q,s,id,m,from,k);from=nx;k*=.85;i++;q=E.filter(o=>!hit.includes(o)&&dist(o,from)<(s.r||150)).sort((a,b)=>dist(a,from)-dist(b,from))[0]}}
@@ -3329,7 +3329,7 @@ if(o.pv){const px=o.pv[0],py=o.pv[1],pz=o.pv[2];let dx=cx-px,dy=cy-py,dz=cz-pz;c
 let r=col[0],g_=col[1],b=col[2];if(F.tk){r+=(F.tc[0]-r)*F.tk;g_+=(F.tc[1]-g_)*F.tk;b+=(F.tc[2]-b)*F.tk}if(F.fl){r+=(1-r)*F.fl;g_+=(1-g_)*F.fl;b+=(1-b)*F.fl}
 const em=(o.mt&&!(o.em>.05)&&F.em<.01)?-o.mt:Math.max(o.em||0,F.em*.5),pt=T.pt,nr=T.nr,ix=T.ix,s=F.s,cy_=F.cy,sy=F.sy,pnt=F.paint&&em<.3,sd=(rx*91+ry*57+rz*33)*10+(r+g_*2+b*3)*7;if(n+ix.length>buf.length/10-10)return;let q=n*10;
 for(let k=0;k<ix.length;k++){const v=ix[k]*3;let lx=pt[v]*rx,ly=pt[v+1]*ry,lz=pt[v+2]*rz,nx=nr[v]/rx,ny=nr[v+1]/ry,nz=nr[v+2]/rz;const nl=Math.hypot(nx,ny,nz)||1;nx/=nl;ny/=nl;nz/=nl;
-let y1=ly*ca-lz*sa,z1=ly*sa+lz*ca,x2=lx*cz_-y1*sz_,y2=lx*sz_+y1*cz_;let X=cx+x2,Y=cy+y2,Z=cz+z1;X+=Y*F.rl;Z+=Y*F.pl;
+let y1=ly*ca-lz*sa,z1=ly*sa+lz*ca,x2=lx*cz_-y1*sz_,y2=lx*sz_+y1*cz_;let X=cx+x2,Y=cy+y2,Z=cz+z1;X+=Y*F.rl;Z+=Y*F.pl;Y+=Z*F.pt;
 y1=ny*ca-nz*sa;let nz1=ny*sa+nz*ca;const nx2=nx*cz_-y1*sz_,ny2=nx*sz_+y1*cz_;
 buf[q]=F.ox+s*(X*cy_+Z*sy);buf[q+1]=F.oy+s*Y*F.ys;buf[q+2]=F.oz+s*(-X*sy+Z*cy_);buf[q+3]=nx2*cy_+nz1*sy;buf[q+4]=ny2;buf[q+5]=-nx2*sy+nz1*cy_;let kr=1,kg=1,kb=1;if(pnt){const u=pt[v+1]*.5+.5,m=Math.sin(pt[v]*5.3+sd)*Math.sin(pt[v+1]*6.1+sd*1.7)*Math.sin(pt[v+2]*5.7+sd*.6),f=(.9+.16*u+.06*ny)*(1+.08*m);kr=f*(1.03+.05*(u-.5));kg=f;kb=f*(.97-.05*(u-.5))}buf[q+6]=r*kr;buf[q+7]=g_*kg;buf[q+8]=b*kb;buf[q+9]=em;q+=10}n+=ix.length}
 const K=h=>R3.hc(h);
@@ -3340,12 +3340,12 @@ for(let i=0;i<L;i++){const a=R[Math.max(0,i-1)].c,c=R[Math.min(L-1,i+1)].c;let t
  const xr=R[i].x||o.x||[1,0,0],d=xr[0]*t[0]+xr[1]*t[1]+xr[2]*t[2];let sv=[xr[0]-t[0]*d,xr[1]-t[1]*d,xr[2]-t[2]*d],sl=Math.hypot(sv[0],sv[1],sv[2]);if(sl<1e-3){sv=[0,0,1];sl=1}sv=[sv[0]/sl,sv[1]/sl,sv[2]/sl];
  const f=[sv[1]*t[2]-sv[2]*t[1],sv[2]*t[0]-sv[0]*t[2],sv[0]*t[1]-sv[1]*t[0]],rx=R[i].rx,rz=R[i].rz??rx,C=R[i].c,ox=R[i].o||0;
  for(let k=0;k<N;k++){const th=k/N*6.2832,cs=Math.cos(th),sn=Math.sin(th),zf=1+(sn>0?(R[i].fz||0):(R[i].bz||0)),fd=R[i].fd||0,fq=R[i].fq||8,fa=th*fq+(R[i].fp||0),rho=1+fd*Math.sin(fa),drho=fd*fq*Math.cos(fa);PT.push([C[0]+(sv[0]*cs*rx+f[0]*sn*rz*zf)*rho+f[0]*ox,C[1]+(sv[1]*cs*rx+f[1]*sn*rz*zf)*rho+f[1]*ox,C[2]+(sv[2]*cs*rx+f[2]*sn*rz*zf)*rho+f[2]*ox]);let nx=sv[0]*cs/rx+f[0]*sn/rz,ny=sv[1]*cs/rx+f[1]*sn/rz,nz=sv[2]*cs/rx+f[2]*sn/rz;if(fd){const tx=-sv[0]*sn*rx+f[0]*cs*rz,ty=-sv[1]*sn*rx+f[1]*cs*rz,tz=-sv[2]*sn*rx+f[2]*cs*rz,tl=Math.hypot(tx,ty,tz)||1,nl0=Math.hypot(nx,ny,nz)||1,k=drho/rho*1.6;nx=nx/nl0-tx/tl*k;ny=ny/nl0-ty/tl*k;nz=nz/nl0-tz/tl*k}const nl=Math.hypot(nx,ny,nz)||1;NR.push([nx/nl,ny/nl,nz/nl])}}
-let q=n*10;const V=(p,nn)=>{let X=p[0],Y=p[1],Z=p[2];X+=Y*F.rl;Z+=Y*F.pl;buf[q]=F.ox+s*(X*cy_+Z*sy);buf[q+1]=F.oy+s*Y*F.ys;buf[q+2]=F.oz+s*(-X*sy+Z*cy_);buf[q+3]=nn[0]*cy_+nn[2]*sy;buf[q+4]=nn[1];buf[q+5]=-nn[0]*sy+nn[2]*cy_;buf[q+6]=r;buf[q+7]=g_;buf[q+8]=b;buf[q+9]=em;q+=10;n++};
+let q=n*10;const V=(p,nn)=>{let X=p[0],Y=p[1],Z=p[2];X+=Y*F.rl;Z+=Y*F.pl;Y+=Z*F.pt;buf[q]=F.ox+s*(X*cy_+Z*sy);buf[q+1]=F.oy+s*Y*F.ys;buf[q+2]=F.oz+s*(-X*sy+Z*cy_);buf[q+3]=nn[0]*cy_+nn[2]*sy;buf[q+4]=nn[1];buf[q+5]=-nn[0]*sy+nn[2]*cy_;buf[q+6]=r;buf[q+7]=g_;buf[q+8]=b;buf[q+9]=em;q+=10;n++};
 for(let i=0;i<L-1;i++)for(let k=0;k<N;k++){const a=i*N+k,b2=i*N+(k+1)%N,c=(i+1)*N+k,d=(i+1)*N+(k+1)%N;V(PT[a],NR[a]);V(PT[c],NR[c]);V(PT[b2],NR[b2]);V(PT[b2],NR[b2]);V(PT[c],NR[c]);V(PT[d],NR[d])}
 if(!o.open)for(const[i,sg]of[[0,1],[L-1,-1]]){const C=R[i].c,t=TT[i],nn=[t[0]*sg,t[1]*sg,t[2]*sg];for(let k=0;k<N;k++){V(C,nn);V(PT[i*N+k],nn);V(PT[i*N+(k+1)%N],nn)}}}
 function tri3(A,B2,C,col,o){o=o||{};if(F.skip||n+3>buf.length/10-10)return;let r=col[0],g_=col[1],b=col[2];if(F.tk){r+=(F.tc[0]-r)*F.tk;g_+=(F.tc[1]-g_)*F.tk;b+=(F.tc[2]-b)*F.tk}if(F.fl){r+=(1-r)*F.fl;g_+=(1-g_)*F.fl;b+=(1-b)*F.fl}const em=(o.mt&&!(o.em>.05)&&F.em<.01)?-o.mt:Math.max(o.em||0,F.em*.5),s=F.s,cy_=F.cy,sy=F.sy;
 const u=[B2[0]-A[0],B2[1]-A[1],B2[2]-A[2]],v=[C[0]-A[0],C[1]-A[1],C[2]-A[2]];let nn=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const l=Math.hypot(nn[0],nn[1],nn[2])||1;nn=[nn[0]/l,nn[1]/l,nn[2]/l];if(nn[1]<0)nn=[-nn[0],-nn[1],-nn[2]];
-let q=n*10;for(const p of[A,B2,C]){let X=p[0],Y=p[1],Z=p[2];X+=Y*F.rl;Z+=Y*F.pl;buf[q]=F.ox+s*(X*cy_+Z*sy);buf[q+1]=F.oy+s*Y*F.ys;buf[q+2]=F.oz+s*(-X*sy+Z*cy_);buf[q+3]=nn[0]*cy_+nn[2]*sy;buf[q+4]=nn[1];buf[q+5]=-nn[0]*sy+nn[2]*cy_;buf[q+6]=r;buf[q+7]=g_;buf[q+8]=b;buf[q+9]=em;q+=10;n++}}
+let q=n*10;for(const p of[A,B2,C]){let X=p[0],Y=p[1],Z=p[2];X+=Y*F.rl;Z+=Y*F.pl;Y+=Z*F.pt;buf[q]=F.ox+s*(X*cy_+Z*sy);buf[q+1]=F.oy+s*Y*F.ys;buf[q+2]=F.oz+s*(-X*sy+Z*cy_);buf[q+3]=nn[0]*cy_+nn[2]*sy;buf[q+4]=nn[1];buf[q+5]=-nn[0]*sy+nn[2]*cy_;buf[q+6]=r;buf[q+7]=g_;buf[q+8]=b;buf[q+9]=em;q+=10;n++}}
 function off(x,y,z){F.ox+=F.s*(x*F.cy+z*F.sy);F.oy+=F.s*y;F.oz+=F.s*(-x*F.sy+z*F.cy)}
 function wpt(p){const X=p[0]+p[1]*F.rl,Y=p[1],Z=p[2]+p[1]*F.pl;return{x:F.ox+F.s*(X*F.cy+Z*F.sy),y:F.oy+F.s*Y*F.ys,z:F.oz+F.s*(-X*F.sy+Z*F.cy)}}
 function ry(a){const c=Math.cos(a),s_=Math.sin(a),cy=F.cy,sy=F.sy;F.cy=cy*c-sy*s_;F.sy=sy*c+cy*s_}
@@ -3353,7 +3353,7 @@ function ry(a){const c=Math.cos(a),s_=Math.sin(a),cy=F.cy,sy=F.sy;F.cy=cy*c-sy*s
    used to fit one template mesh (a scabbard) to each blade's own taper and curve */
 function wmxF(g,map,X,Y,Z,pal,tr){if(F.skip||!g)return;const nt=g.cnt[Math.max(0,Math.min(4,tr|0))];if(n+nt*3>buf.length/10-10)return;const nv=g.nv,P=g.pos,N=g.nr,K15=1/15000;
 if(!g.tw||g.tw.length<nv*6)g.tw=new Float32Array(nv*6);const tw=g.tw;
-for(let v=0;v<nv;v++){const q=map(P[v*3]*K15,P[v*3+1]*K15,P[v*3+2]*K15);let x=q[0],y=q[1],z=q[2];x+=y*F.rl;z+=y*F.pl;const j=v*6;tw[j]=x;tw[j+1]=y;tw[j+2]=z;
+for(let v=0;v<nv;v++){const q=map(P[v*3]*K15,P[v*3+1]*K15,P[v*3+2]*K15);let x=q[0],y=q[1],z=q[2];x+=y*F.rl;z+=y*F.pl;y+=z*F.pt;const j=v*6;tw[j]=x;tw[j+1]=y;tw[j+2]=z;
  const nx=N[v*3]/127,ny=N[v*3+1]/127,nz=N[v*3+2]/127,wx=X[0]*nx+Y[0]*ny+Z[0]*nz,wy=X[1]*nx+Y[1]*ny+Z[1]*nz,wz=X[2]*nx+Y[2]*ny+Z[2]*nz,l=Math.hypot(wx,wy,wz)||1;tw[j+3]=wx/l;tw[j+4]=wy/l;tw[j+5]=wz/l}
 const s=F.s,cy_=F.cy,sy=F.sy,tk=F.tk,fl=F.fl,tc=F.tc,fe=F.em*.5,ix=g.idx;let q=n*10;
 for(let i=0;i<nt*3;i++){const v=ix[i],j=v*6,X_=tw[j],Y_=tw[j+1],Z_=tw[j+2],nx=tw[j+3],ny=tw[j+4],nz=tw[j+5],pe=pal[g.mat[v]]||pal[0],sh=g.sh[v]/255;
@@ -3364,7 +3364,7 @@ for(let i=0;i<nt*3;i++){const v=ix[i],j=v*6,X_=tw[j],Y_=tw[j+1],Z_=tw[j+2],nx=tw
 function wmx(g,O,X,Y,Z,pal,tr,bend){if(F.skip||!g)return;const nt=g.cnt[Math.max(0,Math.min(4,tr|0))];if(n+nt*3>buf.length/10-10)return;const nv=g.nv,P=g.pos,N=g.nr,K15=1/15000;
 if(!g.tw||g.tw.length<nv*6)g.tw=new Float32Array(nv*6);const tw=g.tw,bh=bend?bend[0]:0,bz=bend?bend[1]:0;
 for(let v=0;v<nv;v++){const lx=P[v*3]*K15,ly=P[v*3+1]*K15;let lz=P[v*3+2]*K15;if(bh){const u=ly/bh;lz+=bz*(1-u*u)}const nx=N[v*3]/127,ny=N[v*3+1]/127,nz=N[v*3+2]/127;
- let x=O[0]+X[0]*lx+Y[0]*ly+Z[0]*lz,y=O[1]+X[1]*lx+Y[1]*ly+Z[1]*lz,z=O[2]+X[2]*lx+Y[2]*ly+Z[2]*lz;x+=y*F.rl;z+=y*F.pl;const j=v*6;tw[j]=x;tw[j+1]=y;tw[j+2]=z;
+ let x=O[0]+X[0]*lx+Y[0]*ly+Z[0]*lz,y=O[1]+X[1]*lx+Y[1]*ly+Z[1]*lz,z=O[2]+X[2]*lx+Y[2]*ly+Z[2]*lz;x+=y*F.rl;z+=y*F.pl;y+=z*F.pt;const j=v*6;tw[j]=x;tw[j+1]=y;tw[j+2]=z;
  const wx=X[0]*nx+Y[0]*ny+Z[0]*nz,wy=X[1]*nx+Y[1]*ny+Z[1]*nz,wz=X[2]*nx+Y[2]*ny+Z[2]*nz,l=Math.hypot(wx,wy,wz)||1;tw[j+3]=wx/l;tw[j+4]=wy/l;tw[j+5]=wz/l}
 const s=F.s,cy_=F.cy,sy=F.sy,tk=F.tk,fl=F.fl,tc=F.tc,fe=F.em*.5,ix=g.idx;let q=n*10;
 for(let i=0;i<nt*3;i++){const v=ix[i],j=v*6,X_=tw[j],Y_=tw[j+1],Z_=tw[j+2],nx=tw[j+3],ny=tw[j+4],nz=tw[j+5],pe=pal[g.mat[v]]||pal[0],sh=g.sh[v]/255;
@@ -3373,7 +3373,7 @@ for(let i=0;i<nt*3;i++){const v=ix[i],j=v*6,X_=tw[j],Y_=tw[j+1],Z_=tw[j+2],nx=tw
  if(tk){r+=(tc[0]-r)*tk;g_+=(tc[1]-g_)*tk;b+=(tc[2]-b)*tk}if(fl){r+=(1-r)*fl;g_+=(1-g_)*fl;b+=(1-b)*fl}
  buf[q+6]=r;buf[q+7]=g_;buf[q+8]=b;buf[q+9]=e;q+=10}n+=nt*3}
 
-function setF(x,y,z,s,yaw,fl,tk,tc,em){F.ys=1;F.pl=0;F.rl=0;F.ox=x;F.oy=y;F.oz=z;F.s=s;F.cy=Math.cos(yaw);F.sy=Math.sin(yaw);F.fl=fl||0;F.tk=tk||0;F.tc=tc||[1,1,1];F.em=em||0}
+function setF(x,y,z,s,yaw,fl,tk,tc,em){F.ys=1;F.pl=0;F.rl=0;F.pt=0;{const q_=window.PPT;if(q_&&q_.x===x&&q_.z===z)F.pt=q_.k}F.ox=x;F.oy=y;F.oz=z;F.s=s;F.cy=Math.cos(yaw);F.sy=Math.sin(yaw);F.fl=fl||0;F.tk=tk||0;F.tc=tc||[1,1,1];F.em=em||0}
 let GB=null;
 function glbLoad(){if(GB)return GB;const s=atob(GLBD),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const dv=new DataView(u.buffer);let o=0;GB=[];for(let k=0;k<5;k++){const nv=dv.getUint32(o,true),nt=dv.getUint32(o+4,true);o+=8;const p=new Int16Array(u.buffer.slice(o,o+nv*6));o+=nv*6;const n=new Int8Array(u.buffer.slice(o,o+nv*3));o+=nv*3;const c=u.slice(o,o+nv*3);o+=nv*3;const t=new Uint16Array(u.buffer.slice(o,o+nt*6));o+=nt*6;while(o%4)o++;GB.push({nv,nt,p,n,c,t})}return GB}
 function glb(k,st,H){const g=glbLoad()[k];if(!g)return;H=H||1.3;const mv=st.mv||0,T=st.t/1000,ph=st.ph||0,lean=.1*mv+(st.cast?-.07:0)+(st.atk?.18:0),roll=Math.sin(ph)*.05*mv,by=Math.abs(Math.sin(ph))*.03*mv+(st.bob||0)+Math.sin(T*2.2)*.006,sl=Math.sin(lean),cl=Math.cos(lean),sr=Math.sin(roll),cr=Math.cos(roll);
@@ -3390,7 +3390,7 @@ const pos=new Int16Array(u.buffer.slice(o,o+nv*6));o+=nv*6;const nr=new Int8Arra
 function wmesh(name,hx,hy,hz,wax,waz,tr,pal,t,sc){sc=sc||1;const g=wmLoad()[name];if(!g)return false;const nt=g.cnt[Math.max(0,Math.min(4,tr))],ca=Math.cos(wax),sa=Math.sin(wax),cz=Math.cos(waz),sz=Math.sin(waz),K15=sc/15000;if(n+nt*3>buf.length/10-10)return true;let q=n*10;const s=F.s,cy_=F.cy,sy=F.sy,tk=F.tk,fl=F.fl,tc=F.tc;
 for(let i=0;i<nt*3;i++){const v=g.idx[i];let lx=g.pos[v*3]*K15,ly=g.pos[v*3+1]*K15,lz=g.pos[v*3+2]*K15,nx=g.nr[v*3]/127,ny=g.nr[v*3+1]/127,nz=g.nr[v*3+2]/127;const pr=g.pt[v];
 if(pr){const a=t*WSP[pr],c=Math.cos(a),s2=Math.sin(a);const x3=lx*c+lz*s2,z3=-lx*s2+lz*c;lx=x3;lz=z3;const nx3=nx*c+nz*s2,nz3=-nx*s2+nz*c;nx=nx3;nz=nz3}
-const y1=ly*ca-lz*sa,z1=ly*sa+lz*ca,x2=lx*cz-y1*sz,y2=lx*sz+y1*cz;let X=hx+x2,Y=hy+y2,Z=hz+z1;X+=Y*F.rl;Z+=Y*F.pl;
+const y1=ly*ca-lz*sa,z1=ly*sa+lz*ca,x2=lx*cz-y1*sz,y2=lx*sz+y1*cz;let X=hx+x2,Y=hy+y2,Z=hz+z1;X+=Y*F.rl;Z+=Y*F.pl;Y+=Z*F.pt;
 const ny1=ny*ca-nz*sa,nz1=ny*sa+nz*ca,nx2=nx*cz-ny1*sz,ny2=nx*sz+ny1*cz,pe=pal[g.mat[v]],sh=g.sh[v]/255;
 buf[q]=F.ox+s*(X*cy_+Z*sy);buf[q+1]=F.oy+s*Y*F.ys;buf[q+2]=F.oz+s*(-X*sy+Z*cy_);buf[q+3]=nx2*cy_+nz1*sy;buf[q+4]=ny2;buf[q+5]=-nx2*sy+nz1*cy_;
 let r=pe[0]*sh,g_=pe[1]*sh,b=pe[2]*sh;if(pe[3]>0){r=pe[0];g_=pe[1];b=pe[2]}if(tk){r+=(tc[0]-r)*tk;g_+=(tc[1]-g_)*tk;b+=(tc[2]-b)*tk}if(fl){r+=(1-r)*fl;g_+=(1-g_)*fl;b+=(1-b)*fl}
@@ -3667,7 +3667,7 @@ let cr=base[0]*dm,cg=base[1]*dm,cb=base[2]*dm;if(edge){cr=tm[0]*sh;cg=tm[1]*sh;c
 col[k]=cr;col[k+1]=cg;col[k+2]=cb}
 const s=F.s,cy_=F.cy,sy=F.sy,tk=F.tk,fl=F.fl,tc=F.tc;
 if(n+rows*cols*12>buf.length/10-10)return;
-const put=(k,flip,dark)=>{let X=pos[k],Y=pos[k+1],Z=pos[k+2];X+=Y*F.rl;Z+=Y*F.pl;const q=n*10;let nx=nrm[k]*(flip?-1:1),ny=nrm[k+1]*(flip?-1:1),nz=nrm[k+2]*(flip?-1:1);
+const put=(k,flip,dark)=>{let X=pos[k],Y=pos[k+1],Z=pos[k+2];X+=Y*F.rl;Z+=Y*F.pl;Y+=Z*F.pt;const q=n*10;let nx=nrm[k]*(flip?-1:1),ny=nrm[k+1]*(flip?-1:1),nz=nrm[k+2]*(flip?-1:1);
 buf[q]=F.ox+s*(X*cy_+Z*sy);buf[q+1]=F.oy+s*Y*F.ys;buf[q+2]=F.oz+s*(-X*sy+Z*cy_);buf[q+3]=nx*cy_+nz*sy;buf[q+4]=ny;buf[q+5]=-nx*sy+nz*cy_;
 let r=col[k],g=col[k+1],b=col[k+2];if(dark){r=lin[0]*.9;g=lin[1]*.9;b=lin[2]*.9}if(tk){r+=(tc[0]-r)*tk;g+=(tc[1]-g)*tk;b+=(tc[2]-b)*tk}if(fl){r+=(1-r)*fl;g+=(1-g)*fl;b+=(1-b)*fl}
 buf[q+6]=r;buf[q+7]=g;buf[q+8]=b;buf[q+9]=0;n++};
@@ -3748,7 +3748,7 @@ let X=w*(a[0]*x+a[1]*y+a[2]*z+a[9])+u*(b[0]*x+b[1]*y+b[2]*z+b[9]),Y=w*(a[3]*x+a[
 let NX=w*(a[0]*nx+a[1]*ny+a[2]*nz)+u*(b[0]*nx+b[1]*ny+b[2]*nz),NY=w*(a[3]*nx+a[4]*ny+a[5]*nz)+u*(b[3]*nx+b[4]*ny+b[5]*nz),NZ=w*(a[6]*nx+a[7]*ny+a[8]*nz)+u*(b[6]*nx+b[7]*ny+b[8]*nz);const nl=Math.hypot(NX,NY,NZ)||1;
 tmp[v*6]=X*kx;tmp[v*6+1]=ty+Y*ky;tmp[v*6+2]=Z*kz;tmp[v*6+3]=NX/nl;tmp[v*6+4]=NY/nl;tmp[v*6+5]=NZ/nl}
 let q=n*10;const s_=F.s,cy_=F.cy,sy=F.sy,em=F.em*.5,ix=LD?LD.ix:g.ix,mt=g.mt;
-let nout=0;const NT_=LD?LD.nt:g.nt;for(let i=0;i<NT_*3;i+=3){const v0=ix[i];if(!SHOWG[mt[v0]>>4]||!SHOWC[mt[v0]&15])continue;for(let k=0;k<3;k++){const v=ix[i+k],j=v*6;let X=tmp[j],Y=tmp[j+1],Z=tmp[j+2];X+=Y*F.rl;Z+=Y*F.pl;const nx=tmp[j+3],ny=tmp[j+4],nz=tmp[j+5];
+let nout=0;const NT_=LD?LD.nt:g.nt;for(let i=0;i<NT_*3;i+=3){const v0=ix[i];if(!SHOWG[mt[v0]>>4]||!SHOWC[mt[v0]&15])continue;for(let k=0;k<3;k++){const v=ix[i+k],j=v*6;let X=tmp[j],Y=tmp[j+1],Z=tmp[j+2];X+=Y*F.rl;Z+=Y*F.pl;Y+=Z*F.pt;const nx=tmp[j+3],ny=tmp[j+4],nz=tmp[j+5];
 buf[q]=F.ox+s_*(X*cy_+Z*sy);buf[q+1]=F.oy+s_*Y*F.ys;buf[q+2]=F.oz+s_*(-X*sy+Z*cy_);buf[q+3]=nx*cy_+nz*sy;buf[q+4]=ny;buf[q+5]=-nx*sy+nz*cy_;
 const c=pal[mt[v]&15]||pal[0],f=.9+.1*ny+.03*Math.sin(Y*40);let r=c[0]*f,g_=c[1]*f,b_=c[2]*f;if(F.tk){r+=(F.tc[0]-r)*F.tk;g_+=(F.tc[1]-g_)*F.tk;b_+=(F.tc[2]-b_)*F.tk}if(F.fl){r+=(1-r)*F.fl;g_+=(1-g_)*F.fl;b_+=(1-b_)*F.fl}
 buf[q+6]=r;buf[q+7]=g_;buf[q+8]=b_;buf[q+9]=c.length>3?Math.max(em,c[3]):em;q+=10;nout++}}n+=nout;}
@@ -4439,7 +4439,7 @@ function ground3(cx,cy){const X=R3.ogX();g=X;D3m=2;X.setTransform(1,0,0,1,0,0);X
 if(BK=='water'){const t=Date.now()/1000;for(let i=0;i<40;i++){g.fillStyle='rgba(170,225,245,'+(.1+.12*Math.sin(t*2+i))+')';g.fillRect(i*137%W,i*251%H+Math.sin(t+i)*3,12,2)}}
 if(camp&&!SHOPIN&&!window.FXON){const t=Date.now(),f=.5+.3*Math.sin(t/83)+.2*Math.sin(t/37);for(const[dx,dy,r,a]of[[0,0,46,.2],[Math.sin(t/410)*6,Math.cos(t/370)*5,95,.07]]){const q=g.createRadialGradient(FP.x+dx,FP.y+dy,0,FP.x+dx,FP.y+dy,r);q.addColorStop(0,'rgba(255,170,80,'+(a*(.8+.4*f))+')');q.addColorStop(.6,'rgba(255,120,40,'+(a*.35)+')');q.addColorStop(1,'rgba(255,100,30,0)');g.fillStyle=q;g.fillRect(FP.x-r-10,FP.y-r-10,2*r+20,2*r+20)}}
 if(portal){const t=Date.now()/300;g.fillStyle='rgba('+ptl().rgb+','+(.28+.08*Math.sin(t))+')';g.beginPath();g.arc(portal.x,portal.y,36,0,7);g.fill();g.strokeStyle=ptl().b;g.lineWidth=2;g.beginPath();g.arc(portal.x,portal.y,30+Math.sin(t)*2,0,7);g.stroke()}
-for(const o of GR){const hi=o.i.r>=2||o.i.k=='feather'||o.i.k=='book';const c=o.i.k=='gear'?RC[o.i.r]:o.i.k=='book'?'#c58cf0':o.i.k=='feather'?'#ffb347':'#ffffff';g.globalAlpha=hi?.45:.15;g.fillStyle=c;g.beginPath();g.arc(o.x,o.y,hi?15:9,0,7);g.fill();g.globalAlpha=1}
+
 {const t=Date.now()/1000;for(const p of PADS)padCircle(p,t)}reticle();for(const f of FX)drawFX(f);if(!window.castSigil)CCV();if(!(window.FXON&&G3.on&&window.ZONEFX))for(const z of ZD)ZV(z);for(const z of(window.FXON&&G3.on?[]:ZN)){g.fillStyle='rgba(197,60,240,'+(.15+.25*(1-z.t))+')';g.beginPath();g.arc(z.x,z.y,z.r,0,7);g.fill()}
 for(const c of CP)drawCorpse(c);for(const e of E)drawEG(e);for(const m of MIN.concat(mpGM()))drawMG(m);g.fillStyle='#0007';g.beginPath();g.ellipse(P.x,P.y+2,14,10,0,0,7);g.fill();
 g=HG;D3m=0}
@@ -16947,6 +16947,15 @@ function terBuild(m,J,H_,Q,T,tor,snowcap,BR,FL){const EX=T.ex,st=T.st,st2=T.st2,
    for(const bz2 of[z1-30])for(const q of[-1,1]){const x=mx+q*60;m.box(x,h+10,bz2,40,3,12,J(wood,.06));for(const e of[-16,16])m.box(x+e,h,bz2,4,10,10,J(st2,.05));ob(x-12,bz2,9);ob(x+12,bz2,9)}}
  }}
 function Pk2(a){return a[Math.floor(Math.random()*a.length)]}
+/* ================= ARROWS FLY WHERE YOU AIM =================
+   Arrows used to drop to chest height and skim the floor whatever they were shot at, so a bat circling overhead was
+   "hit" by an arrow passing beneath it. Now when the first thing along your shot is a flier, the arrow climbs in a
+   straight line from the bow to the bat's body and is pitched up along its flight. Shots at walkers fly as before. */
+function ARRAIM(x,y,a,sp,h0){try{if(h0==null||typeof E=='undefined')return{};const ux=Math.cos(a),uy=Math.sin(a),rng=sp*1.25;let best=null,bt=1e9;
+ for(const e of E){if(!e||e.dead||e.hp<=0)continue;const dx=e.x-x,dy=e.y-y,t=dx*ux+dy*uy;if(t<8||t>rng)continue;if(Math.abs(dx*uy-dy*ux)>(e.r||12)+22)continue;if(t<bt){bt=t;best=e}}
+ if(!best||!((best._fa||0)>8))return{};return{th:(best._fa||0)+(best.r||12)*.45,td:bt}}catch(e){return{}}}
+{const _prh=PRH;PRH=function(p){if(p&&p.th!=null&&p.h0!=null&&p.t0){const d=(performance.now()-p.t0)/1000*Math.hypot(p.vx||0,p.vy||0),k=(p.th-p.h0)/Math.max(20,p.td);
+ window.PPT={x:p.x,z:p.y,k};return Math.max(4,Math.min(260,p.h0+k*d))}return _prh.apply(this,arguments)}}
 
 function ovIsBook(){try{const f=$('ovc').firstElementChild;return!!(f&&f.classList.contains('tome2'))}catch(e){return false}}
 
