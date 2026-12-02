@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.33.3
+
+- **Pelt helms:** the wolf, bear and stag pelts are now full head helms instead of open hoods. The beast's head covers yours completely: a long furred muzzle with nose and fangs over the face, a closed jaw, glassy eyes, brow ridges and jowls, and the hide falling from the neck in a ruff onto the shoulders. The wolf has tall ears and a dark saddle over the crown. The bear has round ears and a broad muzzle. The stag has long antlers with brow, bez and crown tines, a dark facial blaze and pale eye rings.
+- **No speed manual:** the Fleet of Foot Training Manual is gone. Manuals now teach health, damage, armour or companion experience. Any Fleet of Foot manual you already picked up teaches health instead.
+
 ## 2.33.2
 
 - **Hotkey fix:** J now only opens the companion sheet. The Bestiary is still in your Folio, but it no longer has a hotkey.
