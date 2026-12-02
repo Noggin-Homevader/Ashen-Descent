@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.36.1
+
+- **No more getting stuck on pits:** companions, minions and escorts now find a way around water pits, lava pools and walls instead of pushing into the edge. So do enemies going for your minions and enemies strafing round you. When the straight line to where they want to go is blocked, they follow a path on the dungeon grid around it. In testing on floors 6 to 34, straight-line walkers never made it across a pit, while path-following walkers reached the far side every time.
+- **Enemies adapt when they can't reach you:** a melee enemy with no way round (you are across the water) now stops pressing at the edge. It throws stones across at you instead. Ranged enemies keep shooting as before.
+- **Strafing enemies no longer side-step into water or lava.**
+
 ## 2.36.0
 
 - **New crab model:** crabs are now armoured rock crabs instead of flat mud crabs.
