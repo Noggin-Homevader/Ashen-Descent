@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.32.7
+
+- **Personal Chest fixed:** the error you saw ("Cannot read properties of undefined (reading 'n')") came from a skill book in your bag or stash for a skill that no longer exists after the skill-tree rebuild. The stash window now draws it as an **Old Skill Book** instead of crashing, so the chest opens again. Any potion of an unknown grade is handled the same way.
+- **Companion spacing:** when there's nothing to fight, your companion now trails a few paces behind and to one side of the way you're heading (about two body-lengths), instead of circling at your heels. It catches up when you move off, settles when you stop, and never stands on top of you.
+
 ## 2.32.6
 
 - **Personal Chest fix:** the chest wouldn't open (neither F nor clicking it) if your bag or stash held an empty or broken slot from an old save. Those slots are now cleared out, and any item the window can't draw shows a plain ? marker instead of blocking it. If the chest still can't open, it now tells you why instead of doing nothing.

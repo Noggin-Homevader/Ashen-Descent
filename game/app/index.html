@@ -1257,7 +1257,7 @@ if(tg){m.fx=tg.x<m.x?-1:1;
 if(T.rng){if(bd>T.rng)mvm(m,tg.x,tg.y,T.sp,dt);else if(bd<T.rng*.55)mvm(m,m.x-(tg.x-m.x),m.y-(tg.y-m.y),T.sp,dt);
 if(bd<=T.rng+25&&m.cd<=0){m.cd=T.rate;m.at=.2;const l=bd||1;PR.push({x:m.x,y:m.y,vx:(tg.x-m.x)/l*300,vy:(tg.y-m.y)/l*300,f:'p',k:m.k,life:1.2,c:T.col,ty:T.ty,sz:T.boom?5:4,c2:'#ffffff',tr:T.boom?2:1,s:{t:T.ty,r:T.boom?52:0},id:null,m:1,pr:0,boom:T.boom?1:0})}}
 else{if(bd>m.r+tg.r+6)mvm(m,tg.x,tg.y,T.sp,dt);else if(m.cd<=0){m.cd=T.rate;m.at=.22;QT=1;hurt(tg,m.k,T.ty);QT=0}}}
-else{const a=m.o+MIN.indexOf(m)*.9;let tx=P.x+Math.cos(a)*52,ty=P.y+Math.sin(a)*40;if(DGG&&!los(m,P)){const w=stepTo(m,pfield());if(w){tx=w.x;ty=w.y}}if(Math.hypot(tx-m.x,ty-m.y)>14)mvm(m,tx,ty,Math.min(T.sp*1.3,170),dt);if(dist(m,P)>520){m.x=P.x+R(-30,30);m.y=P.y+R(-30,30)}}
+else if(m.comp&&typeof COMPFOL=='function'&&COMPFOL(m,T,dt)){}else{const a=m.o+MIN.indexOf(m)*.9;let tx=P.x+Math.cos(a)*52,ty=P.y+Math.sin(a)*40;if(DGG&&!los(m,P)){const w=stepTo(m,pfield());if(w){tx=w.x;ty=w.y}}if(Math.hypot(tx-m.x,ty-m.y)>14)mvm(m,tx,ty,Math.min(T.sp*1.3,170),dt);if(dist(m,P)>520){m.x=P.x+R(-30,30);m.y=P.y+R(-30,30)}}
 m.x=Math.max(10,Math.min(W-10,m.x));m.y=Math.max(50,Math.min(H-10,m.y));push(m,m.r*.6)}
 for(let i=0;i<MIN.length;i++)for(let j=i+1;j<MIN.length;j++){const a=MIN[i],b=MIN[j],d=dist(a,b),mm=(a.r+b.r)*.8;if(d<mm&&d>0){const p=(mm-d)/2/d,dx=(b.x-a.x)*p,dy=(b.y-a.y)*p;a.x-=dx;a.y-=dy;b.x+=dx;b.y+=dy}}
 const dead=MIN.filter(m=>m.life<=0||m.hp<=0);if(dead.length){dead.forEach(m=>burst(m.x,m.y,m.hp<=0?16:10,MT[m.t].col,110,.6,3,-10));MIN=MIN.filter(m=>!dead.includes(m))}}
@@ -16501,7 +16501,24 @@ function TOWN4(m,J,H_,Q,T,rects,tor,snowcap,BR,FL){try{const W=TW4,H=TH4,EX=T.ex
    window was being built, and the throw was swallowed: F and clicking the chest then did nothing at all. While the stash
    window builds, the icon, name and tooltip helpers now fall back to a plain marker instead of throwing, and if anything
    else still fails the chest says so instead of staying silent. */
-{const _su=window.stashUi;
+{
+/* the stash window itself, drawn with names and tooltips that can't throw. A skill book for a skill that no longer
+   exists (the skill trees were rebuilt), or a potion of an unknown grade, used to crash it: those now show with a
+   plain name instead */
+const stNm=x=>{try{const n=NAMEOF(x);if(n)return n}catch(e){}return x&&x.k=='book'?'Old Skill Book':String((x&&(x.nm||x.t||x.k))||'Unknown item')};
+const stTip=x=>{try{return itemTip(x)}catch(e){return '<b>'+stNm(x)+'</b>'}};
+const _stDraw=function(){const vn=CNP.find(n=>n.id=='vault');if(!P||!camp||!vn||dist(P,vn)>170)return toast('Your stash is in the chest in camp. Walk up to it to open it.');TP=[];cmInit();const d=stGet();d.cm=d.cm||{};
+ const itCell=(x,on)=>stCell(ico(x),x.k=='gear'?'':(x.n>1?x.n:''),x.k=='gear'?RC[x.r]:x.k=='pot'?QCOL[qOf(x)]:'#8a6a42',on,(x.k=='gear'?stTip(x):'<b>'+stNm(x)+'</b>'+(x.n?' x'+x.n:''))+'<span class="hint">Click to move</span>',x.k=='gear'?'gr':'');
+ const mats=src=>Object.keys(MN).filter(t=>(src[t]||0)>0).map(t=>stCell(matIcon(t),src[t],'#a8823a',src===P.mats?`stMat('${t}',1)`:`stMat('${t}',-1)`,`<b>${MN[t]}</b> x${src[t]}<span class="hint">Click to ${src===P.mats?'store':'take'} all</span>`,'mt'));
+ const cms=(src,dir)=>Object.keys(CMAT).filter(k=>(src[k]||0)>0).map(k=>{const k2=tpAdd(cmTip(k)+`<span class="hint">Click to ${dir>0?'store':'take'} all (${src[k]})</span>`);return`<button class="sgc mt" style="--rc:${CMAT[k].c}" onclick="stCm('${k}',${dir})" onmouseenter="hovr(${k2})" onmouseleave="hovr(-1)"><span class="cmz">${cmSw(k,30)}</span><b>${src[k]}</b></button>`});
+ const lv=d.lv||0,c=lv<STMAXLV?stUpCost(d):null,ok=c&&P.gold>=c.gold&&['iron','core','ess'].every(m=>(P.mats[m]||0)>=c[m]);
+ $('ovc').innerHTML=`<div class="chest"><div class="chh"><div class="chl"></div><div><h1>Account Stash</h1><small>Shared by all your heroes and kept safe if one dies. Click any icon to move it across.</small></div><button class="tx" onclick="$('ov').hidden=true;VC.open=0">✕</button></div>
+ <div class="chg"><span>\u{1FA99} Carried <b>${P.gold}</b></span><button onclick="stGold(500)">Store 500</button><button onclick="stGold('all')">Store all</button><span>Stored <b>${d.gold}</b></span><button onclick="stGold(-500)">Take 500</button><button onclick="stGold('-all')">Take all</button></div>
+ <div class="chc"><section><h2>Your bag <small>${P.inv.length}/${CAP()}</small></h2>${stGrid(P.inv.map((x,i)=>itCell(x,`stPut(${i})`)))}<h3>Monster parts</h3>${stGrid(mats(P.mats))}<h3>Crafting materials</h3>${stGrid(cms(P.cm,1))}</section>
+ <section class="st2"><h2>Stash <small>${d.inv.length}/${STCAPS(d)}</small><button class="stsort" onclick="stSort()" title="Sort the stash: gear by slot, then rarity and level; then potions, scrolls and the rest">Sort</button></h2>${stGrid(d.inv.map((x,i)=>itCell(x,`stTake(${i})`)))}<h3>Monster parts <small>up to ${STMAT(d)} each</small></h3>${stGrid(mats(d.mats))}<h3>Crafting materials</h3>${stGrid(cms(d.cm,-1))}</section></div>
+ ${c?`<div class="chx"><b>Expand chest (level ${lv} → ${lv+1})</b><small>${STCAPS(d)} → ${STCAPS({lv:lv+1})} slots · ${c.gold}c · ${MN.iron} ${P.mats.iron||0}/${c.iron} · ${MN.core} ${P.mats.core||0}/${c.core} · ${MN.ess} ${P.mats.ess||0}/${c.ess}</small><button class="${ok?'pri':''}" onclick="stUp()">Expand</button></div>`:'<div class="chx"><b style="color:#d4a017">Chest fully expanded</b></div>'}</div>`;
+ $('ov').hidden=false};
+const _su=_stDraw;
  const SAFE={ico:()=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="4" fill="#5a4630"/><text x="16" y="22" font-size="16" text-anchor="middle" fill="#ffe27a">?</text></svg>'),
   itemTip:x=>'<b>'+((x&&(x.n||x.t||x.k))||'Item')+'</b>',NAMEOF:x=>String((x&&(x.t||x.k))||'Item'),matIcon:()=>SAFE.ico(),cmTip:k=>'<b>'+k+'</b>',cmSw:()=>'',qOf:()=>0};
  const guard=f=>{const o={};for(const k in SAFE){const g=window[k];if(typeof g!='function')continue;o[k]=g;window[k]=function(){try{const r=g.apply(this,arguments);return r==null&&k!='qOf'?SAFE[k].apply(this,arguments):r}catch(e){console.warn('stash',k,e);return SAFE[k].apply(this,arguments)}}}
@@ -16509,12 +16526,31 @@ function TOWN4(m,J,H_,Q,T,rects,tor,snowcap,BR,FL){try{const W=TW4,H=TH4,EX=T.ex
  /* empty slots (null or non-object entries) left behind by old saves are dropped from the bag and the stash first */
  const clean=()=>{try{if(P&&Array.isArray(P.inv)){const n=P.inv.filter(x=>x&&typeof x=='object');if(n.length!==P.inv.length)P.inv=n}}catch(e){}
   try{const d=stGet();if(d&&Array.isArray(d.inv)){const n=d.inv.filter(x=>x&&typeof x=='object');if(n.length!==d.inv.length){d.inv=n;stSet(d)}}}catch(e){}};
- if(typeof _su=='function')stashUi=function(){const a=arguments,t=this;clean();try{return guard(()=>_su.apply(t,a))}catch(e){console.warn('stash',e);try{toast('The stash could not open: '+(e&&e.message||e))}catch(_){}}};
+ stashUi=function(){const a=arguments,t=this;clean();try{return guard(()=>_su.apply(t,a))}catch(e){console.warn('stash',e);try{toast('The stash could not open: '+(e&&e.message||e))}catch(_){}}};
  /* every road to the chest (F, clicking it, talking to it) lands here */
  const go=()=>{try{unlock()}catch(e){}stashUi()};
  if(typeof window.vaultGo!='function')window.vaultGo=go;
  {const _ng=window.NPCGO;if(typeof _ng=='function')NPCGO=function(id){if(id=='vault')return go();return _ng.apply(this,arguments)}}
  {const _ss=window.showShop;if(typeof _ss=='function')showShop=function(id){if(id=='vault')return go();return _ss.apply(this,arguments)}}}
+/* ================= COMPANION SPACING =================
+   Your companion used to circle half a stride from you, so it was always underfoot. Now, when it has nothing to fight,
+   it trails a few paces behind and to one side of the way you're heading (about 110 px off). It only gets up and moves
+   once it has drifted well out of that spot, and it never stands right on top of you. In the dungeon it still finds its
+   way round walls, and it still jumps back to you if it falls far behind. */
+var CFOL={hx:0,hy:1,px:0,py:0,side:1};
+function COMPFOL(m,T,dt){try{
+ const mx=P.x-CFOL.px,my=P.y-CFOL.py,ml=Math.hypot(mx,my);CFOL.px=P.x;CFOL.py=P.y;
+ if(ml>.5){const k=Math.min(1,dt*4);CFOL.hx+=(mx/ml-CFOL.hx)*k;CFOL.hy+=(my/ml-CFOL.hy)*k;const hl=Math.hypot(CFOL.hx,CFOL.hy)||1;CFOL.hx/=hl;CFOL.hy/=hl}
+ const side=m.cside||(m.cside=Math.random()<.5?1:-1),bx=-CFOL.hx,by=-CFOL.hy,sx=-by*side,sy=bx*side;
+ const D=window.COMPGAP||110;let tx=P.x+bx*D*.75+sx*D*.65,ty=P.y+by*D*.75+sy*D*.65;
+ const dp=Math.hypot(P.x-m.x,P.y-m.y),dt_=Math.hypot(tx-m.x,ty-m.y);
+ /* rest while it's close to its spot and not crowding you; get up once it has drifted off */
+ const mov=ml>dt*25;if(m.cfr===undefined)m.cfr=0;if(dt_>(mov?28:70)||dp<60||dp>D*1.9)m.cfr=1;else if(dt_<18)m.cfr=0;
+ if(m.cfr){if(DGG&&!los(m,P)){const w=stepTo(m,pfield());if(w){tx=w.x;ty=w.y}}
+  const run=dp>D*1.6?1.35:1;mvm(m,tx,ty,Math.min(T.sp*run,200),dt)}
+ else if(Math.abs(P.x-m.x)>4)m.fx=P.x<m.x?-1:1;
+ if(dp>520){m.x=P.x+bx*60+R(-20,20);m.y=P.y+by*60+R(-20,20)}
+ return true}catch(e){return false}}
 
 function ovIsBook(){try{const f=$('ovc').firstElementChild;return!!(f&&f.classList.contains('tome2'))}catch(e){return false}}
 
