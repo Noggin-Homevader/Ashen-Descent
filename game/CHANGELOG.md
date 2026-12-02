@@ -2,6 +2,19 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.34.0
+
+- **Terraces on two levels:** two raised terraces now flank the Dungeon Gate, held up by stone retaining walls with a balustrade along the top. Each has a broad stone stair up from the main avenue and a long ramp from the south street. You, your companions, villagers and other players walk at the right height on the stairs, the ramps and the tops, and the edges are solid.
+- **Overlook garden (west):** a vine-covered pergola with benches, flower planters, a tree and lamps, looking down the avenue.
+- **Watch terrace (east):** a fire brazier, a brass spyglass on a tripod, a statue on a plinth and benches.
+- **Shops dressed for their town:** interiors now match the town outside.
+  - Rimehold: icicles, frosted trim, hanging furs and snow drifts.
+  - Cinderreach: obsidian pillars with glowing veins, glowing floor cracks and brass lanterns.
+  - Mirefen: glowcap mushrooms, hanging moss, creeping roots and bog puddles.
+  - Tidewreck: fishing nets with glass floats, coral, barnacles and a ship's wheel.
+  - Starfall: marble columns, gold trim, star banners and floating motes of light.
+  - Ashen Hollow: drying herb bundles, cavern crystals and grain sacks.
+
 ## 2.33.6
 
 - **Scenery is solid:** you can no longer walk through benches, garden walls, flower beds, hedges, crates and barrels in town.
