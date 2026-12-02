@@ -2,6 +2,21 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.36.0
+
+- **New crab model:** crabs are now armoured rock crabs instead of flat mud crabs.
+  - A high domed carapace with shoulder plates and a rear skirt, and a heavy brow over glowing eye slits with horns above them.
+  - Rings of pores on the flanks.
+  - Massive armoured claws with hooked, toothed fingers and spiked ridges.
+  - Thick banded legs with spiked knees and tips.
+  - The shell is cracked into plates and mottled.
+- **Elemental crowns:** two humps on top of the shell carry each crab's element.
+  - Rock Crabs grow swaying tube anemones and coral.
+  - Shockclaws sprout humming crystal spires that throw sparks.
+  - Rimeclaws carry clusters of clear ice shards.
+  - Voidshells writhe with glowing void tendrils around a dark eye.
+- The scuttle, pinch and death animations are unchanged.
+
 ## 2.35.2
 
 - **Arrows fly where you aim:** when the first thing along your shot is a bat or other flier, the arrow now climbs in a straight line from your bow to its body, pitched up along its flight. Before, it skimmed the floor and hit the bat from underneath. Shots at enemies on the ground fly as before.
