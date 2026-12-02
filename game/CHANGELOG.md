@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.33.6
+
+- **Scenery is solid:** you can no longer walk through benches, garden walls, flower beds, hedges, crates and barrels in town.
+- **Trees with leaves:** town trees now have limbs reaching into the crown and clusters of leaves all over it in mixed greens, with leaf litter at the base and the odd flowering tree. Snow-town pines carry layered, drooping boughs.
+- **Living water:** near you the canal moves. Flow lines drift downstream, ripples open and fade, and light glints across the surface. In the snow town the ice glints, and in the lava town the channel bubbles.
+
 ## 2.33.5
 
 - **Ranks follow depth:** ore and timber are rank I on floors 1-6, II on 7-14, III on 15-24, IV on 25-36 and V from floor 37. Flowers are rank I to floor 10, II to 24 and III deeper. About one node in four is a rank lower.
