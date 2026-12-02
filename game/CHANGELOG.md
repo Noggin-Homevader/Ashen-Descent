@@ -2,6 +2,16 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.36.2
+
+- **Three bags, no scrolling:** the Satchel now opens as three tabs. 1 Gear holds everything you carry, 2 Materials holds monster parts and the material bag upgrade, and 3 Crafting holds smithing stock. Click a tab to open that bag, and it remembers the last one you used. Tiles and icons are smaller, so a full bag fits on the page.
+- **Salvage on the side:** the salvage controls moved to a slim rail of icons down the right edge of the bag. Hover any icon to see what it does.
+  - Equip upgrades (with a count) and Sort.
+  - Select: click gear to tick pieces for salvage.
+  - Salvage: breaks down the ticked pieces, or everything matching your rarity rules when you aren't selecting.
+  - Four rarity buttons (C, M, R, L+): they choose what Salvage takes, and while selecting they tick every piece of that rarity.
+- Locked, equipped and (outside town) Legendary-or-better gear is still never salvaged, and Legendary+ still asks you to confirm.
+
 ## 2.36.1
 
 - **No more getting stuck on pits:** companions, minions and escorts now find a way around water pits, lava pools and walls instead of pushing into the edge. So do enemies going for your minions and enemies strafing round you. When the straight line to where they want to go is blocked, they follow a path on the dungeon grid around it. In testing on floors 6 to 34, straight-line walkers never made it across a pit, while path-following walkers reached the far side every time.
