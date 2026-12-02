@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.34.1
+
+- **Pelts fit the head:** the Stag, Wolf and Bear pelts were rebuilt to sit snugly, like a fitted beast-skull helm. The skull is barely bigger than your head, and the snout is shorter and angled down over the face. The ears are small and the hide flares onto the shoulders.
+- **Smaller antlers:** the Stag Pelt's towering antlers are now a compact rack with three tines, sitting close to the head.
+
 ## 2.34.0
 
 - **Terraces on two levels:** two raised terraces now flank the Dungeon Gate, held up by stone retaining walls with a balustrade along the top. Each has a broad stone stair up from the main avenue and a long ramp from the south street. You, your companions, villagers and other players walk at the right height on the stairs, the ramps and the tops, and the edges are solid.
