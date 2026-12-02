@@ -16417,12 +16417,18 @@ function TOWN4(m,J,H_,Q,T,rects,tor,snowcap,BR,FL){try{const W=TW4,H=TH4,EX=T.ex
   m.cyl(x,0,z,2.4,96,6,H_('#2a2018'));m.box(x,92,z,30,2.4,2.4,H_('#2a2018'),0,-a+1.57);m.box(x,50,z,1.4,40,22,H_(T.ban),0,-a);m.box(x,90,z,1.8,2,24,H_('#c8a040'),.25,-a);ob(x,z,8)}
  /* ---- trees by theme ---- */
  const tree=(x,z,s)=>{s=s||1;ob(x,z,12*s);
-  if(EX=='snow'){m.cyl(x,0,z,5*s,30*s,6,J('#4a3020',.1));for(let k=0;k<4;k++)m.cone(x,24*s+k*20*s,z,(40-k*8)*s,34*s,8,J('#1e3a2c',.12));snowcap(x,94*s,z,12*s);for(let k=0;k<3;k++)m.blob(x,30*s+k*20*s,z,(36-k*8)*s,4*s,(36-k*8)*s,J('#eef4fa',.03),.3,8,2);return}
+  if(EX=='snow'){m.cyl(x,0,z,5*s,30*s,6,J('#4a3020',.1));for(let k=0;k<4;k++)m.cone(x,24*s+k*20*s,z,(40-k*8)*s,34*s,8,J('#1e3a2c',.12));for(let k=0;k<7;k++){const y=28*s+k*11*s,rr=(42-k*5)*s;for(let q=0;q<6;q++){const u=q/6*6.2832+k*.5;m.box(x+Math.cos(u)*rr*.6,y,z+Math.sin(u)*rr*.6,rr*.75,2*s,4*s,J('#24442e',.12),0,-u,.4)}}snowcap(x,94*s,z,12*s);for(let k=0;k<3;k++)m.blob(x,30*s+k*20*s,z,(36-k*8)*s,4*s,(36-k*8)*s,J('#eef4fa',.03),.3,8,2);return}
   if(EX=='mush'){const h=Rr(60,120)*s;m.cyl(x,0,z,Rr(5,8)*s,h,8,J('#d8d0b8',.06));m.blob(x,h,z,Rr(30,46)*s,Rr(10,16)*s,Rr(30,46)*s,H_(Pk(T.cr)),.25,10,3,.4);for(let k=0;k<5;k++)m.blob(x+Rr(-20,20)*s,h-2,z+Rr(-20,20)*s,3,3,3,H_('#fff8e0'),0,5,3,.5);return}
   if(EX=='lava'){m.cyl(x,0,z,6*s,70*s,6,J('#1a1414',.1),0,2*s);for(let k=0;k<4;k++){const a=k*1.6+Rr(0,1);m.box(x+Math.cos(a)*12*s,50*s+k*6,z+Math.sin(a)*12*s,30*s,3*s,3*s,J('#1a1414',.1),0,-a)}m.box(x,0,z,24*s,.3,24*s,H_('#ff6a1a'),.6,Rr(0,1));return}
   if(EX=='coral'){for(let k=0;k<6;k++){const a=k/6*6.2832;m.cone(x+Math.cos(a)*8*s,0,z+Math.sin(a)*8*s,4*s,Rr(50,110)*s,5,J(Pk(['#3a7a4a','#2a6a5a','#4a8a3a']),.15))}m.blob(x,10*s,z,22*s,10*s,22*s,H_(Pk(['#ff8aa0','#ffb07a','#c070c0'])),.4,8,3,.15);return}
   if(EX=='stars'){m.cyl(x,0,z,4*s,60*s,6,J('#d8d4cc',.04));for(let k=0;k<5;k++){const a=k/5*6.2832;m.box(x+Math.cos(a)*14*s,50*s+k*4,z+Math.sin(a)*14*s,4*s,Rr(30,50)*s,4*s,H_(Pk(T.cr)),.8,-a)}m.blob(x,82*s,z,10*s,14*s,10*s,H_(T.cr[0]),0,6,3,.9);return}
-  m.cyl(x,0,z,5*s,44*s,7,J('#4a3424',.1),0,3.6*s);for(let k=0;k<5;k++){const a=k*1.3+Rr(0,.5);m.blob(x+Math.cos(a)*16*s,58*s+Rr(0,22)*s,z+Math.sin(a)*16*s,Rr(22,30)*s,Rr(18,26)*s,Rr(22,30)*s,J(Pk(['#2e4a26','#3a5a2a','#26401e']),.12),.35,8,4)}m.blob(x,84*s,z,24*s,20*s,24*s,J('#3a5a2a',.12),.35,8,4)};
+  m.cyl(x,0,z,5*s,44*s,7,J('#4a3424',.1),0,3.6*s);for(let k=0;k<5;k++){const a=k*1.3+Rr(0,.5);m.blob(x+Math.cos(a)*16*s,58*s+Rr(0,22)*s,z+Math.sin(a)*16*s,Rr(22,30)*s,Rr(18,26)*s,Rr(22,30)*s,J(Pk(['#2e4a26','#3a5a2a','#26401e']),.12),.35,8,4)}m.blob(x,84*s,z,24*s,20*s,24*s,J('#3a5a2a',.12),.35,8,4);
+  /* limbs reaching into the crown, and clusters of leaves all over its surface so it reads as foliage, not a ball */
+  for(let k=0;k<4;k++){const a=k*1.57+Rr(-.3,.3),bx=x+Math.cos(a)*14*s,bz=z+Math.sin(a)*14*s;m.box((x+bx)/2,40*s,(z+bz)/2,3*s,26*s,3*s,J('#4a3424',.1),0,-a,.55)}
+  for(let k=0;k<26;k++){const u=Rr(0,6.2832),v=Rr(-.35,1),cr=Math.sqrt(1-v*v*.6),rx=34*s*cr,ly=64*s+v*28*s;
+   m.blob(x+Math.cos(u)*rx,ly,z+Math.sin(u)*rx,Rr(6,10)*s,Rr(4,7)*s,Rr(6,10)*s,J(Pk(['#4a7a32','#3a6a2a','#5a8a3a','#2e5a24','#6a9a40']),.14),.5,5,3)}
+  if(rn()<.25)for(let k=0;k<6;k++){const u=Rr(0,6.2832);m.blob(x+Math.cos(u)*30*s,Rr(56,86)*s,z+Math.sin(u)*30*s,2.2*s,2.2*s,2.2*s,H_(Pk(['#e8d860','#f0a0b0','#ffffff'])),.2,4,3)}
+  for(let k=0;k<5;k++){const u=Rr(0,6.2832),r=Rr(18,40)*s;m.blob(x+Math.cos(u)*r,.3,z+Math.sin(u)*r,Rr(3,5)*s,.4,Rr(2,4)*s,J(Pk(['#5a6a2a','#7a6a2a','#4a5a24']),.1),0,4,2)}};
  const onRoad=(x,z,p)=>roads.some(a=>x>a[0]-p&&x<a[2]+p&&z>a[1]-p&&z<a[3]+p);
  /* lines of trees along the avenues, and clusters in open ground */
  for(let z=GZ2+140;z<H-300;z+=170){if(Math.abs(z-PZ.z)<PZ.r+40)continue;for(const s of[-1,1]){const x=cx+s*150;if(free(x,z,20)&&!onRoad(x,z,6))tree(x,z,Rr(.85,1.1))}}
@@ -16464,11 +16470,11 @@ function TOWN4(m,J,H_,Q,T,rects,tor,snowcap,BR,FL){try{const W=TW4,H=TH4,EX=T.ex
  /* ---- carts, crates, barrels, benches and wells in the wards ---- */
  const cart=(x,z,a)=>{ob(x,z,26);m.box(x,14,z,60,10,32,J('#5a3a20',.08),0,a);for(const s of[-1,1])m.cyl(x+Math.sin(a)*s*18,0,z+Math.cos(a)*s*18,10,2.2,10,J('#3a2a18',.08),0,10);m.box(x+Math.cos(a)*44,12,z-Math.sin(a)*44,40,2,2,J(timber,.05),0,a);
   for(let k=0;k<4;k++)m.blob(x+Rr(-18,18),28,z+Rr(-8,8),9,7,9,J(Pk(['#c8a070','#8a6a3a','#d8c8a0']),.08),.3,6,3)};
- const bench=(x,z,a)=>{m.box(x,10,z,44,3,12,J(timber,.06),0,a);m.box(x-Math.sin(a)*5,13,z-Math.cos(a)*5,44,12,2,J(timber,.06),0,a);for(const s of[-1,1])m.box(x+Math.cos(a)*s*18,0,z-Math.sin(a)*s*18,4,10,12,J(stone2,.05),0,a)};
+ const bench=(x,z,a)=>{ob(x,z,16);m.box(x,10,z,44,3,12,J(timber,.06),0,a);m.box(x-Math.sin(a)*5,13,z-Math.cos(a)*5,44,12,2,J(timber,.06),0,a);for(const s of[-1,1])m.box(x+Math.cos(a)*s*18,0,z-Math.sin(a)*s*18,4,10,12,J(stone2,.05),0,a)};
  const well=(x,z)=>{ob(x,z,30);m.cyl(x,0,z,26,22,14,J(stone,.07),BR);m.cyl(x,22,z,28,4,14,J(stone2,.05));m.cyl(x,23,z,20,.5,14,H_(EX=='snow'?'#cfeeff':'#16303a'),.14);for(const s of[-1,1])m.box(x+s*24,26,z,5,50,5,H_(timber));m.box(x,74,z,58,5,8,H_(timber));m.cone(x,79,z,40,20,4,J(slate,.05),0,Math.PI/4);m.cyl(x,50,z,2,18,4,H_('#5a4a3a'));m.cyl(x,44,z,7,8,8,J('#5a3a1a',.08))};
  for(const st of[T4.craftSt,T4.mktSt]){for(const z of[1000,1740]){const x=st+(st<cx?-110:110);if(free(x,z,40)&&!onRoad(x,z,30))cart(x,z,Rr(0,3))}}
  for(let k=0;k<40;k++){const x=Rr(260,W-260),z=Rr(620,H-300);if(!free(x,z,20)||onRoad(x,z,10))continue;let near=false;for(const r of rects){if(x>r[0]-40&&x<r[2]+40&&z>r[1]-40&&z<r[3]+40){near=true;break}}if(!near)continue;
-  if(rn()<.5){m.box(x,0,z,Rr(10,16),Rr(10,16),Rr(10,16),J('#7a5a2e',.1),0,Rr(0,1.5));if(rn()<.5)m.box(x+4,14,z+2,10,10,10,J('#6a4a26',.1),0,Rr(0,1.5))}else{m.cyl(x,0,z,7,16,8,J('#5a3a1a',.1));m.cyl(x,4,z,7.4,1.4,8,H_('#3a3a40'));m.cyl(x,11,z,7.4,1.4,8,H_('#3a3a40'))}}
+  ob(x,z,11);if(rn()<.5){m.box(x,0,z,Rr(10,16),Rr(10,16),Rr(10,16),J('#7a5a2e',.1),0,Rr(0,1.5));if(rn()<.5)m.box(x+4,14,z+2,10,10,10,J('#6a4a26',.1),0,Rr(0,1.5))}else{m.cyl(x,0,z,7,16,8,J('#5a3a1a',.1));m.cyl(x,4,z,7.4,1.4,8,H_('#3a3a40'));m.cyl(x,11,z,7.4,1.4,8,H_('#3a3a40'))}}
  for(let k=0;k<6;k++){const a=k/6*6.2832+.52,x=PZ.x+Math.cos(a)*(PZ.r+40),z=PZ.z+Math.sin(a)*(PZ.r+40);if(!onRoad(x,z,10)&&free(x,z,10))bench(x,z,-a+1.57)}
  {const x=Math.min(T4.craftSt,T4.mktSt)+120,z=T4.garden.z-160;if(free(x,z,40)&&!onRoad(x,z,30))well(x,z)}
  /* ---- statues at the ward crossroads ---- */
@@ -16478,11 +16484,11 @@ function TOWN4(m,J,H_,Q,T,rects,tor,snowcap,BR,FL){try{const W=TW4,H=TH4,EX=T.ex
  for(const st of[T4.craftSt,T4.mktSt]){const x=st,z=PZ.z;statue(x+(st<cx?-110:110),z-110,st<cx?1.57:-1.57)}
  /* ---- the fountain garden: a low wall with gateways, hedges, flower beds and paths ---- */
  {const g=T4.garden,R0=250,beds=['#e05a5a','#ffd23a','#e0e0ff','#ff9ad0','#9a7aff','#ff8a3a'];m.cyl(g.x,0,g.z,R0,.26,36,J(EX=='snow'?'#e8eef4':EX=='lava'?'#2a1a14':'#3a5a2a',.08));
-  for(let k=0;k<36;k++){const a=k/36*6.2832;if(k%9==0)continue;const x=g.x+Math.cos(a)*R0,z=g.z+Math.sin(a)*R0;m.box(x,0,z,46,16,10,J(stone2,.05),BR,-a+1.57);m.box(x,16,z,48,3,12,J(stone,.04),0,-a+1.57)}
+  for(let k=0;k<36;k++){const a=k/36*6.2832;if(k%9==0)continue;const x=g.x+Math.cos(a)*R0,z=g.z+Math.sin(a)*R0;for(const q of[-.5,0,.5]){const b=a+q*.1745;ob(g.x+Math.cos(b)*R0,g.z+Math.sin(b)*R0,13)}m.box(x,0,z,46,16,10,J(stone2,.05),BR,-a+1.57);m.box(x,16,z,48,3,12,J(stone,.04),0,-a+1.57)}
   for(let k=0;k<4;k++){const a=k/4*6.2832;const x=g.x+Math.cos(a)*R0,z=g.z+Math.sin(a)*R0;for(const s of[-1,1]){const px=x+Math.cos(a+1.57)*s*26,pz=z+Math.sin(a+1.57)*s*26;m.box(px,0,pz,12,40,12,J(stone2,.05),BR);m.blob(px,44,pz,6,6,6,J(stone,.04),0,6,3)}}
   for(let k=0;k<4;k++){const a=k/4*6.2832;m.box(g.x+Math.cos(a)*(R0/2+20),.3,g.z+Math.sin(a)*(R0/2+20),k%2?28:R0-40,.2,k%2?R0-40:28,J(sv,.05))}
-  for(let k=0;k<8;k++){const a=k/8*6.2832+.39,r=R0*.62,x=g.x+Math.cos(a)*r,z=g.z+Math.sin(a)*r;m.cyl(x,0,z,40,5,10,J(stone2,.05));m.cyl(x,5,z,36,1,10,J('#3a2a1a',.1));for(let q=0;q<14;q++){const b=rn()*6.2832,rr=rn()*30;m.blob(x+Math.cos(b)*rr,9,z+Math.sin(b)*rr,3.4,3.4,3.4,H_(beds[(k+q)%beds.length]),.3,5,3,.18)}}
-  for(let k=0;k<8;k++){const a=k/8*6.2832,x=g.x+Math.cos(a)*(R0-26),z=g.z+Math.sin(a)*(R0-26);if(k%2==0)continue;m.box(x,0,z,38,18,14,J(EX=='snow'?'#2a4a3a':'#2a4a22',.12),0,-a+1.57)}
+  for(let k=0;k<8;k++){const a=k/8*6.2832+.39,r=R0*.62,x=g.x+Math.cos(a)*r,z=g.z+Math.sin(a)*r;ob(x,z,36);m.cyl(x,0,z,40,5,10,J(stone2,.05));m.cyl(x,5,z,36,1,10,J('#3a2a1a',.1));for(let q=0;q<14;q++){const b=rn()*6.2832,rr=rn()*30;m.blob(x+Math.cos(b)*rr,9,z+Math.sin(b)*rr,3.4,3.4,3.4,H_(beds[(k+q)%beds.length]),.3,5,3,.18)}}
+  for(let k=0;k<8;k++){const a=k/8*6.2832,x=g.x+Math.cos(a)*(R0-26),z=g.z+Math.sin(a)*(R0-26);if(k%2==0)continue;ob(x,z,16);m.box(x,0,z,38,18,14,J(EX=='snow'?'#2a4a3a':'#2a4a22',.12),0,-a+1.57)}
   for(let k=0;k<4;k++){const a=k/4*6.2832+.785;bench(g.x+Math.cos(a)*(R0*.36),g.z+Math.sin(a)*(R0*.36),-a+1.57)}
   rects.push(...[0,1,2,3].map(k=>{const a=k/4*6.2832+.785,x=g.x+Math.cos(a)*R0,z=g.z+Math.sin(a)*R0;return[x-30,z-30,x+30,z+30]}))}
  /* ---- the canal: stone banks, dark water, and three arched bridges ---- */
@@ -16774,6 +16780,27 @@ g2Place=function(){try{if(camp||typeof DGR=='undefined'||!DGR||!DGR.length||fl%1
  const ft=g2Top('flower');for(let i=RI(3,5);i>0;i--){const t=g2Lower(ft),L=Object.keys(HERB).filter(k=>HERB[k].t==t),k=pick(L),h=HERB[k];jobs.push({k:'herb',gk:'flower',tr:t,hb:k,nm:h.n,it:h.m.slice(3),c:h.c})}
  /* interleave kinds so neighbouring rooms in the deal get different things */
  jobs.sort(()=>Math.random()-.5);for(const o of jobs)put(o)}catch(e){console.warn('g2Place',e)}};
+/* ================= LIVING WATER IN TOWN =================
+   The canal, wells and garden water used to be flat painted sheets. Now near you the canal surface moves: slow flow lines
+   drifting downstream, ripple rings that open and fade, and glints of light skating over it; in the snow town it is
+   frozen, with glints and a drift of frost; in the lava town it bubbles and spits. Drawn only around the player. */
+var TWX={seed:1};
+function twWater(){if(!window.FXON||typeof FXQ=='undefined'||!FXQ.rib||typeof T4=='undefined'||!T4.built||typeof camp=='undefined'||!camp||(typeof SHOPIN!='undefined'&&SHOPIN)||!P)return;
+ const t=performance.now()/1000,cz=T4.canalZ,bw=46,x0=240,x1=TW4-240,EX=(typeof townTh=='function'?townTh().ex:'');if(Math.abs(P.y-cz)>900)return;
+ const rib=(pts,ws,c,al,wh)=>FXQ.rib.push({pts,ws,fd:pts.map(()=>1),c,al,wh,done:1,tp:1}),Y=.8,cx=Math.max(x0+20,Math.min(x1-20,P.x));
+ const hash=n=>{const v=Math.sin(n*127.1)*43758.5453;return v-Math.floor(v)};
+ if(EX=='lava'){for(let k=0;k<10;k++){const ph=(t*.7+k/10)%1,cyc=Math.floor(t*.7+k/10),x=cx-600+hash(k*7+cyc)*1200,z=cz-bw*.7+hash(k*13+cyc)*bw*1.4,r=2+ph*9;
+  const pts=[];for(let i=0;i<=12;i++){const a=i/12*6.2832;pts.push([x+Math.cos(a)*r,Y+ph*3,z+Math.sin(a)*r])}rib(pts,pts.map(()=>1.2*(1-ph)),[1,.55,.15],1-ph,.8)}return}
+ /* flow lines drifting downstream */
+ if(EX!='snow')for(let k=0;k<14;k++){const z=cz-bw*.8+hash(k*3.1)*bw*1.6,sp=18+hash(k*5.7)*14,L=40+hash(k*9.3)*60,xs=cx-700+((hash(k*2.2)*1400+t*sp)%1400);
+  const pts=[];for(let i=0;i<=6;i++){const u=i/6;pts.push([xs+u*L,Y,z+Math.sin(u*3+t*1.5+k)*2.5])}rib(pts,pts.map((_,i)=>.7*Math.sin(Math.PI*i/6)),[.55,.8,.9],.35,.4)}
+ /* ripples opening and fading */
+ if(EX!='snow')for(let k=0;k<7;k++){const ph=(t*.45+k/7)%1,cyc=Math.floor(t*.45+k/7),x=cx-650+hash(k*11+cyc*3)*1300,z=cz-bw*.75+hash(k*17+cyc*5)*bw*1.5,r=3+ph*20;
+  const pts=[];for(let i=0;i<=20;i++){const a=i/20*6.2832;pts.push([x+Math.cos(a)*r,Y,z+Math.sin(a)*r*.8])}rib(pts,pts.map(()=>.9*(1-ph)),[.75,.92,1],.6*(1-ph),.6)}
+ /* glints skating over the surface */
+ for(let k=0;k<9;k++){const ph=(t*.9+k/9)%1,cyc=Math.floor(t*.9+k/9),x=cx-600+hash(k*23+cyc*7)*1200,z=cz-bw*.85+hash(k*29+cyc*11)*bw*1.7,s=5*Math.sin(Math.PI*ph);
+  rib([[x-s,Y+.1,z],[x+s,Y+.1,z]],[.7,.7],EX=='snow'?[.9,.97,1]:[1,1,.92],.85*Math.sin(Math.PI*ph),.95)}}
+{const _wd=window.WORLDDRAW;WORLDDRAW=function(vis){const r=_wd&&_wd.apply(this,arguments);try{twWater()}catch(e){}return r}}
 
 function ovIsBook(){try{const f=$('ovc').firstElementChild;return!!(f&&f.classList.contains('tome2'))}catch(e){return false}}
 
