@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.32.8
+
+- **Lynx:** a tawny grey-brown coat covered in dark spots, smaller and denser on the legs, plus a pale cream ruff, throat and belly, black ear tufts, dark lines on the brow and a black-tipped tail.
+- **Wolf:** a dark timber wolf, with a near-black saddle down the spine, grizzled silver flanks and haunches, darker forelegs, a dark muzzle with paler cheeks and a black tail tip.
+- **War Bear:** a grizzly, with rich brown fur, near-black legs, a golden-tipped hump and shoulders, a frosted back and a tan muzzle.
+- **Sharper markings:** coat markings are now painted per texture pixel instead of per vertex. Spots and grizzle stay crisp instead of smearing into flat colour. Wild wolves and bears share these coats, so they look more natural too.
+
 ## 2.32.7
 
 - **Personal Chest fixed:** the error you saw ("Cannot read properties of undefined (reading 'n')") came from a skill book in your bag or stash for a skill that no longer exists after the skill-tree rebuild. The stash window now draws it as an **Old Skill Book** instead of crashing, so the chest opens again. Any potion of an unknown grade is handled the same way.
