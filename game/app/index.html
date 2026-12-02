@@ -6746,7 +6746,7 @@ var WEAP3D=(()=>{
   {const MK=window.wpkKey&&!window.WPKOFF?wpkKey(wt,wb):null,MG=MK&&WPKM[MK];
    if(MG){(wt=='longbow'&&window.TGKD&&TGKD.tg_longbow&&!/Warbow/.test(wb||'')?(g_,...r_)=>wmxT('tg_longbow',...r_,MG):CHM.wmx)(MG,W([0,0,0]),Wv([1,0,0]),Wv([0,1,0]),Wv([0,0,1]),(window.ENCPAL&&EN?ENCPAL(wpkPal({steel,edge,iron,gold,wrap,wood,bone,gem},tr,glo,t),EN,t,wt):wpkPal({steel,edge,iron,gold,wrap,wood,bone,gem},tr,glo,t)),tr,bow?[wt=='shortbow'?.32:.48,pull*.06]:null);
     if(bow){const hh=wt=='shortbow'?.32:.48,nz=-.01-pull*.2,tz0=-.05,str=kc('#e8e0d0');if(window.WPLAYER){const q=CHM.wpt(W([0,0,.1]));window.WBOW={x:q.x,y:q.y,z:q.z,t:performance.now()}}L([[-hh,.0018,.0018,0,tz0],[0,.0018,.0018,0,nz]],str,{seg:4,open:1});L([[0,.0018,.0018,0,nz],[hh,.0018,.0018,0,tz0]],str,{seg:4,open:1});
-     if(pull>.05){const a0=W([0,0,nz]),a1=W([0,0,nz+.42]);LF([{c:a0,rx:.004,rz:.004},{c:a1,rx:.004,rz:.004}],kc('#7a5a3a'),{seg:4});const tp=W([0,0,nz+.44]);PP(tp[0],tp[1],tp[2],.008,.008,.016,steel,{lo:1});const fl=W([0,0,nz+.03]);PP(fl[0],fl[1],fl[2],.012,.003,.025,gem,{lo:1})}shards(0,.08);deco();return}
+     if(pull>.05){const a0=W([0,0,nz]),a1=W([0,0,nz+.42]);LF([{c:a0,rx:.004,rz:.004},{c:a1,rx:.004,rz:.004}],kc('#7a5a3a'),{seg:4});const tp=W([0,0,nz+.44]);PP(tp[0],tp[1],tp[2],.008,.008,.016,steel,{lo:1});const fl=W([0,0,nz+.03]);PP(fl[0],fl[1],fl[2],.012,.003,.025,gem,{lo:1})}shards(0,.08);if(ENC&&window.ENCHFX)ENCHFX(EN,hh*2,u=>{const yy=u-hh,q=yy/hh;return CHM.wpt(W([0,yy,.07*(1-q*q)]))},t);deco();return}
     if(wt=='crossbow'){if(window.WPLAYER){const q=CHM.wpt(W([0,.3,.022]));window.WBOW={x:q.x,y:q.y,z:q.z,t:performance.now()}}const T_={xb0:[.2,.24,0],xb1:[.22,.25,-.008],xb2:[.18,.24,.005]}[MK]||[.2,.24,0],str=kc('#e8e0d0');for(const sd of[-1,1])L([[T_[1],.0018,.0018,sd*T_[0],T_[2]],[.12,.0018,.0018,0,.016]],str,{seg:4,open:1});Q(0,.2,.022,.004,.1,.004,kc('#7a5a3a'));Q(0,.31,.022,.006,.014,.006,steel);shards(.2,.07);deco();return}
     const sp=SPAN[wt]||[0,.3];shards((sp[0]+sp[1])/2,.08);trail(MG.ymax);deco();return}}
   if(wt=='sword'){const holy=/Holy/.test(wb),short=/Short/.test(wb),len=short?.36:.5,w=holy?.034:.027;
@@ -6800,7 +6800,7 @@ var WEAP3D=(()=>{
   else if(bow){const hh=wt=='shortbow'?.32:.48,war=/Warbow/.test(wb),th=war?.013:.01,bend=.07+pull*.06,R=[];for(let k=0;k<=10;k++){const u=k/10*2-1,yy=u*hh,zz=bend*(1-u*u)-(Math.abs(u)>.8?(Math.abs(u)-.8)*.25:0);R.push([yy,th*(1-Math.abs(u)*.45),th*(1-Math.abs(u)*.45)*1.3,0,zz])}
    L(R,wood,{seg:6});grip(-.05,.05,.016);for(const sd of[-1,1])Q(0,sd*hh,R[sd>0?10:0][4],.006,.012,.006,tr>=2?gold:bone);if(tr>=1)for(const sd of[-1,1])L([[sd*.06,th*1.25],[sd*.08,th*1.25]],tr>=2?gold:iron,{seg:6});
    const nz=-.01-pull*.2,tz0=R[0][4],str=kc('#e8e0d0');if(window.WPLAYER){const q=CHM.wpt(W([0,0,.1]));window.WBOW={x:q.x,y:q.y,z:q.z,t:performance.now()}}L([[-hh,.0018,.0018,0,tz0],[0,.0018,.0018,0,nz]],str,{seg:4,open:1});L([[0,.0018,.0018,0,nz],[hh,.0018,.0018,0,tz0]],str,{seg:4,open:1});
-   if(pull>.05){const a0=W([0,0,nz]),a1=W([0,0,nz+.42]);LF([{c:a0,rx:.004,rz:.004},{c:a1,rx:.004,rz:.004}],kc('#7a5a3a'),{seg:4});const tp=W([0,0,nz+.44]);PP(tp[0],tp[1],tp[2],.008,.008,.016,steel,{lo:1});const fl=W([0,0,nz+.03]);PP(fl[0],fl[1],fl[2],.012,.003,.025,gem,{lo:1})}rune(-.25,-.08,0);shards(0,.08)}
+   if(pull>.05){const a0=W([0,0,nz]),a1=W([0,0,nz+.42]);LF([{c:a0,rx:.004,rz:.004},{c:a1,rx:.004,rz:.004}],kc('#7a5a3a'),{seg:4});const tp=W([0,0,nz+.44]);PP(tp[0],tp[1],tp[2],.008,.008,.016,steel,{lo:1});const fl=W([0,0,nz+.03]);PP(fl[0],fl[1],fl[2],.012,.003,.025,gem,{lo:1})}rune(-.25,-.08,0);shards(0,.08);if(ENC&&window.ENCHFX)ENCHFX(EN,hh*2,u=>{const yy=u-hh,q=yy/hh;return CHM.wpt(W([0,yy,bend*(1-q*q)]))},t)}
   else if(wt=='crossbow'){L([[-.12,.018,.022],[.3,.016,.018]],wood,{seg:6});LX([[-.2,.012,.014,.28],[0,.016,.016,.27],[.2,.012,.014,.28]],tr>=2?gold:iron,{seg:6});
    L([[.0,.004,.004,-.18,0],[.0,.004,.004,0,0]],kc('#e8e0d0'),{seg:4,open:1});Q(0,.18,.02,.004,.14,.004,kc('#7a5a3a'));Q(0,.32,.02,.006,.014,.006,steel);Q(0,-.08,-.03,.006,.03,.006,iron);rune(.0,.2);shards(.2,.07)}
   else{Q(0,.15,0,.015,.15,.015,steel)}
@@ -13341,12 +13341,12 @@ function DOMERUNES(w,a,hp,T){try{if(!window.runeFlat||!window.lineFlat||!window.
    8% to its damage; enchanting it again only changes the element. */
 var ENCHC={motes:12,gold:200};
 function enchOk(){const w=P&&P.eq&&P.eq.Weapon;return w&&!/bow/.test(w.wt||'')?w:null}
-function enchDo(el){const w=enchOk();if(!w)return toast('Hold a melee weapon or staff to enchant it.');const k='m_'+ELMS[el][0];cmInit();
+function enchDo(el){const w=enchOk();if(!w)return toast('Hold a weapon to enchant it.');const k='m_'+ELMS[el][0];cmInit();
  if(cmHave(k)<ENCHC.motes)return toast('Brannoch needs '+ENCHC.motes+' '+ELMS[el][1]+'s.');if(P.gold<ENCHC.gold)return toast('Not enough cinders.');
  P.cm[k]-=ENCHC.motes;P.gold-=ENCHC.gold;if(!w.ench&&w.st&&w.st.dmg)w.st.dmg=Math.max(w.st.dmg+1,Math.round(w.st.dmg*1.08));w.ench=el;
  toast(w.n+' now carries '+el+'.');try{refreshP(1)}catch(e){}try{saveG&&saveG()}catch(e){}showShop()}
 function enchHtml(){const w=enchOk();let h=`<p><small>Brannoch binds an element into the weapon you are holding. It glows with that element and trails it as you fight. The first enchantment adds 8% damage; enchanting again changes the element. Cost: ${ENCHC.motes} motes of the element and ${ENCHC.gold} cinders.</small></p>`;
- if(!w)return h+`<p class="mpw">Equip a melee weapon or a staff first.</p>`;
+ if(!w)return h+`<p class="mpw">Equip a weapon first.</p>`;
  h+=`<p>Holding: <b style="color:${RC[w.r]||'#ddd'}">${w.n}</b>${w.ench?` &middot; enchanted with <b style="color:${(EC2[w.ench]||['#fff'])[0]}">${w.ench}</b>`:''}</p><div class="crm">`;
  for(const el in ELMS){const k='m_'+ELMS[el][0],n=cmHave(k),ok=n>=ENCHC.motes&&P.gold>=ENCHC.gold;
   h+=`<button class="${w.ench==el?'on':''}${ok?'':' no'}" style="--c:${ELMS[el][2]}" onclick="enchDo('${el}')"><i></i><b>${el}</b><small>${n}/${ENCHC.motes} ${ELMS[el][1]}s</small></button>`}
@@ -16711,6 +16711,47 @@ function kTrainHtml(){cInit();const k=compKind(),pk=compPicks();
    <div><h3>Training Manuals</h3><p>${Object.keys(CMAN).map(s=>`${CMAN[s].n}: <b>${M[s]||0}/${CMANMAX}</b> <small>(${CMAN[s].d} each)</small>`).join('<br>')}</p></div>`;
   g.insertBefore(d,g.querySelector('.cshg'))}catch(e){}}}
 {const st=document.createElement('style');st.textContent='.ktrain .ki{height:64px;display:flex;align-items:center;justify-content:center}.ktrain .ki svg{width:56px;height:56px}.ktrain .kbar{position:relative;height:14px;background:#0008;border-radius:7px;overflow:hidden;margin:4px 0}.ktrain .kbar i{position:absolute;inset:0 auto 0 0;background:#c8a050}.ktrain .kbar span{position:relative;display:block;text-align:center;font:700 10.5px system-ui;line-height:14px;color:#fff}';document.head.appendChild(st)}
+/* ================= ENCHANTMENTS, WREATHED =================
+   The weapon is no longer buried in a thick glow: the element wraps it. Two smooth ribbons of the element's colour
+   spiral the whole length of the blade (or round a bow's limbs, following their curve), turning slowly in opposite
+   phase, with a fainter, wider wrap behind them and a hair-thin bright line on the edge, so the blade itself always
+   shows through. Each element adds a light touch of its own on top: small flames, frost glints, a crackle of
+   lightning, bubbles, drifting grit, leaves of light, wisps of shadow, holy glints or orbiting motes.
+   Bows can be enchanted too: the enchantment wreathes the limbs. */
+var ENCW={Fire:[[1,.55,.15],[1,.85,.4]],Primal:[[1,.45,.15],[1,.75,.35]],Ice:[[.55,.85,1],[.9,.98,1]],Lightning:[[1,.95,.35],[.75,.88,1]],
+ Water:[[.2,.6,1],[.45,.85,1]],Wind:[[.6,1,.85],[.85,1,.95]],Earth:[[.8,.6,.3],[.6,.45,.25]],Nature:[[.45,1,.35],[.8,1,.5]],
+ Shadow:[[.55,.3,1],[.25,.1,.45]],Death:[[.45,1,.4],[.15,.35,.15]],Holy:[[1,.92,.55],[1,1,.85]],Arcane:[[.8,.4,1],[.55,.75,1]]};
+ENCHFX=function(el,Lt,at,t){try{if(!window.FXON||typeof FXQ=='undefined'||!FXQ.rib)return;
+ const W2=ENCW[el]||[[1,1,1],[1,1,1]],N=26;
+ /* points and a smooth frame along the weapon (works for a straight blade and for a curved bow limb) */
+ const C=[],TG=[];for(let i=0;i<=N;i++){const p=at(Lt*(.06+.94*i/N));C.push([p.x,p.y,p.z])}
+ for(let i=0;i<=N;i++){const a=C[Math.max(0,i-1)],b=C[Math.min(N,i+1)];let d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];const l=Math.hypot(...d)||1;TG.push(d.map(v=>v/l))}
+ const len=(()=>{let s=0;for(let i=1;i<=N;i++)s+=Math.hypot(C[i][0]-C[i-1][0],C[i][1]-C[i-1][1],C[i][2]-C[i-1][2]);return s})(),R=Math.max(2,len*.045);
+ const fr=i=>{const d=TG[i];let n1=[d[2],0,-d[0]];const l=Math.hypot(...n1);n1=l<.2?[1,0,0]:n1.map(v=>v/l);const n2=[d[1]*n1[2]-d[2]*n1[1],d[2]*n1[0]-d[0]*n1[2],d[0]*n1[1]-d[1]*n1[0]];return[n1,n2]};
+ const F=C.map((_,i)=>fr(i)),around=(i,a,r)=>{const p=C[i],[n1,n2]=F[i],c=Math.cos(a),s=Math.sin(a);return[p[0]+(n1[0]*c+n2[0]*s)*r,p[1]+(n1[1]*c+n2[1]*s)*r,p[2]+(n1[2]*c+n2[2]*s)*r]};
+ const rib=(pts,ws,col,al,wh)=>FXQ.rib.push({pts,ws,fd:pts.map(()=>1),c:col,al,wh,done:1,tp:1});
+ const taper=i=>Math.sin(Math.PI*(.04+.92*i/N));
+ /* the hair-thin bright edge */
+ rib(C.slice(),C.map((_,i)=>.45*taper(i)),W2[1].map(v=>.55+.45*v),.85,.95);
+ /* the wraps: two tight ribbons in opposite phase, and a soft wide one behind */
+ const turns=Math.max(2.2,len/(R*5)),spin=el=='Wind'?3.2:el=='Lightning'?2.6:1.4;
+ for(const[ph,r,w,col,al,wh]of[[0,R*1.05,1.05,W2[0],.95,.45],[Math.PI,R*1.05,.85,W2[1],.9,.6],[Math.PI/2,R*1.6,2.2,W2[0],.32,.15]]){
+  const pts=[],ws=[];for(let i=0;i<=N;i++){const u=i/N,a=ph+t*spin+u*turns*6.2832,wob=1+.08*Math.sin(t*3+u*9+ph);pts.push(around(i,a,r*wob*(.75+.25*taper(i))));ws.push(w*taper(i))}rib(pts,ws,col,al,wh)}
+ /* each element's own touch */
+ const pick=(k)=>Math.min(N,Math.max(0,Math.round(N*(.2+.75*(((k*.618)+t*.15)%1)))));
+ switch(el){
+ case'Fire':case'Primal':if(typeof FIRE!='undefined')for(let k=0;k<4;k++){const i=Math.round(N*(.25+.7*k/3)),p=C[i],fl=.7+.3*Math.sin(t*9+k*1.7);FIRE.add(p[0],p[1]-1,p[2],1.6*fl,4.5*fl,FIRE.std,k*1.3+t)}break;
+ case'Ice':for(let k=0;k<3;k++){const ph=(t*.6+k/3)%1,p=around(pick(k),k*2.1+t,R*(1.3+ph)),s=1.3*(1-ph)+.3;rib([[p[0]-s,p[1],p[2]],[p[0]+s,p[1],p[2]]],[.3,.3],[.9,.98,1],1-ph,.95);rib([[p[0],p[1]-s,p[2]],[p[0],p[1]+s,p[2]]],[.3,.3],[.9,.98,1],1-ph,.95)}break;
+ case'Lightning':if(typeof pjBolt=='function'){const TW=Math.floor(performance.now()/70),i0=Math.round(N*(.15+((TW*.37)%1)*.6)),i1=Math.min(N,i0+6);pjBolt(around(i0,TW*1.7,R*1.1),around(i1,TW*2.3,R*1.1),TW*13,.8,[1,.95,.5],1)}break;
+ case'Water':if(typeof sfxBub=='function')for(let k=0;k<2;k++){const ph=(t*.8+k/2)%1,p=around(pick(k),k*3+t*2,R*1.1);sfxBub(p[0],p[1]-ph*6,p[2],.8*(1-ph)+.2,.8*(1-ph)+.2,'Water',.8*(1-ph),.4,k)}break;
+ case'Earth':for(let k=0;k<3;k++){const ph=(t*.9+k/3)%1,p=around(pick(k),k*1.9,R),y=p[1]-ph*ph*12;rib([[p[0],y,p[2]],[p[0],y+.8,p[2]]],[.7,.7],[.6,.45,.25],1-ph*.6,.2)}break;
+ case'Nature':for(let k=0;k<3;k++){const ph=(t*.4+k/3)%1,p=around(pick(k),k*2.1+t*.5,R*(1.2+ph*1.5));rib([[p[0],p[1]+ph*6,p[2]],[p[0]+.9,p[1]+ph*6+.6,p[2]]],[.55,.25],[.7,1,.45],1-ph,.6)}break;
+ case'Shadow':case'Death':if(typeof FIRE!='undefined'&&typeof ELPAL!='undefined'){const pal=el=='Death'?ELPAL.death:ELPAL.shadow;for(let k=0;k<3;k++){const i=Math.round(N*(.3+.6*k/2)),p=C[i],fl=.7+.3*Math.sin(t*7+k*1.9);FIRE.add(p[0],p[1]-1,p[2],1.5*fl,4*fl,pal,k*1.1+t)}}break;
+ case'Holy':for(let k=0;k<2;k++){const ph=(t*1.1+k/2)%1,p=C[pick(k)],s=2.2*Math.sin(Math.PI*ph);rib([[p[0]-s,p[1],p[2]],[p[0]+s,p[1],p[2]]],[.35,.35],[1,.97,.8],.95,.95);rib([[p[0],p[1]-s*1.3,p[2]],[p[0],p[1]+s*1.3,p[2]]],[.35,.35],[1,.97,.8],.95,.95)}break;
+ case'Arcane':if(typeof sfxBub=='function')for(let k=0;k<3;k++){const p=around(Math.round(N*(.3+.25*k)),t*3+k*2.09,R*1.9);sfxBub(p[0],p[1],p[2],.6,.6,'Arcane',.9,.3,k)}break}
+}catch(e){}};
+/* bows can be enchanted */
+enchOk=function(){const w=P&&P.eq&&P.eq.Weapon;return w&&w.wt!='crossbow'?w:null};
 
 function ovIsBook(){try{const f=$('ovc').firstElementChild;return!!(f&&f.classList.contains('tome2'))}catch(e){return false}}
 
