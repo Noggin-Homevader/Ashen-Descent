@@ -2,6 +2,20 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.35.0
+
+- **Textured buildings:** houses and shops now show their materials instead of flat colour.
+  - Upper storeys are trowelled plaster with grit and hairline cracks.
+  - Beams and posts carry wood grain, growth rings and knots.
+  - Roofs are laid in staggered shingle rows, each tile shaded under the row above. About a third of the houses in the temperate and fen towns have straw thatch instead.
+  - Doors, shutters, carts, crates, barrels, benches and stall counters are planked.
+  - The old stepped strips on the roofs are gone, so they read cleaner.
+- **Inside the shops too:** walls are plaster, floors are planked boards with gaps and staggered joints, and wainscots, counters and shelves are wood with grain. The smithy keeps its stone.
+- **Cobbled streets:** the side streets are now rounded cobblestones packed in dark mortar, while the main avenue keeps its flagstones. The loose lumps scattered on the roads are gone.
+- **Flowing water:** the canal, the fountain basin and the wells have a new water surface. Layered ripples drift with the current, it reflects the sky at shallow angles, light glints off it, and faint foam streaks pass by. The lights around the fountain no longer wash the water out to a flat cyan.
+- **Living lava:** the lava town's channel is now a slow river of dark crust plates riding on molten rock, glowing through the cracks and shifting as it flows.
+- **No shimmer at distance:** fine surface detail fades out far from the camera, so distant roofs and walls stay calm.
+
 ## 2.34.1
 
 - **Pelts fit the head:** the Stag, Wolf and Bear pelts were rebuilt to sit snugly, like a fitted beast-skull helm. The skull is barely bigger than your head, and the snout is shorter and angled down over the face. The ears are small and the hide flares onto the shoulders.
