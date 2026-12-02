@@ -2,6 +2,18 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.33.0
+
+- **Greaves:** sculpted shin plates with a raised keel and etched borders, a hinge seam, buckled straps behind the calf, rivets, rolled rims, and a domed knee cop with a side fan.
+- **Cuisses:** three overlapping thigh lames with rolled edges, dark gaps between them and rivets, held by a buckled leather band.
+- **Boots:** a wrinkled leather shaft with a turned-over cuff, two buckled straps and stitched side seams, on a shaped shoe with a laced instep, vamp and toe-cap seams, a welted sole and a raised heel.
+- **Sabatons:** overlapping toe lames with rolled edges, a domed toe cap, an instep ridge and an ankle collar.
+- **Gauntlets and vambraces:** fluted steel cuffs with rolled rims, articulation lines and rivets.
+- **Bracers:** tooled leather with stitched edges, two buckled straps and studs.
+- **Pauldrons:** a domed shoulder cop over three stepped lames, rolled rims, rivets and a raised neck guard.
+- **Leather spaulders:** four stitched, stepped leather lames with studs.
+- **Fix:** pieces on the left side no longer disappear. Shoulder pieces, greaves and fur shoulder pelts now use a properly mirrored copy for that side.
+
 ## 2.32.9
 
 - **Class-aware forging:** gear you forge now leans toward your class's main attribute. Half of any Strength, Dexterity or Energy that isn't your class's stat is converted into it (Warriors and Paladins: Strength; Rogues and Rangers: Dexterity; Mages, Necromancers and Shamans: Energy). Vitality, health and other bonuses are unchanged. Material tooltips tell you what will convert.
