@@ -1658,7 +1658,7 @@ const n=tpAdd(itemTip(x));return`<button class="bt${sel?' sel':''}${x.k=='gear'&
 function cmpHtml(x){const o=eqTgt(x);if(!o)return'<div class="cmp"><span class="g">Empty slot: free upgrade</span></div>';const ks=[...new Set([...Object.keys(x.st||{}),...Object.keys(o.st||{})])],ch=ks.map(k=>{const d=(x.st[k]||0)-(o.st[k]||0);return d?`<span class="${d>0?'g':'r'}">${d>0?'+':''}${d}${LB[k]}</span>`:''}).join('');return`<small>Compared with worn: ${o.n}</small><div class="cmp">${ch||'<span>Same stats</span>'}</div>`}
 function detailHtml(){const i=BSEL,x=P.inv[i];if(!x)return hpanel('<small>Hover an item to inspect it, tap to select it. &#9650; marks an upgrade you can equip now; a red level tag means you are too low.</small>');let ac='';
 if(x.k=='gear')ac+=!canEq(x)?`<button disabled>Only ${x.cl}</button>`:!lvOk(x)?`<button disabled>Requires level ${lrq(x)}</button>`:`<button class="pri" onclick="buse(${i})">Equip</button>`;
-else if(x.k=='pot')ac+=`<button class="pri" onclick="buse(${i})">Use</button>${beltBtns(i)}`;else if(x.k=='cons')ac+=x.t=='respec'?`<button class="pri" onclick="respecAsk(${i})">${RQ==i?'Confirm: reset skills':'Read scroll'}</button>`:x.t=='ret'?`<button class="pri" onclick="retRead(${i})">${camp?'Read in the dungeon':'Read scroll'}</button>`:`${beltBtns(i)}`;else if(x.k=='book')ac+=`<button class="pri" onclick="buse(${i})">Learn skill</button>`;
+else if(x.k=='pot')ac+=`<button class="pri" onclick="buse(${i})">Use</button>${beltBtns(i)}`;else if(x.k=='cons')ac+=x.t=='respec'?`<button class="pri" onclick="respecAsk(${i})">${RQ==i?'Confirm: reset skills':'Read scroll'}</button>`:x.t=='ret'?`<button class="pri" onclick="retRead(${i})">${camp?'Read in the dungeon':'Read scroll'}</button>`:/^tm_/.test(x.t)?`<button class="pri" onclick="tmRead(${i})">Teach companion</button>`:`${beltBtns(i)}`;else if(x.k=='book')ac+=`<button class="pri" onclick="buse(${i})">Learn skill</button>`;
 if(MP.party&&mpPlayers().length&&x.k!='mat')ac+=`<button onclick="giftOpen(${i})">Gift</button>`;
 ac+=`<button onclick="bdis(${i})" style="${BDC==i?'background:#8c2f1b;color:#fff':''}">${BDC==i?'Confirm discard':'Discard'}</button>`;
 return hpanel(`${itemTip(x)}<div class="ac">${ac}<button onclick="bsel(${i})">Close</button></div>`)}
@@ -1863,7 +1863,7 @@ else if(s=='Legs'){const gs=(a,b,c,d)=>{const r=q.createLinearGradient(a,b,c,d);
 else if(s=='Feet'){const gs=(a,b,c,d)=>{const r=q.createLinearGradient(a,b,c,d);r.addColorStop(0,'#e4eaf2');r.addColorStop(.5,BS);r.addColorStop(1,BD);return r};po([[8,5],[17,5],[17,16],[28,20],[28,27],[8,27]],gs(8,5,28,27),D,1.6);po([[8,5],[17,5],[17,9],[8,9]],AC,D,1.3);po([[8,24],[28,24],[28,27],[8,27]],BD,D,1.2);ln(10,13,16,13,1.1,BD);ln(10,17,16,17,1.1,BD);ci(23,19,1.2,'#fff6')}
 else if(s=='Ring'||s=='Ring2'){ci(16,20,8.6,null,D,4.8);ci(16,20,8.6,null,'#e6c35a',3);ci(14,18,8.6,null,'#fff5',.9);po([[16,3],[21.5,8],[16,14],[10.5,8]],AC,D,1.4);po([[16,3],[21.5,8],[16,8]],'#ffffff77');po([[10.5,8],[16,8],[16,14]],'#00000044')}
 else if(s=='Amulet'){q.strokeStyle=D;q.lineWidth=3;q.beginPath();q.moveTo(5,3);q.quadraticCurveTo(16,24,27,3);q.stroke();q.strokeStyle='#cbb36a';q.lineWidth=1.5;q.stroke();po([[16,12],[22,19],[16,29],[10,19]],'#e6c35a',D,1.5);po([[16,16],[19.5,20],[16,25],[12.5,20]],AC,D,1.1);po([[16,16],[19.5,20],[16,20]],'#ffffff77')}}
-else if(x.k=='pot'||x.k=='cons'){const col=x.k=='pot'?(x.t=='hp'?'#e03a3a':'#3a6ae0'):{spd:'#4ad0ff',arm:'#aab0b8',dmg:'#ff7a3a',reg:'#4ad06a',respec:'#c58cf0',ret:'#6ab0ff'}[x.t]||'#ccc';
+else if(x.k=='pot'||x.k=='cons'){const col=x.k=='pot'?(x.t=='hp'?'#e03a3a':'#3a6ae0'):{spd:'#4ad0ff',arm:'#aab0b8',dmg:'#ff7a3a',reg:'#4ad06a',respec:'#c58cf0',ret:'#6ab0ff',tm_hp:'#d0503a',tm_dm:'#e0b040',tm_ar:'#9aa8b8',tm_sp:'#6ad0ff',tm_xp:'#b080e0'}[x.t]||'#ccc';
  ci(16,20,9,'#fff3');ci(16,20,8,col,D,1.5);rr(13,5,6,9,'#cfe6ee',D);rr(12,3,8,3,BR,D);ci(13,18,2.2,'#ffffff99');if(x.k=='pot'){for(let i=0;i<qOf(x);i++)ci(7+i*9,7,1.7,'#ffe9a0')}if(x.k=='cons'){ln(10,22,22,22,1.2,'#ffffff77')}}
 else if(x.k=='feather'){po([[6,28],[10,18],[16,8],[26,3],[27,11],[22,19],[13,24]],'#f0922a',D,1.5);ln(6,28,24,6,1.8,'#fff0b0');ln(12,20,18,22,1.2,'#ffd27a');ln(15,14,21,16,1.2,'#ffd27a')}
 else if(x.k=='book'){const c=TC[(S[x.s]||{}).t]||'#8a4fd0';po([[6,5],[25,5],[25,27],[6,27]],c,D,1.7);rr(6,5,4,22,'#00000044');ci(17,15,5,null,'#ffe9a8',1.6);ln(17,9,17,21,1.2,'#ffe9a8');ln(11,15,23,15,1.2,'#ffe9a8')}
@@ -8780,7 +8780,7 @@ function abTick(){const b=$('abar');if(!b||!P)return;const sig=(P.bar||[]).join(
 const MMI=[['gear','Character','C','⚔'],['bag','Bag','B','\u{1F392}'],['skills','Skills','K','✦'],['quests','Quest log','L','\u{1F4DC}'],['bst','Bestiary','J','\u{1F409}'],['social','Social','O','\u{1F465}']];
 function rowBtn(rx){return[...document.querySelectorAll('#row button')].find(b=>rx.test(b.textContent)&&!b.hidden)}
 function mmBuild(){let m=$('mmenu');if(m)return;m=document.createElement('div');m.id='mmenu';m.className='mm2';($('wrap')||document.body).appendChild(m);
- m.innerHTML=`<button class="mmbook" title="Open your Folio: Character (C), Satchel (B), Skills (K), Contracts (L), Bestiary (J), Fellowship (O)" onclick="this.blur();(!$('ov').hidden&&$('ov').classList.contains('win'))?($('ov').hidden=true):bookOpen(window.FOLLAST||'gear')"><span class="mbk"><i></i><i></i></span><b>Folio</b><i class="bd"></i></button><button class="mmset" title="Settings: options, view, sound, auto-attack, aim, HUD layout" onclick="this.blur();mmMore(this)"><span>⚙</span></button>`}
+ m.innerHTML=`<button class="mmbook" title="Open your Folio: Character (C), Satchel (B), Skills (K), Contracts (L), Fellowship (O)" onclick="this.blur();(!$('ov').hidden&&$('ov').classList.contains('win'))?($('ov').hidden=true):bookOpen(window.FOLLAST||'gear')"><span class="mbk"><i></i><i></i></span><b>Folio</b><i class="bd"></i></button><button class="mmset" title="Settings: options, view, sound, auto-attack, aim, HUD layout" onclick="this.blur();mmMore(this)"><span>⚙</span></button>`}
 function mmMore(btn){let p=$('mmore');if(p&&!p.hidden){p.hidden=true;return}if(!p){p=document.createElement('div');p.id='mmore';document.body.appendChild(p)}
  const MMD={b3:'3D or the classic top-down view',bq:'Lower it if the game stutters',bmu:'Background music',bsx:'Sound effects',bfs:'Fill the whole screen',ba:'Swing at foes in reach without pressing Space',bm:'Mouse: skills fly toward the cursor. Auto: at the nearest foe'};
  const ids=['b3','bq','bmu','bsx','bfs','ba','bm'].filter(id=>!(id=='bfs'&&window.ASHEN_DESKTOP));p.innerHTML=`<div class="mmh">Quick settings</div>`+ids.map(id=>{const b=$(id);return b&&b.style.display!='none'?`<button title="${MMD[id]||''}" onclick="$('${id}').click();setTimeout(()=>mmMore(),0);setTimeout(()=>mmMore(),10)"><b>${b.textContent}</b><small>${MMD[id]||''}</small></button>`:''}).join('')+`<div class="mmh">Layout</div><button onclick="hudEdit(true);$('mmore').hidden=true"><b>✥ Move HUD</b><small>Drag bars and panels where you like</small></button><button onclick="LAY={};laySave();$('mmore').hidden=true;toast('HUD layout reset')"><b>Reset HUD layout</b><small>Put everything back where it started</small></button><button class="mmopt" onclick="$('mmore').hidden=true;$('bopt').click()"><b>⚙ All options…</b><small>Keys, graphics, accessibility and more</small></button>`;
@@ -8809,7 +8809,7 @@ let HT=0;function hudLoop(t){requestAnimationFrame(hudLoop);if(t-HT<90)return;HT
 requestAnimationFrame(hudLoop);hud2Apply();
 /* keys: 1-0 cast, C B K L J O open pages */
 addEventListener('keydown',e=>{if(!P||!started||GAL.on||e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if(tg&&(tg.tagName=='INPUT'||tg.tagName=='TEXTAREA'))return;
- if(e.key=='0'){cast(P.bar[9]);return}const m={c:'gear',b:'bag',k:'skills',l:'quests',j:'bst',o:'social'}[e.key.toLowerCase()];if(m&&!(CONV&&$('ov').classList.contains('conv'))){e.stopImmediatePropagation();e.preventDefault();bookOpen(m,true)}},true);
+ if(e.key=='0'){cast(P.bar[9]);return}const m={c:'gear',b:'bag',k:'skills',l:'quests',o:'social'}[e.key.toLowerCase()];if(m&&!(CONV&&$('ov').classList.contains('conv'))){e.stopImmediatePropagation();e.preventDefault();bookOpen(m,true)}},true);
 /* ================= THE BOOK: every menu is a page; ribbons pick the chapter ================= */
 let LOT=null;
 function bookOpen(t,toggle){const ov=$('ov');if(toggle&&!ov.hidden&&ov.classList.contains('win')&&OT==t){ov.hidden=true;return}OT=t;showOv()}
@@ -16652,6 +16652,65 @@ setInterval(()=>{try{const b=document.getElementById('compbar');if(!b||b._csh)re
 #compsheet .cshg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}#compsheet .cshr{background:#2a1d12;border:1px solid #5a4028;border-radius:8px;padding:6px 8px}#compsheet .cshr span{display:block;font-size:11px;opacity:.75}#compsheet .cshr b{font-size:16px;color:#f1e3c4}#compsheet .cshr small{display:block;font-size:10.5px;color:#c8a070}
 #compsheet .csh2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:6px}#compsheet .cshb div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #5a4028;padding:2px 0}#compsheet .cshb i{font-style:normal;color:#e8c37a}
 #compbar .cbsh{margin-left:4px}`;document.head.appendChild(st)}
+/* ================= COMPANION LEVELS, THE TRAINING PEN AND TRAINING MANUALS =================
+   Companions have their own level now. They earn experience from every foe you kill while they are with you (more
+   when they are behind you, so they catch up), never pass your own level, and grow faster per level than before so
+   they keep pace with the dungeon's monsters; deeper floors also stir their pack instinct (+1% health and damage per
+   floor). In the Beast Pen a Hunter can leave a second companion with Maren to train: it earns half of what your
+   companion earns. Rare Training Manuals drop from strong foes and teach your companion for good. */
+var CLVN=lv=>Math.round(30*lv**1.7+15*lv),CMANMAX=5;
+var CMAN={hp:{n:'Iron Constitution',v:.06,d:'+6% health'},dm:{n:'Fang and Claw',v:.05,d:'+5% damage'},ar:{n:'Hardened Hide',v:.02,d:'+2% armour'},sp:{n:'Fleet of Foot',v:.04,d:'+4% speed'},xp:{n:'Quick Study',v:.1,d:'+10% companion experience'}};
+try{for(const s in CMAN)CN['tm_'+s]={n:'Training Manual: '+CMAN[s].n,d:'teaches your companion for good: '+CMAN[s].d+' (up to '+CMANMAX+' times each). Read it from your bag.'}}catch(e){}
+{const _ci=cInit;cInit=function(){_ci.apply(this,arguments);if(!P)return;P.clv=P.clv||{};P.cman=P.cman||{};
+ for(const k of['wolf','bear','lynx']){if(!P.clv[k])P.clv[k]={lv:Math.max(1,P.lv||1),xp:0};P.cman[k]=P.cman[k]||{hp:0,dm:0,ar:0,sp:0,xp:0}}if(P.ctrain===undefined)P.ctrain=null}}
+function cLv(k){cInit();return Math.max(1,Math.min(P.lv||1,P.clv[k].lv))}
+function cGain(k,x){cInit();const c=P.clv[k];if(c.lv>=(P.lv||1)){c.xp=Math.min(c.xp+x,CLVN(c.lv)-1);return 0}c.xp+=x;let up=0;while(c.lv<(P.lv||1)&&c.xp>=CLVN(c.lv)){c.xp-=CLVN(c.lv);c.lv++;up++}if(c.lv>=(P.lv||1))c.xp=Math.min(c.xp,CLVN(c.lv)-1);return up}
+/* experience from kills */
+{const _xg=xpGain;xpGain=function(e){const v=_xg.apply(this,arguments);try{if(typeof camp!='undefined'&&camp)return v;const k=compOk()&&compKind();if(!k)return v;const m=COMP.m;
+  const lag=Math.max(0,(P.lv||1)-cLv(k)),mul=(1+lag*.15)*(1+CMAN.xp.v*(P.cman[k].xp||0));
+  if(m&&m.hp>0){const up=cGain(k,Math.round(v*mul));if(up){FT.push({x:m.x,y:m.y-34,t:1.4,s:compName()+' reached level '+cLv(k)+'!',c:'#ffe27a'});try{burst(m.x,m.y,20,'#ffe27a',120,.8,3,-30)}catch(_){}compRefresh()}}
+  const tk=P.ctrain;if(tk&&tk!==k&&COMPK[tk]){const tl=Math.max(0,(P.lv||1)-cLv(tk)),up2=cGain(tk,Math.round(v*.5*(1+tl*.15)*(1+CMAN.xp.v*(P.cman[tk].xp||0))));if(up2)toast('In the Beast Pen, your '+COMPK[tk].nm.toLowerCase()+' reached level '+cLv(tk)+'.')}}catch(_){}return v}}
+/* stats: the companion's own level, steeper growth, the floor's pack instinct and what the manuals taught */
+compStatsFor=function(k){cInit();const L=cLv(k),b=P.cbond[k].lv,g=P.cgear[k],B=g.bard?CGEAR.bard[g.bard-1]:null,C=g.coll?CGEAR.coll[g.coll-1]:null,lo=Math.max(0,1-(L-1)/14),fed=(P.cfed[k]||0)>Date.now(),M=P.cman[k],
+  dep=(typeof camp!='undefined'&&!camp&&typeof fl!='undefined')?Math.min(.6,.01*Math.max(0,fl)):0;
+ const hp=(1+.06*(L-1))*(1+.04*b)*(1+(B?B.hp:0))*(1+.6*lo)*(fed?1.1:1)*(1+dep)*(1+CMAN.hp.v*M.hp),
+  dm=(1+.045*(L-1))*(1+.03*b+(k=='lynx'?.02*b:0))*(1+(C?C.dm:0))*(fed?1.1:1)*(1+dep)*(1+CMAN.dm.v*M.dm),
+  ar=.008*b+(k=='bear'?.01*b:0)+(B?B.ar:0)+.2*lo+(k=='bear'?.1:0)+CMAN.ar.v*M.ar,sp=(1+(k=='wolf'?.015*b:0))*(1+CMAN.sp.v*M.sp);
+ return{hp,dm,ar,sp,fed,lo,L,dep}};
+/* re-apply when the floor changes (pack instinct) */
+{let lf=null;setInterval(()=>{try{const f=(typeof camp!='undefined'&&camp)?-1:fl;if(f!==lf){lf=f;compRefresh()}}catch(e){}},1500)}
+/* reading a manual */
+function tmRead(i){try{const x=P.inv[i];if(!x||x.k!='cons'||!/^tm_/.test(x.t))return;const s=x.t.slice(3),k=compOk()&&compKind();
+ if(!k)return toast('Only a Ranger with a companion can use a Training Manual.');cInit();const M=P.cman[k];if((M[s]||0)>=CMANMAX)return toast(compName()+' has learned all it can from '+CMAN[s].n+'.');
+ M[s]=(M[s]||0)+1;if((x.n||1)>1)x.n--;else P.inv.splice(i,1);toast(compName()+' studies '+CMAN[s].n+': '+CMAN[s].d+' ('+M[s]+'/'+CMANMAX+').');compRefresh();try{AUD.ui()}catch(e){}try{saveGame()}catch(e){}try{if(!$('ov').hidden&&ovIsBook())showOv()}catch(e){}}catch(e){}}
+/* rare drops from strong foes (Rangers only) */
+{const _dr=drop;drop=function(e){const r=_dr.apply(this,arguments);try{if(typeof camp!='undefined'&&camp||!compOk())return r;
+ const ch=e.boss?.12:(e.uq||e.hb)?.07:(e.cmd||e.wd)?.045:e.mut?.012:.0025;if(Math.random()<ch){const s=['hp','dm','ar','sp','xp'][Math.floor(Math.random()*5)];GR.push({i:{k:'cons',t:'tm_'+s,n:1},x:e.x+R(-14,14),y:e.y+R(-14,14)});toast('\u{1F4D6} A Training Manual drops!')}}catch(_){}return r}}
+/* the Companion Bar shows its level */
+{const _cb=compBar;compBar=function(){const r=_cb.apply(this,arguments);try{const b=document.getElementById('compbar'),k=compKind();if(b&&k){const n=b.querySelector('.cbn'),t=compName()+' · Lv '+cLv(k);if(n&&!n.textContent.startsWith(t))n.textContent=t+((P.comp&&P.comp.nm)?' · '+COMPK[k].nm:'')}}catch(e){}return r}}
+/* the Beast Pen: a Training tab */
+{const _kd=kennelDraw;kennelDraw=function(){_kd.apply(this,arguments);try{const ov=$('ovc'),tb=ov.querySelector('.kennel .tabs');if(!tb)return;
+  if(!tb.querySelector('[data-tr]')){const bt=document.createElement('button');bt.dataset.tr=1;bt.textContent='Training';bt.className=KN.tab=='train'?'on':'';bt.onclick=()=>{KN.tab='train';kennelDraw()};tb.insertBefore(bt,tb.lastChild)}
+  if(KN.tab!='train')return;tb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',!!b.dataset.tr));
+  const body=document.createElement('div');body.className='ktrain';body.innerHTML=kTrainHtml();const it=ov.querySelector('.kennel>.it');
+  /* replace whatever body the old tab drew (between the tabs and the footer) */
+  let n=tb.nextSibling;while(n&&n!==it){const nx=n.nextSibling;n.remove();n=nx}ov.querySelector('.kennel').insertBefore(body,it)}catch(e){console.warn('ktrain',e)}}}
+function kTrainHtml(){cInit();const k=compKind(),pk=compPicks();
+ let h=`<p class="kn">Companions grow with their own level, earned from every foe you kill while they're with you (up to your level, faster when they're behind). ${pk?'Leave a second companion here and Maren trains it: it earns <b>half</b> of what your companion earns.':'Beastwardens fight beside one bear, but you can still see its progress here.'}</p><div class="kgrid">`;
+ for(const q of['wolf','bear','lynx']){const c=P.clv[q],L=cLv(q),M=P.cman[q],cap=L>=(P.lv||1),me=q==k,tr=P.ctrain==q;
+  h+=`<div class="kc${me?' own':''}${tr?' fav':''}"><div class="ki">${CBICO[q]||''}</div><b>${COMPK[q].nm} · Lv ${L}</b><small>${me?'With you':tr?'Training with Maren':'Resting'}${cap?' · level capped by yours':''}</small>
+   <div class="kbar"><i style="width:${cap?100:Math.min(100,c.xp/CLVN(c.lv)*100)}%"></i><span>${cap?'max for your level':c.xp+' / '+CLVN(c.lv)+' xp'}</span></div>
+   <small>Manuals: ${Object.keys(CMAN).map(s=>CMAN[s].n.split(' ').pop()+' '+(M[s]||0)+'/'+CMANMAX).join(' · ')}</small>
+   <div class="kb">${!pk||me?'':tr?`<button onclick="P.ctrain=null;kennelDraw()">Stop training</button>`:`<button class="pri" onclick="P.ctrain='${q}';toast('Maren will train your ${COMPK[q].nm.toLowerCase()}.');kennelDraw()">Train here</button>`}</div></div>`}
+ return h+`</div><p class="kn"><small>Per level: +6% health, +4.5% damage. Deeper floors add +1% health and damage per floor (up to +60%). Training Manuals are rare finds from bosses, unique and commanding foes: read one from your bag to teach your companion for good.</small></p>`}
+/* the companion sheet shows level, depth and manuals */
+{const _cs=compSheet;compSheet=function(){_cs.apply(this,arguments);try{const ov=document.getElementById('compsheet');if(!ov)return;const k=compKind(),S=compStatsFor(k),c=P.clv[k],L=cLv(k),M=P.cman[k],cap=L>=(P.lv||1);
+  const sm=ov.querySelector('.csht small');if(sm&&!sm.textContent.startsWith('Level'))sm.textContent='Level '+L+' · '+sm.textContent;
+  const g=ov.querySelector('.cshx');const d=document.createElement('div');d.className='csh2';
+  d.innerHTML=`<div><h3>Level ${L}</h3><div class="cshbar"><i style="width:${cap?100:Math.min(100,c.xp/CLVN(c.lv)*100)}%;background:#ffe27a"></i><span>${cap?'Capped at your level':c.xp+' / '+CLVN(c.lv)+' xp'}</span></div><p><small>+6% health and +4.5% damage per level${S.dep?`<br>Pack instinct on this floor: <b>+${Math.round(S.dep*100)}%</b> health and damage`:''}</small></p></div>
+   <div><h3>Training Manuals</h3><p>${Object.keys(CMAN).map(s=>`${CMAN[s].n}: <b>${M[s]||0}/${CMANMAX}</b> <small>(${CMAN[s].d} each)</small>`).join('<br>')}</p></div>`;
+  g.insertBefore(d,g.querySelector('.cshg'))}catch(e){}}}
+{const st=document.createElement('style');st.textContent='.ktrain .ki{height:64px;display:flex;align-items:center;justify-content:center}.ktrain .ki svg{width:56px;height:56px}.ktrain .kbar{position:relative;height:14px;background:#0008;border-radius:7px;overflow:hidden;margin:4px 0}.ktrain .kbar i{position:absolute;inset:0 auto 0 0;background:#c8a050}.ktrain .kbar span{position:relative;display:block;text-align:center;font:700 10.5px system-ui;line-height:14px;color:#fff}';document.head.appendChild(st)}
 
 function ovIsBook(){try{const f=$('ovc').firstElementChild;return!!(f&&f.classList.contains('tome2'))}catch(e){return false}}
 

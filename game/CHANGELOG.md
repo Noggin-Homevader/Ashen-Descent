@@ -2,6 +2,19 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.33.2
+
+- **Hotkey fix:** J now only opens the companion sheet. The Bestiary is still in your Folio, but it no longer has a hotkey.
+- **Companion levels:** companions have their own level, earned from every foe you kill while they're with you. They can't pass your level, and they catch up faster when they're behind. Each level gives +6% health and +4.5% damage, up from +5% and +3.5%. Deeper floors stir their **pack instinct**: +1% health and damage per floor, up to +60%, so they keep pace with tougher monsters. Existing companions start at your current level. Your level shows on the Companion Bar and the companion sheet.
+- **Training in the Beast Pen:** a new **Training** tab shows every companion's level and progress. Hunters can leave a second companion with Maren to train, and it earns half of what your active companion earns.
+- **Training Manuals:** rare drops from bosses, uniques, vault keepers, commanders and wanderers, very rarely from elites, and almost never from ordinary foes. Read one from your bag (**Teach companion**) to teach your active companion for good:
+  - Iron Constitution: +6% health
+  - Fang and Claw: +5% damage
+  - Hardened Hide: +2% armour
+  - Fleet of Foot: +4% speed
+  - Quick Study: +10% companion experience
+  - Each can be learned up to 5 times per companion. The companion sheet and the Training tab track them.
+
 ## 2.33.1
 
 - **Companion sheet (Hunters and Beastwardens):** a full page for your companion. Open it with **J**, the new scroll button on the Companion Bar, the bar's portrait, or **Details** on your character sheet.
