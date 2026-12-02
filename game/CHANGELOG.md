@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.33.4
+
+- **Bows can be enchanted:** shortbows and longbows can now be enchanted at Brannoch's forge. They get the same +8% damage on the first enchantment, and the element wreathes their limbs, following the curve of the bow. Crossbows still can't be enchanted.
+- **Elemental wraps:** an enchanted weapon is no longer buried in a thick glow. Two smooth ribbons of the element spiral its whole length in opposite phase, with a fainter, wider wrap behind and a hair-thin bright line on the edge, so the blade always shows through. Each element adds a light touch of its own: small flames (Fire), frost glints (Ice), crackling arcs (Lightning), bubbles (Water), drifting grit (Earth), leaves of light (Nature), dark wisps (Shadow and Death), holy glints (Holy) or orbiting motes (Arcane). Wind and Lightning spin faster.
+
 ## 2.33.3
 
 - **Pelt helms:** the wolf, bear and stag pelts are now full head helms instead of open hoods. The beast's head covers yours completely: a long furred muzzle with nose and fangs over the face, a closed jaw, glassy eyes, brow ridges and jowls, and the hide falling from the neck in a ruff onto the shoulders. The wolf has tall ears and a dark saddle over the crown. The bear has round ears and a broad muzzle. The stag has long antlers with brow, bez and crown tines, a dark facial blaze and pale eye rings.
