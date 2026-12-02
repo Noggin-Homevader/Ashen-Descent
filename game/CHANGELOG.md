@@ -2,6 +2,14 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.33.1
+
+- **Companion sheet (Hunters and Beastwardens):** a full page for your companion. Open it with **J**, the new scroll button on the Companion Bar, the bar's portrait, or **Details** on your character sheet.
+  - **Live numbers:** health, damage per hit, attacks per second, damage per second, armour, speed and role.
+  - **Where each number comes from:** level, bond, barding, collar, early-level hardiness and Well Fed, listed for health, damage and armour.
+  - **Also shown:** its trait, gear, favourite meal and Well Fed time left, when Mend is ready, and the damage dealt and foes felled this session.
+- **No more floating tooltip:** the tooltip that popped up when your cursor rested on your companion is gone (other minions keep theirs).
+
 ## 2.33.0
 
 - **Greaves:** sculpted shin plates with a raised keel and etched borders, a hinge seam, buckled straps behind the calf, rivets, rolled rims, and a domed knee cop with a side fan.

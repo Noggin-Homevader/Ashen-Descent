@@ -1248,7 +1248,7 @@ function MH(e,dt,q){const f=MFIND(e,190);if(!f)return false;const b=f.b,bd=f.bd,
 if(e.wu>0){e.wu-=dt;if(e.wu<=0){e.at=.18;hurtM(b,e.dm*(e.wk>0?.6:1))}}else if(e.cd<=0){e.cd=1*(e.cdm||1);e.wu=EWU(e)}return true}
 function mvm(m,tx,ty,sp,dt){const d=Math.hypot(tx-m.x,ty-m.y)||1;if(d<3)return;m.x+=(tx-m.x)/d*sp*dt;m.y+=(ty-m.y)/d*sp*dt;m.mv=1}
 function MNU(dt){if(!MIN.length)return;
-for(const m of MIN){m.life-=dt;m.cd-=dt;m.fl-=dt;m.at-=dt;m.mv=0;const T=MT[m.t];if(m.t=='escort'&&window.escAI){try{escAI(m,T,dt)}catch(_){}continue}
+for(const m of MIN){window.MNUM=m;m.life-=dt;m.cd-=dt;m.fl-=dt;m.at-=dt;m.mv=0;const T=MT[m.t];if(m.t=='escort'&&window.escAI){try{escAI(m,T,dt)}catch(_){}continue}
 if(m.t=='banner'){if(dist(m,P)<135){P.bf.bnr=.3;P.hp=Math.min(mxh(),P.hp+mxh()*.008*dt);if(Math.random()<.3)pt(m.x+R(-60,60),m.y+R(-20,20),'#ffb347',2,.8,0,-30)}continue}
 if(T.wd&&m.cd<=0){m.cd=5;shAdd('minionward',mxh()*.14*T.wd,6);FT.push({x:P.x,y:P.y-30,t:.7,s:'Ward',c:'#8fe3ff'});burst(P.x,P.y,8,'#8fe3ff',60,.5,2,-25);m.at=.25}
 if(T.heal&&m.cd<=0){m.cd=2.4;let b=null,br=.92;if(P.hp/mxh()<br){b=P;br=P.hp/mxh()}for(const o of MIN){if(o!=m&&o.t!='banner'&&o.hp<o.mh&&o.hp/o.mh<br&&dist(o,m)<240){b=o;br=o.hp/o.mh}}if(b){if(b==P)P.hp=Math.min(mxh(),P.hp+mxh()*.07*(T.heal||1));else b.hp=Math.min(b.mh,b.hp+b.mh*.18*(T.heal||1));FT.push({x:b.x,y:b.y-(b.r||14)-10,t:.7,s:'+',c:'#ffe9a0'});burst(b.x,b.y,8,'#ffe9a0',60,.5,2,-25);m.at=.25}}
@@ -7111,7 +7111,7 @@ function minStats(id){const s=S[id],T=MT[s.mn],L=Math.max(0,sl(id)-1),lv=1+P.lv*
 {const tip=document.createElement('div');tip.id='mtip';tip.hidden=true;const st_=document.createElement('style');st_.textContent=`#mtip{position:absolute;z-index:7;pointer-events:none;min-width:150px;background:#140d08ee;color:#f1e3c4;border:1.5px solid var(--mc,#7aff9a);border-radius:8px;padding:7px 10px;font:12px system-ui,sans-serif;box-shadow:0 4px 14px #000a}#mtip b{display:block;font:700 14px Almendra,Georgia,serif;color:var(--mc,#7aff9a)}#mtip .hb{height:5px;background:#0008;border-radius:3px;margin:4px 0 5px;overflow:hidden}#mtip .hb i{display:block;height:100%;background:#4ad06a}#mtip div.r{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}#mtip div.r span{opacity:.75}`;document.head.appendChild(st_);
  const add=()=>{const w=$('wrap');if(w&&!tip.parentNode)w.appendChild(tip)};
  function mtLoop_(){requestAnimationFrame(mtLoop_);add();if(!P||!started||over||GAL.on||!MIN.length||typeof TPX=='undefined'||TPX.mx===null||TPX.act||!C3.vp){tip.hidden=true;return}
-  let best=null,bd=1e9;for(const m of MIN){if(m.t=='banner')continue;const s=scr3(m.x,m.y,m.r*1.5);if(!s)continue;const d=Math.hypot(s.x-TPX.mx,s.y-TPX.my),th=Math.max(26,m.r*3*.6*s.k);if(d<th&&d<bd){bd=d;best={m,s}}}
+  let best=null,bd=1e9;for(const m of MIN){if(m.t=='banner'||m.comp)continue;const s=scr3(m.x,m.y,m.r*1.5);if(!s)continue;const d=Math.hypot(s.x-TPX.mx,s.y-TPX.my),th=Math.max(26,m.r*3*.6*s.k);if(d<th&&d<bd){bd=d;best={m,s}}}
   if(!best){tip.hidden=true;return}const m=best.m,T=MT[m.t],r=Math.round,pc=Math.max(0,m.hp/m.mh);
   const h=`<b>${T.nm}${m.lvl?' <small style="opacity:.7;font:11px system-ui">Lv '+m.lvl+'</small>':''}</b><div class="hb"><i style="width:${pc*100}%"></i></div><div class="r"><span>Health</span>${r(m.hp)} / ${r(m.mh)}</div><div class="r"><span>${T.heal?'Healing':'Damage'}</span>${r(m.k*minBase())} per ${T.heal?'heal':'hit'}</div><div class="r"><span>Attack</span>every ${T.rate}s${T.rng?' · ranged':''}</div><div class="r"><span>Armor</span>${r((m.ar||0)*100)}%</div><div class="r"><span>Time left</span>${Math.max(0,r(m.life))}s</div>${T.tank?'<div class="r"><span>Role</span>Draws attacks</div>':''}`;
   if(tip._h!==h){tip._h=h;tip.innerHTML=h}tip.style.setProperty('--mc',T.col||'#7aff9a');const w=$('wrap'),cw=w.clientWidth,chh=w.clientHeight,sx=TPX.mx*cw/VW,sy=TPX.my*chh/VH;tip.style.left=Math.min(cw-170,sx+18)+'px';tip.style.top=Math.max(4,sy-120)+'px';tip.hidden=false}
@@ -16591,6 +16591,67 @@ function clsShift(st){const m=clsMain();if(!m||!st)return st;let mv=0;
  if(mv)st[m]=(st[m]||0)+mv;return st}
 {const _fb=window.fgBonus;if(typeof _fb=='function')fgBonus=function(){const r=_fb.apply(this,arguments);try{clsShift(r.st)}catch(e){}return r}}
 {const _ct=window.cmTip;if(typeof _ct=='function')cmTip=function(k){let h=_ct.apply(this,arguments);try{const M=CMAT[k],m=clsMain();if(m&&M&&M.b&&['str','dex','ene'].some(a=>a!=m&&M.b[a]))h+=`<br><small style="color:#8bd17c">Forged by you, half its ${['str','dex','ene'].filter(a=>a!=m&&M.b[a]).map(a=>ATTN[a]).join(' and ')} becomes ${ATTN[m]}.</small>`}catch(e){}return h}}
+/* ================= COMPANION SHEET =================
+   A full page for your companion, opened from the Companion Bar (the scroll button, or click its portrait) or with J:
+   every number that makes it up and where each comes from (level, bond, barding, collar, early-level hardiness,
+   Well Fed), its trait, gear and favourite meal, how hard it hits and how often, Mend, and how much it has done this
+   session (damage dealt and foes felled). The tooltip that used to float over the companion is gone; this replaces it. */
+var CSH={on:0,dmg:0,kills:0,taken:0};
+/* count what the companion does: the minion loop marks which minion is acting (MNUM), and melee hits go through hurt() with QT set */
+{const _h=window.hurt;if(typeof _h=='function')hurt=function(e,d){const cm=window.COMP&&COMP.m,me=cm&&window.MNUM===cm&&typeof QT!='undefined'&&QT;const hp0=e&&e.hp;const r=_h.apply(this,arguments);try{if(me&&e){const dd=Math.max(0,hp0-(e.hp||0));CSH.dmg+=dd;if(hp0>0&&e.hp<=0)CSH.kills++}}catch(_){}return r}}
+function cshRow(l,v,sub){return`<div class="cshr"><span>${l}</span><b>${v}</b>${sub?`<small>${sub}</small>`:''}</div>`}
+function compSheet(){try{if(!compOk()||!compKind())return;cInit();const k=compKind(),T=COMPK[k],M=MT[T.t],m=COMP.m,S=compStatsFor(k),B=P.cbond[k],g=P.cgear[k],
+  Bd=g.bard?CGEAR.bard[g.bard-1]:null,Co=g.coll?CGEAR.coll[g.coll-1]:null,L=Math.max(1,P.lv||1),pc=x=>(x>=0?'+':'')+Math.round(x*100)+'%',r=Math.round,up=m&&m.hp>0;
+ const hit=m?m.k*(typeof minBase=='function'?minBase():1):0,rate=M.rate||1,dps=hit/rate,arm=Math.min(.75,m?m.ar||0:S.ar),spd=r((M.sp||150)*S.sp),fed=S.fed,fedM=fed?Math.ceil(((P.cfed[k]||0)-Date.now())/60000):0;
+ const fav=Object.entries(CFOOD).find(([f,F])=>F.fav==k);
+ const hpParts=[['Level '+L,pc(.05*(L-1))],['Bond '+B.lv,pc(.04*B.lv)],['Barding',Bd?pc(Bd.hp)+' ('+Bd.n+')':'none'],['Early-level hardiness',S.lo>0?pc(.6*S.lo):'faded (level 15+)'],['Well Fed',fed?'+10%':'no']];
+ const dmParts=[['Level '+L,pc(.035*(L-1))],['Bond '+B.lv,pc(.03*B.lv+(k=='lynx'?.02*B.lv:0))+(k=='lynx'?' (Keen)':'')],['Collar',Co?pc(Co.dm)+' ('+Co.n+')':'none'],['Well Fed',fed?'+10%':'no']];
+ const arParts=[['Bond '+B.lv,pc(.008*B.lv+(k=='bear'?.01*B.lv:0))+(k=='bear'?' (Bulwark)':'')],['Barding',Bd?pc(Bd.ar):'none'],['Early-level hardiness',S.lo>0?pc(.2*S.lo):'faded'],...(k=='bear'?[['War Bear plating','+10%']]:[]),...(M.tank?[['Tank base','+25%']]:[])];
+ const tbl=a=>'<div class="cshb">'+a.map(([l,v])=>`<div><span>${l}</span><i>${v}</i></div>`).join('')+'</div>';
+ let ov=document.getElementById('compsheet');if(!ov){ov=document.createElement('div');ov.id='compsheet';document.body.appendChild(ov);ov.addEventListener('mousedown',e=>{if(e.target===ov)compSheetClose()})}
+ ov.innerHTML=`<div class="cshx"><button class="cshc" onclick="compSheetClose()" title="Close (J or Esc)">✕</button>
+ <div class="csht"><div class="cshi">${CBICO[k]||''}</div><div><h2>${compName()}</h2><small>${T.nm} · ${M.tank?'Tank':k=='lynx'?'Striker':'Hunter'} · Bond ${B.lv}/${CBMAX}</small>
+  <div class="cshbar"><i style="width:${B.lv>=CBMAX?100:B.xp/cNeed(B.lv)*100}%"></i><span>${B.lv>=CBMAX?'Fully bonded':B.xp+' / '+cNeed(B.lv)+' bond'}</span></div></div></div>
+ <div class="cshs ${up?'':'down'}">${up?`<i style="width:${Math.max(0,m.hp/m.mh)*100}%"></i><span>${r(m.hp)} / ${r(m.mh)} health</span>`:`<span>Fallen · returns in ${Math.ceil(COMP.cd||0)}s</span>`}</div>
+ <div class="cshg">
+  ${cshRow('Health',up?r(m.mh):'—','×'+S.hp.toFixed(2)+' of base')}
+  ${cshRow('Damage per hit',up?r(hit):'—','×'+S.dm.toFixed(2)+' of base, scales with your damage')}
+  ${cshRow('Attacks',(1/rate).toFixed(2)+' / s','every '+rate+'s')}
+  ${cshRow('Damage per second',up?r(dps):'—','')}
+  ${cshRow('Armour',r(arm*100)+'%','damage it ignores (cap 75%)')}
+  ${cshRow('Speed',spd,k=='wolf'?'Swift: +'+(1.5*B.lv).toFixed(1)+'%':'')}
+  ${cshRow('Role',M.tank?'Draws enemy attacks':'Attacks your target',T.st)}
+  ${cshRow('Returns after falling','25s','or at once with your Call skill')}
+ </div>
+ <div class="csh2"><div><h3>Health</h3>${tbl(hpParts)}</div><div><h3>Damage</h3>${tbl(dmParts)}</div><div><h3>Armour</h3>${tbl(arParts)}</div></div>
+ <div class="csh2"><div><h3>Trait</h3><p><b>${CTRAIT[k].t}</b>: ${CTRAIT[k].d}</p></div>
+  <div><h3>Gear</h3><p>Barding: <b>${Bd?Bd.n:'none'}</b><br>Collar: <b>${Co?Co.n:'none'}</b></p></div>
+  <div><h3>Food</h3><p>${fed?`<b style="color:#8bd17c">Well Fed</b>: ${fedM} min left<br>`:''}Favourite: <b>${fav?fav[1].n:'—'}</b><br><small>Buy food, gear and bond at the Beast Pen.</small></p></div></div>
+ <div class="csh2"><div><h3>Mend (H)</h3><p>35% health at once and 25% over 5s for ${CMB.MP} mana. ${CMB.mcd>0?'Ready in '+Math.ceil(CMB.mcd)+'s':'<b style="color:#8bd17c">Ready</b>'}</p></div>
+  <div><h3>This session</h3><p>Damage dealt: <b>${r(CSH.dmg)}</b><br>Foes felled: <b>${CSH.kills}</b></p></div></div></div>`;
+ ov.style.display='flex';CSH.on=1;try{AUD.ui()}catch(e){}}catch(e){console.warn('compSheet',e)}}
+function compSheetClose(){const ov=document.getElementById('compsheet');if(ov)ov.style.display='none';CSH.on=0}
+setInterval(()=>{try{if(CSH.on){const ov=document.getElementById('compsheet');if(!compOk()||!compKind()||!P||!started||over)compSheetClose();else compSheet()}}catch(e){}},1000);
+addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;
+ if(e.key=='Escape'&&CSH.on){compSheetClose();return}
+ if((e.key=='j'||e.key=='J')&&P&&started&&!over&&compOk()&&compKind()){CSH.on?compSheetClose():compSheet()}});
+/* a button on the Companion Bar, and the portrait opens it too */
+setInterval(()=>{try{const b=document.getElementById('compbar');if(!b||b._csh)return;b._csh=1;const bt=document.createElement('button');bt.className='cbb cbsh';bt.title='Companion sheet (J)';
+ bt.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 3h10l3 3v15H6z" fill="#e8c37a"/><path d="M9 9h7M9 12h7M9 15h5" stroke="#3a2616" stroke-width="1.6"/></svg><em>J</em>';
+ bt.onclick=ev=>{ev.stopPropagation();CSH.on?compSheetClose():compSheet()};bt.addEventListener('pointerdown',ev=>ev.stopPropagation());b.appendChild(bt);
+ const p=b.querySelector('.cbp');if(p){p.style.cursor='pointer';p.title='Companion sheet (J)';p.addEventListener('pointerdown',ev=>ev.stopPropagation());p.onclick=ev=>{ev.stopPropagation();compSheet()}}}catch(e){}},700);
+/* and from the character sheet */
+{const _sh=window.statHtml;if(typeof _sh=='function')statHtml=function(){let h=_sh.apply(this,arguments);try{if(compOk()&&compKind())h=h.replace('<div class="cpsheet"><b>Companion</b>','<div class="cpsheet"><b>Companion</b> <button onclick="compSheet()">Details</button>')}catch(e){}return h}}
+{const st=document.createElement('style');st.textContent=`#compsheet{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:#0008}
+#compsheet .cshx{position:relative;width:min(720px,calc(100% - 32px));max-height:calc(100% - 40px);overflow:auto;background:linear-gradient(#241a12,#140e09);border:2px solid #8a6a40;border-radius:12px;padding:16px 18px;color:#f1e3c4;box-shadow:0 10px 40px #000c;font:13px system-ui,sans-serif}
+#compsheet .cshc{position:absolute;right:10px;top:10px;background:#3a2a1a;border:1px solid #8a6a40;color:#f1e3c4;border-radius:50%;width:28px;height:28px;cursor:pointer}
+#compsheet .csht{display:flex;gap:12px;align-items:center;margin-bottom:10px}#compsheet .cshi{width:64px;height:64px;border-radius:50%;border:2px solid #8bd17c;background:#1a120c;display:flex;align-items:center;justify-content:center}#compsheet .cshi svg{width:52px;height:52px}
+#compsheet h2{margin:0;font:700 22px Almendra,Georgia,serif;color:#e8c37a}#compsheet h3{margin:8px 0 4px;font:700 14px Almendra,Georgia,serif;color:#8bd17c}#compsheet p{margin:0;line-height:1.45}
+#compsheet .cshbar,#compsheet .cshs{position:relative;height:14px;background:#0008;border-radius:7px;overflow:hidden;margin-top:5px;min-width:240px}#compsheet .cshbar i{position:absolute;inset:0 auto 0 0;background:#c8a050}#compsheet .cshs{height:18px;margin:4px 0 10px}#compsheet .cshs i{position:absolute;inset:0 auto 0 0;background:#4ad06a}#compsheet .cshs.down{background:#4a1a14}
+#compsheet .cshbar span,#compsheet .cshs span{position:relative;display:block;text-align:center;font:700 11px system-ui;line-height:inherit;color:#fff;text-shadow:0 1px 2px #000}#compsheet .cshs span{line-height:18px}#compsheet .cshbar span{line-height:14px}
+#compsheet .cshg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}#compsheet .cshr{background:#2a1d12;border:1px solid #5a4028;border-radius:8px;padding:6px 8px}#compsheet .cshr span{display:block;font-size:11px;opacity:.75}#compsheet .cshr b{font-size:16px;color:#f1e3c4}#compsheet .cshr small{display:block;font-size:10.5px;color:#c8a070}
+#compsheet .csh2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:6px}#compsheet .cshb div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #5a4028;padding:2px 0}#compsheet .cshb i{font-style:normal;color:#e8c37a}
+#compbar .cbsh{margin-left:4px}`;document.head.appendChild(st)}
 
 function ovIsBook(){try{const f=$('ovc').firstElementChild;return!!(f&&f.classList.contains('tome2'))}catch(e){return false}}
 
