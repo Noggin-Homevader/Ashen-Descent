@@ -15075,15 +15075,37 @@ function bsRule(r){cmInit();P.salvF[r]=P.salvF[r]?0:1;BSCONF=0;showOv()}
 {const _bs=bsel;bsel=function(i){if(BSM&&OT=='bag'){const x=P.inv[i];if(!x)return;if(x.k!='gear')return toast('Only gear can be salvaged');if(x.lk)return toast('That piece is locked');if(!camp&&x.r>=3)return toast('Legendary and better gear can only be salvaged in town');
   if(BSS.has(i))BSS.delete(i);else BSS.add(i);BSCONF=0;return showOv()}return _bs.apply(this,arguments)}}
 {const _t=tileOf;tileOf=function(x,i){let h=_t.apply(this,arguments);try{if(BSM&&h){if(BSS.has(i))h=h.replace('class="bt','class="bt bss').replace('>',`><i class="bsck">✓</i>`);else if(!x||x.k!='gear'||x.lk||(!camp&&x.r>=3))h=h.replace('class="bt','class="bt bsno')}}catch(e){}return h}}
-{const _b=bagHtml;bagHtml=function(){let h=_b.apply(this,arguments);try{cmInit();bsReal();const n=BSS.size,all=salvAllIdx().filter(i=>camp||P.inv[i].r<3),RN=['Common','Magic','Rare','Legendary+'];
-  let bar='<div class="bsbar">';
-  if(!BSM){bar+=`<button onclick="bsMode(true)"><b>Select to salvage</b><small>tick the pieces to break down</small></button><button class="${all.length?'pri':''}" onclick="bsAll()" ${all.length?'':'disabled'}><b>Salvage all (${all.length})</b><small>${RN.filter((_,r)=>P.salvF[r]).join(', ')||'no rarities chosen'}</small></button>`}
-  else{bar+=`<button class="pri" onclick="bsSel()" ${n?'':'disabled'}><b>Salvage selected (${n})</b><small>${n?'break these down':'click gear to tick it'}</small></button><button onclick="bsMode(false)"><b>Done</b><small>leave selection</small></button>`}
-  bar+='</div>';
-  if(BSCONF==2)bar+=`<div class="bswarn">This includes Legendary or better gear. Press salvage again to confirm.</div>`;
-  if(BSM)bar+=`<div class="bschips"><span>Tick:</span>${['0','1','2'].map(r=>`<button onclick="bsPick(${r})">${RN[r]}</button>`).join('')}${camp?'<button onclick="bsPick(3)">Legendary+</button>':''}<button onclick="bsPick('all')">All</button><button onclick="bsClear()">None</button></div>`;
-  else bar+=`<div class="bschips"><span>Salvage all takes:</span>${RN.map((nm,r)=>`<button class="${P.salvF[r]?'on':''}" onclick="bsRule(${r})">${P.salvF[r]?'☑':'☐'} ${nm}</button>`).join('')}</div><div class="bsnote">Locked and equipped pieces are never included${camp?'':'; Legendary and better only in town'}.</div>`;
-  h=h.replace('<div class="bg">',bar+'<div class="bg">')}catch(e){console.warn('bagsalv',e)}return h}}
+/* ---- the satchel in three bags: 1 Gear (everything you carry), 2 Materials (monster parts), 3 Crafting (smithing stock).
+   Each opens on its own page, no scrolling down past the gear; the tiles are sized to fit. Salvage, select, sort and
+   equip-upgrades sit as icons on a rail down the right side, each explaining itself when you hover it. */
+function b3tip(el){let d=document.getElementById('b3tip');if(!el){if(d)d.remove();return}if(!d){d=document.createElement('div');d.id='b3tip';document.body.appendChild(d)}const r=el.getBoundingClientRect();d.textContent=el.dataset.tip;d.style.left=(r.left-10)+'px';d.style.top=(r.top+r.height/2)+'px'}
+var BAGT='gear';try{BAGT=localStorage.getItem('ad_bagt')||'gear'}catch(e){}
+function bagT(k){b3tip();BAGT=k;try{localStorage.setItem('ad_bagt',k)}catch(e){}BSEL=-1;if(k!='gear'&&BSM){BSM=false;BSS.clear()}showOv()}
+{const _b=bagHtml,_m=matHtml;
+ matHtml=function(){if(window._BAGIN){window._BAGIN=0;return''}return _m.apply(this,arguments)};
+ bagHtml=function(){window._BAGIN=0;BT='all';let h=_b.apply(this,arguments);try{cmInit();bsReal();
+  const mall=_m.call(this),ci=mall.indexOf('<h2>Crafting materials'),mon=ci>=0?mall.slice(0,ci):mall,cr=ci>=0?mall.slice(ci):'';
+  const nmat=Object.values(P.mats||{}).reduce((a,n)=>a+(n>0?1:0),0),ncr=Object.keys(CMAT).filter(k=>cmHave(k)).length;
+  const T=[['gear','1','Gear','&#9876;',P.inv.length+'/'+CAP()],['mats','2','Materials','&#9670;',nmat],['craft','3','Crafting','&#9874;',ncr]];
+  const tabs='<div class="b3t">'+T.map(([k,n,lab,ic,c])=>`<button class="${BAGT==k?'on':''}" onclick="bagT('${k}')"><i>${n}</i><span class="b3i">${ic}</span><b>${lab}</b><small>${c}</small></button>`).join('')+'</div>';
+  h=h.replace(/<div class="sb">[\s\S]*?<\/div>/,tabs);
+  const ups=P.inv.filter(isUp).length;h=h.replace(/<div class="it">[\s\S]*?<\/button><\/div>/,'');
+  if(BAGT!='gear'){const k=h.search(/<div class="bg">|<p><small>Nothing in this tab/);if(k>=0)h=h.slice(0,k);
+   h+=BAGT=='mats'?`<div class="b3m">${mon}</div>`:`<div class="b3m b3c">${cr||'<p><small>No crafting materials yet.</small></p>'}</div>`;window._BAGIN=1;return`<div class="bag3">${h}</div>`}
+  const n=BSS.size,all=salvAllIdx().filter(i=>camp||P.inv[i].r<3),RN=['Common','Magic','Rare','Legendary+'];
+  const tip=(t)=>` data-tip="${t.replace(/"/g,'&quot;')}" onmouseenter="b3tip(this)" onmouseleave="b3tip()"`;
+  let r='<div class="b3r">';
+  r+=`<button class="${ups?'hot':''}" onclick="equipBest()" ${ups?'':'disabled'}${tip(ups?'Equip upgrades: put on the '+ups+' piece'+(ups>1?'s':'')+' that beat what you wear':'Gear is up to date: nothing in your bag beats what you wear')}>&#9876;${ups?`<em>${ups}</em>`:''}</button>`;
+  r+=`<button onclick="sortBag()"${tip('Sort the bag: gear first, best pieces first')}>&#8645;</button><hr>`;
+  r+=`<button class="${BSM?'on':''}" onclick="bsMode()"${tip(BSM?'Selecting: click gear to tick it. Click here again to stop selecting':'Select: click gear in the bag to tick the pieces you want to salvage')}>${BSM?'&#9745;':'&#9744;'}</button>`;
+  r+=BSM?`<button class="pri" onclick="bsSel()" ${n?'':'disabled'}${tip(n?'Salvage the '+n+' ticked piece'+(n>1?'s':'')+' into crafting materials':'Salvage selected: tick some gear first')}>&#9874;${n?`<em>${n}</em>`:''}</button>`
+        :`<button class="pri" onclick="bsAll()" ${all.length?'':'disabled'}${tip(all.length?'Salvage all: break down the '+all.length+' unlocked '+(RN.filter((_,q)=>P.salvF[q]).join(', ')||'')+' pieces into crafting materials':'Salvage all: nothing matches the rarities ticked below')}>&#9874;${all.length?`<em>${all.length}</em>`:''}</button>`;
+  r+='<hr>'+RN.map((nm,q)=>{if(BSM&&q==3&&!camp)return'';return BSM?`<button class="rd" style="--rc:${RC[q]}" onclick="bsPick(${q})"${tip('Tick every unlocked '+nm+' piece')}>${nm[0]}${q==3?'+':''}</button>`
+        :`<button class="rd ${P.salvF[q]?'on':''}" style="--rc:${RC[q]}" onclick="bsRule(${q})"${tip((P.salvF[q]?'Salvage all includes ':'Salvage all skips ')+nm+' pieces. Click to '+(P.salvF[q]?'skip':'include')+' them')}>${nm[0]}${q==3?'+':''}</button>`}).join('');
+  if(BSM)r+=`<button onclick="bsClear()"${tip('Untick everything')}>&#10005;</button>`;
+  r+='</div>';
+  if(BSCONF==2)r+='<div class="b3w">Legendary or better is included. Press salvage again to confirm.</div>';
+  h=`<div class="bag3 g">${r}${h}</div>`}catch(e){console.warn('bag3',e)}window._BAGIN=1;return h}}
 (function(){const st=document.createElement('style');st.textContent=`
 .bsbar{display:flex;gap:8px;margin:8px 0 4px}.bsbar button{flex:1;display:flex;flex-direction:column;align-items:center;min-height:44px;padding:4px 8px}
 .bsbar button small{font-size:10.5px;opacity:.75;font-weight:400}
@@ -15093,6 +15115,27 @@ function bsRule(r){cmInit();P.salvF[r]=P.salvF[r]?0:1;BSCONF=0;showOv()}
 .bg>.bt{position:relative}.bg>.bt.bss{outline:2px solid #e8a040;outline-offset:-2px;box-shadow:0 0 12px #e8a04088 inset}
 .bg>.bt.bsno{opacity:.38;filter:grayscale(.6)}
 .bt .bsck{position:absolute;top:3px;right:4px;width:16px;height:16px;border-radius:50%;background:#e8a040;color:#1a1208;font:900 11px/16px system-ui;text-align:center;font-style:normal;z-index:2}
+
+.bag3{position:relative}.bag3.g{padding-right:50px}
+.b3t{display:flex;gap:6px;margin:6px 0 8px}.b3t button{flex:1;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:6px;min-height:40px;padding:4px 10px;font-size:13px;text-align:left}
+.b3t button i{font:700 11px system-ui;font-style:normal;opacity:.6}.b3t .b3i{font-size:16px}.b3t small{opacity:.75;font-size:11px}
+.b3t button.on{background:linear-gradient(#b8541c,#7a3210)!important;color:#fff;border-color:#e8a040!important}
+.b3r{position:absolute;z-index:6;right:0;top:0;width:42px;display:flex;flex-direction:column;gap:5px;align-items:center;padding:6px 0;border-radius:10px;background:#0006;border:1px solid #5a402888}
+.b3r hr{width:70%;border:0;border-top:1px solid #8a6a3060;margin:2px 0}
+.b3r button{overflow:visible!important;position:relative!important;width:34px;height:34px;min-height:0!important;padding:0!important;border-radius:8px;font-size:17px;line-height:1;display:grid;place-items:center}
+.b3r button em{position:absolute;right:-5px;top:-5px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#e8a040;color:#1a1208;font:800 10px/16px system-ui;font-style:normal}
+.b3r button.on{outline:2px solid #e8a040}.b3r button.hot{color:#9aff6a}
+.b3r .rd{width:26px;height:26px;font:800 11px system-ui;border:2px solid var(--rc)!important;color:var(--rc);opacity:.45}.b3r .rd.on{opacity:1;background:#0008}
+#b3tip{position:fixed;z-index:9999;max-width:230px;padding:7px 10px;border-radius:7px;background:#140e08;border:1px solid #c8a040;color:#f4ead6;font:500 12px/1.35 system-ui;pointer-events:none;box-shadow:0 4px 14px #000c;transform:translate(-100%,-50%)}
+.b3w{position:absolute;right:50px;top:0;font-size:11.5px;color:#ffb08a;background:#000a;padding:3px 7px;border-radius:6px}
+.bag3 .bg{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))!important;gap:5px!important;padding:6px!important;margin:4px 0!important}
+.bag3 .bt{min-height:72px!important;padding:3px 4px!important;font-size:10px!important}
+.bag3 .bt .ic{width:32px!important;height:32px!important;margin:0 auto!important;display:block}
+.bag3 .bt .bs{font-size:7.5px!important}.bag3 .bt .bn{font-size:9.5px;line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bag3 .bt .bf{font-size:9.5px}
+.bag3 .mslots{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))!important;gap:5px!important}.bag3 .mc.ms .ic{width:30px;height:30px}.bag3 .mc.ms .mn{font-size:9.5px;line-height:1.1}
+.bag3 .b3m h2{font-size:14px;margin:4px 0}.bag3 .b3m h2 small{font-size:10.5px}
+.bag3 .b3c .cmgr{margin:3px 0}.bag3 .b3c .cmi{font-size:11px}
 `;document.head.appendChild(st)})();
 /* ================= DUAL WIELDING: a one-handed weapon in the off hand ================= */
 /* Rogues, Warriors and Spellblades can carry a second one-handed sword, dagger, axe or mace in the off hand. The off-hand
