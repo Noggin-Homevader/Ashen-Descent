@@ -3187,7 +3187,7 @@ if(false){
  for(const [x,z] of[[FX_-150,360],[FX_+150,360],[FX_-150,600],[FX_+150,600]]){m.cyl(x,0,z,4,18,8,hx('#3a3a40'));m.cyl(x,18,z,8,5,10,hx('#2a2a30'),0,11);m.cone(x,22,z,6,18,6,hx('#ff7a2a'),1);m.cone(x,22,z,3,24,6,hx('#ffd890'),1)}
  
  }
-let mc=null;if(DG_){mc=MB();buildDG(m,bk,mc)}if(bk=='camp'){mc=MB();buildTown(m,mc)}else if(bk=='shop'){mc=MB();buildShop(m,mc);try{if(window.shopTheme)shopTheme(m)}catch(e){console.warn(e)}}
+let mc=null;if(DG_){mc=MB();buildDG(m,bk,mc)}if(bk=='camp'){mc=MB();if(window.TIERBUILD)TIERBUILD(buildTown,m,mc);else buildTown(m,mc)}else if(bk=='shop'){mc=MB();buildShop(m,mc);try{if(window.shopTheme)shopTheme(m)}catch(e){console.warn(e)}}
 if(bS)gl.deleteBuffer(bS.b);bS=mesh(m);if(bCe){gl.deleteBuffer(bCe.b);bCe=null}if(mc&&mc.v.length)bCe=mesh(mc);
 /* gate meshes are built per dungeon type: see gateMesh */
 /* ground texture */
@@ -4428,7 +4428,7 @@ const eye=[T[0]-F[0]*d+sx,Math.max(9,T[1]-F[1]*d),T[2]-F[2]*d+sz],ctr=[eye[0]+F[
 C3.vp=R3.M4.mul(proj,view);C3.eye=eye;C3.f=F;C3.r=[rx,0,ry];C3.u=[-ry*F[1],ry*F[0]-rx*F[2],rx*F[1]];R3.sr(C3.r);R3.AOC.n=6;R3.AOC.f=3200;
 C3.x=C3.sx+fx*150;C3.y=C3.sy+fy*150;C3.pk=(VH/2)/Math.tan(C3.fov/2)}
 const scr3=(x,y,h)=>{const U=C3.u,px=x+h*U[0],py=h*U[1],pz=y+h*U[2],v=C3.vp,cx=v[0]*px+v[4]*py+v[8]*pz+v[12],cy=v[1]*px+v[5]*py+v[9]*pz+v[13],cw=v[3]*px+v[7]*py+v[11]*pz+v[15];if(cw<=1)return null;return{x:(cx/cw*.5+.5)*VW,y:(.5-cy/cw*.5)*VH,k:C3.pk/cw}};
-const wpt3=(sx,sy)=>{const t=Math.tan(C3.fov/2),nx=(sx/VW*2-1)*t*(VW/VH),ny=(1-sy/VH*2)*t,f=C3.f,U=C3.u,Rv=C3.r||[1,0,0],d=[f[0]+Rv[0]*nx+U[0]*ny,f[1]+U[1]*ny,f[2]+Rv[2]*nx+U[2]*ny],hl=Math.hypot(d[0],d[2])||1,k=Math.min(d[1]<-.01?-C3.eye[1]/d[1]:1e9,900/hl);return{x:Math.max(10,Math.min(W-10,C3.eye[0]+d[0]*k)),y:Math.max(10,Math.min(H-10,C3.eye[2]+d[2]*k))}};
+const wpt3=(sx,sy)=>{const t=Math.tan(C3.fov/2),nx=(sx/VW*2-1)*t*(VW/VH),ny=(1-sy/VH*2)*t,f=C3.f,U=C3.u,Rv=C3.r||[1,0,0],d=[f[0]+Rv[0]*nx+U[0]*ny,f[1]+U[1]*ny,f[2]+Rv[2]*nx+U[2]*ny],hl=Math.hypot(d[0],d[2])||1,k=(()=>{let k=Math.min(d[1]<-.01?-C3.eye[1]/d[1]:1e9,900/hl);if(camp&&window.GHT&&d[1]<-.01)for(let it=0;it<4;it++){const gy=GHT(C3.eye[0]+d[0]*k,C3.eye[2]+d[2]*k);k=Math.min((gy-C3.eye[1])/d[1],900/hl)}return k})();return{x:Math.max(10,Math.min(W-10,C3.eye[0]+d[0]*k)),y:Math.max(10,Math.min(H-10,C3.eye[2]+d[2]*k))}};
 const inView3=(x,y,h)=>{const s=scr3(x,y,h);return s&&s.x>-140&&s.x<VW+140&&s.y>-200&&s.y<VH+140};
 function drawEG(e){const z=e.r*3;if(e.wu>0){const wt=e.t=='brute'?.6:.32;g.fillStyle='rgba(255,60,40,'+(.12+.28*(1-e.wu/wt))+')';g.beginPath();g.arc(e.x,e.y,e.r+22+(e.rch||0),0,7);g.fill()}
 g.fillStyle='#0007';g.beginPath();g.ellipse(e.x,e.y+z*.04,z*.3,z*.22,0,0,7);g.fill();if(e.sl>0){g.strokeStyle='#7fc8f0';g.lineWidth=2;g.beginPath();g.ellipse(e.x,e.y+z*.04,z*.36,z*.27,0,0,7);g.stroke()}}
@@ -16476,7 +16476,7 @@ function TOWN4(m,J,H_,Q,T,rects,tor,snowcap,BR,FL){try{const W=TW4,H=TH4,EX=T.ex
  road(T4.craftSt,560,T4.craftSt,2400,140);road(T4.mktSt,560,T4.mktSt,2400,140);
  road(T4.craftSt,T4.garden.z,T4.mktSt,T4.garden.z,120);road(Math.min(T4.craftSt,T4.mktSt),600,Math.max(T4.craftSt,T4.mktSt),600,110);
  for(const id of['smi','arm','gld','sup','tra','gam']){const L=TLAY[id];if(!L)continue;const dx=L.cx+L.fx*(L.D/2+10),st=L.cx==T4.craftSt-(T4.craftSt-L.cx)?0:0,tx=Math.abs(L.cx-T4.craftSt)<Math.abs(L.cx-T4.mktSt)?T4.craftSt:T4.mktSt;road(dx,L.cz,tx,L.cz,90)}
- road(T4.pen.x,T4.pen.z-80,T4.pen.x,T4.garden.z,80);road(cx,T4.pen.z-150,T4.pen.x,T4.pen.z-150,80);
+ road(cx,T4.pen.z-150,T4.pen.x,T4.pen.z-150,80);
  /* ---- the central plaza: a ring of paving, an inlaid compass, benches and banners ---- */
  m.cyl(PZ.x,0,PZ.z,PZ.r,.3,40,J(sv,.04));m.cyl(PZ.x,0,PZ.z,PZ.r+6,.26,40,J(stone2,.05));for(const r of[PZ.r-30,PZ.r-120])m.cyl(PZ.x,.31,PZ.z,r,.1,40,J(stone2,.05));
  for(let k=0;k<16;k++){const a=k/16*6.2832;m.box(PZ.x+Math.cos(a)*(PZ.r-75),.4,PZ.z+Math.sin(a)*(PZ.r-75),k%4?24:40,.2,4,H_(k%4?stone2:T.ban),k%4?0:.15,-a)}
@@ -16498,9 +16498,7 @@ function TOWN4(m,J,H_,Q,T,rects,tor,snowcap,BR,FL){try{const W=TW4,H=TH4,EX=T.ex
   for(let k=0;k<5;k++){const u=Rr(0,6.2832),r=Rr(18,40)*s;m.blob(x+Math.cos(u)*r,.3,z+Math.sin(u)*r,Rr(3,5)*s,.4,Rr(2,4)*s,J(Pk(['#5a6a2a','#7a6a2a','#4a5a24']),.1),0,4,2)}};
  const onRoad=(x,z,p)=>roads.some(a=>x>a[0]-p&&x<a[2]+p&&z>a[1]-p&&z<a[3]+p);
  /* lines of trees along the avenues, and clusters in open ground */
- for(let z=GZ2+140;z<H-300;z+=170){if(Math.abs(z-PZ.z)<PZ.r+40)continue;for(const s of[-1,1]){const x=cx+s*150;if(free(x,z,20)&&!onRoad(x,z,6))tree(x,z,Rr(.85,1.1))}}
- for(const st of[T4.craftSt,T4.mktSt])for(let z=640;z<2380;z+=210)for(const s of[-1,1]){const x=st+s*104;if(free(x,z,24)&&!onRoad(x,z,4)&&rn()<.75)tree(x,z,Rr(.75,1))}
- for(let k=0;k<70;k++){const x=Rr(180,W-180),z=Rr(560,H-200);if(free(x,z,60)&&!onRoad(x,z,40)&&Math.hypot(x-PZ.x,z-PZ.z)>PZ.r+80&&Math.hypot(x-T4.garden.x,z-T4.garden.z)>260&&Math.abs(z-T4.canalZ)>70)tree(x,z,Rr(.8,1.25))}
+ window.T4TREE=tree;if(window.T4TREES)T4TREES(tree,free,onRoad,cx,PZ,W,H,Rr);
  /* ---- lamps along the side streets ---- */
  const lamp=(x,z)=>{ob(x,z,6);m.cyl(x,0,z,2.2,66,6,H_('#2a2018'));m.box(x,64,z,10,3,10,H_('#2a2018'));for(const[a_,b_]of[[-3.6,-3.6],[3.6,-3.6],[3.6,3.6],[-3.6,3.6]])m.box(x+a_,67,z+b_,.9,13,.9,H_('#2a2018'));m.cyl(x,67,z,2.2,1.4,8,H_('#ffb04a'),.9);m.cone(x,80,z,8,7,4,H_('#2a2018'),0,Math.PI/4);snowcap(x,84,z,6);tor.push({x,y:z,nx:0,ny:0,_y:72,f:'lamp',fy:67.5,fw:2.4,fh:8})};
  for(const st of[T4.craftSt,T4.mktSt])for(let z=700;z<2400;z+=300)lamp(st+78,z);
@@ -17329,6 +17327,190 @@ window.SPOWNF=ty=>!!(window.FXON&&SPOWN[ty]);
 
 /* thin white circles drawn as light (old glyph and ring strokes) become soft tinted halos */
 {const _rr=window.RIBR;if(_rr){window.RIBR=RIBR=function(x,z,r,y,w,h,col,em,n,rot,gap){try{if(window.FXON&&typeof ribCol=='function'){const c=ribCol(col);if(c[0]>.88&&c[1]>.88&&c[2]>.88&&Math.max(w,h*.55)<2)return true}}catch(e){}return _rr(x,z,r,y,w*1.35,h,col,(em||0)*.8,n,rot,gap)}}}
+
+
+/* ==== mod 20_tiers.js ==== */
+/* ================= THE TOWN IN THREE WARDS =================
+   The town now climbs in three levels, each held up by a stone retaining wall with a balustrade along its top:
+   - the Lower Ward: the Dungeon Gate, the plaza and hearth, the vault and the save stone, the Smithy and Supply on the
+     top row and the Armory and Trading Post on the second,
+   - the Middle Ward (a wall's height up): the fountain garden, the Adventurers' Guild and the Den,
+   - the Upper Ward (higher again): the canal with its bridges, the Beast Pen and its meadow.
+   You climb between wards by grand staircases built into the main avenue and the two side streets; everything else
+   along the walls is solid. Every shop sits in its own walled plot with a yard fitted out for its trade, and trees
+   now grow where a town would plant them: along the avenues, on the terraces and in the plots, not scattered.
+   The whole town mesh is lifted ward by ward as it is built, so every building, prop and street sits on its level;
+   people, pets, villagers and loot ride the same heights, and clicks land on the raised ground. */
+var TIERS={on:0,B:[1600,2240],H:[0,40,80],RUN:90,st:[]};
+/* the ground height of a ward by its row (no stairs) */
+function tierBase(x,z){const B=TIERS.B,H=TIERS.H;return z<B[0]?H[0]:z<B[1]?H[1]:H[2]}
+/* the walking height, stairs included */
+function tierH(x,z){if(!TIERS.on)return 0;for(const s of TIERS.st)if(x>=s.x0&&x<=s.x1&&z>=s.z0&&z<=s.z1)return s.h0+(s.h1-s.h0)*Math.max(0,Math.min(1,(z-s.z0)/(s.z1-s.z0)));return tierBase(x,z)}
+const tierLive=()=>TIERS.on&&typeof camp!='undefined'&&camp&&!(typeof SHOPIN!='undefined'&&SHOPIN);
+/* ---- the layout: rows sit clear of the walls, the pen and canal move up to the Upper Ward ---- */
+t4Layout=function(){const v=t4Var(),W=TW4,cx=W/2;T4.v=v;
+ const craftX=v==1?W-760:760,mktX=v==1?760:W-760,cf=v==1?-1:1,mf=-cf;
+ const rows=[800,1330,1960];
+ Object.assign(TLAY.smi,{cx:craftX,cz:rows[0],fx:cf});Object.assign(TLAY.arm,{cx:craftX,cz:rows[1],fx:cf});if(TLAY.gld)Object.assign(TLAY.gld,{cx:craftX,cz:rows[2],fx:cf});
+ Object.assign(TLAY.sup,{cx:mktX,cz:rows[0],fx:mf});Object.assign(TLAY.tra,{cx:mktX,cz:rows[1],fx:mf});Object.assign(TLAY.gam,{cx:mktX,cz:rows[2],fx:mf});
+ T4.craftSt=craftX+cf*240;T4.mktSt=mktX+mf*240;T4.plaza={x:cx,z:1110,r:300};T4.canalZ=v==2?2560:2400;T4.garden={x:cx,z:1930};
+ T4.vault={x:cx-440,z:1330};T4.save={x:cx+440,z:1330};T4.pen={x:cx+(v==1?-420:420),z:v==2?2400:2700};T4.rows=rows;
+ /* stairs: the avenue, both side streets, at both walls */
+ const R=TIERS.RUN;TIERS.st=[];for(let k=0;k<2;k++){const B=TIERS.B[k],h0=TIERS.H[k],h1=TIERS.H[k+1];for(const[x,w]of[[cx,190],[T4.craftSt,140],[T4.mktSt,140]])TIERS.st.push({x0:x-w/2,x1:x+w/2,z0:B-R,z1:B,h0,h1,B,w,x})}};
+t4Layout();
+/* ---- heights: everything that asks for the ground gets its ward on top ---- */
+{const _g=window.GHT;GHT=window.GHT=function(x,y){const a=_g?_g(x,y):0;return tierLive()?a+tierH(x,y):a}}
+/* the fountain's floating orb and spray stand on the garden's ward */
+{const _f=window.FTNDRAW;if(_f)window.FTNDRAW=FTNDRAW=function(){const h=tierLive()&&window.FOUNT?tierH(FOUNT.x,FOUNT.z):0;TIERS.force=h;try{return _f.apply(this,arguments)}finally{TIERS.force=0}}}
+(function hookT(){if(typeof CHM=='undefined'||!CHM.setF){setTimeout(hookT,400);return}if(CHM._tier)return;CHM._tier=1;const _sf=CHM.setF;
+ CHM.setF=function(x,y,z){if(TIERS.force){const a=Array.prototype.slice.call(arguments);a[1]=y+TIERS.force;return _sf.apply(this,a)}return _sf.apply(this,arguments)}})();
+/* ---- lifting the town mesh ward by ward while it is built ---- */
+function tierWrap(m){const B=TIERS.B,v=m.v,o={box:m.box,cyl:m.cyl,cone:m.cone,blob:m.blob,tri:m.tri};let off=0;
+ const lift=(n0,h)=>{if(!h)return;for(let i=n0;i<v.length;i+=10)v[i+1]+=h};
+ const anc=(name,ix,iz,iy)=>function(){const a=arguments;if(off)return o[name].apply(this,a);const n0=v.length,r=o[name].apply(this,a);lift(n0,tierBase(a[ix],a[iz]));return r};
+ m.cyl=anc('cyl',0,2);m.cone=anc('cone',0,2);m.blob=anc('blob',0,2);
+ /* a long straight box across a ward wall is cut at the wall, each piece on its own ward */
+ m.box=function(cx,by,cz,sx,sh,sz,col,em,rot){if(off)return o.box.apply(this,arguments);
+  if(!rot){const z0=cz-sz/2,z1=cz+sz/2,cuts=B.filter(b=>b>z0+.5&&b<z1-.5);if(cuts.length){const zs=[z0,...cuts,z1];for(let i=0;i<zs.length-1;i++){const a=zs[i],b=zs[i+1],n0=v.length;o.box.call(this,cx,by,(a+b)/2,sx,sh,b-a,col,em,0);lift(n0,tierBase(cx,(a+b)/2))}return}}
+  const n0=v.length;o.box.apply(this,arguments);lift(n0,tierBase(cx,cz))};
+ /* loose triangles (paving, streets, the ground itself) are clipped at the walls and each piece raised */
+ const clip=(P,b)=>{const lo=[],hi=[];for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length],pa=p[2]<b,qa=q[2]<b;(pa?lo:hi).push(p);if(pa!=qa){const t=(b-p[2])/(q[2]-p[2]),r=[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,b];lo.push(r);hi.push(r.slice())}}return[lo,hi]};
+ m.tri=function(a,b,c,col,em,oc){if(off)return o.tri.apply(this,arguments);let polys=[[a.slice(),b.slice(),c.slice()]];
+  for(const z of B){const nx=[];for(const P of polys){const zs=P.map(p=>p[2]);if(Math.min(...zs)<z-.01&&Math.max(...zs)>z+.01){const[l,h]=clip(P,z);if(l.length>2)nx.push(l);if(h.length>2)nx.push(h)}else nx.push(P)}polys=nx}
+  for(const P of polys){const zc=P.reduce((s,p)=>s+p[2],0)/P.length,xc=P.reduce((s,p)=>s+p[0],0)/P.length,h=tierBase(xc,zc),Lp=P.map(p=>[p[0],p[1]+h,p[2]]),oc2=oc?[oc[0],oc[1]+h,oc[2]]:oc;
+   for(let i=1;i<Lp.length-1;i++)o.tri.call(this,Lp[0],Lp[i],Lp[i+1],col,em,oc2)}};
+ return{off:k=>{off+=k},undo:()=>{Object.assign(m,o)}}}
+{window.TIERBUILD=function(_bt,m,mc){let W_=null;try{t4Layout();W_=tierWrap(m);TIERS.wrap=W_}catch(e){console.warn('tiers',e)}
+ const n0=(window.DGX&&DGX.tor)?0:0;let r;try{r=_bt.call(this,m,mc)}finally{if(W_)W_.undo();TIERS.wrap=null}
+ try{if(window.DGX&&DGX.tor)for(const t of DGX.tor){if(t._abs||t._y===undefined)continue;t._y+=tierBase(t.x,t.y);if(t.fy!=null)t.fy+=tierBase(t.x,t.y)}TIERS.on=1}catch(e){console.warn('tiers',e)}return r}}
+/* ---- the walls, stairs and plots, built with the town ---- */
+{const _t=window.TOWN4;if(_t)window.TOWN4=TOWN4=function(m,J,H_,Q,T,rects,tor,snowcap,BR,FL){
+ const W=TW4,tmp=[];for(const b of TIERS.B){const q=[-20,b-TIERS.RUN-50,W+20,b+50];q.nc=1;tmp.push(q)}
+ /* plots go in first so houses and trees keep out of them */
+ try{TPLOTS(m,J,H_,Q,T,rects,tor,snowcap,BR,FL)}catch(e){console.warn('plots',e)}
+ for(const p of TIERS.plots||[]){const q=[p.x0-10,p.z0-10,p.x1+10,p.z1+10];q.nc=1;tmp.push(q)}
+ rects.push(...tmp);let r;try{r=_t.apply(this,arguments)}finally{for(const q of tmp){const i=rects.indexOf(q);if(i>=0)rects.splice(i,1)}}
+ try{T4.obs.push(...(TIERS.pobs||[]));if(window.T4TREE)for(const[x,z,s]of TIERS.ptrees||[])T4TREE(x,z,s)}catch(e){console.warn('plot trees',e)}
+ try{TWALLS(m,J,H_,Q,T,tor,snowcap,BR,FL)}catch(e){console.warn('tier walls',e)}return r}}
+function TWALLS(m,J,H_,Q,T,tor,snowcap,BR,FL){const Wf=TIERS.wrap;if(Wf)Wf.off(1);try{
+ const W=TW4,EX=T.ex,st=T.st,st2=T.st2,ob=(x,y,r)=>T4.obs.push({x,y,r}),R=TIERS.RUN,rn=t4Rng(4242+(typeof townIdx=='function'?townIdx():0)*131),Rr=(a,b)=>a+rn()*(b-a);
+ const moss=EX=='snow'?'#c8d8e8':EX=='lava'?'#1a1210':EX=='coral'?'#2a6a5a':'#3a4a2a',ivy=EX=='snow'?'#2a4a3a':'#2e5a24';
+ const balus=(x0,x1,z,y)=>{const L=x1-x0,cx=(x0+x1)/2;if(L<6)return;m.box(cx,y,z,L,3,7,J(st2,.05));m.box(cx,y+15,z,L+2,3,8,J(st,.05));
+  for(let x=x0+6;x<x1-3;x+=9){m.cyl(x,y+3,z,1.6,12,6,J(st,.05));m.blob(x,y+9,z,2.3,2.6,2.3,J(st,.05),0,6,3)}
+  for(let x=x0;x<=x1+.1;x+=Math.max(60,L/Math.max(1,Math.round(L/90)))){m.box(x,y,z,9,19,9,J(st2,.05));m.box(x,y+19,z,11,2,11,J(st,.05))}};
+ for(let k=0;k<TIERS.B.length;k++){const B=TIERS.B[k],h0=TIERS.H[k],h1=TIERS.H[k+1],dh=h1-h0,S=TIERS.st.filter(s=>s.B==B).sort((a,b)=>a.x0-b.x0);
+  /* wall runs between the stairs */
+  const runs=[];let x=-6;for(const s of S){runs.push([x,s.x0-12]);x=s.x1+12}runs.push([x,W+6]);
+  for(const[a,b]of runs){if(b-a<4)continue;const L=b-a,cx=(a+b)/2;
+   m.box(cx,h0,B-7,L,dh,14,J(st,.05),BR);m.box(cx,h0,B-14,L,5,4,J(st2,.05),BR);m.box(cx,h1-3,B-6,L+2,3,18,J(st2,.05));
+   for(let u=a+50;u<b-20;u+=120){m.box(u,h0,B-16,14,dh-4,6,J(st2,.05),BR);m.box(u,h1-7,B-18,18,4,8,J(st,.05))}
+   for(let u=a+20;u<b-10;u+=Rr(30,70)){const w=Rr(3,8);m.box(u,h0+2,B-14.3,w,dh-8,.4,J(moss,.1))}
+   for(let u=a+30;u<b-20;u+=Rr(90,220))if(!['lava','stars'].includes(EX)){const n=Math.floor(Rr(4,9));for(let q=0;q<n;q++)m.blob(u+Rr(-14,14),h1-Rr(2,dh*.8),B-15,Rr(4,7),Rr(5,9),2.4,J(ivy,.15),.4,6,3,TM.LF)}
+   balus(a,b,B+3,h1);
+   for(let u=a;u<=b;u+=13)ob(u,B-4,8)}
+  /* the grand stairs: broad steps with nosings, cheek walls stepping up, newel posts with lamps */
+  for(const s of S){const n=Math.max(6,Math.round(dh/4)),run=R,w=s.x1-s.x0,sx=(s.x0+s.x1)/2;
+   for(let i=0;i<n;i++){const z=s.z0+(i+.5)/n*run,top=h0+dh*(i+1)/n;m.box(sx,h0,z,w,top-h0,run/n+.4,J(i%2?st:st2,.04),BR);m.box(sx,top-1.4,z-run/n/2+1,w+1,1.6,2.4,J(st2,.04))}
+   for(const ex of[s.x0-6,s.x1+6]){for(let i=0;i<n;i++){const z=s.z0+(i+.5)/n*run;m.box(ex,h0,z,12,dh*(i+1)/n+10,run/n+.4,J(st2,.05),BR)}
+    for(const[z,y]of[[s.z0,h0],[s.z1,h1]]){m.box(ex,y,z,16,16,16,J(st2,.05),BR);m.box(ex,y+16,z,18,3,18,J(st,.05));m.cyl(ex,y+19,z,2.2,44,6,H_('#2a2018'));m.box(ex,y+61,z,9,3,9,H_('#2a2018'));m.blob(ex,y+68,z,4,5,4,H_(T.lamp),0,6,3,1);m.cone(ex,y+73,z,6,6,4,H_('#2a2018'),0,.785);tor.push({x:ex,y:z,nx:0,ny:0,_y:y+68,_abs:1})}
+    for(let z=s.z0;z<=s.z1;z+=12)ob(ex,z,9)}
+   /* planters with a small tree either side at the foot */
+   for(const ex of[s.x0-40,s.x1+40]){m.box(ex,h0,s.z0-20,34,12,34,J(st2,.05),BR);m.box(ex,h0+12,s.z0-20,30,1,30,J('#3a2a1a',.1));if(window.T4TREE&&Wf){Wf.off(-1);try{T4TREE(ex,s.z0-20,.7)}finally{Wf.off(1)}}ob(ex,s.z0-20,18)}}}
+}finally{if(Wf)Wf.off(-1)}}
+/* ---- each shop in its own plot, its yard fitted for the trade ---- */
+function TPLOTS(m,J,H_,Q,T,rects,tor,snowcap,BR,FL){const EX=T.ex,st=T.st,st2=T.st2,tb=T.tb,rn=t4Rng(777+(typeof townIdx=='function'?townIdx():0)*97),Rr=(a,b)=>a+rn()*(b-a),Pk=a=>a[Math.floor(rn()*a.length)];TIERS.pobs=[];TIERS.ptrees=[];const ob=(x,y,r)=>TIERS.pobs.push({x,y,r}),T4TREE=(x,z,s)=>TIERS.ptrees.push([x,z,s]);
+ const C=(c,a)=>typeof c=='string'?J(c,a==null?.07:a):c;
+ /* a round shape lying on its side (wheels, logs, discs, barrels on racks): axis along yaw a */
+ const cylH=(x,y,z,r,len,seg,col,a,a0,a1,em)=>{a0=a0||0;a1=a1==null?6.2832:a1;const ax=Math.cos(a),az=-Math.sin(a),ux=-az,uz=ax,P=(t,s)=>[x+ax*s*len/2+ux*Math.cos(t)*r,y+Math.sin(t)*r,z+az*s*len/2+uz*Math.cos(t)*r],full=a1-a0>6.2,c=C(col),oc=[x,y,z];
+  for(let i=0;i<seg;i++){const t0=a0+(a1-a0)*i/seg,t1=a0+(a1-a0)*(i+1)/seg;m.tri(P(t0,-1),P(t1,-1),P(t1,1),c,em||0,oc);m.tri(P(t0,-1),P(t1,1),P(t0,1),c,em||0,oc);if(full){for(const s of[-1,1])m.tri([x+ax*s*len/2,y,z+az*s*len/2],P(t0,s),P(t1,s),c,em||0,[x,y,z])}}};
+ const wheel=(x,y,z,r,a)=>{cylH(x,y,z,r,3,12,'#3a2a18',a);cylH(x,y,z,r*.25,5,8,'#2a2a30',a)};
+ const crate=(x,y,z,s,a)=>{m.box(x,y,z,s,s,s,C('#7a5a2e',.1),TM.PK,a);m.box(x,y+s*.45,z,s+.6,1.2,s+.6,C('#4a3418'),0,a);m.box(x,y+s*.05,z,s+.6,1.2,s+.6,C('#4a3418'),0,a)};
+ const barrel=(x,y,z,r)=>{m.cyl(x,y,z,r*.85,r*.4,10,C('#5a3a1a',.1),TM.PK,r);m.cyl(x,y+r*.4,z,r,r*1.4,10,C('#5a3a1a',.1),TM.PK);m.cyl(x,y+r*1.8,z,r,r*.4,10,C('#5a3a1a',.1),TM.PK,r*.85);for(const h of[.35,1.1,1.95])m.cyl(x,y+r*h,z,r*1.03,r*.12,10,H_('#3a3a40'))};
+ const sack=(x,y,z,c)=>{m.blob(x,y+6,z,7,7,6,C(c||'#c8a070',.1),.3,7,4);m.blob(x,y+13,z,3,2.5,3,C(c||'#b89060',.1),.2,6,3)};
+ const post=(x,y,z,h,c)=>m.box(x,y,z,4,h,4,C(c||tb,.05),TM.TB);
+ const bush=(x,z,r,c)=>{for(let k=0;k<5;k++)m.blob(x+Rr(-r,r)*.5,r*.6+Rr(0,r*.4),z+Rr(-r,r)*.5,r*Rr(.5,.8),r*Rr(.45,.7),r*Rr(.5,.8),C(c||Pk(['#2e5a24','#3a6a2a','#4a7a32']),.14),.5,6,3,TM.LF)};
+ /* plot walls: low stone with a coping and corner piers, the front opens onto the street */
+ const fenceRun=(x0,z0,x1,z1,kind)=>{const L=Math.hypot(x1-x0,z1-z0),cx=(x0+x1)/2,cz=(z0+z1)/2,a=Math.atan2(-(z1-z0),x1-x0);if(L<4)return;
+  if(kind=='hedge'){m.box(cx,0,cz,L,16,10,C(EX=='snow'?'#2a4a3a':'#2a4a22',.12),TM.LF,a);for(let u=8;u<L;u+=16)m.blob(x0+(x1-x0)*u/L,15,z0+(z1-z0)*u/L,8,5,6,C('#3a5a2a',.14),.4,6,3,TM.LF)}
+  else if(kind=='fence'){m.box(cx,9,cz,L,2.4,2,C(tb),TM.PK,a);m.box(cx,16,cz,L,2.4,2,C(tb),TM.PK,a);for(let u=0;u<=L;u+=18)post(x0+(x1-x0)*u/L,0,z0+(z1-z0)*u/L,20)}
+  else{m.box(cx,0,cz,L,13,8,C(st2,.05),BR,a);m.box(cx,13,cz,L+2,2.5,10,C(st,.05),0,a);for(let u=0;u<=L+.1;u+=Math.max(40,L/Math.max(1,Math.round(L/60)))){const x=x0+(x1-x0)*u/L,z=z0+(z1-z0)*u/L;m.box(x,0,z,11,18,11,C(st2,.05),BR);m.box(x,18,z,13,2,13,C(st,.05))}}
+  for(let u=0;u<=L;u+=12)ob(x0+(x1-x0)*u/L,z0+(z1-z0)*u/L,7)};
+ const ground=(x0,z0,x1,z1,c,mat)=>{Q(m,[x0,.22,z0],[x0,.22,z1],[x1,.22,z1],[x1,.22,z0],H_(c),mat==null?FL:mat,[0,1,0])};
+ TIERS.plots=[];
+ for(const id of['smi','arm','gld','sup','tra','gam']){const L=TLAY[id];if(!L)continue;const fx=L.fx,F=L.D/2,X=u=>L.cx+fx*u,cz=L.cz,hw=L.Wd/2;
+  const ub=-F-150,uf=Math.min(F+82,158),zs=hw+105,x0=Math.min(X(ub),X(uf)),x1=Math.max(X(ub),X(uf)),z0=cz-zs,z1=cz+zs;TIERS.plots.push({id,x0,x1,z0,z1});
+  /* side yards and back yard, in the shop's own frame: u toward the street, v across */
+  const P=(u,v)=>[X(u),cz+v];
+  const th={smi:['#3a3430','hedgeless'],arm:['#b8a070',''],gld:[T.sv,''],sup:['#4a3a26',''],tra:['#7a6648',''],gam:['#3a2a2a','']}[id];
+  ground(x0,z0,x1,z1,th[0],id=='gld'?TM.CB:null);
+  const kind=id=='sup'?'hedge':id=='tra'||id=='gam'?'fence':'wall';
+  fenceRun(X(ub),z0,X(ub),z1,kind);fenceRun(X(ub),z0,X(uf),z0,kind);fenceRun(X(ub),z1,X(uf),z1,kind);
+  fenceRun(X(uf),z0,X(uf),cz-hw*.5-10,kind);fenceRun(X(uf),cz+hw*.5+10,X(uf),z1,kind);
+  for(const v of[-1,1]){const[gx,gz]=P(uf,v*(hw*.5+10));m.box(gx,0,gz,14,30,14,C(st2,.05),BR);m.box(gx,30,gz,16,3,16,C(st,.05));m.blob(gx,37,gz,4,5,4,H_(T.lamp),0,6,3,1);tor.push({x:gx,y:gz,nx:0,ny:0,_y:37})}
+  const side=v=>[v*(hw+12),v*(zs-12)];/* the band of v beside the building */
+  const rot=fx>0?0:Math.PI;
+  if(id=='smi'){/* the forge yard: anvil on a stump, quench trough, coal heap, grindstone, firewood, an ore cart and a rack of blades */
+   {const[x,z]=P(F-10,hw+55);m.cyl(x,0,z,9,14,10,C('#4a3424',.08));m.box(x,14,z,12,6,8,H_('#2a2a30'),0,rot);m.box(x,20,z,8,4,6,H_('#2a2a30'),0,rot);m.box(x,24,z,22,6,9,H_('#33333a'),0,rot);m.box(x+fx*13,25,z,6,4,5,H_('#33333a'),0,rot);m.box(x+fx*17,26,z,4,2.5,3,H_('#33333a'),0,rot);ob(x,z,14)}
+   {const[x,z]=P(F-60,hw+60);m.box(x,0,z,40,14,18,C(st2,.05),BR);m.box(x,13.2,z,34,.4,12,H_(EX=='lava'?'#ff5a14':'#1e4a5c'),EX=='lava'?TM.LA:TM.WA);ob(x-12,z,12);ob(x+12,z,12)}
+   {const[x,z]=P(-F-70,hw+50);for(let k=0;k<9;k++)m.blob(x+Rr(-18,18),Rr(2,10),z+Rr(-14,14),Rr(6,11),Rr(4,8),Rr(6,10),C(Pk(['#1a1a1c','#242428','#2a2420']),.1),.5,6,3);m.box(x+24,0,z-12,8,22,26,C(tb),TM.PK);ob(x,z,24)}
+   {const[x,z]=P(-F-60,-hw-55);m.box(x,0,z,30,8,10,C(tb),TM.PK);cylH(x,22,z,14,5,14,'#8a847a',fx>0?1.5708:-1.5708);m.box(x,0,z-8,3,24,3,C(tb));m.box(x,0,z+8,3,24,3,C(tb));ob(x,z,16)}
+   {const[x,z]=P(-F-120,0);for(let r=0;r<4;r++)for(let k=0;k<6-r;k++)cylH(x,5+r*8.5,z-25+k*10+r*5,4.4,44,7,Pk(['#6a4a2a','#5a3a20','#7a5a32']),fx>0?0:Math.PI);ob(x,z-10,20);ob(x,z+15,20)}
+   {const[x,z]=P(F-20,-hw-60);for(const s of[-1,1])post(x,0,z+s*22,34);m.box(x,30,z,4,3,50,C(tb),TM.TB);m.box(x,12,z,4,3,50,C(tb),TM.TB);for(let k=0;k<5;k++){m.box(x+2,8,z-18+k*9,1.2,30,2.4,H_('#9aa0a8'),.05);m.box(x+2,30,z-18+k*9,2.4,2,6,H_('#5a3a20'))}ob(x,z,26)}
+   {const[x,z]=P(-F-20,-hw-60);m.box(x,10,z,40,12,22,C('#3a3430'),0,rot);for(const s of[-1,1])for(const t of[-1,1])wheel(x+s*14,7,z+t*12,7,rot);for(let k=0;k<6;k++)m.blob(x+Rr(-14,14),24,z+Rr(-7,7),6,5,6,C(Pk(['#6a5a4a','#8a6a3a','#5a5a60']),.1),.4,6,3);ob(x,z,24)}
+  }
+  else if(id=='arm'){/* the training ground: straw dummies, an archery butt, armour stands and a rack of spears */
+   for(let k=0;k<3;k++){const[x,z]=P(-F-60+k*45,hw+55+(k%2)*20);post(x,0,z,44,'#5a3e24');m.blob(x,30,z,9,13,7,C('#c8a050',.12),.4,7,4);m.blob(x,49,z,6,7,6,C('#b8904a',.12),.3,6,3);m.box(x,38,z,30,4,4,C('#c8a050',.12),0,rot+.3*k);m.box(x,30,z,10,2,8,C('#6a2a2a'));ob(x,z,10)}
+   {const[x,z]=P(-F-90,-hw-50);m.box(x,0,z-14,3,40,3,C(tb));m.box(x,0,z+14,3,40,3,C(tb));const a=fx>0?0:Math.PI;cylH(x+fx*2,30,z,16,5,16,'#c8a050',a);for(const[r,c]of[[12.5,'#e8e0d0'],[9,'#3a6aa8'],[5.5,'#c83a2a'],[2.4,'#ffd23a']])cylH(x+fx*4.8,30,z,r,1.2,16,c,a);ob(x,z,16)}
+   for(let k=0;k<2;k++){const[x,z]=P(F-25-k*45,-hw-55);m.box(x,0,z,14,3,14,C(st2,.05));post(x,3,z,40,'#4a3a2a');m.box(x,24,z,18,20,10,H_('#8a8a96'),.05,rot);m.blob(x,50,z,6,7,6,H_('#9aa0aa'),0,7,4,.05);m.box(x,34,z,26,4,8,H_('#7a7a86'),.05,rot);ob(x,z,12)}
+   {const[x,z]=P(-F-120,0);m.box(x,0,z,6,46,60,C(tb),TM.PK);for(let k=0;k<7;k++){m.box(x+fx*4,0,z-24+k*8,1.4,70,1.4,C('#6a4a2a'));m.cone(x+fx*4,70,z-24+k*8,2,8,4,H_('#9aa0a8'),.05)}ob(x,z-15,14);ob(x,z+15,14)}
+   for(let k=0;k<10;k++){const[x,z]=P(Rr(-F-130,F),side(Pk([-1,1]))[0]+Rr(-10,10));m.box(x,.3,z,Rr(4,9),.2,Rr(3,7),C('#a08860',.1))}
+  }
+  else if(id=='sup'){/* the herb garden: raised beds in rows, a drying rack, bee skeps, a cauldron and a fruit tree */
+   const herbs=['#4a8a3a','#6a9a40','#8aa850','#5a7a8a','#9a6aa8','#c8b040','#a85a6a'];
+   for(let r=0;r<2;r++)for(let k=0;k<3;k++){const v=(r?1:-1)*(hw+50),u=-F-110+k*72;const[x,z]=P(u,v);m.box(x,0,z,56,10,34,C(tb),TM.PK,rot);m.box(x,10,z,52,.6,30,C('#2a1e14',.1));
+    const c=herbs[(r*3+k)%herbs.length];for(let i=0;i<10;i++)m.blob(x+Rr(-22,22),13,z+Rr(-12,12),Rr(3,5),Rr(3,6),Rr(3,5),C(c,.18),.5,6,3,TM.LF);if(rn()<.6)for(let i=0;i<5;i++)m.blob(x+Rr(-20,20),18,z+Rr(-10,10),1.8,1.8,1.8,H_(Pk(['#ffd23a','#ff9ad0','#e0e0ff','#c070ff'])),0,5,3,.15);ob(x-15,z,14);ob(x+15,z,14)}
+   {const[x,z]=P(F-20,hw+70);for(const s of[-1,1])post(x,0,z+s*20,38);m.box(x,36,z,4,3,46,C(tb),TM.TB);for(let k=0;k<6;k++){m.box(x,26,z-17+k*7,.4,10,.4,C('#8a7a5a'));m.blob(x,22,z-17+k*7,3,6,3,C(Pk(['#5a6a3a','#7a6a3a','#8a8a4a','#6a4a5a']),.12),.3,6,3)}ob(x,z,22)}
+   for(let k=0;k<3;k++){const[x,z]=P(-F-130+k*28,-hw-80);m.box(x,0,z,14,10,14,C(tb),TM.PK);for(let i=0;i<4;i++)m.cyl(x,10+i*5,z,9-i*1.6,5,10,C('#c8a050',.08),0,8-i*1.6);m.blob(x,30,z,3,2,3,C('#b8904a'));ob(x,z,10)}
+   {const[x,z]=P(F-25,-hw-60);m.blob(x,10,z,14,11,14,H_('#1e1e22'),0,10,5);m.cyl(x,18,z,11,1,12,H_('#4aff7a'),.6);for(let k=0;k<3;k++){const a=k*2.094;m.box(x+Math.cos(a)*9,0,z+Math.sin(a)*9,2,8,2,H_('#1e1e22'))}for(let k=0;k<6;k++)m.blob(x+Rr(-10,10),2,z+Rr(-10,10),3,2,3,C('#5a3a20'),.3,5,3);ob(x,z,16)}
+   {const[x,z]=P(-F-130,hw+80);T4TREE(x,z,.8)}
+  }
+  else if(id=='tra'){/* the cargo yard: a covered wagon, stacked crates, barrels, sacks, a hand cart and the weighing scales */
+   {const[x,z]=P(-F-70,hw+60),a=fx>0?0:Math.PI;m.box(x,14,z,64,6,30,C('#5a3a20',.08),TM.PK,a);for(const s of[-1,1])for(const t of[-1,1])wheel(x+s*24,11,z+t*17,11,a);
+    for(let k=0;k<5;k++){const ux=x-24+k*12;m.box(ux,20,z,1.4,1.4,32,C(tb))}cylH(x,22,z,16,58,10,'#e8dcc0',a,0,3.1416);m.box(x+fx*44,14,z,40,2,2,C(tb),0,a);ob(x-18,z,22);ob(x+18,z,22)}
+   {const[x,z]=P(F-30,hw+55);for(let i=0;i<3;i++)for(let j=0;j<2;j++)crate(x+(i-1)*15,0,z+(j-.5)*15,14,Rr(-.1,.1));crate(x,14,z-4,13,.3);crate(x+12,14,z+5,12,-.2);ob(x,z,26)}
+   {const[x,z]=P(-F-120,-hw-40);for(let k=0;k<4;k++)barrel(x+(k%2)*17,0,z+Math.floor(k/2)*17,7.5);barrel(x+8,15,z+8,7);ob(x+8,z+8,22)}
+   {const[x,z]=P(F-30,-hw-55);for(let k=0;k<7;k++)sack(x+Rr(-16,16),k>4?10:0,z+Rr(-12,12),Pk(['#c8a070','#d8c8a0','#b89060']));ob(x,z,18)}
+   {const[x,z]=P(-F-40,-hw-70);post(x,0,z,44,'#4a3a2a');m.box(x,44,z,44,2.4,2.4,C(tb),0,rot+1.5708);for(const s of[-1,1]){m.box(x,32,z+s*20,.6,12,.6,H_('#8a7a40'));m.cyl(x,30,z+s*20,8,2,10,H_('#b08a3a'),.1)}ob(x,z,12)}
+  }
+  else if(id=='gld'){/* the guild court: a great notice board, banner poles, a sparring ring and the trophy post */
+   {const[x,z]=P(F-10,hw+60),a=rot+1.5708;for(const s of[-1,1])post(x,0,z+s*30,56,'#4a3424');m.box(x,14,z,6,36,64,C('#5a3e24'),TM.PK,a-1.5708);m.box(x,50,z,10,3,72,C(tb),TM.TB,0);m.box(x,53,z,12,5,74,C(T.rf||'#4a3a3a'),0,0);
+    for(let k=0;k<11;k++)m.box(x+fx*3.2,Rr(18,44),z+Rr(-26,26),.6,Rr(7,11),Rr(6,9),C(Pk(['#e8dcc0','#d8c8a0','#f0e8d0','#c8a070']),.05),0,Rr(-.2,.2));ob(x,z-20,12);ob(x,z+20,12)}
+   for(let k=0;k<4;k++){const[x,z]=P(-F-130+k*50,-hw-90);m.cyl(x,0,z,2.4,90,6,H_('#2a2018'));m.box(x,52,z,1.2,36,20,H_(Pk([T.ban||'#7a2a2a','#2a4a7a','#c8a040'])),.05,rot);m.blob(x,92,z,3,3,3,H_('#c8a040'),0,6,3,.2);ob(x,z,6)}
+   {const[x,z]=P(-F-60,hw+60);m.cyl(x,0,z,44,.4,20,C('#b8a070',.08));for(let k=0;k<8;k++){const a=k/8*6.2832;post(x+Math.cos(a)*44,0,z+Math.sin(a)*44,22,'#4a3a2a')}for(let k=0;k<8;k++){const a0=k/8*6.2832,a1=(k+1)/8*6.2832,ax=x+Math.cos((a0+a1)/2)*44*.92,az=z+Math.sin((a0+a1)/2)*44*.92;m.box(ax,18,az,34,1.4,1.4,C('#c8a070'),0,-(a0+a1)/2+1.5708)}}
+   {const[x,z]=P(F-40,-hw-60);m.box(x,0,z,16,8,16,C(st2,.05),BR);post(x,8,z,46,'#4a3424');m.blob(x,58,z,8,9,10,C('#e8dcc0'),.2,7,4);for(const s of[-1,1]){m.box(x,64,z+s*8,2,14,2,C('#e8dcc0'),0,s*.5);m.box(x,74,z+s*12,2,2,8,C('#e8dcc0'))}ob(x,z,12)}
+  }
+  else if(id=='gam'){/* the lantern court: strung lanterns, a striped awning over cushions and a dice table, and the seer's crystal */
+   const pts=[];for(const v of[-1,1])for(const u of[-F-130,-F-40,F-10]){const[x,z]=P(u,v*(hw+80));pts.push([x,z,v]);post(x,0,z,52,'#3a2a1a');ob(x,z,6)}
+   for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%3==0?i-2:i+1];if(!b||a[2]!=b[2])continue;for(let k=1;k<6;k++){const t=k/6,x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t,y=50-Math.sin(t*3.1416)*10;m.box(x,y-.5,z,.4,4,.4,H_('#2a2018'));m.blob(x,y-5,z,2.6,3.4,2.6,H_(Pk(['#ff8a3a','#ffd23a','#ff5a5a','#c070ff'])),0,6,3,1)}}
+   {const[x,z]=P(-F-70,hw+50);for(const s of[-1,1])for(const t of[-1,1])post(x+s*22,0,z+t*16,34,'#3a2a1a');for(let k=0;k<6;k++)m.box(x-20+k*8,34,z,8,2,38,H_(k%2?'#8a2a2a':'#e8c878'),0,.15);
+    m.box(x,0,z,30,.4,22,H_('#6a2a3a'));m.box(x,0,z,16,10,12,C('#5a3a20'),TM.PK);for(let k=0;k<3;k++)m.box(x+Rr(-5,5),10,z+Rr(-3,3),2,2,2,H_('#f0e8d0'),0,Rr(0,1));for(const s of[-1,1])m.blob(x,3,z+s*10,7,3,6,H_(Pk(['#8a2a6a','#2a6a8a','#c8a040'])),.2,6,3);ob(x,z,22)}
+   {const[x,z]=P(F-30,-hw-60);m.box(x,0,z,14,4,14,C(st2,.05));m.cyl(x,4,z,4,22,8,C(st,.05));m.cyl(x,26,z,8,3,10,C(st2,.05));m.blob(x,36,z,7,7,7,H_('#9fd8ff'),0,10,6,.9);tor.push({x,y:z,nx:0,ny:0,_y:36});ob(x,z,10)}
+   for(let k=0;k<4;k++){const[x,z]=P(-F-120+k*30,-hw-70);m.box(x,0,z,22,.3,16,H_(Pk(['#6a2a3a','#2a3a6a','#5a4a2a'])),0,Rr(-.3,.3))}
+  }
+  /* the plot's own trees and shrubs in the back corners */
+  if(id!='smi'&&id!='sup')for(const v of[-1,1]){const[x,z]=P(-F-135,v*(zs-25));T4TREE(x,z,Rr(.75,.95))}
+  for(const v of[-1,1]){const[x,z]=P(uf-18,v*(zs-18));bush(x,z,9)}
+ }}
+/* trees where a town would plant them: in planters along the avenue, in lines along the side streets and on the
+   terraces above the walls, by the canal and around the garden, and nowhere they would block a door or a street */
+function T4TREES(tree,free,onRoad,cx,PZ,W,H,Rr){const t=(x,z,s)=>{if(free(x,z,22)&&!onRoad(x,z,8))tree(x,z,s)};
+ const nearStair=(x,z)=>TIERS.st.some(s=>x>s.x0-60&&x<s.x1+60&&z>s.z0-70&&z<s.z1+30);
+ for(let z=GZ2+160;z<H-250;z+=150){if(Math.abs(z-PZ.z)<PZ.r+50||TIERS.B.some(b=>z>b-TIERS.RUN-60&&z<b+50)||Math.abs(z-T4.canalZ)<90)continue;for(const s of[-1,1])t(cx+s*132,z,Rr(.85,1))}
+ for(const st of[T4.craftSt,T4.mktSt])for(let z=660;z<2600;z+=190){if(TIERS.B.some(b=>z>b-TIERS.RUN-60&&z<b+50)||Math.abs(z-T4.canalZ)<90)continue;for(const s of[-1,1])if(!nearStair(st+s*104,z))t(st+s*104,z,Rr(.75,.9))}
+ for(const b of TIERS.B)for(let x=260;x<W-260;x+=240)if(!nearStair(x,b+60))t(x+Rr(-30,30),b+70,Rr(.8,1.05));
+ for(let x=300;x<W-300;x+=210)if(![cx,T4.craftSt,T4.mktSt].some(b=>Math.abs(x-b)<150))t(x,T4.canalZ+(x%420<210?-95:95),Rr(.8,1));
+ for(let k=0;k<4;k++){const a=k/4*6.2832+.785;t(T4.garden.x+Math.cos(a)*300,T4.garden.z+Math.sin(a)*300,Rr(1,1.15))}
+ for(let k=0;k<7;k++){const a=Rr(0,6.2832),r=Rr(330,420);t(T4.pen.x+Math.cos(a)*r,T4.pen.z+Math.sin(a)*r*.7,Rr(.9,1.2))}}
 
 
 </script></body></html>
