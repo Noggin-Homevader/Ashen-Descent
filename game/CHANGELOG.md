@@ -2,6 +2,14 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.38.0
+
+- The town now climbs in three levels held up by stone retaining walls with balustrades. The Lower Ward has the Dungeon Gate, the plaza, the vault and save stone, the Smithy, Supply, Armory and Trading Post. The Middle Ward has the fountain garden, the Guild and the Den. The Upper Ward has the canal with its bridges and the Beast Pen's meadow.
+- Grand staircases built into the main avenue and both side streets carry you between wards, with lamps on the newel posts and planted trees at their feet. The walls are solid everywhere else.
+- Every shop stands in its own walled plot with a yard for its trade: the Smithy's forge yard (anvil, quench trough, coal heap, grindstone, firewood, ore cart, a rack of blades), the Armory's training ground (straw dummies, an archery butt, armour stands, a spear rack), the Apothecary's herb garden (raised beds, a drying rack, bee skeps, a bubbling cauldron, a fruit tree), the Trading Post's cargo yard (a covered wagon, crates, barrels, sacks, scales), the Guild's court (a great notice board, banner poles, a sparring ring, a trophy post) and the Den's lantern court (strung lanterns, an awning over cushions and a dice table, a seer's crystal).
+- Trees grow where a town would plant them: along the avenues, on the terraces above the walls, by the canal, around the garden and the pen, and in the plots. No more trees dropped at random in the middle of things.
+- Heroes, companions, party members, villagers, pets and loot all stand at the right height on every ward and stair, and clicks land on the raised ground.
+
 ## 2.37.0
 
 - Spells are now drawn with soft particles and trails shaped for their element instead of spinning boxes and hard white lines.
