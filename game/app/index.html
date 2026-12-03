@@ -17047,4 +17047,18 @@ function NAVW(e,tx,ty){const now=performance.now();if(e._nvT&&now-e._nvT<180&&Ma
 
 function ovIsBook(){try{const f=$('ovc').firstElementChild;return!!(f&&f.classList.contains('tome2'))}catch(e){return false}}
 
+
+/* ==== mod 01_heights.js ==== */
+/* ================= WALKING OVER BRIDGES; EVERYONE FOLLOWS THE GROUND =================
+   The canal bridges had no height, so you walked through the arch at canal level. Now the ground rises over each
+   bridge along its arch. Party members, companions, minions and villagers were only lifted onto the two terraces.
+   Now anything drawn standing on the ground rides the full town height: the gate stair and dais, the terraces and
+   their stairs and ramps, and the bridges. */
+function brH(x,z){try{if(typeof T4=='undefined'||!T4.built||T4.canalZ==null)return 0;const cz=T4.canalZ,bw=46,z0=cz-bw-26,L=2*bw+52;if(z<z0||z>z0+L)return 0;
+ for(const bx of[TW4/2,T4.craftSt,T4.mktSt])if(Math.abs(x-bx)<76){const t=(z-z0)/L;return Math.sin(t*Math.PI)*16+4}}catch(e){}return 0}
+{const _g=window.GHT;GHT=window.GHT=function(x,y){const a=_g?_g(x,y):0;if(!camp||(typeof SHOPIN!='undefined'&&SHOPIN))return a;return Math.max(a,brH(x,y))}}
+(function hookG(){if(typeof CHM=='undefined'||!CHM.setF||!CHM._ter){setTimeout(hookG,400);return}if(CHM._ght)return;CHM._ght=1;const _sf=CHM.setF;
+ CHM.setF=function(x,y,z){if(camp&&!(typeof SHOPIN!='undefined'&&SHOPIN)&&x>50&&z>50&&window.GHT){const h=GHT(x,z);if(h>.5&&y<h-.5){const a=Array.prototype.slice.call(arguments);a[1]=y+h;return _sf.apply(this,a)}}return _sf.apply(this,arguments)}})();
+
+
 </script></body></html>

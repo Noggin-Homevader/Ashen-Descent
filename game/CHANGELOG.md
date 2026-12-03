@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.36.3
+
+- **Bridges you walk over:** the ground now rises along each canal bridge's arch, so you cross over the top instead of walking through it at water level.
+- **Everyone follows the ground:** party members, companions, minions and villagers now stand at the right height on the gate stair and dais, the terraces with their stairs and ramps, and the bridges. Before, only you did, and others slid through the steps.
+
 ## 2.36.2
 
 - **Three bags, no scrolling:** the Satchel now opens as three tabs. 1 Gear holds everything you carry, 2 Materials holds monster parts and the material bag upgrade, and 3 Crafting holds smithing stock. Click a tab to open that bag, and it remembers the last one you used. Tiles and icons are smaller, so a full bag fits on the page.
