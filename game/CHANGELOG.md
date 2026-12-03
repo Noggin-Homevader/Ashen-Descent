@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.39.0
+
+- The shop yards are now furnished with props modelled in Blender. The Smithy has an anvil on its stump with hammer and tongs, a quench trough, a grindstone, a rack of blades, a log stack with a chopping block, an ore cart and a coal bin. The Armory has straw training dummies, an archery butt with arrows in it, armour stands and a spear rack. The Apothecary has raised herb beds in flower, a drying rack hung with herbs, bee skeps and its cauldron. The Trading Post has a covered wagon, crate stacks, barrels and a hand cart of sacks. The Guild has a roofed notice board covered in bounties, banners and a stag-skull trophy post. The Den has a striped awning over a dice table, lantern posts and a seer's crystal.
+- Portals are now translucent swirls you can see through. A soft shimmering rim replaces the hard ring, the eye is bright and see-through, and motes of light spiral in from the edge.
+
 ## 2.38.0
 
 - The town now climbs in three levels held up by stone retaining walls with balustrades. The Lower Ward has the Dungeon Gate, the plaza, the vault and save stone, the Smithy, Supply, Armory and Trading Post. The Middle Ward has the fountain garden, the Guild and the Den. The Upper Ward has the canal with its bridges and the Beast Pen's meadow.
