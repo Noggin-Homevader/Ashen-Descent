@@ -2,6 +2,16 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.37.0
+
+- Spells are now drawn with soft particles and trails shaped for their element instead of spinning boxes and hard white lines.
+- Fire: flame tongues streaming from a white-hot core, embers and smoke. Ice: tumbling crystal shards, frost mist and snow glints. Water: a flowing stream with droplets and spray. Lightning: glowing forked arcs. Wind: spiralling gust streaks with leaves. Holy: a radiant star, glints, petals and soft light shafts. Shadow and Death: curling smoke and wisps. Arcane: turning rune motes and sparkles. Nature: living vines winding around the spell's path, shedding leaves, petals and spores.
+- Every spell bursts in its element where it lands; Nature hits sprout curling vines.
+- Spells falling from the sky (Meteor and friends) are particle comets instead of stacked spheres; lightning strikes and Holy judgements are soft bolts and light pillars.
+- Chain lightning, beams and rays glow instead of drawing hard lines; the remaining spell lines lose their thin white cores.
+- Ground spells and bursts keep their element patterns but drop the flame cones, spikes and hair-thin rays and rings; the element's particles rise from the circle instead.
+- Loose spell sparks are small glints instead of big soft blobs.
+
 ## 2.36.3
 
 - **Bridges you walk over:** the ground now rises along each canal bridge's arch, so you cross over the top instead of walking through it at water level.
