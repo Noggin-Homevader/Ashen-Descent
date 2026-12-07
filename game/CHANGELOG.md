@@ -2,6 +2,28 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.46.0
+
+### Guild halls take their town's style
+- Every town's guild now looks like it belongs there. The banners, runner, trim and light change with the town, and each town has its own pillars and chandeliers, modelled in Blender:
+  - **Ashen Hollow** keeps its stone pillars, crimson and blue banners, and gets iron ring chandeliers.
+  - **Rimehold:** carved timber pillars with knotwork and beast heads, antler chandeliers, deep blue and frost white.
+  - **The lava town:** basalt columns with glowing seams, ember orange and black.
+  - **The coral town:** twisted coral pillars hung with shells, ship's-wheel chandeliers, teal and sand.
+  - **The fungal town:** mushroom-stalk pillars with glowing caps, moss green and violet.
+  - **The star town:** obsidian pillars inlaid with stars and crowned with crystal, orrery chandeliers, violet and night blue.
+- Outside, the same pillars now flank each guild's door.
+
+### The trading post, remodelled
+- A long **trade counter** with a ledger, coin stacks, an abacus and a bell.
+- The great brass **scales** on a counting desk, where you sell.
+- A stepped **bag display** with six detailed packs, from a belt pouch to a great expedition pack with its bedroll, where you buy bag upgrades.
+- Shelves of trade goods on the walls (crates, jars, bolts of cloth, sacks), a loaded hand cart and an open coin chest.
+
+### The apothecary, remodelled
+- Potions now stand on long **potion shelves** along both side walls, three boards high, hung with bundles of drying herbs.
+- The cauldron has moved to its own **brewing station** in the corner: a ring of hearth stones and embers under a tripod and chain, beside an alchemist's bench with an alembic over a burner, a mortar and pestle, ingredient jars and a drying rack.
+
 ## 2.45.0
 
 ### Workbench
