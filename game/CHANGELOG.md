@@ -2,6 +2,16 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.41.0
+
+### Living water
+- The canal no longer stops dead short of the town walls. It now runs right through both walls under new **water gates**: arched openings with raised portcullises, flanking buttresses and crenellated tops.
+- **River in**: outside the west wall, a river comes down out of the dark and bends in through the west water gate, with rocky banks, reeds, trees and lamps.
+- **Aqueduct**: a stone aqueduct runs in on arches from the cavern cliff, crosses the river and the wall, and carries flowing water out over the canal to a carved spout. The spout pours a **waterfall** into the head of the canal, with spray, mist, foam and spreading ripples.
+- **River out**: the canal flows east past the bridges to a **sluice gate** with a winch, then leaves through the east water gate into a channel that joins a river flowing away from town.
+- Flow lines now drift along the canal, through the gates, and along both rivers, so you can see the water moving the whole way through.
+- The aqueduct, water gates and sluice are new Blender models. Canal-side trees are moved clear of the aqueduct.
+
 ## 2.40.0
 
 ### Town tidy
