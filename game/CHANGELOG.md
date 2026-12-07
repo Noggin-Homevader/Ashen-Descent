@@ -2,6 +2,26 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.45.0
+
+### Workbench
+- The crafting window is now much larger. It uses almost the whole screen, so everything fits without squeezing.
+- **Infusion** and **Catalyst** now sit side by side and show their choices as a grid of chips, the same way as the part materials. Infusions are grouped by the kind of essence, then by rarity. Catalysts are ordered by tier.
+- **Design your piece on the blueprint.** Choose **Default print** to forge the pattern as it comes, or **Custom blueprint** to pick its look:
+  - **Weapons:** choose the style.
+  - **Swords, greatswords and daggers:** choose the **blade** and a separate **hilt** (guard, grip and pommel) from another style of the same weapon. For example, a Claymore blade on a Zweihander hilt.
+  - The drawing updates as you choose, and the forged weapon looks the way it was drawn.
+- **Armour** follows its pattern and the materials you choose.
+
+### The armourer's shop, remodelled
+- The shop is larger, so there is room to browse.
+- Weapons on the back wall now rest on **forged hooks** set under the blade and the hilt, each on its own velvet plaque in a brass frame. There are 16 places on the wall.
+- Two freestanding **weapon racks** hold weapons upright, pommel in a cup on the base and blade through a notch in the top rail.
+- **Four mannequins** on stone plinths, up from two.
+- Rings and amulets lie in a long **glass-topped vitrine** on velvet, with 8 ring cushions and 4 amulet busts. Hover over a piece to see it.
+- The armourer **stocks more** each visit: extra weapons, armour pieces, rings and amulets.
+- The plaques, racks, vitrine and plinths are modelled in Blender.
+
 ## 2.44.0
 
 ### The fortune teller's tent, remodelled
