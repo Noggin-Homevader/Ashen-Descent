@@ -2,6 +2,23 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.40.0
+
+### Town tidy
+- **The Hollowfire**: the old campfire is now a great iron fire bowl on a stepped dais beside the fountain, ringed with glowing rune stones and stone benches, burning with tall flames, rising embers and a smoke plume.
+- **New arrival point**: you now arrive in town between the fountain and the Hollowfire.
+- The cluttered fountain garden is now a quiet garden round an old tree, with fewer flower beds.
+- The small filler hut houses are gone. Every house now stands on its own fenced property with a gate, plus a vegetable patch, woodpile, washing line or bench and tree.
+- **Beast Pen paddock**: the odd circle of grass is now a proper fenced paddock with a lamp-lit gate, hay bales and a water trough.
+- Trees are rescaled and spaced out along the avenues and side streets.
+
+### Fixes and quality of life
+- "Picked up …" and other loot messages now go to the chat window (in gold) instead of popping up at the bottom of the screen.
+- Spiders no longer freeze mid-attack: their legs keep moving, their fangs snap and their body lunges.
+- The Nature effect no longer leaves a long vine trail. Nature bolts now trail a light breeze with orbiting leaves.
+- Off-hand daggers now get their own proper sheath, so both daggers sit sheathed on the hips.
+- The minion and skeleton hover window can be pinned 📌 and dragged where you like, and a ◐ toggle makes pop-up windows opaque.
+
 ## 2.39.0
 
 - The shop yards are now furnished with props modelled in Blender. The Smithy has an anvil on its stump with hammer and tongs, a quench trough, a grindstone, a rack of blades, a log stack with a chopping block, an ore cart and a coal bin. The Armory has straw training dummies, an archery butt with arrows in it, armour stands and a spear rack. The Apothecary has raised herb beds in flower, a drying rack hung with herbs, bee skeps and its cauldron. The Trading Post has a covered wagon, crate stacks, barrels and a hand cart of sacks. The Guild has a roofed notice board covered in bounties, banners and a stag-skull trophy post. The Den has a striped awning over a dice table, lantern posts and a seer's crystal.
