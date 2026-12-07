@@ -2,6 +2,19 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.43.0
+
+### Fire and water
+- The campfire and the fountain no longer stand side by side. The fire now lives in the fountain: the four rune pillars carry iron braziers of living flame, and a gilded channel of embers burns in a ring round the basin. The floating water sits inside a crown of fire, with sparks rising from the braziers and the ring.
+- The separate fire dais by the fountain is gone, which opens up the plaza.
+
+### Water
+- The aqueduct is removed. The river now enters the canal through the west water gate, with foam and broken water where it comes in. The water gates, the sluice and both rivers stay.
+
+### Archery form
+- **Bows** now follow real shooting form. At rest the bow hangs in the bow hand at your side. To shoot, the archer turns side-on to the target, raises the bow arm straight at it with the bow upright, reaches to the quiver, nocks, and draws the string back to an anchor at the corner of the mouth with the drawing elbow up behind the arrow. After the release the archer follows through, then turns back.
+- **Crossbows** are no longer held upright like a bow. They are held level and shouldered, with the butt at the trigger shoulder, the cheek on the stock and the fore hand under the fore-grip, pointing at the target.
+
 ## 2.42.0
 
 ### Options, reorganised

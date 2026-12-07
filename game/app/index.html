@@ -6192,7 +6192,7 @@ var HERO3D=(()=>{
     rx=.119*B,rz=.084*B,O=U([0,.583,0]),X=Uv([rx,-sgS*.024,0]),Y=Uv([0,.15,0]),Z=Uv([0,-.014,rz]),bc=col(o.sash)||lth,bm=kc('#b4a382');
    CHM.wmx(WPKM.bt_belt,O,X,Y,Z,[bc,dk(bc,.55),[bm[0],bm[1],bm[2],-.5],dk(bm,.62),tr],4);
    BELTF={ring:(sd,back)=>{const a=sd*(back?2.1:1.05),px=Math.sin(a)*1.07,pz=Math.cos(a)*1.07,py=-.19;return[O[0]+X[0]*px+Y[0]*py+Z[0]*pz,O[1]+X[1]*px+Y[1]*py+Z[1]*pz,O[2]+X[2]*px+Y[2]*py+Z[2]*pz]}}}
-  const KIND=!wt?null:st.bow?'bow':wt=='crossbow'?'xbow':wt=='greatsword'||((wt=='axe'||wt=='mace')&&!offH&&!o.shield)?'2h':(wt=='spear'||wt=='scythe'||(wt=='staff'&&!offH))?'pole':'1h';
+  const KIND=!wt?null:wt=='crossbow'?'xbow':st.bow?'bow':wt=='greatsword'||((wt=='axe'||wt=='mace')&&!offH&&!o.shield)?'2h':(wt=='spear'||wt=='scythe'||(wt=='staff'&&!offH))?'pole':'1h';
   const OFFY={greatsword:-.12,axe:-.17,mace:-.15,spear:.3,scythe:-.3,staff:.26,crossbow:.17};
   /* polearms: a spear rides in a middle guard (rear hand at the hip near the butt, lead hand forward, point up at face height);
      a halberd stands near upright in front of the body, top hand at the chest, lower hand at the hip, head above the helm */
@@ -6237,7 +6237,7 @@ var HERO3D=(()=>{
   /* carried stance: main arm [ang,eb,ab] and weapon tilt [forward, across the body] */
   const STN=KIND=='1h'?(wt=='staff'?[-.2,-.55,.14,0,0]:wt=='dagger'?[-.35,-.85,.12,.7,0]:wt=='wand'?[-.35,-.75,.12,.35,0]:[-.42,-.8,.14,.5,0])
    :KIND=='2h'?[-.72,-.5,-.34,.25,.6]:wt=='spear'?(HALB?[-.6,-1.05,.3,-.4,.1]:[-.22,-.55,.12,.42,.32]):wt=='scythe'?[-.3,-.66,.16,.02,.2]:KIND=='pole'?[-.48,-.6,-.22,.2,.55]
-   :KIND=='xbow'?[-1.05,-.45,-.04,1.15,0]:KIND=='bow'?[-.9,-.1,.05,0,0]:[-.5,-.7,.16,0,0];
+   :KIND=='xbow'?[-1.05,-.45,-.04,1.15,0]:KIND=='bow'?[-.3,-.32,.16,.18,0]:[-.5,-.7,.16,0,0];
   /* where each weapon rides when put away (torso space, weapon-side = ws) */
   const anchor=()=>{const s=ws,bk=KIND=='2h'||KIND=='pole'||KIND=='bow'||KIND=='xbow'||wt=='staff',pend=Math.sin(ph)*mv;
    /* a sword hangs from the belt outside the hip and thigh, hilt forward and tip back as it was worn;
@@ -6255,18 +6255,27 @@ var HERO3D=(()=>{
   if(AN&&AN.hip){const bulk=robe?.06:coat?.04:plate>=1?.025:mail?.015:0;if(bulk){AN.p[0]+=Math.sign(AN.p[0]||ws)*bulk;if(!AN.sus)AN.az*=1+bulk*14;AN.p[2]+=bulk*.25}}const ANW=AN?U([AN.p[0]*B,AN.p[1],AN.p[2]*B]):null;/* a second blade gets its own scabbard: a sword on the hip opposite the main one (each drawn across the body), a dagger at the back of the hip */if(st.off&&!st.off.dwt&&st.off.ot=='dagger'){st.off=Object.assign({},st.off,{dwt:'dagger',dwb:st.off.dwb||(/Dirk/.test(st.off.ob||'')?'Dagger|S:3':'Stiletto|S:1')})}const DWS=!!(AN&&AN.hip&&st.off&&st.off.dwt),AN2=!DWS?null:(st.off.dwt=='axe'||st.off.dwt=='mace')?{p:[-ws*.122,.6,.03],ax:Math.PI+.08,az:-ws*.07,tw:st.off.dwt=='axe'?-1.5708:0,hip:1}:(st.off.dwt=='sword'?{p:[wt=='sword'?ws*.15:-ws*.15,.6,.056],ax:Math.PI+.6,az:wt=='sword'?ws*.022:-ws*.022,tw:-1.5708,hip:1,sus:1}:{p:[-ws*.1,.575,-.098],ax:Math.PI+1.05,az:-ws*.12,tw:-1.5708,hip:1});if(AN2&&wt=='dagger'&&st.off.dwt=='dagger')AN2.p=[-ws*.1,.575,-.098];const ANW2=AN2?U([AN2.p[0]*B,AN2.p[1],AN2.p[2]*B]):null;
   if(AN){AN.ax+=lean}
   const FK=(sd,ang,eb,ab)=>{const S=U([sd*.138*B,.795,-.004]),az=sd*ab,dU=dirOf(ang+lean,az),E=add(S,mul(dU,.18)),dF=dirOf(ang+lean+eb,az),Wr=add(E,mul(dF,.158));return{S,E,Wr,Hd:add(Wr,mul(dF,.04)),FA:ang+lean+eb,FZ:az}};
-  const IK=(sd,T)=>{const S=U([sd*.138*B,.795,-.004]),A_=.18,B_=.198,d=sub(T,S),L=Math.hypot(d[0],d[1],d[2])||1e-4,Lc=Math.max(.06,Math.min(A_+B_-.003,L)),n=mul(d,1/L),ca=(A_*A_+Lc*Lc-B_*B_)/(2*A_*Lc),sa=Math.sqrt(Math.max(0,1-ca*ca));
-   const pl=[sd*.4,-1,-.3],pn=pl[0]*n[0]+pl[1]*n[1]+pl[2]*n[2];let m=[pl[0]-n[0]*pn,pl[1]-n[1]*pn,pl[2]-n[2]*pn];const ml=Math.hypot(m[0],m[1],m[2])||1;m=mul(m,1/ml);
+  const IK=(sd,T,PL)=>{const S=U([sd*.138*B,.795,-.004]),A_=.18,B_=.198,d=sub(T,S),L=Math.hypot(d[0],d[1],d[2])||1e-4,Lc=Math.max(.06,Math.min(A_+B_-.003,L)),n=mul(d,1/L),ca=(A_*A_+Lc*Lc-B_*B_)/(2*A_*Lc),sa=Math.sqrt(Math.max(0,1-ca*ca));
+   const pl=PL||[sd*.4,-1,-.3],pn=pl[0]*n[0]+pl[1]*n[1]+pl[2]*n[2];let m=[pl[0]-n[0]*pn,pl[1]-n[1]*pn,pl[2]-n[2]*pn];const ml=Math.hypot(m[0],m[1],m[2])||1;m=mul(m,1/ml);
    const E=add(S,add(mul(n,A_*ca),mul(m,A_*sa))),Tc=add(S,mul(n,Lc)),fd=sub(Tc,E),fl=Math.hypot(fd[0],fd[1],fd[2])||1,dF=mul(fd,1/fl),Wr=add(E,mul(dF,.158));
    return{S,E,Wr,Hd:Tc,FA:-Math.asin(Math.max(-1,Math.min(1,dF[2]))),FZ:Math.atan2(dF[0],-dF[1])}};
   /* the arm beside a hip scabbard swings a little wider, so the hand passes outside it instead of through it */
+  /* archery geometry. The body has been turned side-on (st.btw, the yaw added to the whole figure), so in body space the
+     target lies along d. The arrow runs from the anchor at the corner of the mouth, on the string side, out through the
+     bow hand: bow arm straight toward the target at shoulder-to-eye height, the drawing elbow back and up behind the arrow. */
+  const ARCHG=s=>{const tw=st.btw||0,d0=[-Math.sin(tw),.035,Math.cos(tw)],dl=Math.hypot(d0[0],d0[1],d0[2]),d=d0.map(v=>v/dl),A=[-s*.034*B,.885,.08],Hb=[A[0]+d[0]*.41*B,A[1]+d[1]*.41,A[2]+d[2]*.41];
+   return{d,A:U(A),Hb:U(Hb),pole:[-d[0]*.7-s*.25,.55,-d[2]*.7],yaw:Math.atan2(d[0],d[2])}};
+  /* a crossbow is shouldered: butt in the pocket of the trigger shoulder, cheek down on the stock, the fore hand under the
+     fore-grip, the bolt pointing at the target. Model axes: Y along the stock (forward), Z up. */
+  const XBG=s=>{const tw=st.btw||0,f=[-Math.sin(tw),0,Math.cos(tw)],ax=Math.atan2(f[2]+.04,-f[0]);const Tr=[s*.07*B+f[0]*.1,.84,.06+f[2]*.1];
+   return{Tr:U(Tr),pole:[s*.6,-.6,-.2],wab:{ax:ax+lean,az:Math.PI/2,tw:XBUP}}};
   const HIPSD=AN&&AN.hip&&wt=='sword'?Math.sign(AN.p[0]):0;
   const relaxed=sd=>FK(sd,-sd*sw*.55-.06+Math.sin(t*1.1+id+sd)*.03,-.18,.13+(sd===HIPSD?.1:0));
   /* the weapon arm */
   let J={},wst=null,wabs=null,wOn=!!wt,offFree=!twoH,offAway=false;const HDEF=[];
   if(wt){const s=ws;
    if(dead!==undefined){J[s]=FK(s,.4,-.05,.55);wst=null}
-   else if(a&&shd<.5){let ang=Math.max(-2.3,Math.min(.6,(a.sw||0)*.8-.75)),eb=-.15,ab=.13;if(st.bow){ang=-1.45;eb=-.04;ab=.05}else if(KIND=='xbow'){ang=-1.1;eb=-.4;ab=-.04}J[s]=FK(s,ang,eb,ab);if(KIND=='xbow')wst={ax:1.15,az:0}}
+   else if(a&&shd<.5){let ang=Math.max(-2.3,Math.min(.6,(a.sw||0)*.8-.75)),eb=-.15,ab=.13;if(KIND=='bow'&&st.btw!==undefined){const g=ARCHG(s);J[s]=IK(s,g.Hb);WBTW=g.yaw}else if(KIND=='xbow'&&st.btw!==undefined){const g=XBG(s);J[s]=IK(s,g.Tr,g.pole);wabs=g.wab;wst=null}else{if(st.bow){ang=-1.45;eb=-.04;ab=.05}else if(KIND=='xbow'){ang=-1.1;eb=-.4;ab=-.04}J[s]=FK(s,ang,eb,ab);if(KIND=='xbow')wst={ax:1.15,az:0}}}
    else{const bobA=-sw*.08*s,stance=FK(s,STN[0]+bobA+(st.cast&&KIND=='1h'?-.3:0),STN[1],STN[2]),stW={ax:STN[3]+Math.sin(ph*2)*mv*.03,az:STN[4]*s};
     if(shd<=0){J[s]=stance;wst=stW;if(wt=='scythe')offFree=true}
     else if(shd<.5){const k=shd/.5,kk=k*k*(3-2*k);J[s]=IK(s,lerp(stance.Hd,ANW,kk));const PZ=WPOSEOF(wt,0,null,s,J[s].Hd);wabs={ax:PZ.ax+stW.ax+(AN.ax-PZ.ax-stW.ax)*kk,az:PZ.az+stW.az+(AN.az-PZ.az-stW.az)*kk,tw:(PZ.tw||0)+((AN.tw||0)-(PZ.tw||0))*kk};offFree=true}
@@ -6279,12 +6288,12 @@ var HERO3D=(()=>{
    if(dead!==undefined){J[sd]=FK(sd,.4,-.05,.55);continue}
    if(st.cast){J[sd]=FK(sd,-1.15+Math.sin(t*9)*.07,-.25,.13);continue}
    if(DPZ&&DPZ.spear&&sd==os&&shd<=0){J[sd]=IK(sd,DPZ.oT);continue}
-   if(wt&&sd==os&&twoH&&!offFree&&J[ws]){const PZ=(WSTANCE=wst,WPOSEOF(wt,a?a.sw:0,a?a.wa:null,ws,J[ws].Hd));WSTANCE=null;const ax_=WAXIS(PZ.ax,PZ.az);J[sd]=IK(sd,add(PZ.o,mul(ax_,(wt=='spear'?(HALB?-.36:-.12):OFFY[wt])*SK_)));continue}
-   if(wt&&st.bow&&shd<.5){/* the drawing hand: reach back to the quiver, nock the arrow on the string, draw to the cheek, loose */
-    if(a&&a.wa&&a.wa[5]!=null&&J[ws]){const ph=a.wa[5],bh=J[ws].Hd,SH=U([sd*.138*B,.795,-.004]),nock=add(bh,mul(sub(SH,bh),.1)),anc=U([sd*.03*B,.9,.075]),quiv=U([sd*.085*B,.99,-.14]),E3=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+   if(wt&&sd==os&&twoH&&!offFree&&J[ws]){const _WA0=WABS;WABS=wabs||_WA0;const PZ=(WSTANCE=wst,WPOSEOF(wt,a?a.sw:0,a?a.wa:null,ws,J[ws].Hd));WSTANCE=null;WABS=_WA0;const ax_=WAXIS(PZ.ax,PZ.az);J[sd]=IK(sd,add(PZ.o,mul(ax_,(wt=='spear'?(HALB?-.36:-.12):OFFY[wt])*SK_)));continue}
+   if(wt&&KIND=='bow'&&shd<.5){/* the drawing hand: reach back to the quiver, nock the arrow on the string, draw to the cheek, loose */
+    if(a&&a.wa&&a.wa[5]!=null&&J[ws]){const ph=a.wa[5],bh=J[ws].Hd,SH=U([sd*.138*B,.795,-.004]),nock=add(bh,mul(sub(SH,bh),.1)),anc=st.btw!==undefined?ARCHG(ws).A:U([sd*.03*B,.9,.075]),quiv=U([sd*.085*B,.99,-.14]),E3=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
      let T;if(ph<.18)T=lerp(anc,quiv,E3(ph/.18));else if(ph<.38){const k=E3((ph-.18)/.2),mid=add(lerp(quiv,nock,.5),U([0,.05,0]).map((v,i)=>v-U([0,0,0])[i]));T=k<.5?lerp(quiv,mid,k*2):lerp(mid,nock,(k-.5)*2)}
      else if(ph<=1)T=lerp(nock,anc,E3((ph-.38)/.62));else{const k=Math.min(1,ph-1),bk=sub(anc,nock),L=Math.hypot(bk[0],bk[1],bk[2])||1,fl=Math.exp(-k*6)*(1-Math.exp(-k*40));T=add(anc,mul(bk,(.09*fl+.03*(1-k))/L))}
-     J[sd]=IK(sd,T)}else J[sd]=a?FK(sd,-1.4,-.06,-.12):FK(sd,-.75,-.5,-.05);continue}
+     J[sd]=IK(sd,T,st.btw!==undefined?ARCHG(ws).pole:undefined)}else J[sd]=a?FK(sd,-1.4,-.06,-.12):relaxed(sd);continue}
    if(DPZ&&!offAway&&shd<=0&&!st.cast&&dead===undefined){J[sd]=IK(sd,DPZ.oT);continue}
    if((st.off||o.shield)&&!(st.wt&&st.bow)&&!offAway){/* a shield is strapped along the forearm, carried across the body; other off-hands are held out */J[sd]=(st.off&&st.off.ot=='shield'&&window.SHKEY)?IK(sd,U([sd*.1*B,.665+Math.sin(t*1.6+id)*.006,.27*B])):FK(sd,-.55,-.95,.08);continue}
    J[sd]=relaxed(sd)}
@@ -6707,7 +6716,7 @@ var WSTANCE=null,WABS=null,WGRIP=null;
 function WPOSEOF(wt,sw,wa,side,h){const bow=wt.endsWith('bow')&&wt!='crossbow';
  const TW={sword:1,greatsword:1,dagger:1,axe:1,spear:1,mace:1};
  if(WABS)return{ax:WABS.ax,az:WABS.az,tw:WABS.tw||0,o:h};
- let ax=bow?-.05:-(sw||0)+(wt=='staff'||wt=='wand'?.12:wt=='spear'?.6:wt=='scythe'?.35:.3),az=(bow?0:-.2*(side||0))+(wa&&wa[6]||0);
+ if(bow&&WBTW!=null&&!WABS)return{ax:-.05+(WSTANCE&&WSTANCE.ax||0),az:.1*(side||1),tw:WBTW+BOWT0,o:h};let ax=bow?-.05:-(sw||0)+(wt=='staff'||wt=='wand'?.12:wt=='spear'?.6:wt=='scythe'?.35:.3),az=(bow?0:-.2*(side||0))+(wa&&wa[6]||0);
  if(WSTANCE){ax+=WSTANCE.ax||0;az+=WSTANCE.az||0}
  return{ax,az,tw:TW[wt]?-Math.PI/2:0,o:[h[0],h[1]+(wa?-wa[2]/40:0),h[2]+(wa?wa[1]/40:0)]}}
 function WAXIS(ax,az){const cA=Math.cos(ax),sA=Math.sin(ax),cZ=Math.cos(az),sZ=Math.sin(az);return[-cA*sZ,cA*cZ,sA]}
@@ -10798,7 +10807,7 @@ torchFx=function(vis){try{if(typeof DGX=='undefined'||!DGX||!DGX.tor)return;cons
  for(const o of DGX.tor){if(o._y===undefined||!(o.f||dung)||!vis(o.x,o.y,40))continue;
   if(o.f){const w=o.fw||(o.f=='lamp'?2.4:6),h=o.fh||(o.f=='lamp'?8:16),c=o.fc?FIRE.of(o.fc):FIRE.std;FIRE.add(o.x,o.fy,o.y,w,h,c);if(o.f!='lamp'&&w>=6){FIRE.add(o.x+w*.3,o.fy,o.y+w*.2,w*.6,h*.62,c,o.x*.1+2.3);FIRE.add(o.x-w*.3,o.fy,o.y-w*.15,w*.55,h*.55,c,o.x*.1+4.7)}}
   else FIRE.add(o.x+o.nx*2,o._y+7.5,o.y+o.ny*2,5.6,18,fc)}
- if(camp&&!(typeof SHOPIN!='undefined'&&SHOPIN)&&typeof FP!='undefined'&&vis(FP.x,FP.y,80)){const y0=window.GHT?GHT(FP.x,FP.y):0;
+ if(camp&&!window.BONFIRE&&!(typeof SHOPIN!='undefined'&&SHOPIN)&&typeof FP!='undefined'&&vis(FP.x,FP.y,80)){const y0=window.GHT?GHT(FP.x,FP.y):0;
   FIRE.add(FP.x,y0+3,FP.y,17,46,FIRE.std,1.3);FIRE.add(FP.x-7,y0+2,FP.y+5,11,30,FIRE.std,2.9);FIRE.add(FP.x+8,y0+2,FP.y-4,12,34,FIRE.std,4.4);FIRE.add(FP.x+1,y0+2,FP.y+8,9,22,FIRE.std,6.1)}}catch(e){}};
 
 /* skill bursts around a hero or monster: the element's own ground pattern, a rising curtain for some, real fire for fire */
@@ -17614,43 +17623,37 @@ function TPS(m,key,x,y,z,s,rot,pal,em){const g=TWPK&&TWPK[key];if(!g||!m)return 
    - Trees are larger, as a town's old trees are, and spaced further apart.
    - The Beast Pen sits in a proper fenced paddock (rail fence, a gate onto the road, hay, a water trough) instead of a
      circle of grass.
-   - The plaza is the heart of town: the Healing Fountain stands at its centre, and the campfire has become the
-     Hollowfire, a great iron fire bowl on a stepped dais ringed with rune stones, burning high with embers rising.
-     You arrive in town between the two. The fountain garden in the Middle Ward is now a quiet garden round an old tree,
+   - The plaza is the heart of town: the Healing Fountain stands at its centre, and the old campfire now lives in it.
+     Fire completes the water: the four rune pillars carry iron braziers of living flame, and a gilded channel of
+     embers burns in a ring round the basin, so the floating water sits inside a crown of fire. You arrive beside it. The fountain garden in the Middle Ward is now a quiet garden round an old tree,
      with fewer flower beds. */
 var BONFIRE=1;
 /* where things stand: the fountain at the plaza's centre, the Hollowfire on its north side, toward the gate */
-{const _tl=window.townLayout;if(_tl)window.townLayout=townLayout=function(){const r=_tl.apply(this,arguments);try{FOUNT.x=TW4/2;FOUNT.z=T4.plaza.z+40;FP.x=TW4/2;FP.y=T4.plaza.z-215}catch(e){}return r}}
+{const _tl=window.townLayout;if(_tl)window.townLayout=townLayout=function(){const r=_tl.apply(this,arguments);try{FOUNT.x=TW4/2;FOUNT.z=T4.plaza.z+40;FP.x=FOUNT.x;FP.y=FOUNT.z}catch(e){}return r}}
 try{townLayout()}catch(e){}
 {const _ec=window.enterCamp;if(_ec)window.enterCamp=enterCamp=function(){const r=_ec.apply(this,arguments);try{if(!(typeof SHOPIN!='undefined'&&SHOPIN)&&typeof FOUNT!="undefined"){P.x=FOUNT.x+30;P.y=FOUNT.z-140;P.tgt=P.mv=null;for(const m of MIN){m.x=P.x+Math.random()*60-30;m.y=P.y+Math.random()*40-50}}}catch(e){}return r}}
-/* ---- the Hollowfire, built with the town ---- */
+/* ---- the fire in the fountain, built with the town: braziers on the four pillars, a ring of embers round the basin ---- */
 {const _t=window.TOWN4;if(_t)window.TOWN4=TOWN4=function(m,J,H_,Q,T,rects,tor,snowcap,BR,FL){const r=_t.apply(this,arguments);
- try{const x=FP.x,z=FP.y,st=T.st,st2=T.st2,gold='#b07a3a',iron='#4a4650';T4.obs.push({x,y:z,r:58});
-  for(const[rr,y0,h,c]of[[72,0,6,st2],[60,6,6,st],[48,12,6,st2]]){m.cyl(x,y0,z,rr,h,8,J(c,.05),BR);m.cyl(x,y0+h-.6,z,rr+.8,.9,8,H_(gold),.15)}
-  /* the bowl on its four clawed legs */
-  for(let k=0;k<4;k++){const a=k*1.5708+.785;m.box(x+Math.cos(a)*24,18,z+Math.sin(a)*24,6,18,6,H_(iron),0,-a);m.blob(x+Math.cos(a)*28,19,z+Math.sin(a)*28,6,4,6,H_(iron),0,6,3)}
-  m.cyl(x,30,z,20,12,16,H_(iron),0,35);for(let k=0;k<20;k++){const a=k/20*6.2832;m.box(x+Math.cos(a)*35.5,40,z+Math.sin(a)*35.5,11.5,4,3,H_(k%2?gold:iron),k%2?.2:0,-a+1.5708)}
-  for(let k=0;k<8;k++){const a=k/8*6.2832;m.box(x+Math.cos(a)*35,30,z+Math.sin(a)*35,3,12,3,H_('#3a3a42'),0,-a)}
-  /* logs and glowing coals in the bowl */
-  for(let k=0;k<6;k++){const a=k/6*6.2832;m.box(x+Math.cos(a)*10,42,z+Math.sin(a)*10,34,6,6,J('#3a2414',.1),0,-a)}
-  for(let k=0;k<16;k++){const a=k/16*6.2832,rr=8+(k%3)*8;m.blob(x+Math.cos(a)*rr,42,z+Math.sin(a)*rr,5,3,5,H_(k%2?'#ff6a1a':'#ffb040'),0,6,3,1)}
-  /* rune stones round it, and a glowing channel in the paving */
-  for(let k=0;k<6;k++){const a=k/6*6.2832+.52,sx=x+Math.cos(a)*98,sz=z+Math.sin(a)*98;m.box(sx,0,sz,16,8,12,J(st2,.05),BR,-a);m.box(sx,8,sz,12,40,8,J(st,.06),BR,-a);m.cone(sx,48,sz,8,8,4,J(st,.05),0,-a+.785);
-   m.box(sx+Math.cos(a)*-4.2,20,sz+Math.sin(a)*-4.2,2,16,4,H_('#ff8a3a'),1,-a);T4.obs.push({x:sx,y:sz,r:10})}
-  for(let k=0;k<32;k++){const a=k/32*6.2832;m.box(x+Math.cos(a)*82,.35,z+Math.sin(a)*82,14,.3,2.4,H_(k%4?'#ff6a1a':'#ffd27a'),.8,-a+1.5708)}
-  /* stone benches round it, open toward the fountain and the gate */
-  for(const a of[.35,1.22,1.92,2.79,3.49,4.36,5.06,5.93]){if(Math.abs(Math.sin(a))>.93)continue;const bx=x+Math.cos(a)*140,bz=z+Math.sin(a)*140;m.box(bx,0,bz,10,10,34,J(st2,.05),BR,-a);m.box(bx,10,bz,14,3,40,J(st,.05),0,-a);T4.obs.push({x:bx,y:bz,r:14})}
-  tor.push({x,y:z,nx:0,ny:0,_y:60,_abs:1});
+ try{const x=FOUNT.x,z=FOUNT.z,gold='#b07a3a',iron='#2e2a2c';
+  for(let k=0;k<4;k++){const a=k/4*6.2832+Math.PI/4,px=x+Math.cos(a)*66,pz=z+Math.sin(a)*66;
+   m.cyl(px,41,pz,2.6,4,8,H_(iron),0,4.5);m.cyl(px,45,pz,4.5,4,10,H_(iron),0,7.2);m.cyl(px,48.6,pz,7.6,1.1,10,H_(gold),.2);
+   for(let q=0;q<4;q++){const b=q/4*6.2832+a;m.box(px+Math.cos(b)*5.4,44,pz+Math.sin(b)*5.4,1.2,6,1.2,H_(gold),.15,-b)}
+   for(let q=0;q<5;q++){const b=q/5*6.2832;m.blob(px+Math.cos(b)*3,49.6,pz+Math.sin(b)*3,2.2,1.3,2.2,H_(q%2?'#ff6a1a':'#ffb040'),0,6,3,1)}}
+  /* the ember channel: a gilded trough on the middle step, glowing all the way round */
+  for(let k=0;k<40;k++){const a=k/40*6.2832;m.box(x+Math.cos(a)*79,6,z+Math.sin(a)*79,12.6,.8,4.4,H_(k%3?'#ff6a1a':'#ffb040'),.95,-a+1.5708);
+   for(const rr of[76.4,81.6])m.box(x+Math.cos(a)*rr,6,z+Math.sin(a)*rr,12.6,1.6,.9,H_(gold),.15,-a+1.5708)}
+  tor.push({x,y:z,nx:0,ny:0,_y:70,_abs:1});
   /* the garden's old tree, where the fountain was */
   if(window.T4TREE&&T4.garden)T4TREE(T4.garden.x,T4.garden.z,2.1)}catch(e){console.warn('hollowfire',e)}return r}}
-/* the Hollowfire burns: tall licking flames from the bowl, a hot glow, embers and sparks rising, a plume of smoke */
+/* the fountain's fire: flames in the four braziers, a low ring of fire licking up from the ember channel, sparks */
 var HFT=performance.now();
-{const _fx=window.FXPASS;window.FXPASS=FXPASS=function(gl,VP,eye){try{if(typeof camp!='undefined'&&camp&&!(typeof SHOPIN!='undefined'&&SHOPIN)&&window.SPFX&&typeof FP!="undefined"){const now=performance.now(),dt=Math.min(.1,(now-HFT)/1000);HFT=now;const y=(window.GHT?GHT(FP.x,FP.y):0)+44,R_=(a,b)=>a+Math.random()*(b-a);
-  const n=k=>{const q=k*dt;return Math.floor(q)+(Math.random()<q%1?1:0)};
-  SPFX.add({t:0,x:FP.x,y:y+18,z:FP.y,vx:0,vy:0,vz:0,life:.06,s0:70,s1:70,c:[1,.55,.15],a:.22,one:1});
-  for(let i=n(42);i--;){const a=Math.random()*6.2832,r=Math.random()*24;SPFX.add({t:1,x:FP.x+Math.cos(a)*r,y,z:FP.y+Math.sin(a)*r,vx:R_(-8,8),vy:R_(60,110),vz:R_(-8,8),life:R_(.45,.8),s0:R_(16,26),s1:7,c:[1,.5,.12],st:1.5,dr:1.2,a:.75})}
-  for(let i=n(26);i--;)SPFX.add({t:2,x:FP.x+R_(-20,20),y:y+R_(10,40),z:FP.y+R_(-20,20),vx:R_(-25,25),vy:R_(70,150),vz:R_(-25,25),life:R_(1,1.8),s0:2.4,s1:.5,c:[1,.72,.3],st:2.5,g:-8,dr:.5});
-  for(let i=n(2);i--;)SPFX.add({t:3,x:FP.x+R_(-10,10),y:y+90,z:FP.y+R_(-10,10),vx:R_(-6,6),vy:R_(18,30),vz:R_(-6,6),life:R_(2.5,3.5),s0:30,s1:90,c:[.12,.1,.09],a:.28})}}catch(e){}return _fx.apply(this,arguments)}}
+{const _fx=window.FXPASS;window.FXPASS=FXPASS=function(gl,VP,eye){try{if(typeof camp!='undefined'&&camp&&!(typeof SHOPIN!='undefined'&&SHOPIN)&&typeof FOUNT!='undefined'&&FOUNT.built&&typeof FXQ!='undefined'&&FXQ.fire&&window.FIRE){
+  const now=performance.now(),dt=Math.min(.1,(now-HFT)/1000),t=now/1000;HFT=now;const x=FOUNT.x,z=FOUNT.z,h=window.GHT?GHT(x,z):0,F_=(px,py,pz,w,hh,s)=>FXQ.fire.push({p:[px,py,pz],w,h:hh,c:FIRE.std,s});
+  for(let k=0;k<4;k++){const a=k/4*6.2832+Math.PI/4,px=x+Math.cos(a)*66,pz=z+Math.sin(a)*66;F_(px,h+49,pz,13,30+Math.sin(t*7+k)*4,k*1.7);F_(px+1.5,h+49,pz-1,8,20,k*1.7+3.1)}
+  for(let k=0;k<24;k++){const a=k/24*6.2832+t*.15,fl=.6+.4*Math.sin(t*5.3+k*2.1);F_(x+Math.cos(a)*79,h+6.5,z+Math.sin(a)*79,7,10+fl*8,k*.9)}
+  if(window.SPFX){const n=q=>{const v=q*dt;return Math.floor(v)+(Math.random()<v%1?1:0)},R_=(a,b)=>a+Math.random()*(b-a);
+   for(let i=n(10);i--;){const k=Math.floor(Math.random()*4),a=k/4*6.2832+Math.PI/4;SPFX.add({t:2,x:x+Math.cos(a)*66+R_(-4,4),y:h+R_(55,70),z:z+Math.sin(a)*66+R_(-4,4),vx:R_(-12,12),vy:R_(40,90),vz:R_(-12,12),life:R_(.8,1.4),s0:1.8,s1:.4,c:[1,.72,.3],st:2,g:-6,dr:.5})}
+   for(let i=n(8);i--;){const a=Math.random()*6.2832;SPFX.add({t:2,x:x+Math.cos(a)*79,y:h+R_(8,16),z:z+Math.sin(a)*79,vx:R_(-6,6),vy:R_(25,55),vz:R_(-6,6),life:R_(.6,1.1),s0:1.4,s1:.3,c:[1,.66,.25],st:2,g:-4,dr:.6})}}}}catch(e){}return _fx.apply(this,arguments)}}
 /* ---- each house on its own property ---- */
 function T4YARD(m,J,H_,x,z,hw,hd,face,T,rn,ob){try{const fx=face==0?1:face==1?-1:0,fz=face==2?1:face==3?-1:0,pad=22,x0=x-hw-pad,x1=x+hw+pad,z0=z-hd-pad,z1=z+hd+pad,wood='#d8cbb0',wood2='#8a6a44';
   const run=(ax,az,bx,bz)=>{const L=Math.hypot(bx-ax,bz-az),a=Math.atan2(bz-az,bx-ax);if(L<4)return;for(const y of[5,12])m.box((ax+bx)/2,y,(az+bz)/2,L,1.6,1.4,J(wood2,.06),TM.PK,-a);
@@ -17684,10 +17687,9 @@ var hx2=0;
 /* ================= LIVING WATER: THE RIVER, THE AQUEDUCT AND THE WATER GATES =================
    The canal used to be a still strip of water that stopped dead short of both town walls. Now it is fed and drained:
    - Outside the west wall a river comes down out of the dark and bends in through a water gate: an arched opening
+   - Outside the west wall a river comes down out of the dark and bends in through a water gate: an arched opening
      in the wall with a raised portcullis, flanking buttresses and a crenellated top (modelled in Blender).
-   - Over it, a stone aqueduct strides in on arches from the cavern cliff, crosses the river and the wall, and runs
-     out over the canal to a carved spout that pours a waterfall into the canal head, with spray, mist and ripples.
-   - The canal flows east past the bridges to a sluice gate with a winch, then out through a second water gate in the
+     Broken water and foam mark where it enters the canal.
      east wall into a channel that joins a river leaving the town.
    Flow lines drift along the canal, the channels and both rivers, so the water visibly moves the whole way through. */
 var WATERW={on:1};
@@ -17727,34 +17729,20 @@ function W4BUILD(m,J,H_,Q,T,rects,tor){if(typeof TPS!='function'||!m)return;cons
   /* trees and boulders on the far bank, and the cavern cliff closing the view */
   if(window.T4TREE)for(let k=0;k<7;k++)T4TREE(X(Rr(620,1100)),Rr(2320,3400),Rr(.9,1.3));
   for(let k=0;k<26;k++){const z=Z0+k*48+Rr(-10,10),sz=Rr(60,110);m.blob(X(Rr(1250,1450)),Rr(40,260),z,sz,Rr(80,160),sz,J(Pk(['#3a3430','#2e2a28','#443c36']),.08),0,7,4)}}
- /* ---- the aqueduct: in from the west cliff, over the river and the wall, out over the canal to a spout ---- */
- for(const x of[-660,-540,-420,-300,-180,-60,60,180])TPS(m,'tw_aqbay',x,0,cz,100,0,pal,em);
- TPS(m,'tw_aqend',300,0,cz,125,0,pal,em);
- for(let k=0;k<9;k++)m.blob(-760+Rr(-30,30),Rr(40,300),cz+Rr(-80,80),Rr(50,80),Rr(50,90),Rr(50,80),J(Pk(['#3a3430','#2e2a28','#443c36']),.08),0,7,4);
- m.box(-735,150,cz,40,70,46,H_('#0c0a09'));
- /* the waterfall: a curved sheet from the spout down to the canal, foam where it lands */
- if(EX!='snow'){const N=10,P=[];for(let i=0;i<=N;i++){const t=i/N,x=366+t*20+t*t*6,y=196-t*t*196+.4*t,w=7+t*7;P.push([x,y,w])}
-  for(let i=0;i<N;i++){const a=P[i],b=P[i+1],col=H_(EX=='lava'?'#ff7a2a':'#4a8aa8');
-   Q(m,[a[0],a[1],cz-a[2]],[b[0],b[1],cz-b[2]],[b[0],b[1],cz+b[2]],[a[0],a[1],cz+a[2]],col,wem,[1,.2,0]);
-   Q(m,[a[0],a[1],cz+a[2]],[b[0],b[1],cz+b[2]],[b[0],b[1],cz-b[2]],[a[0],a[1],cz-a[2]],col,wem,[-1,-.2,0])}
-  if(EX!='lava')for(let k=0;k<12;k++){const a=k/12*6.2832;m.blob(394+Math.cos(a)*Rr(10,20),.5,cz+Math.sin(a)*Rr(10,20),Rr(6,10),.8,Rr(5,9),H_('#cfe6ee'),.25,6,2,.12)}}
+ /* the river comes in through the west water gate: broken water and foam where it enters the canal */
+ if(EX!='snow'&&EX!='lava')for(let k=0;k<14;k++)m.blob(Rr(-30,60),.5,cz+Rr(-36,36),Rr(5,10),.7,Rr(4,8),H_('#cfe6ee'),.25,6,2,.1);
  /* ---- the sluice gate before the east water gate ---- */
  TPS(m,'tw_sluice',W-300,0,cz,100,0,pal,em);
  WATERW.ok=1}
 {const _t=window.TOWN4;if(_t)window.TOWN4=TOWN4=function(m,J,H_,Q,T,rects,tor,snowcap,BR,FL){const r=_t.apply(this,arguments);try{if(WATERW.on)W4BUILD(m,J,H_,Q,T,rects,tor)}catch(e){console.warn('water',e)}return r}}
-/* ---- moving water: the waterfall's spray and mist, ripples where it lands, flow along the rivers and channels ---- */
+/* ---- moving water: foam where the river enters, flow along the rivers and channels ---- */
 var WWT=performance.now();
 {const _fx=window.FXPASS;window.FXPASS=FXPASS=function(gl,VP,eye){try{if(WATERW.on&&WATERW.ok&&typeof camp!='undefined'&&camp&&!(typeof SHOPIN!='undefined'&&SHOPIN)&&typeof T4!='undefined'&&T4.built&&typeof P!='undefined'&&P){
   const now=performance.now(),dt=Math.min(.1,(now-WWT)/1000),t=now/1000;WWT=now;const cz=T4.canalZ,W=TW4,bw=46,EX=(typeof townTh=='function'?townTh().ex:''),h=window.tierBase?tierBase(0,cz):0,R_=(a,b)=>a+Math.random()*(b-a);
   const n=k=>{const q=k*dt;return Math.floor(q)+(Math.random()<q%1?1:0)},near=(x,z,r)=>Math.abs(P.x-x)<r&&Math.abs(P.y-z)<r;
-  if(EX!='snow'&&window.SPFX&&near(380,cz,1100)){const lava=EX=='lava',cw=lava?[1,.55,.2]:[.82,.93,1];
-   for(let i=n(30);i--;)SPFX.add({t:6,x:368+R_(0,8),y:h+R_(150,196),z:cz+R_(-7,7),vx:R_(10,30),vy:R_(-40,-10),vz:R_(-6,6),life:R_(.5,.8),s0:R_(1.6,2.6),s1:1.2,c:cw,a:.8,st:2,g:420});
-   for(let i=n(14);i--;){const a=Math.random()*6.2832;SPFX.add({t:6,x:394+Math.cos(a)*8,y:h+2,z:cz+Math.sin(a)*8,vx:Math.cos(a)*R_(20,50),vy:R_(40,90),vz:Math.sin(a)*R_(20,50),life:R_(.35,.6),s0:R_(1.2,2),s1:.6,c:cw,a:.85,g:300})}
-   for(let i=n(lava?2:4);i--;)SPFX.add({t:3,x:394+R_(-10,10),y:h+R_(2,10),z:cz+R_(-12,12),vx:R_(-10,10),vy:R_(8,20),vz:R_(-12,12),life:R_(1.4,2.2),s0:14,s1:42,c:lava?[.2,.12,.1]:[.75,.85,.9],a:lava?.3:.16})}
+  if(EX!='snow'&&EX!='lava'&&window.SPFX&&near(0,cz,900))for(let i=n(6);i--;)SPFX.add({t:0,x:R_(-40,50),y:h+1.5,z:cz+R_(-38,38),vx:R_(20,40),vy:0,vz:R_(-4,4),life:R_(.8,1.4),s0:R_(5,9),s1:2,c:[.85,.95,1],a:.22});
   if(typeof FXQ!='undefined'&&FXQ.rib&&window.FXON){const rib=(pts,ws,c,al,wh)=>FXQ.rib.push({pts,ws,fd:pts.map(()=>1),c,al,wh,done:1,tp:1}),Y=h+.8,hash=k=>{const v=Math.sin(k*127.1)*43758.5453;return v-Math.floor(v)};
    const fc=EX=='lava'?[1,.6,.2]:[.55,.8,.9];
-   /* ripples spreading where the waterfall lands */
-   if(EX!='snow'&&near(380,cz,1100))for(let k=0;k<4;k++){const ph=(t*.8+k/4)%1,r=6+ph*34,pts=[];for(let i=0;i<=16;i++){const a=i/16*6.2832;pts.push([394+Math.cos(a)*r,Y,cz+Math.sin(a)*r*.85])}rib(pts,pts.map(()=>1.3*(1-ph)),fc,.5*(1-ph),.5)}
    /* the rivers outside: flowing in from the north on the west, away to the north on the east */
    if(EX!='snow')for(const s of[-1,1]){const X=u=>s<0?-u:W+u;if(!near(X(300),cz+300,1500))continue;
     for(let k=0;k<12;k++){const x=X(345+hash(k*3.3+s)*150),sp=30+hash(k*5.1)*20,L=50+hash(k*7.7)*50,span=1100,zz=cz+((hash(k*2.9+s)*span+t*sp)%span)*1,z=s<0?cz+span-(zz-cz):zz,pts=[];
@@ -18011,6 +17999,24 @@ function fgLayout(){const ov=$('ov');if(!ov)return;const on=SHT=='forge'&&!ov.hi
 .fgR .fprev .fodd{margin:3px 0}
 .fgR .fres{position:absolute;inset:0;z-index:3;overflow:auto;margin:0!important;background:linear-gradient(#24180f,#120c08)!important;border:2px solid var(--rc,#8a6a30);border-radius:6px;padding:12px!important;box-shadow:0 8px 30px #000c}
 @media (max-width:860px){#ov.fgw .swb{grid-template-columns:1fr;overflow:auto}.fbp{min-height:300px}}`;document.head.appendChild(css)}
+
+
+/* ==== mod 33_archery.js ==== */
+/* ================= ARCHERY FORM =================
+   Bows and crossbows were held like clubs: a bow straight out in front with the string hand at the chest, square to
+   the target, and a crossbow stood upright like a bow. They now follow real shooting form:
+   - Bow: at rest the bow hangs in the bow hand at the side. To shoot, the archer turns side-on to the target (an open
+     stance, about 55 degrees), raises the bow arm straight toward it at shoulder-to-eye height with the bow upright,
+     reaches back to the quiver, nocks, and draws the string straight back to an anchor at the corner of the mouth with
+     the drawing elbow up and behind the arrow, then looses and follows through before turning back.
+   - Crossbow: held level and shouldered, butt in the pocket of the trigger shoulder with the cheek down on the stock,
+     the fore hand under the fore-grip, the body bladed a little, the bolt pointing at the target. */
+var WBTW=null,BOWT0=Math.PI,XBUP=Math.PI/2;
+function archTwist(st){if(!st||!st.wt||!st.atk||!st.atk.wa||(st.shd||0)>=.5||st.dead!==undefined)return undefined;const ws=st.ws||1,sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x),wa=st.atk.wa;
+ if(st.wt=='crossbow'){const p=st.atk.p!=null?st.atk.p:.5;return ws*.45*sm(p/.18)*(1-sm((p-.85)/.15))}
+ if(!st.bow||wa[5]==null)return undefined;const ph=wa[5];return -ws*.95*(ph<1?sm(ph/.3):1-sm((ph-1.45)/.5))}
+{const _h=HERO3D;HERO3D=function(o,st){WBTW=null;let tw;try{tw=archTwist(st)}catch(e){}if(tw===undefined)delete st.btw;else st.btw=tw;
+ if(tw)CHM.ry(tw);try{return _h.apply(this,arguments)}finally{if(tw)CHM.ry(-tw);WBTW=null}}}
 
 
 </script></body></html>
