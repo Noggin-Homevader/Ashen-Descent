@@ -2,6 +2,20 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.42.0
+
+### Options, reorganised
+- The Options window is wider and split into tabs: **Graphics, Video, Audio, Gameplay, Interface and Key binds**. Leave game and Close stay along the bottom of every tab.
+- Long tabs fold their settings into sections that open one at a time (HUD, Cursor, Health orb, Mana orb, Aim marker, Pop-up windows, Troubleshooting), so you no longer scroll one long list.
+- New settings: **Brightness**, **Field of view** and **Particles** (fewer effects for slower machines). The opaque pop-ups and the pinnable minion window are now on the Interface tab, along with Move HUD and Reset HUD layout.
+- **Key binds**: every keyboard action can be rebound: movement, dodge, attack, interact, the 10 skill slots, belt items, menus, toggles and page turns. Pick an action, then press the new key. If that key was already in use, the two actions swap keys. Reset all keys puts everything back.
+
+### The workbench as a blueprint table
+- Crafting now opens as one wide window that fits on screen without scrolling.
+- **Left:** your choices. The slot, the pattern, the material for each part (shown side by side), and infusion, catalyst and how carefully to work.
+- **Right:** a **blueprint** of the piece you are about to forge. It is drawn in chalk lines on blue drafting paper, with a side view, measurement lines, and callouts naming the material picked for each part. A title block shows the pattern, smith, item level and sheet number. Use the ⟳ button to turn the drawing.
+- Below the blueprint: the finished name, bonuses, rarity and quality odds, and the Forge button. The forged result now appears over the blueprint.
+
 ## 2.41.0
 
 ### Living water
