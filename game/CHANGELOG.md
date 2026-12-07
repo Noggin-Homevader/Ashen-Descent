@@ -2,6 +2,26 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.44.0
+
+### The fortune teller's tent, remodelled
+- The tent is now two rooms. The **parlour** by the door holds the card tables and the dice table on rugs, under standing lanterns.
+- Behind a carved **archway** hung with beads and drapes is the teller's own **sanctum**: a raised dais with the reading table, the crystal ball on a clawed stand, a spread of cards, candles and lanterns. The teller stands behind the table.
+- **The tent takes the style of whoever keeps it.** Cloth, metal, wood, trim and the colour of the light all follow the teller: a goblin's patched greens and brass, an orc's hide and bone, a skeleton's grey and bone, a wraith's pale blues, a cultist's ember red, the hoofmother's ochre, the stone oracle's moss and slate, the weaver's purple silks, the gurgling seer's green.
+- Each teller also brings something of their own: a skull totem and hide drum (goblin, orc), a candelabrum on stacked skulls (skeleton, wraith, cultist), hay bales and a horseshoe (hoofmother), a rune-cut standing stone (stone oracle), webs and egg sacs (weaver), or a vat of glowing ooze (gurgling seer).
+
+### The smithy, remodelled
+- Every station now has its own bay, with its own floor, low timber half-walls and a sign hanging over it.
+- **Great forge** in the back corner (stone hearth, hood and chimney, bellows on a lever, coal bin, rack of tongs), with the **anvil bay** beside it (horned anvil on a stump, slack tub, hammer rack).
+- The **Dragonforge** along the left wall.
+- A long **pattern wall** of pinned blueprints and iron templates along the right wall.
+- A **materials store** at the back right: cubby shelves of ingots, leathers, ore and cloth, and a weighing table with a balance.
+- The **crystal bench**, with crystal clusters and a brass focusing lens.
+- Along the front: the sheath bench, the **salvage bench** (vice, grinding wheel, scrap bins), the **recipe lectern** with its chained book, and the enchanting altar.
+- The smith's **counter**, with a ledger, bell, order spike and a sword on a stand.
+- Stone, wood, metal and firelight follow the town, so the smithy looks different in each town.
+- All the new furniture is modelled in Blender.
+
 ## 2.43.0
 
 ### Fire and water
