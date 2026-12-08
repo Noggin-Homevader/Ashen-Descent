@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.55.0
+
+Scabbards fully redesigned in Blender: slim lens-shaped bodies, a fitted throat locket with a rolled rim, suspension bands with belt rings, and a clean drop chape. Leather gets a stitched back seam, wood gets inlay lines, metal a polished ridge with engraving, drakehide neat rows of scales. Scabbards are a little wider and longer so no blade edge or point peeks out.
+
 ## 2.54.0
 
 - Orbs and grimoires have new models made in Blender, with more of each. Each one takes its look from its name, so two of the same kind need not match.
