@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.65.0
+
+The Abomination is rebuilt from the ground up in Blender. It is bigger and more hunched, with a slab of shoulder its head sinks into, a massive weapon arm, a split gut, a spine and ribs breaking through the hide and bone spurs on its arms and shoulders. Its flesh is truly pieced together: each patch from a different body at its own height, sunk into grooved seams closed with neat surgical X-stitches and iron staples, with wrinkles, veins, boils and old scars in the skin. It now has real hands: a fist closed around its weapon's grip, and an open, taloned claw in a riveted iron cage. Iron hardware finishes it: neck bolts, a collar with a hanging chain, a plated pauldron, a jaw brace and a skull-buckled belt. Its flesh is darker and deader in colour.
+
 ## 2.64.0
 
 Inspired by FFXIV, part 3. Spending a full gauge still empowers your next skill by +50%, and now also unleashes your subclass's own finisher, named on the gauge when it is ready: the Berserker's Bloodsplit cleave that leaves its victims bleeding, the Guardian's stunning Shield Crash, the White Mage's Holy that stuns and heals, the Tidebinder's Undertow that drags foes in, the Plaguebearer's Contagion that rots everything nearby, and 26 more. Melee finishers burst around you; ranged and caster finishers land on the nearest foe.
