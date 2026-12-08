@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.58.0
+
+The town's round lollipop trees are replaced by Blender-modelled trees: a broad old oak, a tall oval linden and a spreading blossom tree (its blossom colour changes from town to town), each with a real trunk, root flare, limbs, a crown of leafy tufts and leaf litter at its foot. The snowy town gets proper firs with snow on every tier. The town wall is rebuilt run by run: coursed stone on a battered plinth, a string course, a wall-walk and a crenellated parapet with arrow slits, and square corner towers with quoins, machicolations, a crenellated top, a slate cap and a pennant.
+
 ## 2.57.0
 
 Gathering nodes are designed now, modelled in Blender. Ore is no longer a lump on the floor: every vein is a faceted rock outcrop that breaks out of the nearest dungeon wall, with seams of ore and a cluster of crystals in the ore's own colour, and rubble at its foot. Timber nodes are whole trees standing near a wall (ash, old oak, yew, ironwood and smouldering emberwood, each its own shape, emberwood with glowing cracks), with a fresh axe notch facing you; they sway while you chop and leave a stump behind when felled.
