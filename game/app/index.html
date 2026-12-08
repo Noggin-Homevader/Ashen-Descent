@@ -1707,7 +1707,7 @@ const ELC={Fire:'#ff8a3a',Ice:'#9fe8ff',Water:'#6fc0ff',Lightning:'#ffee55',Eart
 function hurt(e,k,ty,fc){const s=st();{const dg=e.boss||e.uq?0:Math.min(.35,e.dg??RDODGE[e.race]??0);if(!QT&&dg&&!(e.st>0)&&Math.random()<dg){FT.push({x:e.x,y:e.y-e.r-12,t:.5,s:'Dodge',c:'#9ad0ff'});burst(e.x,e.y,4,'#9ad0ff',60,.2,2);e.ag=1;return}}let d=(PDMG(s))*(1+((SX().tp[ty]||0)/100))*k*(e.mk>0?1.3:1)*(P.bf.dmg>0?1+BFM('dmg'):1)*(P.bf.bnr>0?1.2:1)*(P.cur>0?.75:1)*R(.9,1.1),c=!QT&&Math.random()*100<s.crit+(P.bf.crt>0?BFM('crt')*100:0);if(c){d*=1.8+SX().cdm/100;HS=.05;shake(2);if(!e.boss)e.st=Math.max(e.st>0?e.st:0,.3)}if(ty&&RW[e.race]){if(RW[e.race][0]==ty){d*=1.2;FT.push({x:e.x,y:e.y-e.r-12,t:.6,s:'Weak!',c:'#ffb347'})}else if(RW[e.race][1]==ty||RW[e.race][2]==ty){d*=.65;if(Math.random()<.35)FT.push({x:e.x,y:e.y-e.r-12,t:.5,s:'Resisted',c:'#9aa4b0'})}}if(ty=='Water'){if(!(e.wet>Date.now())&&!QT)FT.push({x:e.x,y:e.y-e.r-22,t:.6,s:'Soaked',c:'#6fc0ff'});e.wet=Date.now()+4500}else if(e.wet>Date.now()){if(ty=='Lightning'||ty=='Ice'){d*=1.25;if(!QT&&Math.random()<.4)FT.push({x:e.x,y:e.y-e.r-22,t:.5,s:ty=='Ice'?'Frozen wet!':'Conducts!',c:'#9fe8ff'})}else if(ty=='Fire'){d*=.85;e.wet=0}}d=Math.round(d*(1-(e.ar||0)));d=BRD('e',e,d);return hurtApply(e,d,c,ty,fc)}
 function hurtApply(e,d,c,ty,fc){const s=st();if(!isFinite(d)||d<0)d=0;if(e.bv&&e.tr>0){FT.push({x:e.x,y:e.y-e.r-10,t:.5,s:'Immune',c:'#aab'});return}if(e.bv&&!mpG()){e.rg=Math.min(100,(e.rg||0)+d/e.mh*80);if(e.brw>0){e.ri=(e.ri||0)+d;if(e.ri>=e.mh*.06){e.brw=0;e.rg=0;e.ri=0;bzClr(e);e.st=3;e.dk=null;toast('Rage broken! '+e.nm+' is stunned!');FT.push({x:e.x,y:e.y-e.r-20,t:1.2,s:'BROKEN!',c:'#7ae8ff',z:20});shake(6);burst(e.x,e.y,30,'#7ae8ff',200,.6,3)}}}if(!isFinite(e.hp))e.hp=isFinite(e.mh)?e.mh:1;if(mpG()){mpDmgOut(e,d,c,ty)}else if(e.ab>0){const a_=Math.min(e.ab,d);e.ab-=a_;d-=a_}e.ag=1;e.fl=.12;e.hp-=d;if(e.bv&&!mpG())BPH(e);try{AUD.hit(e,c)}catch(_e){}DPSadd(d,c);if(mpG()&&e.hp<=0)e.hp=1;if(!mpG()&&e.hp<=0&&e.uq&&e.uq.rv&&!e.rvd){e.rvd=1;e.hp=e.mh*.45;e.dm*=1.15;toast(e.nm+' refuses to die!');burst(e.x,e.y,30,e.uq.col,180,.7,3);FT.push({x:e.x,y:e.y-e.r-18,t:1.2,s:'Rises again!',c:e.uq.col});if(E.length<40){pack('skeleton',0,3,e.x,e.y,HMf(),DMf());E.slice(-3).forEach(x=>{x.ag=1;x.pk=e.pk})}}if(!MPX&&SX().ls)P.hp=Math.min(mxh(),P.hp+d*SX().ls/100);if(!MPX&&P.bf.lust>0&&!QT)P.hp=Math.min(mxh(),P.hp+d*BFM('lust'));if(!mpG()&&e.boss&&!e.bv&&e.hp>0){const pc=e.hp/e.mh;if(pc<.66&&!e.p1){e.p1=1;adds(e,3)}if(pc<.33&&!e.p2){e.p2=1;adds(e,5)}}{const ec=fc||ELC[ty]||'#ffffff',cc=c?(fc||ty&&ELC[ty]?mx(ec,'#ffffff',.3):'#ffd23a'):ec;burst(e.x,e.y,c?10:3,c?cc:ec,c?140:80,.3,2);FT.push({x:e.x,y:e.y-e.r,t:c?.9:.7,s:c?d+'!':d,c:cc,z:c?20:QT&&fc?12:15,o:ec&&ec[0]=='#'?mx(ec,'#000000',.7):null})}
 if(!mpG()&&e.hp<=0&&!e.dead)deathE(e,0)}
-function deathE(e,g){if(!g&&mpHost())mpKillOut(e);e.dead=1;if(e.bv)bzClr(e);BKADD(e);if(!camp){CP.push({x:e.x,y:e.y,t:14});if(CP.length>14)CP.shift()}shake(e.boss?10:e.mut?4:1.5);P.gold+=Math.round((1+attrOf('lck')*.01)*(2+fl)*R(.8,1.4)*(e.boss?8:e.uq?14:e.cmd?10:e.grd?2.5:e.mut?2.5:1));burst(e.x,e.y,e.boss?40:16,e.mut?'#ff3a3a':RD[e.race].orb,160,.7,3,40);RUNK++;E=E.filter(x=>x!=e);if(G3.on&&!camp){DY.push({e,t0:performance.now()});if(DY.length>14)DY.shift()}if(!g&&e.race=='slime'&&!e.sm&&!e.boss&&!camp)SPLIT(e);P.xp+=xpGain(e);if(e.cmd)CMDK(e,g);if(SX().mk)P.mp=Math.min(mxm(),P.mp+mxm()*SX().mk/100);drop(e);while(P.xp>=need()){P.xp-=need();P.lv++;P.hp=Math.min(mxh(),P.hp+mxh()*.4);P.mp=mxm();P.pts+=2;P.sp++;burst(P.x,P.y,36,'#ffe27a',190,.9,3,-30);burst(P.x,P.y,14,'#ffffff',120,1,2,-40);FT.push({x:P.x,y:P.y-34,t:1.6,s:'LEVEL UP!  Lv '+P.lv,c:'#ffe27a'});toast('You\u2019ve leveled up! Level '+P.lv+': +2 attributes, +1 skill point (tap the + button)')}}
+function deathE(e,g){if(!g&&mpHost())mpKillOut(e);e.dead=1;if(e.bv)bzClr(e);BKADD(e);if(!camp){CP.push({x:e.x,y:e.y,t:14});if(CP.length>14)CP.shift()}shake(e.boss?10:e.mut?4:1.5);P.gold+=Math.round((1+attrOf('lck')*.01)*(2+fl)*R(.8,1.4)*(e.boss?8:e.uq?14:e.cmd?10:e.grd?2.5:e.mut?2.5:1));burst(e.x,e.y,e.boss?40:16,e.mut?'#ff3a3a':RD[e.race].orb,160,.7,3,40);RUNK++;E=E.filter(x=>x!=e);if(G3.on&&!camp){DY.push({e,t0:performance.now()});if(DY.length>14)DY.shift()}if(!g&&e.race=='slime'&&!e.sm&&!e.boss&&!camp)SPLIT(e);{const _xg=xpGain(e);P.xp+=_xg;if(window.ABXP)ABXP(_xg)}if(e.cmd)CMDK(e,g);if(SX().mk)P.mp=Math.min(mxm(),P.mp+mxm()*SX().mk/100);drop(e);while(P.xp>=need()){P.xp-=need();P.lv++;P.hp=Math.min(mxh(),P.hp+mxh()*.4);P.mp=mxm();P.pts+=2;P.sp++;burst(P.x,P.y,36,'#ffe27a',190,.9,3,-30);burst(P.x,P.y,14,'#ffffff',120,1,2,-40);FT.push({x:P.x,y:P.y-34,t:1.6,s:'LEVEL UP!  Lv '+P.lv,c:'#ffe27a'});toast('You\u2019ve leveled up! Level '+P.lv+': +2 attributes, +1 skill point (tap the + button)')}}
 function VHIT(e){const v=e.vr;if(!v||over)return;const ef=v.eff;if(ef=='burn'||ef=='poison'){P.dsrc={e,how:ef};P.dot=ef=='burn'?3:4;P.dtd=Math.max(1,Math.round(e.dm*(ef=='burn'?.16:.12)));P.dtc=v.col;P.dtk=P.dtk>0?P.dtk:.6;FT.push({x:P.x,y:P.y-32,t:.7,s:ef=='burn'?'Burning!':'Poisoned!',c:v.col})}else if(ef=='chill'){P.slw=Math.max(P.slw||0,2);FT.push({x:P.x,y:P.y-32,t:.7,s:'Chilled!',c:v.col})}else if(ef=='shock'){HSRC={e,how:'shock'};hitP(e.dm*.35);P.slw=Math.max(P.slw||0,.5);burst(P.x,P.y,10,v.col,90,.3,2);FT.push({x:P.x,y:P.y-32,t:.7,s:'Shocked!',c:v.col})}else if(ef=='drain'){const m=Math.round(P.mp*.1);P.mp-=m;e.hp=Math.min(e.mh,e.hp+e.mh*.06);FT.push({x:P.x,y:P.y-32,t:.7,s:'Drained!',c:v.col})}}
 function hitP(d){if(P.ghost){mpHitGhost(P,d);return}if(P.iv>0||over){HSRC=null;return}try{AUD.hurt()}catch(_e){}const sx_=st();{const AK=1.5*(20+7.6*((window.ELV||P.lv)+3));d=Math.max(1,Math.round(d*AK/(AK+sx_.arm+(P.bf.arm>0?BFARM(sx_.arm):0))))};d=BRD('p',P,d);let bk=0;if(sx_.blk>0&&Math.random()*100<sx_.blk){bk=1;const a=Math.round(d*.65);d=Math.max(0,d-a);FT.push({x:P.x,y:P.y-30,t:.8,s:'BLOCK',c:'#9ad0ff'});FX.push({x:P.x+P.face.x*14,y:P.y+P.face.y*14,r:34,t:.3,T:.3,c:'#9ad0ff',k:'nova',ty:'Arcane',sc:.9});burst(P.x+P.face.x*14,P.y+P.face.y*14,10,'#cfe8ff',110,.3,2);shake(2)}if(P.ab>0)d=shHit(d);P.hp-=d;LOGH(d,bk);if(d>0&&P.cs&&P.cs.int&&P.cs.t>0){P.cs.fn=()=>{};P.ct=0;toast('Spell interrupted!')}P.iv=bk?.18:.25;if(!bk){P.fl=.15;P.hurt=.4;shake(4)}if(d>0||!bk)FT.push({x:P.x,y:P.y-16,t:.7,s:d,c:bk?'#9ab0c8':'#ff5a4a'});if(P.hp<=0)die()}
 
@@ -16527,7 +16527,7 @@ function TOWN4(m,J,H_,Q,T,rects,tor,snowcap,BR,FL){try{const W=TW4,H=TH4,EX=T.ex
  road(T4.craftSt,560,T4.craftSt,2400,140);road(T4.mktSt,560,T4.mktSt,2400,140);
  road(T4.craftSt,T4.garden.z,T4.mktSt,T4.garden.z,120);road(Math.min(T4.craftSt,T4.mktSt),600,Math.max(T4.craftSt,T4.mktSt),600,110);
  for(const id of['smi','arm','gld','sup','tra','gam']){const L=TLAY[id];if(!L)continue;const dx=L.cx+L.fx*(L.D/2+10),st=L.cx==T4.craftSt-(T4.craftSt-L.cx)?0:0,tx=Math.abs(L.cx-T4.craftSt)<Math.abs(L.cx-T4.mktSt)?T4.craftSt:T4.mktSt;road(dx,L.cz,tx,L.cz,90)}
- road(cx,T4.pen.z-150,T4.pen.x,T4.pen.z-150,80);
+ if(T4.canalZ<T4.pen.z-200)road(420,T4.pen.z-150,W-420,T4.pen.z-150,90);else{road(cx,T4.pen.z-150,T4.pen.x,T4.pen.z-150,80);if(window.CHY)road(cx,T4.pen.z-150,CHY.x,T4.pen.z-150,80)}
  /* ---- the central plaza: a ring of paving, an inlaid compass, benches and banners ---- */
  m.cyl(PZ.x,0,PZ.z,PZ.r,.3,40,J(sv,.04));m.cyl(PZ.x,0,PZ.z,PZ.r+6,.26,40,J(stone2,.05));for(const r of[PZ.r-30,PZ.r-120])m.cyl(PZ.x,.31,PZ.z,r,.1,40,J(stone2,.05));
  for(let k=0;k<16;k++){const a=k/16*6.2832;m.box(PZ.x+Math.cos(a)*(PZ.r-75),.4,PZ.z+Math.sin(a)*(PZ.r-75),k%4?24:40,.2,4,H_(k%4?stone2:T.ban),k%4?0:.15,-a)}
@@ -16570,12 +16570,12 @@ function TOWN4(m,J,H_,Q,T,rects,tor,snowcap,BR,FL){try{const W=TW4,H=TH4,EX=T.ex
    for(const s of[-1,1]){const sx=wx+(fz?s*13:0),sz=wz+(fx?s*13:0);m.box(sx+fx*.8,10+h1+h2*.2,sz+fz*.8,fx?1.5:7,25,fz?1.5:7,J(Pk(['#3a5a3a','#5a2a2a','#2a3a5a','#5a4a2a']),.06))}
    m.box(wx+fx*4,8+h1+h2*.2,wz+fz*4,fx?7:22,4,fz?7:22,J(timber,.05),TM.TB);for(let k=0;k<4;k++)m.blob(wx+fx*5+(fz?(k-1.5)*3.6:0),13+h1+h2*.2,wz+fz*5+(fx?(k-1.5)*3.6:0),2.4,2.4,2.4,H_(Pk(['#e05a5a','#ffd23a','#e0e0ff','#ff9ad0'])),.3,5,3,.15)}
   {const dx=x+fx*(hw+1.5),dz=z+fz*(hd+1.5);m.box(dx,6,dz,fx?3:30,64,fz?3:30,J(timber,.05),TM.TB);for(const s_ of[-1,1])m.box(dx+fx*1.2+(fz?s_*17:0),6,dz+fz*1.2+(fx?s_*17:0),fx?4:5,68,fz?4:5,J(timber,.05),TM.TB);m.box(dx+fx*1.6,7+40,dz+fz*1.6,fx?1:3,3,fz?1:3,J('#c8a040',.04),.2);m.box(dx+fx*3,70,dz+fz*3,fx?8:42,4,fz?8:42,J(timber,.05),TM.TB);m.box(dx+fx*6,0,dz+fz*6,fx?10:26,6,fz?10:26,J(stone2,.05))}};
- const lots=[];for(let x=300;x<W-300;x+=225)for(let z=600;z<H-280;z+=210)lots.push([x+Rr(-25,25),z+Rr(-20,20)]);for(let i=lots.length-1;i>0;i--){const j=Math.floor(rn()*(i+1));[lots[i],lots[j]]=[lots[j],lots[i]]}let nh=0;
- for(const[x,z]of lots){if(nh>=(window.T4YARD?34:48))break;const hw=Rr(56,70),hd=Rr(50,62);if(x<200||x>W-200)continue;if(!free(x,z,30+Math.max(hw,hd)))continue;if(onRoad(x,z,Math.max(hw,hd)+12))continue;
-  if(Math.hypot(x-PZ.x,z-PZ.z)<PZ.r+120||Math.hypot(x-T4.garden.x,z-T4.garden.z)<300||Math.hypot(x-T4.pen.x,z-T4.pen.z)<220||Math.hypot(x-T4.vault.x,z-T4.vault.z)<170||Math.hypot(x-T4.save.x,z-T4.save.z)<170)continue;
-  if(Math.abs(z-T4.canalZ)<90)continue;
+ const lots=window.T4LOTS?T4LOTS(roads,W,H,Rr,rects):[];let nh=0;
+ for(const L_ of lots){const x=L_[0],z=L_[1];if(nh>=(window.T4YARD?40:64))break;const hw=L_[3],hd=L_[4];if(x<200||x>W-200)continue;if(!free(x,z,8))continue;if(onRoad(x,z,Math.min(hw,hd)+12))continue;
+  if(Math.hypot(x-PZ.x,z-PZ.z)<PZ.r+Math.max(hw,hd)+30||Math.hypot(x-T4.garden.x,z-T4.garden.z)<250||Math.hypot(x-T4.pen.x,z-T4.pen.z)<220+Math.max(hw,hd)||Math.hypot(x-T4.vault.x,z-T4.vault.z)<170||Math.hypot(x-T4.save.x,z-T4.save.z)<170)continue;
+  if(Math.abs(z-T4.canalZ)<hd+90)continue;
   const near=roads.map(a=>[a,Math.max(a[0]-x,0,x-a[2])+Math.max(a[1]-z,0,z-a[3])]).sort((p,q)=>p[1]-q[1])[0],a=near[0];let face=0;
-  if(x<a[0])face=0;else if(x>a[2])face=1;else if(z<a[1])face=2;else face=3;house2(x,z,hw,hd,face);if(window.T4YARD)T4YARD(m,J,H_,x,z,hw,hd,face,T,rn,ob);nh++}
+  if(x<a[0])face=0;else if(x>a[2])face=1;else if(z<a[1])face=2;else face=3;face=L_[2]!=null?L_[2]:face;house2(x,z,hw,hd,face);if(window.T4YARD)T4YARD(m,J,H_,x,z,hw,hd,face,T,rn,ob);nh++}
  /* ---- the market: canopied stalls along the market street ---- */
  const stall=(x,z,f)=>{const c1=Pk(['#8a2a2a','#2a5a8a','#5a7a2a','#8a6a2a','#6a2a6a']),c2='#e8dcc0';rects.push([x-26,z-20,x+26,z+20]);
   for(const[dx,dz]of[[-22,-16],[22,-16],[-22,16],[22,16]])m.box(x+dx,0,z+dz,3,46,3,J(timber,.05));m.box(x,22,z,48,4,34,J(timber,.05),TM.PK);
@@ -18372,6 +18372,169 @@ var TSCL={gt_arch:.82,gt_rtable:.75,gt_ctable:.85,gt_dtable:.85,gt_lantern:.62,g
 {const st=document.createElement('style');st.textContent=`
 html body #ov.dock>#ovc{width:min(940px,74vw)}
 @media (max-width:700px){html body #ov.dock>#ovc{width:100vw}}`;document.head.appendChild(st)}
+
+
+/* ==== mod 42_abom.js ==== */
+/* ================= THE ABOMINATION (2.48) =================
+   Every Necromancer raises one: a hulking stitched brute that follows you everywhere, the way the Beastwarden's bear does.
+   - It levels like a Fighter: it takes a share of every kill's experience, up to your own level, and each level gives it
+     3 points to put into Strength (damage) or Vitality (health and armour).
+   - It carries real gear from your bag: a two-handed weapon, or a one-handed weapon with an off-hand. The weapon and
+     shield show on the model and add to its damage and armour.
+   - The Charnel Yard in town is where you look after it: a walled yard with a stitching slab, an embalming vat, bone
+     piles and a crypt shelter, kept by Sister Morrow. Stone, light and trim follow the town.
+   It uses the companion system, so the Companion Bar, Mend (H), Call and the 25 second return all work as they do for
+   the Ranger's beasts. */
+var ABM={ID:'cabom',ox:0,oz:0,on:false,tab:'body'};
+COMPK.abom={t:'cabom',nm:'Abomination',xp:['#a8b49a','#5a4a3a','#7aff9a','#e8e0c8'],d:'A hulking brute of stitched flesh that wades into the enemy and holds them on itself.',st:'Tank and bruiser: high health, heavy blows, carries your gear'};
+MT.cabom={nm:'Abomination',hp:280,sp:104,r:19,dm:1.45,rate:1.15,tank:1,spr:'cabom',tag:'alAb',pal:{a:'#a8b49a',b:'#4a3a2e',c:'#7aff9a'},ty:'Death',col:'#c8d4b8',note:'Your Abomination. Tank: draws enemy attacks. Returns 25s after it falls.'};
+try{CTRAIT.abom={t:'Stitched',d:'+1% health per bond level'}}catch(e){}
+/* only Necromancers raise one; they need not choose */
+{const _ok=compOk;compOk=function(){try{if(P&&P.cls=='Necromancer')return true}catch(e){}return _ok.apply(this,arguments)}}
+{const _k=compKind;compKind=function(){try{if(P&&P.cls=='Necromancer')return'abom'}catch(e){}return _k.apply(this,arguments)}}
+{const _p=compPicks;compPicks=function(){try{if(P&&P.cls=='Necromancer')return false}catch(e){}return _p.apply(this,arguments)}}
+{const _i=cInit;cInit=function(){_i.apply(this,arguments);try{P.cbond.abom=P.cbond.abom||{lv:0,xp:0};P.cgear.abom=P.cgear.abom||{bard:0,coll:0};abInit()}catch(e){}}}
+function abInit(){if(!P)return null;const A=P.abom=P.abom||{lv:1,xp:0,str:0,vit:0,pts:0,eq:{}};A.eq=A.eq||{};return A}
+/* ---- levelling ---- */
+const abNeed=lv=>Math.round(40*lv**1.6+20*lv);
+function ABXP(x){try{if(!P||P.cls!='Necromancer')return;const A=abInit();if(A.lv>=(P.lv||1)){A.xp=Math.min(A.xp+Math.round(x*.6),abNeed(A.lv)-1);return}
+ A.xp+=Math.round(x*.6);let up=0;while(A.lv<(P.lv||1)&&A.xp>=abNeed(A.lv)){A.xp-=abNeed(A.lv);A.lv++;A.pts+=3;up++}
+ if(up){const m=COMP.m;try{if(m)FT.push({x:m.x,y:m.y-34,t:1.6,s:'Level '+A.lv+'!',c:'#7aff9a'})}catch(e){}toast(compName()+' reached level '+A.lv+'. '+A.pts+' point'+(A.pts==1?'':'s')+' to spend at the Charnel Yard.');compRefresh()}}catch(e){}}
+window.ABXP=ABXP;
+/* catch up any levels it was owed when it first appears (old saves, new Necromancers) */
+setInterval(()=>{try{if(P&&P.cls=='Necromancer'){const A=abInit();if(!A._seeded){A._seeded=1;const t=Math.max(1,Math.floor((P.lv||1)*.6));while(A.lv<t){A.lv++;A.pts+=3}}}}catch(e){}},1500);
+/* ---- gear ---- */
+const ABMELEE=['sword','greatsword','axe','mace','spear','dagger','scythe'];
+const abTH=i=>!!i&&(typeof TH=='function'?TH(i):['greatsword','spear','scythe'].includes(i.wt));
+const abCanMain=i=>!!i&&i.k=='gear'&&i.slot=='Weapon'&&ABMELEE.includes(i.wt);
+const abCanOff=i=>!!i&&i.k=='gear'&&i.slot=='Offhand'&&(i.ot=='shield'||!i.ot||['dagger','sword','axe','mace'].includes(i.wt));
+function abGearStat(k){const A=abInit();let n=0;for(const s of['main','off']){const g=A.eq[s];if(g&&g.st&&g.st[k])n+=g.st[k]}return n}
+function abEquip(i){const A=abInit(),x=P.inv[i];if(!x)return;let sl=abCanMain(x)?'main':abCanOff(x)?'off':null;if(!sl)return toast('Your Abomination can only carry melee weapons and off-hands.');
+ if(lrq(x)>(A.lv||1)+5)return toast('Too heavy for it yet: needs it to be within 5 levels of L'+lrq(x)+'.');
+ if(sl=='off'&&abTH(A.eq.main))return toast('It is holding a two-handed weapon. Take that off first.');
+ P.inv.splice(i,1);const back=[];if(A.eq[sl])back.push(A.eq[sl]);if(sl=='main'&&abTH(x)&&A.eq.off){back.push(A.eq.off);delete A.eq.off}A.eq[sl]=x;
+ for(const b of back)P.inv.push(b);toast(compName()+' takes the '+x.n+'.');compRefresh();try{saveGame()}catch(e){}abDraw()}
+function abUnequip(sl){const A=abInit(),x=A.eq[sl];if(!x)return;if(P.inv.length>=(typeof CAP=='function'?CAP():99))return toast('Your bag is full.');P.inv.push(x);delete A.eq[sl];compRefresh();try{saveGame()}catch(e){}abDraw()}
+function abSpend(k){const A=abInit();if(A.pts<=0)return;A.pts--;A[k]++;compRefresh();try{saveGame()}catch(e){}abDraw()}
+function abRespec(){const A=abInit(),c=abRespecCost();if(A.str+A.vit<=0)return;if(P.gold<c)return toast('Not enough Cinders.');P.gold-=c;A.pts+=A.str+A.vit;A.str=A.vit=0;compRefresh();try{saveGame()}catch(e){}abDraw()}
+const abRespecCost=()=>Math.round(100*(1+(abInit().lv||1)/4));
+/* ---- the numbers ---- */
+function abStats(){const A=abInit(),L=Math.max(1,P.lv||1),al=A.lv||1,lo=Math.max(0,1-(L-1)/14),B=(P.cbond&&P.cbond.abom)||{lv:0},fed=((P.cfed||{}).abom||0)>Date.now();
+ const STR=10+A.str+abGearStat('str'),VIT=10+A.vit+abGearStat('vit'),w=A.eq.main,o=A.eq.off,rq=g=>1+.1*(g.r||0);
+ const wd=w?(abTH(w)?.32:.16)+.012*(w.il||1)*rq(w):0,od=o&&o.ot!='shield'?.06+.005*(o.il||1)*rq(o):0,sh=o&&o.ot=='shield'?.08+.0025*(o.il||1)*rq(o):0;
+ const hp=(1+.05*(al-1))*(1+.035*(VIT-10))*(1+.04*B.lv)*(1+.6*lo)*(fed?1.1:1),dm=(1+.04*(al-1))*(1+.03*(STR-10))*(1+wd+od)*(1+.03*B.lv)*(fed?1.1:1),
+  ar=.1+.003*(VIT-10)+sh+.008*B.lv+.2*lo+abGearStat('arm')*.002;return{hp,dm,ar,sp:1,fed,lo,STR,VIT,wd,sh}}
+{const _s=compStatsFor;compStatsFor=function(k){if(k=='abom')return abStats();return _s.apply(this,arguments)}}
+/* ---- the model: a hulking stitched brute carrying its gear ---- */
+COMP3D.cabom=(o,st)=>{try{const A=abInit()||{eq:{}},w=A.eq.main,sh=A.eq.off,ex=(typeof townTh=='function'?townTh().ex:'')||'';
+ const look={rsg:'orc',hd:'bark',sk:'#9aa48c',cl:'#4a3a2e',cl2:'#3a2c22',tr:'#c8b8a0',bd:1.55,ey:'#7aff9a',hs:1.0,bt:'#2e241c',gl:'#7a6a5a',pad:'#6a5a4a'};
+ if(sh&&sh.ot=='shield'){look.shield='#5a4a3a';look.shieldc='#c8b8a0'}
+ const s2=Object.assign(st,{wt:w?w.wt:undefined,wb:w?w.wb:undefined,wc:'#c8ccd2',wsty:w?w.wsty:undefined});
+ if(window.MON3D)MON3D(look,s2,null);else CHM.human(look,s2);
+ /* stitches and staples across the chest and arms, and a green glow in the seams */
+ const K=CHM.K,Q=CHM.P;for(let k=0;k<5;k++)Q(-.06+k*.03,.98-k*.05,.15,.022,.006,.006,K('#2a1a14'));for(let k=0;k<4;k++)Q(.1,.82+k*.06,.16,.006,.022,.006,K('#2a1a14'));
+ Q(0,.9,.16,.012,.012,.004,K('#7aff9a'),{em:.8,lo:1})}catch(e){}};
+/* ---- the Charnel Yard: where it is kept, levelled and outfitted ---- */
+var CHY={x:1260,z:1940};
+function chyPlace(){try{const cx=TW4/2,sg=T4.pen.x>cx?-1:1;CHY.x=cx+sg*Math.abs(T4.pen.x-cx);CHY.z=T4.pen.z;
+ for(const L of[window.CNPALL||[],CNP]){const n=L.find(q=>q.id=='charnel');if(n){n.x=CHY.x+sg*118;n.y=CHY.z+20;n.s=sg}}}catch(e){}}
+try{if(!CNP.find(n=>n.id=='charnel'))CNP.push({id:'charnel',x:CHY.x-118,y:CHY.z+40,s:1,ti:'The Charnel Yard',nm:'Sister Morrow',rl:'Bonewright',ac:'#7aff9a',a1:'#2a3a2a',a2:'#a8b49a',lt:[.6,1,.7],tabs:['charnel'],
+ d:'Where Necromancers keep, level and outfit their Abomination.',q:'"Every seam holds. I stitched them myself."',
+ lk:{hd:'hoodface',hcl:'#2a2a30',sk:'#d8d0c0',hr:'#c8c8c8',cl:'#2a2a30',cl2:'#1a1a20',tr:'#7aff9a',cape:'#1e2a22',hs:1,ey:'#9affc8'}})}catch(e){}
+{const _tl=townLayout;townLayout=function(){const r=_tl.apply(this,arguments);chyPlace();return r}}
+{const _ss=showShop;showShop=function(id){if((id||SHN)=='charnel'&&(id=='charnel'||SHN=='charnel')){SHN='charnel';return abOpen()}return _ss.apply(this,arguments)}}
+{const _ng=window.NPCGO;if(typeof _ng=='function')NPCGO=function(id){if(id=='charnel')return abOpen();return _ng.apply(this,arguments)}}
+function abOpen(t){cInit();if(t)ABM.tab=t;ABM.on=true;abDraw();$('ov').hidden=false;try{AUD.ui()}catch(e){}}
+setInterval(()=>{try{if(ABM.on&&$('ov').hidden)ABM.on=false}catch(e){}},400);
+function abDraw(){if(!ABM.on)return;cInit();const A=abInit(),nec=P.cls=='Necromancer',S=abStats(),tabs=[['body','Body'],['gear','Gear'],['guide','Bonewright\'s Notes']],p=x=>Math.round(x*100);
+ const slot=(sl,lab)=>{const g=A.eq[sl];return`<div class="abs"><h4>${lab}</h4>${g?`<div class="abi">${iname(g)}</div><button onclick="abUnequip('${sl}')">Take off</button>`:`<p class="abn">Empty${sl=='off'&&abTH(A.eq.main)?' (two-handed weapon)':''}</p>`}</div>`};
+ let body='';
+ if(!nec)body=`<p class="kn">Only Necromancers raise an Abomination. Sister Morrow is happy to talk shop all the same.</p>`;
+ else if(ABM.tab=='body'){const pc=A.lv>=(P.lv||1)?100:A.xp/abNeed(A.lv)*100;
+  body=`<div class="abg"><div class="abcol"><div class="kbar"><i style="width:${pc}%"></i><span>Level ${A.lv}${A.lv>=(P.lv||1)?' · at your level':' · '+A.xp+'/'+abNeed(A.lv)+' xp'}</span></div>
+   <div class="abst"><div><b>Strength</b> <span>${S.STR}</span><small>${A.str} spent${abGearStat('str')?' · +'+abGearStat('str')+' from gear':''}</small><button class="pri" ${A.pts>0?'':'disabled'} onclick="abSpend('str')">+1</button></div>
+   <div><b>Vitality</b> <span>${S.VIT}</span><small>${A.vit} spent${abGearStat('vit')?' · +'+abGearStat('vit')+' from gear':''}</small><button class="pri" ${A.pts>0?'':'disabled'} onclick="abSpend('vit')">+1</button></div></div>
+   <p class="kn">Unspent points: <b>${A.pts}</b>. Strength adds 3% damage a point; Vitality adds 3.5% health and armour.</p>
+   <button onclick="abRespec()" ${A.str+A.vit>0&&P.gold>=abRespecCost()?'':'disabled'}>Unpick the stitches (reset points) · ${abRespecCost()}c</button></div>
+   <div class="abcol"><div class="kst"><span>Health <b>×${S.hp.toFixed(2)}</b></span><span>Damage <b>×${S.dm.toFixed(2)}</b></span><span>Armour <b>${p(Math.min(.75,.25+S.ar))}%</b></span>${S.fed?'<span class="fed">Well Fed</span>':''}</div>
+   <p class="kn"><small>It takes 60% of the experience from every kill and grows up to your level, 3 points a level. Below level 15 it is extra hardy.</small></p></div></div>`}
+ else if(ABM.tab=='gear'){const inv=P.inv.map((x,i)=>({x,i})).filter(({x})=>abCanMain(x)||abCanOff(x));
+  body=`<div class="abg">${slot('main','Main hand')}${slot('off','Off hand')}</div><p class="kn">A two-handed weapon hits hardest (+32% base); a one-handed weapon with a shield trades damage for armour. Gear can be up to 5 levels above it. Strength and Vitality on the gear count too.</p>
+   <h3 class="kh">From your bag</h3>`+(inv.length?`<div class="kgrid">`+inv.map(({x,i})=>`<div class="kc"><div>${iname(x)}</div><div class="kb"><button class="pri" onclick="abEquip(${i})" ${lrq(x)>(A.lv||1)+5?'disabled':''}>Give it ${abCanMain(x)?(abTH(x)?'(two-handed)':'(main hand)'):'(off hand)'}</button></div></div>`).join('')+'</div>':'<p class="abn">No melee weapons, shields or off-hands in your bag.</p>')}
+ if(ABM.tab=='guide')body=`<div class="kbook"><div class="kpg"><h2>The Bonewright's Notes</h2><p><i>by Sister Morrow</i></p>
+  <h3>I. What it is</h3><p>Flesh from many, held by thread and will. It walks where you walk and takes the blows meant for you. If it falls, it pulls itself together in 25 seconds, or at once when you call it.</p>
+  <h3>II. Growing it</h3><p>It feeds on the deaths around it: 60% of every kill's experience, up to your own level. Each level gives three points. Strength makes it hit harder, Vitality makes it last.</p>
+  <h3>III. Arming it</h3><p>Hand it a greatsword, a greataxe, a spear or a scythe and it swings for everything it has. Give it a blade and a shield and it becomes a wall. Whatever it carries, it shows.</p>
+  <h3>IV. Keeping it</h3><p>Mend it with <b>H</b>. Feed it kibble at the Companion Bar to build its bond. If you change your mind about its points, I can unpick the stitches for a fee.</p></div></div>`;
+ $('ovc').innerHTML=`<div class="stall kennel abom" style="--a1:#2a3a2a;--a2:#a8b49a"><div class="awn"></div><h1 class="shopm">The Charnel Yard</h1><p style="margin:0 0 4px"><small><b style="color:#7aff9a">Sister Morrow</b>, Bonewright. <i>"Every seam holds. I stitched them myself."</i></small></p><p>Cinders: <b>${P.gold}</b>.${nec?` Your Abomination: <b>${compName()}</b>, level ${A.lv}.`:''}</p><div class="tabs">${tabs.filter(t=>nec||t[0]=='guide').map(([t,n])=>`<button class="${ABM.tab==t?'on':''}" onclick="ABM.tab='${t}';abDraw()">${n}</button>`).join('')}</div>${body}<div class="it" style="margin-top:8px"><button onclick="ABM.on=false;campMenu()">◂ Other stalls</button><button class="pri" onclick="ABM.on=false;$('ov').hidden=true">Back to camp</button></div></div>`}
+{const st=document.createElement('style');st.textContent=`.abom .abg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}.abom .abcol{display:flex;flex-direction:column;gap:8px}
+.abom .abst>div{display:grid;grid-template-columns:90px 40px 1fr auto;align-items:center;gap:8px;background:#0003;border:1px solid #4a5a4a;border-radius:8px;padding:6px 8px;margin-bottom:6px}
+.abom .abst span{font-size:20px;font-weight:700;color:#bfffd0}.abom .abst small{opacity:.75}
+.abom .abs{background:#0003;border:1px solid #4a5a4a;border-radius:8px;padding:8px}.abom .abs h4{margin:0 0 4px;color:#a8e8b8}.abom .abn{opacity:.7;font-style:italic;margin:4px 0}
+@media (max-width:700px){.abom .abg{grid-template-columns:1fr}}`;document.head.appendChild(st)}
+/* ---- the yard itself, built with the town ---- */
+function CHARNEL(m,J,H_,rects,tor,T){try{const x0=CHY.x,z0=CHY.z,EX=T.ex||'',rr=(a,b)=>a+Math.random()*(b-a);
+ const K={snow:{st:'#9aa6b4',st2:'#5a6470',lt:'#9ad8ff',tr:'#d8e8f4'},lava:{st:'#3a3236',st2:'#1e1a1c',lt:'#ff7a2a',tr:'#a85a2a'},coral:{st:'#6a807c',st2:'#3a4a48',lt:'#7affd0',tr:'#e89a8a'},
+  mush:{st:'#6a6458',st2:'#3a342a',lt:'#b0ff7a',tr:'#a8904a'},stars:{st:'#5a5468',st2:'#2a2634',lt:'#c08aff',tr:'#b0a0e0'}}[EX]||{st:T.st||'#6a6660',st2:T.st2||'#3a3634',lt:'#7aff9a',tr:'#c8b8a0'};
+ const W=230,D=190,bone='#d8ccb0';
+ /* flagstones */
+ m.box(x0,0,z0,W,.6,D,J(K.st2,.05));for(let i=0;i<40;i++)m.box(x0+rr(-W/2+12,W/2-12),.6,z0+rr(-D/2+12,D/2-12),rr(16,30),.5,rr(14,26),J(K.st,.08),0,rr(0,.4));
+ /* low wall on three sides, open toward the street, with bone finials */
+ const wall=(xa,za,xb,zb)=>{const L=Math.hypot(xb-xa,zb-za),a=Math.atan2(zb-za,xb-xa),cxw=(xa+xb)/2,czw=(za+zb)/2;m.box(cxw,0,czw,L,26,10,J(K.st,.06),0,-a);m.box(cxw,26,czw,L+4,3,13,J(K.st2,.05),0,-a);
+  rects.push([Math.min(xa,xb)-6,Math.min(za,zb)-6,Math.max(xa,xb)+6,Math.max(za,zb)+6])};
+ const cf=x0<TW4/2?-1:1,bx=x0+cf*W/2;wall(x0-W/2,z0-D/2,x0+W/2,z0-D/2);wall(bx,z0-D/2,bx,z0+D/2);wall(x0-W/2,z0+D/2,x0+W/2,z0+D/2);
+ for(const[x,z]of[[x0-W/2,z0-D/2],[x0+W/2,z0-D/2],[x0-W/2,z0+D/2],[x0+W/2,z0+D/2]]){m.box(x,0,z,16,34,16,J(K.st2,.05));m.blob(x,40,z,6,7,6,J(bone,.05),.1,8,4);m.box(x,34,z,18,3,18,J(K.st,.05))}
+ /* the crypt shelter at the back: pillars, a slab roof, a shelf of jars */
+ const sx=x0+cf*(W/2-46);m.box(sx,0,z0,70,2,D-30,J(K.st2,.05));for(const dz of[-70,70])for(const dx of[-28,28]){m.box(sx+dx,0,z0+dz,10,70,10,J(K.st,.06))}
+ m.box(sx,70,z0,82,6,D-14,J(K.st2,.05));m.box(sx,76,z0,60,10,D-40,J(K.st,.05));m.box(sx+cf*26,0,z0,8,60,D-40,J(K.st2,.06));
+ for(let k=0;k<3;k++){m.box(sx+cf*18,14+k*16,z0,12,2,D-50,J('#4a3a2a',.05));for(let q=0;q<6;q++)m.cyl(sx+cf*18,16+k*16,z0-60+q*24,3,rr(6,10),8,H_(['#7aff9a','#c8b8a0','#8a2a2a'][q%3]),q%3==0?.4:0)}
+ /* the stitching slab: a stone table with straps, a sheet and tools */
+ const tx=x0-cf*10,tz=z0-30;m.box(tx,0,tz,16,24,16,J(K.st2,.05));m.box(tx,24,tz,78,8,34,J(K.st,.06));m.box(tx-6,32,tz,58,1.5,30,J('#c8c0b0',.06));
+ for(const dx of[-24,0,24])m.box(tx+dx,32.5,tz,3,1.6,36,J('#3a2a1a',.05));m.box(tx+30,33,tz+10,10,1,4,[.7,.72,.76]);m.cyl(tx+34,32,tz-10,2.4,5,8,J('#6a5a4a',.05));
+ /* the embalming vat, glowing */
+ const vx=x0-cf*70,vz=z0+40;m.cyl(vx,0,vz,22,30,16,J(K.st2,.05));m.cyl(vx,30,vz,23,3,16,J(K.st,.05));m.cyl(vx,26,vz,19,3.5,16,H_(K.lt),.85);tor.push({x:vx,y:vz,nx:0,ny:0,_y:40});
+ /* bone piles and a rack of spare limbs */
+ for(let i=0;i<4;i++){const bx2=x0-cf*rr(70,95),bz=z0-rr(40,80);for(let q=0;q<5;q++)m.blob(bx2+rr(-8,8),rr(1,6),bz+rr(-8,8),rr(2,4),rr(1.5,3),rr(5,9),J(bone,.06),.1,6,3,0)}
+ const rx=x0+cf*20,rz=z0+D/2-18;for(const dx of[-30,30])m.box(rx+dx,0,rz,4,52,4,J('#3a2a1a',.05));m.box(rx,50,rz,66,3,4,J('#3a2a1a',.05));for(let q=0;q<4;q++){m.box(rx-21+q*14,30,rz,1,20,1,[.3,.3,.33]);m.blob(rx-21+q*14,22,rz,3,9,3,J(['#9aa48c',bone][q%2],.06),.1,6,3)}
+ /* lanterns in the town's colour */
+ for(const[x,z]of[[x0-W/2+6,z0-D/2+6],[x0+W/2-6,z0+D/2-6],[sx,z0-D/2+20]]){m.cyl(x,34,z,1.2,24,6,[.2,.2,.22]);m.blob(x,60,z,4,6,4,H_(K.lt),0,6,3,1);tor.push({x,y:z,nx:0,ny:0,_y:60})}
+ rects.push([tx-42,tz-20,tx+42,tz+20],[vx-24,vz-24,vx+24,vz+24],[sx-40,z0-D/2+10,sx+40,z0+D/2-10])}catch(e){console.warn('charnel',e)}}
+{const _k=window.KENNEL;window.KENNEL=KENNEL=function(m,J,H_,rects,tor,T){const r=_k?_k.apply(this,arguments):undefined;try{chyPlace();CHARNEL(m,J,H_,rects,tor,T)}catch(e){}return r}}
+
+/* it stands a head and a half taller than you */
+{const _mm=window.minionMesh;if(typeof _mm=='function')window.minionMesh=minionMesh=function(m,uh){return _mm.call(this,m,m&&m.t=='cabom'?uh*1.3:uh)}}
+
+
+/* ==== mod 43_townplan.js ==== */
+/* ================= THE TOWN ROAD MAP (2.48) =================
+   Every town follows the same plan, mirrored or shifted per town:
+   - The gate stairs in the north open onto the main avenue, which runs south through the plaza to the south lane.
+   - The Craft Street (smithy, armoury, guildhall) and the Market Street (apothecary, trading post, fortune teller)
+     run north-south either side of it; the Plaza Road, the Garden Road and the North Road cross between them.
+   - Shops sit on their own street fronts with a short lane to their door. The Beast Pen and the Charnel Yard each
+     have a reserved yard of their own, with a clear margin round them.
+   - Houses only stand on planned lots: in rows along the streets, set back from the kerb, facing the street, a lot
+     every ~190 units. A lot is skipped if it would touch a shop, a yard, the plaza, the garden, the vault, the canal
+     or another house. */
+function T4LOTS(roads,W,H,Rr,rects){const L=[],SB=24,STEP=185;
+ for(const a of roads){const w=Math.min(a[2]-a[0],a[3]-a[1]);if(w<80)continue;const hx=(a[2]-a[0])>(a[3]-a[1]);
+  if(hx){for(const s of[-1,1])for(let u=a[0]+175;u<a[2]-160;u+=STEP){const hw=Rr(56,70),hd=Rr(50,62);L.push([u+Rr(-8,8),s<0?a[1]-SB-hd:a[3]+SB+hd,s<0?2:3,hw,hd])}}
+  else{for(const s of[-1,1])for(let u=a[1]+175;u<a[3]-160;u+=STEP){const hw=Rr(50,62),hd=Rr(56,70);L.push([s<0?a[0]-SB-hw:a[2]+SB+hw,u+Rr(-8,8),s<0?0:1,hw,hd])}}}
+ /* the outer wards: a neat column of houses either side of town, behind the shop rows, doors facing in */
+ for(const[x,f]of[[330,0],[W-330,1]])for(let z=660;z<H-260;z+=200){const hw=Rr(50,62),hd=Rr(56,70);L.push([x+Rr(-6,6),z,f,hw,hd])}
+ /* no lot may overlap another: keep the first on each spot */
+ const PZ=T4.plaza,bad=q=>{const x=q[0],z=q[1],mx=Math.max(q[3],q[4]);return Math.hypot(x-PZ.x,z-PZ.z)<PZ.r+mx+30||Math.hypot(x-T4.garden.x,z-T4.garden.z)<250||Math.hypot(x-T4.pen.x,z-T4.pen.z)<300+mx||(window.CHY&&Math.hypot(x-CHY.x,z-CHY.z)<200+mx)||
+  Math.hypot(x-T4.vault.x,z-T4.vault.z)<170||Math.hypot(x-T4.save.x,z-T4.save.z)<170||Math.abs(z-T4.canalZ)<q[4]+90};
+ const out=[];for(const q of L){if(q[0]<220||q[0]>W-220||q[1]<560||q[1]>H-200||bad(q))continue;
+  if(out.some(o=>Math.abs(o[0]-q[0])<o[3]+q[3]+56&&Math.abs(o[1]-q[1])<o[4]+q[4]+56))continue;
+  if(roads.some(r=>q[0]+q[3]+14>r[0]&&q[0]-q[3]-14<r[2]&&q[1]+q[4]+14>r[1]&&q[1]-q[4]-14<r[3]))continue;
+  if(rects.some(r=>q[0]+q[3]+24>r[0]&&q[0]-q[3]-24<r[2]&&q[1]+q[4]+24>r[1]&&q[1]-q[4]-24<r[3]))continue;out.push(q)}
+ return out}
+/* the yards are reserved before any house is placed */
+{const _k=window.KENNEL;window.KENNEL=KENNEL=function(m,J,H_,rects,tor,T){const r=_k?_k.apply(this,arguments):undefined;try{const a=[KN.x-125,KN.z-100,KN.x+125,KN.z+100];a.nc=1;rects.push(a);
+ if(window.CHY){const b=[CHY.x-135,CHY.z-115,CHY.x+135,CHY.z+115];b.nc=1;rects.push(b)}}catch(e){}return r}}
+/* door prompts always follow the building they belong to */
+setInterval(()=>{try{if(typeof camp=='undefined'||!camp||window.SHOPIN||typeof TLAY=='undefined')return;for(const n of CNP){const L=TLAY[n.id];if(!L||n.x<-1000)continue;const x=L.cx+L.fx*(L.D/2+38),y=L.cz;if(Math.abs(n.x-x)>2||Math.abs(n.y-y)>2){n.x=x;n.y=y;n.s=L.fx}}}catch(e){}},1000);
 
 
 </script></body></html>
