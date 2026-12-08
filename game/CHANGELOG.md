@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.56.0
+
+The apothecary's wall shelves are rebuilt in Blender as clean display shelves holding nothing but the wares: every item stands in a group of three in its own bay over a brass label plate (health and mana potions on the left wall, tonics, Return Scrolls and Phoenix Feathers on the right). The Return Scroll is now a real scroll: a parchment roll on gilt-tipped rods, tied with a red ribbon and wax seal, its open leaf glowing with the rune of returning. The Phoenix Feather is a proper flame-coloured feather standing in a small gilt holder, glowing from crimson to white-hot at the tip; dropped feathers in the dungeon use the new model too.
+
 ## 2.55.0
 
 Scabbards fully redesigned in Blender: slim lens-shaped bodies, a fitted throat locket with a rolled rim, suspension bands with belt rings, and a clean drop chape. Leather gets a stitched back seam, wood gets inlay lines, metal a polished ridge with engraving, drakehide neat rows of scales. Scabbards are a little wider and longer so no blade edge or point peeks out.
