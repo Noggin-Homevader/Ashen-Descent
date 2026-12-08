@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.50.0
+
+- The Charnel Yard is now the Charnel House, a squat mausoleum of dark stone you walk into. It has a green-glassed cupola, glowing slit windows, a deep arched door between skull-capped pillars, green lanterns, a few graves along the side and a vent trailing smoke.
+- Inside is Sister Morrow's laboratory, modelled in Blender. A stitching slab, with a body under a sheet and a lamp on an iron arm, lies on a glowing ritual circle. Specimen tanks of green fluid line the left wall beside the embalming vat. Shelves of jars, upright coffins and a rack of spare parts line the right. Her desk sits at the back under a shelf of jars and skulls.
+- Talk to her at her desk to level, graft, arm and change the element of your Abomination.
+
 ## 2.49.0
 
 - The Abomination has its own body, modelled in Blender: a hulking patchwork of skins from many bodies, sewn with thread, plated with iron and strapped with leather. It walks, hunches and swings its weapon on the minotaur's rig, and carries the weapon you give it.
