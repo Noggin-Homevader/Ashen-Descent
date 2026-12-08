@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.59.0
+
+Summon Treant is now a walking tree modelled in Blender: a bark torso with a mossy, leafy crown of branches, glowing eyes under a heavy brow and a glowing heartwood knot, long branch arms with twig claws, and root legs. It strides, swings its arms and clubs with its claws. Treants, Elder Treants and the Ancient of the Grove now also stalk the dungeon as a variant on bear floors. The Shaman's Guardian Spirit is now a suit of possessed armour in the Shaman's element: a great helm with a lit visor, pauldrons, a cuirass with a glowing gem, gauntlets with a knightly sword, all floating apart with only light inside and a spirit wisp trailing below.
+
 ## 2.58.0
 
 The town's round lollipop trees are replaced by Blender-modelled trees: a broad old oak, a tall oval linden and a spreading blossom tree (its blossom colour changes from town to town), each with a real trunk, root flare, limbs, a crown of leafy tufts and leaf litter at its foot. The snowy town gets proper firs with snow on every tier. The town wall is rebuilt run by run: coursed stone on a battered plinth, a string course, a wall-walk and a crenellated parapet with arrow slits, and square corner towers with quoins, machicolations, a crenellated top, a slate cap and a pennant.
