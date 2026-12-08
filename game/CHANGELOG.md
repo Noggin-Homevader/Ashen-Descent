@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.60.0
+
+Each kind of raised skeleton now wears what it was raised for, in grave-iron and shroud: the Skeleton a dented helm and tattered cape; the Archer leather pauldrons; the Reaver spiked pauldrons; the Bulwark plate and a crested helm; the Mage, Archmage, Priest, High Priest and Warden their own robes (the high orders crowned); the Death Knight full plate, crested helm and cape; the Bone Fortress plate, spikes and a raised standard; the Bone Golem spiked plate. A soul-flame in its master's colour burns in every ribcage.
+
 ## 2.59.0
 
 Summon Treant is now a walking tree modelled in Blender: a bark torso with a mossy, leafy crown of branches, glowing eyes under a heavy brow and a glowing heartwood knot, long branch arms with twig claws, and root legs. It strides, swings its arms and clubs with its claws. Treants, Elder Treants and the Ancient of the Grove now also stalk the dungeon as a variant on bear floors. The Shaman's Guardian Spirit is now a suit of possessed armour in the Shaman's element: a great helm with a lit visor, pauldrons, a cuirass with a glowing gem, gauntlets with a knightly sword, all floating apart with only light inside and a spirit wisp trailing below.

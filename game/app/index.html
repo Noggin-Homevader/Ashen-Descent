@@ -18978,4 +18978,25 @@ try{if(window.BV&&BV.bear&&!BV.bear.some(v=>v.id=='brt')){const v={id:'brt',el:'
 {const hook=()=>{if(!window.BEAST3D||!BEAST3D.bear||BEAST3D.bear.__tr)return;const _b=BEAST3D.bear;BEAST3D.bear=function(o,st){try{const e=window.CURE;if(e&&e.vr&&e.vr.id=='brt'&&TREANT3D(st,1.25,{bark:e.vr.pal.a,dark:e.vr.pal.b,glow:e.vr.pal.c}))return}catch(_){}return _b.apply(this,arguments)};BEAST3D.bear.__tr=1};hook();setTimeout(hook,0);setTimeout(hook,3000)}
 
 
+/* ==== mod 53_necroskel.js ==== */
+/* ================= THE NECROMANCER'S SKELETONS, EACH DRESSED FOR ITS WORK =================
+   The raised dead used to all look alike. Now each kind wears what it was raised for, in grave-iron and shroud:
+   the Skeleton a dented helm and a tattered shroud-cape; the Archer leather pauldrons and a cape; the Reaver spiked
+   pauldrons; the Bulwark plate and a crested helm; the Mage, Archmage, Priest, High Priest and Warden their own robes
+   (the high orders crowned); the Death Knight full plate with a crested helm and cape; the Bone Fortress plate,
+   spikes and a raised standard; the Golem spiked plate. A soul-flame in its master's colour burns in every ribcage. */
+var NSK={skel:{helm:1,pm:'#4a4a46',cape:'#2a3a2e'},skarch:{ps:1,pad:'#4a3420',cape:'#2a3a2e'},skreaver:{ps:1,pad:'#2e2a34',spk:'#b06ae0',cape:'#3a2a4a'},
+ skbulwark:{plate:1,ps:1,helm:1,pm:'#3e4440',crest:'#7aff9a'},skmage:{robe:1,cl:'#3a2a5a'},skpriest:{robe:1,cl:'#cfc6a8'},
+ skknight:{plate:1,ps:1,helm:1,pm:'#3a3e52',pad:'#3a3e52',crest:'#8fe3ff',cape:'#1e2a40'},skreaper:{robe:1,cl:'#24182e',cape:'#3a1a4a',ps:1,spk:'#e08aff',pad:'#2a2030'},
+ skfort:{plate:1,ps:1,helm:1,spk:'#7aff9a',pm:'#4a4e48',pad:'#4a4e48',standard:'#1e4a2e'},skdead:{ps:1,pad:'#2e3a30',helm:1,pm:'#2e3a30',cape:'#1a2a20'},
+ skarchm:{robe:1,cl:'#2a124a',crown:1},skhigh:{robe:1,cl:'#e8dcc0',crown:1},skwarden:{robe:1,cl:'#2e4a62',helm:1,pm:'#5a7a90'},
+ bgolem:{plate:1,ps:1,spk:'#7aff9a',pm:'#5a5a50',pad:'#5a5a50'}};
+try{for(const k in NSK)if(MT[k])MT[k].hum=Object.assign({},MT[k].hum||{},NSK[k])}catch(e){console.warn('nsk',e)}
+/* the soul-flame in the ribcage */
+{const _mm=window.minionMesh;if(typeof _mm=='function')window.minionMesh=minionMesh=function(m,uh){const r=_mm.apply(this,arguments);
+ try{const T=MT[m.t];if(T&&T.spr=='skeleton'&&NSK[m.t]){const K=CHM.K,t=Date.now()/1000,c=K(T.col||'#7aff9a'),bd=m.t=='bgolem'?1.5:m.t=='skbulwark'?1.25:1,f=.75+.25*Math.sin(t*9+(m.id||0)*3);
+  CHM.setF(m.x,0,m.y,uh,m._yaw||0,0,0,null,0);const s=bd>1?Math.min(1.25,bd):1;
+  CHM.P(0,.66*s,.035*s,.022*s*f,.03*s*f,.02*s*f,c,{em:1,lo:1});CHM.P(0,.7*s+.01*f,.035*s,.01*s,.02*s,.01*s,K('#ffffff'),{em:1,lo:1})}}catch(e){}return r}}
+
+
 </script></body></html>
