@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.63.0
+
+Inspired by FFXIV, part 2. Every subclass now has its own gauge above the combo pips, named and coloured for it (Rage for the Berserker, Lilies for the White Mage, Mana Balance for the Red Mage, Bound Souls for the Soulbinder and so on). It fills as you fight: combo steps, finishers, every other skill you cast and hits you take all add to it, and it drains slowly out of combat. When it is full it glows Ready, and the next skill you cast is empowered for +50% damage, healing or shielding, with a burst in your colour. Weaves: casting another skill in the middle of a combo no longer lets it lapse; it refreshes the combo window, so you can weave skills between the steps.
+
 ## 2.62.0
 
 Inspired by FFXIV, part 1. Your basic attack is now a 3-step combo: each basic attack within 4 seconds of the last moves the chain on, from opener to follow-up (+10% damage) to finisher (+30% damage, with a burst and a Finisher! callout), then it starts again. Three pips above the action bar show where you are and how long you have. The class picker's role chip now splits Damage into Melee, Ranged and Caster, and names the healers.
