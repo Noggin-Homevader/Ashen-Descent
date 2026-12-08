@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.53.0
+
+- Every sword, greatsword, short sword, dagger, shiv and stiletto has been re-forged in Blender from real blade profiles. Points are proper ogive points (no more rounded butter-knife tips). Curved blades (sabres, nodachi, falchions, khanjars, kopis) are single-edged with a thick spine and the edge on the right side. The bulging, leaf-shaped outlines that looked wonky are now true tapers, and the sabre carries a knuckle bow.
+- Scythes are now reaper's scythes: a long S-curved snath with two hand grips, and a long sweeping blade that narrows to a needle point, its edge on the inside of the curve, bound by an iron collar and a bracing tang. The war scythe keeps its blade in line with the shaft; the reaper's and skull scythes have a tattered wrap below the blade.
+- Weapon enchant effects now show only while the weapon is drawn, not while it is sheathed or strapped on your back.
+
 ## 2.52.0
 
 - The armourer now stocks gear for every class, not just yours: weapons, off-hands, chest pieces and helms made for each calling, so custom blueprints have something to work from.
