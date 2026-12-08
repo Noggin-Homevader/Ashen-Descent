@@ -4651,7 +4651,7 @@ function menuRole(r){MR=MR==r?null:r;menu()}
 function menu(){mpReset();const bn=Object.keys(BNR).map(r=>{const q=BNR[r],n=Object.keys(CL).reduce((a,c)=>a+SUB[c].filter(u=>u.role==r).length,0);return`<button class="bnr${MR==r?' on':''}" style="--b:${q.c}" onclick="menuRole('${r}')"><b>${q.n}</b><small>${q.d}</small><i>${n} classes ${MR==r?'\u25B2':'\u25BC'}</i></button>`}).join('');let h='';
  if(MR){const L=[];for(const c of Object.keys(CL))SUB[c].forEach((u,i)=>{if(u.role==MR)L.push([c,u,i])});h='<div class="cg cs">'+L.map(([c,u,i])=>{const im=clsPort(c,i);return`<button class="cc cs" style="--a:${accOf(c,u.n)}" onclick="SB=SUB['${c}'][${i}];ch=[];KI=0;kitPick('${c}')">${im?`<img src="${im}" alt="">`:''}<span class="ct"><b>${u.n}</b><small>${c}: ${u.d.split('. Exclusive')[0].split(': ').pop()}</small><span class="chips">${u.el.map((e,k)=>`<i style="color:${TC[e]};border-color:${TC[e]}88">${k?'Sub: ':'Main: '}${e}</i>`).join('')}</span></span></button>`}).join('')+'</div>'}
  $('cls').innerHTML=`<button style="width:100%;margin-bottom:6px" onclick="title()">&#9666; Save files</button><div class="bnrs">${bn}</div>${MR?'':'<p style="text-align:center"><small>Pick a banner to see its classes.</small></p>'}${h}`}
-function subPick(c){$('cls').innerHTML=`<h2>${c}: choose a subclass</h2><small>Main attribute: <b>${ATN[MAINA[c]]}</b></small><div class="cg">`+SUB[c].map((u,i)=>{const im=clsPort(c,i);return`<button class="cc" style="--a:${accOf(c,u.n)}" onclick="SB=SUB['${c}'][${i}];ch=[];KI=0;kitPick('${c}')">${im?`<img src="${im}" alt="">`:''}<b>${u.n}</b><small>${u.d.split('. Exclusive')[0].split(': ').pop()}</small><span class="chips"><i style="color:#f2c640;border-color:#f2c64088">${{T:'Tank',D:'Damage',H:'Support'}[u.role]||''}</i>${u.el.map((e,k)=>`<i style="color:${TC[e]};border-color:${TC[e]}88">${k?'Sub: ':'Main: '}${e}</i>`).join('')}</span><small>Build: ${u.rec?ATN[u.rec[0]]+' + '+ATN[u.rec[1]]:''}</small><em class="go">Choose ${u.n}</em></button>`}).join('')+`</div><button style="width:100%;margin-top:6px" onclick="menu()">Back</button>`}
+function subPick(c){$('cls').innerHTML=`<h2>${c}: choose a subclass</h2><small>Main attribute: <b>${ATN[MAINA[c]]}</b></small><div class="cg">`+SUB[c].map((u,i)=>{const im=clsPort(c,i);return`<button class="cc" style="--a:${accOf(c,u.n)}" onclick="SB=SUB['${c}'][${i}];ch=[];KI=0;kitPick('${c}')">${im?`<img src="${im}" alt="">`:''}<b>${u.n}</b><small>${u.d.split('. Exclusive')[0].split(': ').pop()}</small><span class="chips"><i style="color:#f2c640;border-color:#f2c64088">${window.RLAB?RLAB(c,u):({T:'Tank',D:'Damage',H:'Support'}[u.role]||'')}</i>${u.el.map((e,k)=>`<i style="color:${TC[e]};border-color:${TC[e]}88">${k?'Sub: ':'Main: '}${e}</i>`).join('')}</span><small>Build: ${u.rec?ATN[u.rec[0]]+' + '+ATN[u.rec[1]]:''}</small><em class="go">Choose ${u.n}</em></button>`}).join('')+`</div><button style="width:100%;margin-top:6px" onclick="menu()">Back</button>`}
 let KI=0;function kitPick(c){$('cls').innerHTML=`<h2>${c}: choose starting gear</h2><small>You start with only your subclass's basic spell: <b>${S[NORMS[SB.n]].n}</b> (${S[NORMS[SB.n]].t}, free, auto-targeting), a plain chest piece and 200 Cinders. Everything else is learned in the skill tree.</small>`+KITS[c].map((k,i)=>`<button style="width:100%;margin:5px 0;text-align:left;border:${KI==i?'3px solid var(--ac)':''}" onclick="KI=${i};kitPick('${c}')"><b>${k.n}</b> <small>${k.o?'main hand + off hand':TH({slot:'Weapon',wt:WNM[k.w]})?'two-handed':'main hand only'}</small><br><small>${k.d}</small></button>`).join('')+`<div style="display:flex;gap:6px;align-items:center;margin-top:8px"><b style="min-width:46px">Body</b><button style="flex:1;border:${window.KSEX!='f'?'3px solid var(--ac)':''}" onclick="KSEX='m';kitPick('${c}')">Male</button><button style="flex:1;border:${window.KSEX=='f'?'3px solid var(--ac)':''}" onclick="KSEX='f';kitPick('${c}')">Female</button></div><div style="display:flex;gap:6px;margin-top:6px"><button style="flex:1;border:${window.KHAND!='L'?'3px solid var(--ac)':''}" onclick="KHAND='R';kitPick('${c}')">Right-handed</button><button style="flex:1;border:${window.KHAND=='L'?'3px solid var(--ac)':''}" onclick="KHAND='L';kitPick('${c}')">Left-handed</button></div><button class="pri" style="width:100%;margin-top:8px" onclick="start('${c}',[NORMS[SB.n]],KI)">Enter camp</button><button style="width:100%;margin-top:6px" onclick="menu()">Back</button>`}
 const NORM={Warrior:'slash',Mage:'ember',Rogue:'stab',Paladin:'mace',Ranger:'shot',Necromancer:'bonebolt',Shaman:'spiritbolt'};
 /* every subclass starts with the basic, free spell of its own element */
@@ -19030,6 +19030,80 @@ function legF(){try{const L=P&&P.lv||1;return Math.max(.2,Math.min(1,.2+(L-1)*.8
  const bar=`<div class="cxb" title="Better rarity odds, +${(L*.4).toFixed(1)}% High Quality chance and +${(L*.4).toFixed(1)}% stats on what you forge"><b>⚒ Crafting expertise ${c.lv}</b> <small>${cxRank(c.lv)}${c.lv<50?' · '+c.xp+'/'+cxNeed(c.lv):' · mastered'}</small><i><u style="width:${pc}%"></u></i></div>`;
  h=bar+h}catch(e){}return h}}
 {const st=document.createElement('style');st.textContent='.cxb{margin:0 0 8px;padding:6px 10px;border:1px solid #5a4630;border-radius:7px;background:#1a130d}.cxb small{color:#c8b48a}.cxb i{display:block;height:6px;margin-top:4px;background:#2a2018;border-radius:3px;overflow:hidden}.cxb u{display:block;height:100%;background:linear-gradient(90deg,#c8682a,#ffd27a)}';document.head.appendChild(st)}
+
+
+/* ==== mod 55_combo.js ==== */
+/* ================= BATCH 7, PART 1: COMBOS AND ROLE LABELS (inspired by FFXIV) =================
+   Combo: the basic attack is a 3-step chain. Each basic attack within 4 seconds of the last moves the chain on:
+   opener (normal), follow-up (+10% damage), finisher (+30% damage, with a flourish), then it starts again.
+   Waiting longer than 4 seconds resets it. Three pips over the action bar show where you are in the chain.
+   The finisher calls JGHOOK('finisher') so the job gauges (part 2) can fill from it.
+   Role labels: the class picker shows Tank, Healer or Support as before, and splits Damage into Melee, Ranged or Caster. */
+var CMB={s:0,t:0,f:1,id:null,win:4000,mul:[1,1.1,1.3],nm:['Opener','Follow-up','Finisher']};
+function cmbBasic(id){try{return id=='auto'||id==bs()}catch(e){return false}}
+{const _c=cast;cast=function(id){const basic=cmbBasic(id),now=performance.now();let step=0;
+ if(basic){step=(CMB.s&&now-CMB.t<CMB.win)?CMB.s%3+1:1;CMB.f=CMB.mul[step-1];CMB.id=id}
+ const cd0=P&&P.cd?P.cd[id]||0:0,at0=P?P.at:0;let r;try{r=_c.apply(this,arguments)}finally{CMB.f=1;CMB.id=null}
+ try{if(basic&&((P.cd[id]||0)>cd0+1e-6||(P.at>0&&P.at!==at0))){CMB.s=step;CMB.t=now;cmbFx(step)}}catch(e){}
+ return r};window.cast=cast}
+/* the combo bonus rides on the skill multiplier while the basic attack is being cast */
+{const _sk=SKSTM;SKSTM=function(id){const v=_sk.apply(this,arguments);return CMB.id!=null&&id==CMB.id?v*CMB.f:v};window.SKSTM=SKSTM}
+function cmbFx(step){try{if(window.JGHOOK)JGHOOK(step==3?'finisher':'combo',step);
+ if(step==3){const f=P.face||{x:1,y:0},c=(EC2[P.sub&&P.sub.el&&P.sub.el[0]]||['#ffe08a'])[0]||'#ffe08a';
+  burst(P.x+f.x*34,P.y+f.y*34,18,c,170,.45,2.4);FX.push({x:P.x+f.x*20,y:P.y+f.y*20,r:46,t:.35,T:.35,c,k:'nova',sc:1});
+  FT.push({x:P.x,y:P.y-34,t:.7,s:'Finisher!',c:'#ffe08a'});shake&&shake(2)}}catch(e){}cmbHud()}
+/* the pips */
+function cmbHud(){let el=document.getElementById('cmbp');if(!el){el=document.createElement('div');el.id='cmbp';el.innerHTML='<i></i><i></i><i></i><b></b>';document.body.appendChild(el)}
+ const now=performance.now(),live=CMB.s&&now-CMB.t<CMB.win;el.style.opacity=live?1:0;[...el.querySelectorAll('i')].forEach((p,k)=>{const on=live&&k<CMB.s;p.style.background=on?(k==2?'#fff2b0':'#ffd27a'):'#1a140e';p.style.boxShadow=on?'0 0 '+(k==2?14:8)+'px #ffb84a':'0 0 4px #000'});
+ el.querySelector('b').textContent=live?(CMB.s==3?'Finisher':'Next: '+CMB.nm[CMB.s%3]):'';
+ const u=el.querySelector('b');u.style.setProperty('--w',live?Math.max(0,1-(now-CMB.t)/CMB.win)*100+'%':'0')}
+setInterval(()=>{if(CMB.s)cmbHud();if(CMB.s&&performance.now()-CMB.t>CMB.win){CMB.s=0;cmbHud()}},120);
+{const st=document.createElement('style');st.textContent=`#cmbp{position:fixed;left:50%;bottom:142px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;pointer-events:none;transition:opacity .25s;opacity:0;z-index:30}
+#cmbp i{width:12px;height:12px;border-radius:50%;border:2px solid #c8a86a;background:#1a140e;box-shadow:0 0 4px #000}
+#cmbp i.on{background:#ffd27a;box-shadow:0 0 8px #ffb84a}#cmbp i.f{background:#fff2b0;box-shadow:0 0 14px #ffd27a}
+#cmbp b{font:600 11px Georgia,serif;color:#f2dca8;text-shadow:0 1px 2px #000;margin-left:4px;position:relative;padding-bottom:3px}
+#cmbp b::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:var(--w,0);background:#ffd27a}`;document.head.appendChild(st)}
+/* role labels */
+function RLAB(c,u){const r=u&&u.role;if(r=='T')return'Tank';if(r=='H')return /White Mage|Hearthkeeper|Rimeseer|Spiritcaller|Stonemender|Soulbinder/.test(u.n)?'Healer':'Support';
+ if(r=='D'){if(c=='Ranger')return'Ranged';if(c=='Mage'&&u.n!='Spellblade'||c=='Necromancer'||u.n=='Inquisitor')return'Caster';return'Melee'}return''}
+
+
+/* ==== mod 56_gauge.js ==== */
+/* ================= BATCH 7, PART 2: JOB GAUGES (inspired by FFXIV) =================
+   Every subclass has its own gauge under the combo pips, named and coloured for it (Rage, Lilies, Mana Balance...).
+   It fills as you fight: +8 for each opener and follow-up of the basic-attack combo, +22 for a finisher, +6 for every
+   other skill you cast, and +4 when you take a hit. It drains slowly out of combat. When it is full it glows
+   "Ready", and the next skill you cast (not the basic attack) is empowered: +50% to its damage, healing or shield,
+   with a burst in the gauge's colour, and the gauge empties. */
+var JGN={Berserker:'Rage',Guardian:'Resolve',Skald:'Verse',Ironclad:'Frost Edge','Red Mage':'Mana Balance','Green Mage':'Breeze','Black Mage':'Astral Fire',
+ 'White Mage':'Lilies',Tidebinder:'Tide',Spellblade:'Charge',Assassin:'Shadow Marks',Trickster:'Feint',Duskwarden:'Umbra',Hexweaver:'Hex',Crusader:'Zeal',
+ Warden:'Oath',Inquisitor:'Verdict',Hearthkeeper:'Hearth',Hunter:'Focus',Stormcaller:'Static',Beastwarden:'Bond',Windwalker:'Flow',Lich:'Souls',
+ Plaguebearer:'Blight',Rimeseer:'Frost Ward',Soulbinder:'Bound Souls',Spiritcaller:'Spirits',Warchanter:'Chant',Earthshaker:'Tremor',Stormwall:'Charge Field',Stonemender:'Stone Skin'};
+var JG={v:0,emp:null,lastHit:0,f:1};
+function jgCol(){try{return accOf(P.cls,P.sub.n)}catch(e){return'#d9a83a'}}
+function jgName(){return(P&&P.sub&&JGN[P.sub.n])||'Focus'}
+function jgAdd(n){if(!P||camp)return;const was=JG.v;JG.v=Math.max(0,Math.min(100,JG.v+n));JG.lastHit=performance.now();if(was<100&&JG.v>=100){try{FT.push({x:P.x,y:P.y-40,t:.8,s:jgName()+' ready',c:jgCol()});AUD.ui()}catch(e){}}jgHud()}
+window.JGHOOK=function(kind,step){jgAdd(kind=='finisher'?22:8)};
+/* other skills: fill the gauge, or spend a full gauge for +50% */
+{const _c=cast;cast=function(id){const basic=cmbBasic(id),full=!basic&&JG.v>=100&&!camp;const cd0=P&&P.cd?P.cd[id]||0:0,at0=P?P.at:0;
+ if(full){JG.f=1.5;JG.emp=id}let r;try{r=_c.apply(this,arguments)}finally{JG.f=1;JG.emp=null}
+ try{if(!basic&&S[id]&&((P.cd[id]||0)>cd0+1e-6||(P.at>0&&P.at!==at0))){if(full){JG.v=0;jgBurst()}else jgAdd(6)}}catch(e){}return r};window.cast=cast}
+{const _sk=SKSTM;SKSTM=function(id){const v=_sk.apply(this,arguments);return JG.emp!=null&&id==JG.emp?v*JG.f:v};window.SKSTM=SKSTM}
+/* heals and shields read the skill multiplier through mult(); a small wrapper also boosts heals done while empowered */
+function jgBurst(){try{const c=jgCol();burst(P.x,P.y,26,c,200,.55,2.6);FX.push({x:P.x,y:P.y,r:70,t:.45,T:.45,c,k:'nova',sc:1});FT.push({x:P.x,y:P.y-40,t:.8,s:jgName()+'!',c});shake&&shake(3)}catch(e){}jgHud()}
+/* taking a hit adds a little */
+{let hp0=null;setInterval(()=>{try{if(!P||camp){hp0=null;return}if(hp0!=null&&P.hp<hp0-.5)jgAdd(4);hp0=P.hp;
+ if(performance.now()-JG.lastHit>8000&&JG.v>0&&JG.v<100){JG.v=Math.max(0,JG.v-1.5);jgHud()}}catch(e){}},250)}
+function jgHud(){let el=document.getElementById('jgb');if(!el){el=document.createElement('div');el.id='jgb';el.innerHTML='<span></span><i><u></u></i>';document.body.appendChild(el)}
+ const show=P&&P.sub&&!camp;el.style.display=show?'flex':'none';if(!show)return;const c=jgCol(),full=JG.v>=100;
+ el.querySelector('span').textContent=jgName()+(full?' — Ready':'');el.querySelector('span').style.color=full?'#fff2c0':c;
+ const u=el.querySelector('u');u.style.width=JG.v+'%';u.style.background=`linear-gradient(90deg,${c}99,${c})`;el.classList.toggle('rd',full);el.style.setProperty('--gc',c)}
+setInterval(jgHud,500);
+{const st=document.createElement('style');st.textContent=`#jgb{position:fixed;left:50%;bottom:162px;transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:2px;pointer-events:none;z-index:30}
+#jgb span{font:600 11px Georgia,serif;text-shadow:0 1px 2px #000;letter-spacing:.04em}
+#jgb i{display:block;width:180px;height:7px;border:1px solid #6a5434;border-radius:4px;background:#140f0a;overflow:hidden;box-shadow:0 0 4px #000}
+#jgb u{display:block;height:100%;width:0;transition:width .2s}
+#jgb.rd i{box-shadow:0 0 10px var(--gc),0 0 2px #fff;animation:jgp 1s ease-in-out infinite}@keyframes jgp{50%{box-shadow:0 0 16px var(--gc),0 0 4px #fff}}`;document.head.appendChild(st)}
 
 
 </script></body></html>

@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.63.0
+
+Inspired by FFXIV, part 2. Every subclass now has its own gauge above the combo pips, named and coloured for it (Rage for the Berserker, Lilies for the White Mage, Mana Balance for the Red Mage, Bound Souls for the Soulbinder and so on). It fills as you fight: combo steps, finishers, every other skill you cast and hits you take all add to it, and it drains slowly out of combat. When it is full it glows Ready, and the next skill you cast is empowered for +50% damage, healing or shielding, with a burst in your colour.
+
 ## 2.61.0
 
 Crafting expertise: every piece you forge earns expertise, more for higher item levels, better rarities and High Quality results. It levels from 1 to 50 through the ranks Novice, Apprentice, Journeyman, Artisan, Expert and Master. Each level improves the forge's rarity odds, raises the High Quality chance and adds a little to every stat of what you make, and the forge window shows your rank and progress. Legendaries now grow with you: below level 30, a Legendary rolled as ordinary loot is often a Rare instead (most often at the lowest levels), and the forge's Legendary chance is scaled the same way. Guaranteed Legendaries are untouched.
