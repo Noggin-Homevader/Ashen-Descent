@@ -18739,4 +18739,61 @@ var SHOPRECTS=window.SHOPRECTS||{};window.SHOPRECTS=SHOPRECTS;SHOPRECTS.charnel=
  return true}catch(e){console.warn('charnel ext',e);return false}}}
 
 
+/* ==== mod 47_compskills.js ==== */
+/* ================= COMPANION SKILLS (2.51) =================
+   Every beast companion fights with three skills of its own, used by itself in a fight:
+   - Wolf: Rending Bite (a savage bite that slows), Hunting Howl (you and the wolf hit harder for 8s), Pack Instinct
+     (it hamstrings whatever you are fighting).
+   - War Bear: Maul (a crushing blow that stuns), Taunting Roar (every foe near turns on the bear), Thick Hide (when
+     hurt it shrugs off a quarter of its wounds and hardens for a while).
+   - Lynx: Pounce (leaps onto a foe for a heavy strike), Snarl (foes near it lose their nerve: they hit softer),
+     Vanish (when hurt it slips from sight, and its next strike lands three times as hard).
+   The Abomination has no skills; it fights in its chosen element instead.
+   Your heals and wards already reached companions; now you can see them: buff runes float over a buffed companion,
+   a ward shimmers round it while it holds, and heals glow on it. */
+var CSK={
+ wolf:[{n:'Rending Bite',k:'melee',cd:6,d:'A savage bite for 220% damage that slows the foe.'},{n:'Hunting Howl',k:'shout',cd:20,d:'You and the wolf hit 20% harder for 8s.'},{n:'Pack Instinct',k:'trait',cd:12,d:'Hamstrings your foe: slowed for 3s.'}],
+ bear:[{n:'Maul',k:'melee',cd:7,d:'A crushing blow for 260% damage that stuns for a moment.'},{n:'Taunting Roar',k:'shout',cd:14,d:'Every foe within reach turns on the bear for 4s.'},{n:'Thick Hide',k:'trait',cd:20,d:'Below half health: heals 25% and takes 35% less damage for 6s.'}],
+ lynx:[{n:'Pounce',k:'melee',cd:8,d:'Leaps onto a foe up to 220 away for 300% damage.'},{n:'Snarl',k:'shout',cd:16,d:'Foes nearby are cowed: they hit 40% softer for 4s.'},{n:'Vanish',k:'trait',cd:25,d:'Below 40% health: slips from sight for 3s; its next strike lands for 300%.'}]};
+var CSKT={};
+function cskReady(k,i){const t=CSKT[k+i]||0;return performance.now()>=t}
+function cskUse(k,i){CSKT[k+i]=performance.now()+CSK[k][i].cd*1000}
+function cskFx(m,txt,col,r){try{FT.push({x:m.x,y:m.y-(m.r||14)-16,t:1,s:txt,c:col});FX.push({x:m.x,y:m.y,r:r||60,t:.4,T:.4,c:col,k:'nova',ty:'Primal',sc:1});burst(m.x,m.y,12,col,90,.5,3,-15)}catch(e){}}
+function cskNearest(m,rg){let b=null,bd=rg;for(const e of E){if(e.hp<=0)continue;const d=dist(m,e);if(d<bd&&(!DGG||los(m,e))){bd=d;b=e}}return b?{e:b,d:bd}:null}
+function cskTick(){const m=COMP.m,k=compKind();if(!m||m.hp<=0||!CSK[k]||(typeof camp!='undefined'&&camp))return;const now=performance.now(),T=MT[m.t],ty=T.ty||'Primal';
+ const n=cskNearest(m,360);if(!n)return;const tg=n.e,reach=m.r+tg.r+10;
+ if(k=='wolf'){
+  if(cskReady(k,0)&&n.d<=reach){cskUse(k,0);m.at=.3;QT=1;hurt(tg,m.k*2.2,ty);QT=0;tg.sl=Math.max(tg.sl>0?tg.sl:0,2);cskFx(m,'Rending Bite!','#ff8a6a',40)}
+  if(cskReady(k,1)&&n.d<260){cskUse(k,1);m._howl=now+8000;P.bf.dmg=Math.max(P.bf.dmg||0,8);cskFx(m,'Hunting Howl!','#ffd27a',120)}
+  if(cskReady(k,2)&&n.d<=reach+20){cskUse(k,2);tg.sl=Math.max(tg.sl>0?tg.sl:0,3);cskFx(m,'Hamstring','#c8e8ff',30)}}
+ else if(k=='bear'){
+  if(cskReady(k,0)&&n.d<=reach){cskUse(k,0);m.at=.35;QT=1;hurt(tg,m.k*2.6,ty);QT=0;if(!tg.boss)tg.st=Math.max(tg.st>0?tg.st:0,.9);cskFx(m,'Maul!','#ffb060',50)}
+  if(cskReady(k,1)&&E.some(e=>e.hp>0&&dist(m,e)<200)){cskUse(k,1);m._taunt=now+4000;cskFx(m,'Taunting Roar!','#ff6a3a',200)}
+  if(cskReady(k,2)&&m.hp<m.mh*.5){cskUse(k,2);m.hp=Math.min(m.mh,m.hp+m.mh*.25);m._hide=now+6000;cskFx(m,'Thick Hide','#9be39b',50)}}
+ else if(k=='lynx'){
+  if(cskReady(k,0)&&n.d>reach+20&&n.d<220){cskUse(k,0);const l=n.d||1;m.x=tg.x-(tg.x-m.x)/l*(m.r+tg.r+4);m.y=tg.y-(tg.y-m.y)/l*(m.r+tg.r+4);m.at=.3;const c_=m._crit;m._crit=0;QT=1;hurt(tg,m.k*3*(c_?3:1),ty);QT=0;cskFx(m,'Pounce!','#ffe08a',40)}
+  if(cskReady(k,1)&&E.some(e=>e.hp>0&&dist(m,e)<150)){cskUse(k,1);for(const e of E)if(e.hp>0&&dist(m,e)<150)e.wk=Math.max(e.wk||0,4);cskFx(m,'Snarl!','#d8a0ff',150)}
+  if(cskReady(k,2)&&m.hp<m.mh*.4){cskUse(k,2);m._vanish=now+3000;m._crit=1;cskFx(m,'Vanish','#8a8aa8',40)}}}
+{let lt=0;setInterval(()=>{try{if(!P||!started||over||(typeof SHOPIN!='undefined'&&SHOPIN))return;cskTick()}catch(e){}},250)}
+/* Hunting Howl: the wolf hits harder too; Thick Hide: the bear takes less; Vanish: the lynx is not a target */
+{const _h=hurt;hurt=function(e,d,t){try{const m=COMP.m;if(m&&window.MNUM===m&&typeof QT!='undefined'&&QT){if(m._howl>performance.now())d*=1.2;if(m._crit&&compKind()=='lynx'){d*=3;m._crit=0}}}catch(_){}return _h.apply(this,[e,d,...[].slice.call(arguments,2)])}}
+{const _m=hurtM;hurtM=function(m,d){try{if(m&&m===COMP.m){if(m._hide>performance.now())d*=.65;if(m._vanish>performance.now())return}}catch(_){}return _m.apply(this,arguments)}}
+{const _f=MFIND;MFIND=function(e,rg){try{const m=COMP.m,now=performance.now();if(m&&m.hp>0){if(m._vanish>now){const r=_f.apply(this,arguments);if(r&&r.b===m)return null;return r}
+ if(m._taunt>now){const d=dist(e,m);if(d<260)return{b:m,bd:d}}}}catch(_){}return _f.apply(this,arguments)}}
+/* ---- what you can see: runes over a buffed companion, a ward bubble, a heal glow ---- */
+{const _d=SPG.draw;SPG.draw=function(vis){const r=_d.apply(this,arguments);try{const m=COMP.m;if(!m||m.hp<=0)return r;const now=performance.now(),T=now/1000;
+ if((m.bfT||0)>now||(m._howl||0)>now){const B=P.bf||{},L={};for(const k in BUFRUNE)if(B[k]>0)L[k]=(typeof BUFA!='undefined'&&BUFA[k])||(typeof BUFV!='undefined'&&BUFV[k]&&BUFV[k][1])||'#ffd27a';if(!Object.keys(L).length)L.dmg='#ffb03a';drawFloat(m.x,m.y,(m.r||14)*4.4,buffRunes(L),T)}
+ if(m.shv>0&&(m.shT||0)>now){SPG.ring(m.x,m.y,(m.r||14)*1.9,2,2.2,1.2,CHM.K('#7ac8ff'),.8,22,T*1.2,.55);SPG.ring(m.x,m.y,(m.r||14)*1.6,22,1.6,1,CHM.K('#bfe6ff'),.6,22,-T,.4)}
+ if((m._hide||0)>now)SPG.ring(m.x,m.y,(m.r||14)*1.7,2,1.6,1,CHM.K('#9be39b'),.8,18,T,.5);
+ if((m._taunt||0)>now)SPG.ring(m.x,m.y,(m.r||14)*2.2,2,1.6,1,CHM.K('#ff6a3a'),.8,18,-T*2,.6);
+ if((m.rgT||0)>now)SPG.ring(m.x,m.y,(m.r||14)*1.3,2,1.2,.8,CHM.K('#7affa0'),.7,16,T*.8,.5)}catch(e){}return r}}
+/* Vanish: the lynx fades while hidden */
+{const _mm=window.minionMesh;if(typeof _mm=='function')window.minionMesh=minionMesh=function(m,uh){if(m&&m===COMP.m&&(m._vanish||0)>performance.now()&&Math.floor(performance.now()/90)%2)return;return _mm.apply(this,arguments)}}
+/* ---- the companion sheet lists its skills ---- */
+{const _cs=compSheet;compSheet=function(){_cs.apply(this,arguments);try{const ov=document.getElementById('compsheet'),k=compKind();if(!ov||!CSK[k])return;const now=performance.now();
+ const box=ov.querySelector('.cshx');if(!box||box.querySelector('.cskl'))return;const d=document.createElement('div');d.className='csh2 cskl';
+ d.innerHTML=CSK[k].map((s,i)=>{const t=Math.max(0,((CSKT[k+i]||0)-now)/1000);return`<div><h3>${['Melee','Shout','Trait'][i]}: ${s.n}</h3><p>${s.d}<br><small>Every ${s.cd}s · ${t>0?'ready in '+Math.ceil(t)+'s':'<b style="color:#8bd17c">ready</b>'}</small></p></div>`}).join('');
+ const rows=box.querySelectorAll('.csh2');(rows[1]||rows[0]).after(d)}catch(e){}}}
+
+
 </script></body></html>
