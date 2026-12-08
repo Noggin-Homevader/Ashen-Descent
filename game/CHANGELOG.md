@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.54.0
+
+- Orbs and grimoires have new models made in Blender, with more of each. Each one takes its look from its name, so two of the same kind need not match.
+  - Orbs: an arcane glass sphere with a bright core in a brass claw cradle; a black void sphere with glowing rings turning round it; a ball of fire in an iron cage; a glowing seed in a cradle of living roots. Crystal orbs: a floating crystal cluster in a gold ring, or a star of ice shards. Skull orbs: a skull with burning eyes over a floating jaw, or a lidded eye bound in bronze.
+  - Grimoires: a leather tome with brass corners, a clasp and a gem; a bone-bound book with a skull and finger-bone clasps; a book chained shut with a padlock; a stitched-hide book with a living eye; a white-and-gold holy book with a sunburst and ribbon bookmarks; slabs of runestone bound in leather straps with glowing runes.
+- Orbs float and slowly turn above your hand; grimoires are held tilted open toward you.
+
 ## 2.53.0
 
 - Every sword, greatsword, short sword, dagger, shiv and stiletto has been re-forged in Blender from real blade profiles. Points are proper ogive points (no more rounded butter-knife tips). Curved blades (sabres, nodachi, falchions, khanjars, kopis) are single-edged with a thick spine and the edge on the right side. The bulging, leaf-shaped outlines that looked wonky are now true tapers, and the sabre carries a knuckle bow.
