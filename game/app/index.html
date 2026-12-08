@@ -19068,4 +19068,44 @@ function RLAB(c,u){const r=u&&u.role;if(r=='T')return'Tank';if(r=='H')return /Wh
  if(r=='D'){if(c=='Ranger')return'Ranged';if(c=='Mage'&&u.n!='Spellblade'||c=='Necromancer'||u.n=='Inquisitor')return'Caster';return'Melee'}return''}
 
 
+/* ==== mod 56_gauge.js ==== */
+/* ================= BATCH 7, PART 2: JOB GAUGES (inspired by FFXIV) =================
+   Every subclass has its own gauge under the combo pips, named and coloured for it (Rage, Lilies, Mana Balance...).
+   It fills as you fight: +8 for each opener and follow-up of the basic-attack combo, +22 for a finisher, +6 for every
+   other skill you cast, and +4 when you take a hit. It drains slowly out of combat. When it is full it glows
+   "Ready", and the next skill you cast (not the basic attack) is empowered: +50% to its damage, healing or shield,
+   with a burst in the gauge's colour, and the gauge empties.
+   Weaves: casting any other skill in the middle of a combo does not break it; it refreshes the 4-second window, so
+   skills can be woven between the combo steps. */
+var JGN={Berserker:'Rage',Guardian:'Resolve',Skald:'Verse',Ironclad:'Frost Edge','Red Mage':'Mana Balance','Green Mage':'Breeze','Black Mage':'Astral Fire',
+ 'White Mage':'Lilies',Tidebinder:'Tide',Spellblade:'Charge',Assassin:'Shadow Marks',Trickster:'Feint',Duskwarden:'Umbra',Hexweaver:'Hex',Crusader:'Zeal',
+ Warden:'Oath',Inquisitor:'Verdict',Hearthkeeper:'Hearth',Hunter:'Focus',Stormcaller:'Static',Beastwarden:'Bond',Windwalker:'Flow',Lich:'Souls',
+ Plaguebearer:'Blight',Rimeseer:'Frost Ward',Soulbinder:'Bound Souls',Spiritcaller:'Spirits',Warchanter:'Chant',Earthshaker:'Tremor',Stormwall:'Charge Field',Stonemender:'Stone Skin'};
+var JG={v:0,emp:null,lastHit:0,f:1};
+function jgCol(){try{return accOf(P.cls,P.sub.n)}catch(e){return'#d9a83a'}}
+function jgName(){return(P&&P.sub&&JGN[P.sub.n])||'Focus'}
+function jgAdd(n){if(!P||camp)return;const was=JG.v;JG.v=Math.max(0,Math.min(100,JG.v+n));JG.lastHit=performance.now();if(was<100&&JG.v>=100){try{FT.push({x:P.x,y:P.y-40,t:.8,s:jgName()+' ready',c:jgCol()});AUD.ui()}catch(e){}}jgHud()}
+window.JGHOOK=function(kind,step){jgAdd(kind=='finisher'?22:8)};
+/* other skills: fill the gauge, or spend a full gauge for +50% */
+{const _c=cast;cast=function(id){const basic=cmbBasic(id),full=!basic&&JG.v>=100&&!camp;const cd0=P&&P.cd?P.cd[id]||0:0,at0=P?P.at:0;
+ if(full){JG.f=1.5;JG.emp=id}let r;try{r=_c.apply(this,arguments)}finally{JG.f=1;JG.emp=null}
+ try{if(!basic&&S[id]&&((P.cd[id]||0)>cd0+1e-6||(P.at>0&&P.at!==at0))){if(full){JG.v=0;jgBurst()}else jgAdd(6);if(CMB.s&&performance.now()-CMB.t<CMB.win){CMB.t=performance.now();cmbHud()}}}catch(e){}return r};window.cast=cast}
+{const _sk=SKSTM;SKSTM=function(id){const v=_sk.apply(this,arguments);return JG.emp!=null&&id==JG.emp?v*JG.f:v};window.SKSTM=SKSTM}
+/* heals and shields read the skill multiplier through mult(); a small wrapper also boosts heals done while empowered */
+function jgBurst(){try{const c=jgCol();burst(P.x,P.y,26,c,200,.55,2.6);FX.push({x:P.x,y:P.y,r:70,t:.45,T:.45,c,k:'nova',sc:1});FT.push({x:P.x,y:P.y-40,t:.8,s:jgName()+'!',c});shake&&shake(3)}catch(e){}jgHud()}
+/* taking a hit adds a little */
+{let hp0=null;setInterval(()=>{try{if(!P||camp){hp0=null;return}if(hp0!=null&&P.hp<hp0-.5)jgAdd(4);hp0=P.hp;
+ if(performance.now()-JG.lastHit>8000&&JG.v>0&&JG.v<100){JG.v=Math.max(0,JG.v-1.5);jgHud()}}catch(e){}},250)}
+function jgHud(){let el=document.getElementById('jgb');if(!el){el=document.createElement('div');el.id='jgb';el.innerHTML='<span></span><i><u></u></i>';document.body.appendChild(el)}
+ const show=P&&P.sub&&!camp;el.style.display=show?'flex':'none';if(!show)return;const c=jgCol(),full=JG.v>=100;
+ el.querySelector('span').textContent=jgName()+(full?' — Ready':'');el.querySelector('span').style.color=full?'#fff2c0':c;
+ const u=el.querySelector('u');u.style.width=JG.v+'%';u.style.background=`linear-gradient(90deg,${c}99,${c})`;el.classList.toggle('rd',full);el.style.setProperty('--gc',c)}
+setInterval(jgHud,500);
+{const st=document.createElement('style');st.textContent=`#jgb{position:fixed;left:50%;bottom:162px;transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:2px;pointer-events:none;z-index:30}
+#jgb span{font:600 11px Georgia,serif;text-shadow:0 1px 2px #000;letter-spacing:.04em}
+#jgb i{display:block;width:180px;height:7px;border:1px solid #6a5434;border-radius:4px;background:#140f0a;overflow:hidden;box-shadow:0 0 4px #000}
+#jgb u{display:block;height:100%;width:0;transition:width .2s}
+#jgb.rd i{box-shadow:0 0 10px var(--gc),0 0 2px #fff;animation:jgp 1s ease-in-out infinite}@keyframes jgp{50%{box-shadow:0 0 16px var(--gc),0 0 4px #fff}}`;document.head.appendChild(st)}
+
+
 </script></body></html>
