@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.64.0
+
+Inspired by FFXIV, part 3. Spending a full gauge still empowers your next skill by +50%, and now also unleashes your subclass's own finisher, named on the gauge when it is ready: the Berserker's Bloodsplit cleave that leaves its victims bleeding, the Guardian's stunning Shield Crash, the White Mage's Holy that stuns and heals, the Tidebinder's Undertow that drags foes in, the Plaguebearer's Contagion that rots everything nearby, and 26 more. Melee finishers burst around you; ranged and caster finishers land on the nearest foe.
+
 ## 2.63.0
 
 Inspired by FFXIV, part 2. Every subclass now has its own gauge above the combo pips, named and coloured for it (Rage for the Berserker, Lilies for the White Mage, Mana Balance for the Red Mage, Bound Souls for the Soulbinder and so on). It fills as you fight: combo steps, finishers, every other skill you cast and hits you take all add to it, and it drains slowly out of combat. When it is full it glows Ready, and the next skill you cast is empowered for +50% damage, healing or shielding, with a burst in your colour. Weaves: casting another skill in the middle of a combo no longer lets it lapse; it refreshes the combo window, so you can weave skills between the steps.
