@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.66.0
+
+The Abomination gets a grotesque pass inspired by flesh-golem art. Its hide is a patchwork of mauve, raw magenta, bruised brown and olive skin from different bodies, wrinkled and roped with dark raised veins. Every seam is closed with rows of iron surgical staples. A second mouth gapes in its shoulder, lined with jagged teeth, and more teeth break out along the seam of its weapon arm. It wears iron shackles with broken chain on its wrists and ankles, a heavy chain hung with skulls over its shoulders, and a feeding tube running from its back into its arm. Its head is bald and mauve with torn, pointed ears, and the glow that marks allies is dimmed on it so the flesh keeps its colour.
+
 ## 2.65.0
 
 The Abomination is rebuilt from the ground up in Blender. It is bigger and more hunched, with a slab of shoulder its head sinks into, a massive weapon arm, a split gut, a spine and ribs breaking through the hide and bone spurs on its arms and shoulders. Its flesh is truly pieced together: each patch from a different body at its own height, sunk into grooved seams closed with neat surgical X-stitches and iron staples, with wrinkles, veins, boils and old scars in the skin. It now has real hands: a fist closed around its weapon's grip, and an open, taloned claw in a riveted iron cage. Iron hardware finishes it: neck bolts, a collar with a hanging chain, a plated pauldron, a jaw brace and a skull-buckled belt. Its flesh is darker and deader in colour.
