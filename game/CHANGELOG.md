@@ -2,6 +2,15 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.47.0
+
+- The smithy is rebuilt from the ground up at true scale. The fences, signs and the oversized counter (the 'ghost wall') are gone; there is a clear aisle from the door to the counter.
+- The hot wall at the back left holds the new smelter (a stone shaft furnace with a fire mouth, slag tap, crucible, ingot moulds, bellows and an ore heap) and, right beside it, the Dragonforge: a dragon's head bursting out of the wall, its open jaws the hearth. The anvil and quench trough stand in front of them.
+- Benches sit with the ones they belong next to: the breaking wheel and sheath bench along the left wall; the workbench under the pattern wall, the recipe lectern and the material stores on the right; the crystal and enchanting altars together by the door. Coal, ore carts, scrap bins and finished blades sit where they get used.
+- Smelting: veins now give raw ore (copper, bronze, iron, steel, silver, gold, mithril, starmetal). Take it to the smelter in the smithy (new Smelter station) to pour it into ingots for a small charcoal fee. Obsidian needs no smelting.
+- The shop panel is much wider, so more stock fits on screen with less scrolling.
+- The apothecary has its counter back, and the trader's bag stack and scales are scaled down.
+
 ## 2.46.0
 
 ### Guild halls take their town's style
