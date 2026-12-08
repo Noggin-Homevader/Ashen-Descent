@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.61.0
+
+Crafting expertise: every piece you forge earns expertise, more for higher item levels, better rarities and High Quality results. It levels from 1 to 50 through the ranks Novice, Apprentice, Journeyman, Artisan, Expert and Master. Each level improves the forge's rarity odds, raises the High Quality chance and adds a little to every stat of what you make, and the forge window shows your rank and progress. Legendaries now grow with you: below level 30, a Legendary rolled as ordinary loot is often a Rare instead (most often at the lowest levels), and the forge's Legendary chance is scaled the same way. Guaranteed Legendaries are untouched.
+
 ## 2.60.0
 
 Each kind of raised skeleton now wears what it was raised for, in grave-iron and shroud: the Skeleton a dented helm and tattered cape; the Archer leather pauldrons; the Reaver spiked pauldrons; the Bulwark plate and a crested helm; the Mage, Archmage, Priest, High Priest and Warden their own robes (the high orders crowned); the Death Knight full plate, crested helm and cape; the Bone Fortress plate, spikes and a raised standard; the Bone Golem spiked plate. A soul-flame in its master's colour burns in every ribcage.
