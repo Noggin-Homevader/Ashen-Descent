@@ -2,6 +2,17 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.49.0
+
+- The Abomination has its own body, modelled in Blender: a hulking patchwork of skins from many bodies, sewn with thread, plated with iron and strapped with leather. It walks, hunches and swings its weapon on the minotaur's rig, and carries the weapon you give it.
+- Grafts: sew rare monster parts onto it, one each on its head, arms, back and hide. Each graft shows on the model and gives a melee bonus. Head: Bull Head, Wolf Head, Bone Skull, Spider Mandibles. Arms: Bear Claws, Golem Fists, Bone Blades. Back: Bat Wings, Spider Legs, Bone Spikes. Hide: Ooze Skin (regenerates), Ectoplasm Veins, Sigil Brands, Pelt Mantle.
+- The parts (Horned Skull, Alpha Wolf Skull, Ancient Skull, Broodmother Mandible and the rest) drop very rarely from their monsters, and more often from elites and bosses. They drop only for Necromancers. Each graft also takes a big pile of common materials and Cinders.
+- The Charnel Yard's new Grafts tab shows your Abomination on a blueprint, with a callout for each graft and what it changes.
+- Element: it fights in your class's main or sub element, your choice. Its eye and seams glow in that colour.
+- It now levels on its own: every level adds 2 Strength and 2 Vitality. Points from before are spread in for you.
+- Every companion has a name of its own, drawn at random. Rename it once from its companion sheet (J).
+- The companion sheet for the Abomination shows its Traits (each graft, the part it came from and its effect), its element and weapon in place of gear and food.
+
 ## 2.48.0
 
 - Necromancers now raise an Abomination: a hulking stitched brute that follows you everywhere like the Beastwarden's bear. The Companion Bar, Mend (H) and the 25 second return all work for it.
