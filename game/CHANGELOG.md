@@ -2,6 +2,15 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.51.0
+
+- Every beast companion now fights with three skills of its own, used by itself in a fight (shown on its companion sheet, J):
+  - Wolf: Rending Bite (220% damage and slows), Hunting Howl (you and the wolf hit 20% harder for 8s), Pack Instinct (hamstrings your foe).
+  - War Bear: Maul (260% damage and a short stun), Taunting Roar (every foe near turns on the bear for 4s), Thick Hide (below half health: heals 25% and takes 35% less damage for 6s).
+  - Lynx: Pounce (leaps up to 220 onto a foe for 300%), Snarl (foes near it hit 40% softer for 4s), Vanish (below 40% health: slips from sight for 3s, and its next strike lands for 300%).
+- The Abomination has no skills: it fights in its chosen element instead.
+- Your heals, wards and buffs on companions now show: buff runes float over a buffed companion, a ward shimmers round it while it holds, renews glow under it, and the bear's roar and hide show as rings.
+
 ## 2.50.0
 
 - The Charnel Yard is now the Charnel House, a squat mausoleum of dark stone you walk into. It has a green-glassed cupola, glowing slit windows, a deep arched door between skull-capped pillars, green lanterns, a few graves along the side and a vent trailing smoke.
