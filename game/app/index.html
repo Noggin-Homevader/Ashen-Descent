@@ -18247,19 +18247,19 @@ SRSZ.arm=[ARMRT.W,ARMRT.D];
 JRING=[-80,-60,-40,-20,-80,-60,-40,-20];var JRZ=[-12,-12,-12,-12,12,12,12,12];
 JBUST=[22,44,66,88];var JBZ=[-8,8,-8,8];
 function armSlots(){const W=ARMRT.W,a=[];ARMSLOTS.length=0;
- for(const x of[170,310,490,630])a.push({k:'man',x,z:470,fa:Math.PI});
+ for(const x of[110,190,270,530,610,690])a.push({k:'man',x,z:462,fa:Math.PI});
  const wall=y=>{for(const x of[80,150,220,290,W-290,W-220,W-150,W-80])a.push({k:'wpn',x,z:12,y})};
- for(const dz of[-30,0,30])for(const rx of[95,W-95])a.push({k:'wpn',vert:1,x:rx,z:330+dz,y:0,rk:rx});wall(108);wall(58);
+ for(const dz of[-16,0,16])for(const rx of[95,W-95])a.push({k:'wpn',vert:1,x:rx,z:330+dz,y:0,rk:rx});wall(108);wall(58);
  a.push({k:'jew',x:W/2,z:300});
  for(const sd of[0,1])for(const uz of[200,345])for(let t=0;t<3;t++)for(let j=0;j<3;j++)a.push({k:'shf',x:sd?W-26:26,z:uz-38+j*38,y:12+t*30,fa:sd?-Math.PI/2:Math.PI/2,sd,uz});
- ARMSLOTS.push(...a);SPX.arm.x=W/2;SPX.arm.z=560;SPX.arm.yaw=Math.PI/2}
+ ARMSLOTS.push(...a);SPX.arm.x=W/2-215;SPX.arm.z=150;SPX.arm.yaw=0}
 {const _e=enterShop;enterShop=function(id){try{if(id=='arm')armSlots()}catch(e){}return _e.apply(this,arguments)}}
 function ARMROOM(m,J,H_,Q,T,tor,a1,a2,wood,wood2){const W=SRW,pal=[H_(wood),H_(wood2),H_('#3a3a40'),H_('#c8a040'),H_(a1),H_('#cfe8ff'),H_(a2),H_(T.st)],em=[TM.PK,TM.TB,.06,.06,0,.08,0,0],P=(k,x,y,z,r)=>TPS(m,k,x,y,z,100,r||0,pal,em);
  /* the weapon wall: dark panelling, a velvet plaque for every weapon */
  for(const cx of[185,W-185]){m.box(cx,22,6,290,128,3,J(wood2,.05),TM.TB);m.box(cx,148,7,300,5,5,J(wood,.05),TM.TB);m.box(cx,20,7,300,4,5,J(wood,.05),TM.TB);for(const x of[cx-148,cx+148])m.box(x,20,7,5,132,5,J(wood,.05),TM.TB)}
  for(const d of ARMSLOTS)if(d.k=='wpn'&&!d.vert)P('ar_plaque',d.x,d.y-6,8,0);
  /* the freestanding racks */
- for(const rx of[95,W-95])P('ar_frack',rx,0,330,Math.PI/2);
+ for(const rx of[95,W-95])TPS(m,'ar_frack',rx,0,330,50,Math.PI/2,pal,em);
  /* mannequin plinths */
  for(const d of ARMSLOTS)if(d.k=='man')P('ar_plinth',d.x,0,d.z,0);
  /* the jewel vitrine and the special-offers table */
@@ -18278,16 +18278,19 @@ function WPNHOOK(d,n0){const n1=CHM.n;if(n1<=n0)return;const B=CHM.dbg();let x0=
  for(const px of pts){let lo=1e9;for(let v=n0;v<n1;v++){const q=v*10;if(Math.abs(B[q]-px)<2.2&&B[q+1]<lo)lo=B[q+1]}if(lo>1e8)continue;
   const y=lo-1.1;CHM.P(px,y,13,1.1,1.1,5,ir,{});CHM.P(px,y+1.6,16.6,1,2.2,1,ir2,{});CHM.P(px,y,8.6,2.4,2.4,1,ir2,{})}}
 /* a weapon in a floor rack stands upright, pommel in the base cup, blade through the top rail */
-function WPNVERT(d,n0){const lk=mqLook(d.it),K=CHM.K;CHM.setF(d.x,10,d.z,40,0,0,0,null,SHOV===d?.35:0);
+function WPNVERT(d,n0){const lk=mqLook(d.it),K=CHM.K;CHM.setF(d.x,10,d.z,54,0,0,0,null,SHOV===d?.35:0);
  try{WSTANCE=null;WABS={ax:0,az:0,tw:0};STFSUB=null;WTHM=lk.st.wth||'f';if(d.it.slot=='Weapon')CHM.weapon(lk.st.wt,lk.st.wc,[0,0,0],0,null,1,lk.st.wtr,lk.st.wb,lk.st.wgc)}catch(e){}finally{WABS=null}
  const n1=CHM.n;if(n1<=n0)return;const B=CHM.dbg();let y0=1e9,y1=-1e9,x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let v=n0;v<n1;v++){const q=v*10;y0=Math.min(y0,B[q+1]);y1=Math.max(y1,B[q+1]);x0=Math.min(x0,B[q]);x1=Math.max(x1,B[q]);z0=Math.min(z0,B[q+2]);z1=Math.max(z1,B[q+2])}
- const sc=Math.min(1.6,92/Math.max(1,y1-y0),24/Math.max(1,x1-x0,z1-z0)),cx=(x0+x1)/2,cz=(z0+z1)/2;
- for(let v=n0;v<n1;v++){const q=v*10;B[q]=d.x+(B[q]-cx)*sc;B[q+1]=13+(B[q+1]-y0)*sc;B[q+2]=d.z+(B[q+2]-cz)*sc}}
+ const sc=1,cx=(x0+x1)/2,cz=(z0+z1)/2;
+ for(let v=n0;v<n1;v++){const q=v*10;B[q]=d.x+(B[q]-cx)*sc;B[q+1]=3.5+(B[q+1]-y0)*sc;B[q+2]=d.z+(B[q+2]-cz)*sc}}
 /* the jewels sit in two rows on the velvet */
 /* more on the shelves: extra weapons, armour, rings and amulets each visit */
 {const _ec=enterCamp;enterCamp=function(){const r=_ec.apply(this,arguments);try{if(P&&Array.isArray(P.sg)&&!P.sg._more){const il=Math.max(1,P.lv),fl=typeof FLR!='undefined'?FLR:1,mx=fl<4?1:2;
   const mk=sl=>{let it;for(let t=0;t<70;t++){it=gear(il,0,P.cls,sl);if(it.slot==sl&&it.r<=mx)break}return it};
-  for(const sl of['Weapon','Weapon','Weapon','Weapon','Weapon','Weapon','Weapon','Weapon','Helm','Armor','Shoulder','Hands','Legs','Feet','Offhand','Cape','Ring','Ring','Ring','Ring','Amulet','Amulet'])try{P.sg.push(mk(sl))}catch(e){}
+  for(const sl of['Weapon','Weapon','Weapon','Weapon','Helm','Armor','Shoulder','Hands','Legs','Feet','Offhand','Cape','Ring','Ring','Ring','Ring','Amulet','Amulet'])try{P.sg.push(mk(sl))}catch(e){}
+  /* and something for every other calling too: weapons, off-hands and armour made for each class, for custom builds */
+  const mkc=(cl,sl)=>{let it;for(let t=0;t<70;t++){it=gear(il,0,cl,sl);if(it&&it.slot==sl&&it.r<=mx)break}return it};
+  for(const cl of Object.keys(CL).filter(c=>c!=P.cls))for(const sl of['Weapon','Weapon','Offhand','Armor','Helm'])try{const it=mkc(cl,sl);if(it)P.sg.push(it)}catch(e){}
   P.sg._more=1}}catch(e){}return r}}
 var SHOPRECTS=window.SHOPRECTS||{};SHOPRECTS.arm=[[ARMRT.W/2-98,268,ARMRT.W/2+98,332],[70,280,120,380],[ARMRT.W-120,280,ARMRT.W-70,380]];
 

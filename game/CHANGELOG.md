@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.52.0
+
+- The armourer now stocks gear for every class, not just yours: weapons, off-hands, chest pieces and helms made for each calling, so custom blueprints have something to work from.
+- The special-offers table no longer stands in the doorway: it has moved to the back corner by the counter.
+- Six mannequins now stand in two lines either side of the aisle, so more outfits are on show.
+- The floor racks are now a person's height, and the weapons in them stand at their true size instead of being stretched to fill the rack.
+
 ## 2.51.0
 
 - Every beast companion now fights with three skills of its own, used by itself in a fight (shown on its companion sheet, J):
