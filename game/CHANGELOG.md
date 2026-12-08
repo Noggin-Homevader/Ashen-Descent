@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.47.1
+
+- The trader's scales are cut down to table height.
+- The odd crystal clusters that sat in the back corners of every shop are gone.
+
 ## 2.47.0
 
 - The smithy is rebuilt from the ground up at true scale. The fences, signs and the oversized counter (the 'ghost wall') are gone; there is a clear aisle from the door to the counter.

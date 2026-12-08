@@ -16967,7 +16967,7 @@ function shopTheme(m){const T=townTh(),EX=T.ex,H_=c=>{const h=c.replace("#","");
   for(let k=0;k<26;k++){const p=Pk(pts(30,0));m.blob(p.x+p.nx*Rr(10,30),Rr(90,140),p.z+p.nz*Rr(10,30),Rr(.9,1.8),Rr(.9,1.8),Rr(.9,1.8),H_(Pk(['#ffe9a0','#a0c8ff','#e0a0ff','#ffffff'])),0,5,3,1)}}
  else{/* Ashen Hollow: a cavern town, so herbs drying from the beams, crystals pushing through the corners, sacks by the door */
   for(const p of pts(26,0))if(rn()<.55){const x=p.x+p.nx*5,z=p.z+p.nz*5,L=Rr(14,26);m.box(x,Y-L,z,.6,L,.6,J('#8a7a5a',.05));m.blob(x,Y-L-4,z,Rr(3,5),Rr(5,8),Rr(3,5),J(Pk(['#5a6a3a','#7a6a3a','#6a4a3a','#8a8a4a']),.12),.3,6,3)}
-  for(const[x,z]of corners.slice(0,2))for(let k=0;k<5;k++){const c=Pk(T.cr),h=Rr(12,34);m.cone(x+(x<W/2?1:-1)*Rr(0,14),0,z+Rr(0,14),Rr(3,6),h,6,H_(c),.7,Rr(0,3))}
+  if(0)for(const[x,z]of corners.slice(0,2))for(let k=0;k<5;k++){const c=Pk(T.cr),h=Rr(12,34);m.cone(x+(x<W/2?1:-1)*Rr(0,14),0,z+Rr(0,14),Rr(3,6),h,6,H_(c),.7,Rr(0,3))}
   for(const[x,z]of corners.slice(2))for(let k=0;k<4;k++)m.blob(x+(x<W/2?1:-1)*Rr(4,26),Rr(6,9)+(k>2?12:0),z-Rr(4,24),Rr(8,11),Rr(7,10),Rr(7,9),J(Pk(['#a08a64','#8a7656','#b09a70']),.08),.3,7,3)}
  if(window.DGX)DGX.tor=tor}
 /* ================= TOWN TERRACES: STAIRS, RAMPS AND AN UPPER LEVEL =================
@@ -18363,7 +18363,7 @@ function npcDress(lk){let ex='';try{ex=townTh().ex}catch(e){}const D=NPCDRESS[ex
    ribs. Every piece now has its own scale so tables stand at waist height, counters at the hip, shelves a little
    above head height and lanterns at shoulder height. */
 var TSCL={gt_arch:.82,gt_rtable:.75,gt_ctable:.85,gt_dtable:.85,gt_lantern:.62,gt_totem:.6,gt_candela:.6,gt_menhir:.6,gt_web:.8,gt_vat:.62,gt_hay:.55,
- tr_counter:.37,tr_scales:.66,tr_bags:.48,tr_shelf:.62,tr_cart:.55,tr_chest:.55,ap_shelf:.75,ap_brew:.65};
+ tr_counter:.37,tr_scales:.52,tr_bags:.48,tr_shelf:.62,tr_cart:.55,tr_chest:.55,ap_shelf:.75,ap_brew:.65};
 {const _T=TPS;TPS=function(m,key,x,y,z,s,rot,pal,em){return _T(m,key,x,y,z,s*(TSCL[key]||1),rot,pal,em)}}
 
 
