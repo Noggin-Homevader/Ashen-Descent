@@ -18999,4 +18999,37 @@ try{for(const k in NSK)if(MT[k])MT[k].hum=Object.assign({},MT[k].hum||{},NSK[k])
   CHM.P(0,.66*s,.035*s,.022*s*f,.03*s*f,.02*s*f,c,{em:1,lo:1});CHM.P(0,.7*s+.01*f,.035*s,.01*s,.02*s,.01*s,K('#ffffff'),{em:1,lo:1})}}catch(e){}return r}}
 
 
+/* ==== mod 54_expertise.js ==== */
+/* ================= CRAFTING EXPERTISE, AND FEWER LEGENDARIES AT LOW LEVEL =================
+   Crafting expertise: every piece you forge teaches your hands. Forging earns expertise (more for higher item levels and
+   better results); levels run from 1 to 50 through the ranks Novice, Apprentice, Journeyman, Artisan, Expert and
+   Master. Each level improves the forge's odds of a better rarity, raises the High Quality chance, and adds a little to
+   every stat of what you make. The forge window shows your rank and progress.
+   Legendary odds now grow with you: below level 30, a Legendary that rolls as ordinary loot is often a Rare instead
+   (most often at the lowest levels). Guaranteed Legendaries (boss rewards and the like) are untouched, and the forge's
+   own Legendary chance is scaled the same way. */
+var CXR=['Novice','Apprentice','Journeyman','Artisan','Expert','Master'];
+function cxInit(){if(P&&!P.cx)P.cx={xp:0,lv:1}}
+function cxNeed(L){return 60+L*30}
+function cxRank(L){return CXR[Math.min(CXR.length-1,Math.floor((L-1)/10))]}
+function cxGain(n){cxInit();const c=P.cx;if(c.lv>=50)return;c.xp+=n;let up=0;while(c.lv<50&&c.xp>=cxNeed(c.lv)){c.xp-=cxNeed(c.lv);c.lv++;up=1}
+ if(up){try{toast('⚒ Crafting expertise '+c.lv+' — '+cxRank(c.lv));AUD.ui()}catch(e){}}}
+/* how much low player level holds Legendaries back: .2 at level 1, rising to 1 at level 30 */
+function legF(){try{const L=P&&P.lv||1;return Math.max(.2,Math.min(1,.2+(L-1)*.8/29))}catch(e){return 1}}
+/* ---- loot: a rolled Legendary may become a Rare at low level ---- */
+{const _g=gear;gear=function(il,min,cl,sl){let it=_g.apply(this,arguments);try{if(it&&it.r==3&&(min||0)<3){const f=legF();let n=0;while(it.r==3&&Math.random()>f&&n++<6)it=_g.apply(this,arguments)}}catch(e){}return it};window.gear=gear}
+/* ---- the forge: expertise shifts the odds and the High Quality chance ---- */
+{const _o=fgOdds;fgOdds=function(){const o=_o.apply(this,arguments);try{cxInit();const L=P.cx.lv-1;let[C,M,R_,Lg]=o;if(Lg<.999){const sh=Math.min(C,L*.004);C-=sh;M+=sh*.45;R_+=sh*.45;Lg+=sh*.1;Lg*=legF();const s=C+M+R_+Lg;return[C/s,M/s,R_/s,Lg/s]}}catch(e){}return o}}
+{const _h=fgHQ;fgHQ=function(){const h=_h.apply(this,arguments);try{cxInit();return Math.min(.9,h+(P.cx.lv-1)*.004)}catch(e){return h}}}
+/* forging earns expertise, and adds the expertise bonus to the new piece's stats */
+{const _f=fgForge;fgForge=function(){const n0=P&&P.inv?P.inv.length:0;const r=_f.apply(this,arguments);
+ try{const res=FG&&FG.res,it=res&&res.it;if(it&&P.inv.length>n0&&!it._cx){it._cx=1;cxInit();const L=P.cx.lv-1,k=1+L*.004;if(L>0)for(const s in it.st)it.st[s]=Math.max(1,Math.round(it.st[s]*k));
+  cxGain(Math.round(12+(it.il||1)*1.5+(it.r||0)*12+(res.hq?10:0)))}}catch(e){console.warn('cx',e)}return r}}
+/* the forge window shows the rank and progress */
+{const _fh=fgHtml;fgHtml=function(){let h=_fh.apply(this,arguments);try{cxInit();const c=P.cx,pc=c.lv>=50?100:Math.round(c.xp/cxNeed(c.lv)*100),L=c.lv-1;
+ const bar=`<div class="cxb" title="Better rarity odds, +${(L*.4).toFixed(1)}% High Quality chance and +${(L*.4).toFixed(1)}% stats on what you forge"><b>⚒ Crafting expertise ${c.lv}</b> <small>${cxRank(c.lv)}${c.lv<50?' · '+c.xp+'/'+cxNeed(c.lv):' · mastered'}</small><i><u style="width:${pc}%"></u></i></div>`;
+ h=bar+h}catch(e){}return h}}
+{const st=document.createElement('style');st.textContent='.cxb{margin:0 0 8px;padding:6px 10px;border:1px solid #5a4630;border-radius:7px;background:#1a130d}.cxb small{color:#c8b48a}.cxb i{display:block;height:6px;margin-top:4px;background:#2a2018;border-radius:3px;overflow:hidden}.cxb u{display:block;height:100%;background:linear-gradient(90deg,#c8682a,#ffd27a)}';document.head.appendChild(st)}
+
+
 </script></body></html>
