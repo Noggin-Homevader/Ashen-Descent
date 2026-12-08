@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.57.0
+
+Gathering nodes are designed now, modelled in Blender. Ore is no longer a lump on the floor: every vein is a faceted rock outcrop that breaks out of the nearest dungeon wall, with seams of ore and a cluster of crystals in the ore's own colour, and rubble at its foot. Timber nodes are whole trees standing near a wall (ash, old oak, yew, ironwood and smouldering emberwood, each its own shape, emberwood with glowing cracks), with a fresh axe notch facing you; they sway while you chop and leave a stump behind when felled.
+
 ## 2.56.0
 
 The apothecary's wall shelves are rebuilt in Blender as clean display shelves holding nothing but the wares: every item stands in a group of three in its own bay over a brass label plate (health and mana potions on the left wall, tonics, Return Scrolls and Phoenix Feathers on the right). The Return Scroll is now a real scroll: a parchment roll on gilt-tipped rods, tied with a red ribbon and wax seal, its open leaf glowing with the rune of returning. The Phoenix Feather is a proper flame-coloured feather standing in a small gilt holder, glowing from crimson to white-hot at the tip; dropped feathers in the dungeon use the new model too.
