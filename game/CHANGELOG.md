@@ -2,6 +2,16 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.48.0
+
+- Necromancers now raise an Abomination: a hulking stitched brute that follows you everywhere like the Beastwarden's bear. The Companion Bar, Mend (H) and the 25 second return all work for it.
+- It levels like a Fighter: 60% of every kill's experience, up to your level. Each level gives 3 points for Strength (damage) or Vitality (health and armour).
+- Give it gear from your bag: a two-handed weapon, or a one-handed weapon with an off-hand. The weapon shows on it and adds to its damage; a shield adds armour.
+- The Charnel Yard in town (Sister Morrow, Bonewright): level it, spend its points, change its gear, or reset the points for a fee. The yard's stone and lantern colours follow the town.
+- Towns follow a planned road map. Houses stand on set lots along the streets, facing the street, with their yards clear of every shop, the Beast Pen, the Charnel Yard, the plaza, the garden and the canal. No more houses jammed against the pen or the canal.
+- A south lane now runs behind the canal past the Beast Pen and the Charnel Yard.
+- Door prompts now always match the building you are standing at.
+
 ## 2.47.1
 
 - The trader's scales are cut down to table height.
