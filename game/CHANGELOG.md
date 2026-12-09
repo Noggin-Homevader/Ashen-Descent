@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.75.0
+
+Your Abomination now animates its attacks. Each blow has a wind-up, a fast strike and a recovery, and it works through a three-step round: with a weapon, an overhead chop, a side sweep and a rising backhand; bare-handed, a right jab, a left jab and a two-fisted slam.
+
 ## 2.74.0
 
 Big Fire, Primal and Earth blasts now erupt as a body of billows painted in hard flat tones: a rising cap, a stem and a skirt rolling out along the ground, cooling from white-hot through red to a glowing crust and then smoke. Earth throws up the same shapes in dust, and big novas send a rolling ring out from the caster. While a top-tier spell is being cast the room darkens and reddens, and the instant it goes off the screen flashes to black-and-white ink for a split second; subclass finishers land with the same ink flash.
