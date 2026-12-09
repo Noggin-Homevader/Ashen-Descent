@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.74.0
+
+Big Fire, Primal and Earth blasts now erupt as a body of billows painted in hard flat tones: a rising cap, a stem and a skirt rolling out along the ground, cooling from white-hot through red to a glowing crust and then smoke. Earth throws up the same shapes in dust, and big novas send a rolling ring out from the caster. While a top-tier spell is being cast the room darkens and reddens, and the instant it goes off the screen flashes to black-and-white ink for a split second; subclass finishers land with the same ink flash.
+
 ## 2.73.0
 
 Heroes, companions and monsters keep their models but are shaded the way Small Magic paints its wizard: light wraps softly round them instead of cutting off hard, the sky fills them from above, and a painter's rim in the colour of nearby torches turns their edges so they stand out from dark rooms. The top quality setting's colour banding on figures is gentler.
