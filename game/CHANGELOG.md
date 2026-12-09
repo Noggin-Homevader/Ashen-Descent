@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.69.0
+
+The Abomination's weapon is now carried at a sensible size, about a third smaller than before. Its flesh is recoloured to look properly dead: cold, bloodless grey skin, bruised purple patches, a sickly grey-green gut and darker veins and seams, so it no longer glows warm under the town's lamps.
+
 ## 2.68.0
 
 The Abomination is now one solid creature. Its head is sculpted as a single piece, with the neck sunk into its hunch: a heavy, knotted brow, cheekbones, a broken nose, jaw hinges and a massive jutting jaw hanging open. Real eye sockets are carved into the face, one big and one small, holding bloodshot eyeballs with glowing, slit-pupilled irises under heavy lids. Its mouth is carved in too: gums along both jaws, uneven teeth rooted in them with a few missing, two lower tusks and a tongue. It has torn, pointed ears and a stapled scar across its scalp. Everything growing out of the body is now rooted in it: the spine is one continuous column under the skin of the back with its spines breaking through, and the ribs, bone spurs, shoulder maw and arm teeth all sit in the flesh instead of floating above it. The skull chain hangs lower so it no longer cuts through the face.
