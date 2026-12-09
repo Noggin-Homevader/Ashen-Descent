@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.70.0
+
+Only spells, fire, sparks and enchanted things glow now; stone floors, walls and pale armour no longer bloom. Darks have a little more depth and the screen's corners fall away softly while the middle stays clear.
+
 ## 2.69.0
 
 The Abomination's weapon is now carried at a sensible size, about a third smaller than before. Its flesh is recoloured to look properly dead: cold, bloodless grey skin, bruised purple patches, a sickly grey-green gut and darker veins and seams, so it no longer glows warm under the town's lamps.
