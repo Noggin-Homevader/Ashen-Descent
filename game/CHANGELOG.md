@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.68.0
+
+The Abomination is now one solid creature. Its head is sculpted as a single piece, with the neck sunk into its hunch: a heavy, knotted brow, cheekbones, a broken nose, jaw hinges and a massive jutting jaw hanging open. Real eye sockets are carved into the face, one big and one small, holding bloodshot eyeballs with glowing, slit-pupilled irises under heavy lids. Its mouth is carved in too: gums along both jaws, uneven teeth rooted in them with a few missing, two lower tusks and a tongue. It has torn, pointed ears and a stapled scar across its scalp. Everything growing out of the body is now rooted in it: the spine is one continuous column under the skin of the back with its spines breaking through, and the ribs, bone spurs, shoulder maw and arm teeth all sit in the flesh instead of floating above it. The skull chain hangs lower so it no longer cuts through the face.
+
 ## 2.67.0
 
 Every scabbard is rebuilt in Blender with far more detail. All share a moulded mouth rim, a long locket with a pointed lower edge, engraved scrolls and a gem set in a bezel; two suspension bands edged with beading, each with a lug and a hanging ring; and an openwork chape with a fleur point and a ball finial. Leather is tooled with a pressed diamond lattice, saddle-stitched down both edges and bound with crossed garters below the locket. Wood shows fine grain, metal edge binding with clips and a carved knotwork band. Metal has a raised centre rib, engraved vines with leaves climbing the face and rivets down the edges. Drakehide is covered front and back in rows of overlapping shingled scales, with a crest of small ivory spines down the back edge.
