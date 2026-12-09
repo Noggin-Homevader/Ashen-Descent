@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.71.0
+
+Dungeon walls are now coursed stone blocks and floors and ceilings irregular flagstones, each stone one flat colour with thin dark joints and edges that catch the torchlight, instead of noisy grain. The room also answers a fight: fire spells char the stone with cracks glowing ember-red as they cool, ice spells rime it white-blue, and Earth spells and boss blows crack it open, all fading after a few seconds.
+
 ## 2.70.0
 
 Only spells, fire, sparks and enchanted things glow now; stone floors, walls and pale armour no longer bloom. Darks have a little more depth and the screen's corners fall away softly while the middle stays clear.
