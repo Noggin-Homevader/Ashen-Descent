@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.76.0
+
+The sheath bench is rebuilt from the ground up. Brannoch now works from seven designs: Knightly, Sylvan, Runeforged, Drakeborn, Regalia, Northern and Nightblade. Each has its own locket, mounts, body decoration and chape, modelled down to rivets, beading, leaves, runes, claws and pearls. On the Details tab you choose the chape (nine kinds), which stones are set (none, locket, locket and chape, or a full set), the jewel colour (ten stones), the cut, the metal finish (polished, blackened, gilded or verdigris) and the engraving on the locket and chape (scrollwork, oak leaf, runes or knotwork). The preview turns slowly, can zoom to the locket or chape, and can switch to a blueprint of the design with every part labelled. Scabbards are now cut close to the blade they carry, and enchant light no longer shows on a sheathed or stowed blade.
+
 ## 2.75.0
 
 Your Abomination now animates its attacks. Each blow has a wind-up, a fast strike and a recovery, and it works through a three-step round: with a weapon, an overhead chop, a side sweep and a rising backhand; bare-handed, a right jab, a left jab and a two-fisted slam.
