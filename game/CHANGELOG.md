@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.72.0
+
+Lightning is now one real path that strikes, gutters to a dim thread and strikes again down the same path up to three times, with forks and sparks on each strike. Fire particles use a true heat colour scale from deep red to white-hot, and smoke breaks up from its edges as it thins. Casting circles now write themselves in from the rim inward, each ring traced by a bright point, with runes popping in as their ring finishes. Painted stone also renders faster.
+
 ## 2.71.0
 
 Dungeon walls are now coursed stone blocks and floors and ceilings irregular flagstones, each stone one flat colour with thin dark joints and edges that catch the torchlight, instead of noisy grain. The room also answers a fight: fire spells char the stone with cracks glowing ember-red as they cool, ice spells rime it white-blue, and Earth spells and boss blows crack it open, all fading after a few seconds.
