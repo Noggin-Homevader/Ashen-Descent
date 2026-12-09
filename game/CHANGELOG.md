@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.67.0
+
+Every scabbard is rebuilt in Blender with far more detail. All share a moulded mouth rim, a long locket with a pointed lower edge, engraved scrolls and a gem set in a bezel; two suspension bands edged with beading, each with a lug and a hanging ring; and an openwork chape with a fleur point and a ball finial. Leather is tooled with a pressed diamond lattice, saddle-stitched down both edges and bound with crossed garters below the locket. Wood shows fine grain, metal edge binding with clips and a carved knotwork band. Metal has a raised centre rib, engraved vines with leaves climbing the face and rivets down the edges. Drakehide is covered front and back in rows of overlapping shingled scales, with a crest of small ivory spines down the back edge.
+
 ## 2.66.0
 
 The Abomination gets a grotesque pass inspired by flesh-golem art. Its hide is a patchwork of mauve, raw magenta, bruised brown and olive skin from different bodies, wrinkled and roped with dark raised veins. Every seam is closed with rows of iron surgical staples. A second mouth gapes in its shoulder, lined with jagged teeth, and more teeth break out along the seam of its weapon arm. It wears iron shackles with broken chain on its wrists and ankles, a heavy chain hung with skulls over its shoulders, and a feeding tube running from its back into its arm. Its head is bald and mauve with torn, pointed ears, and the glow that marks allies is dimmed on it so the flesh keeps its colour.
