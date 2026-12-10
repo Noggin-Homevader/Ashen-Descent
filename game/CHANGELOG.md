@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.88.0
+
+Figures are now lit by material. Skin has warm light bleeding through at the shadow edge; cloth gets a soft velvet edge; leather a low sheen; fur a soft wrapped light and bright fuzzy outline (wolves, bats, bears); bone an ivory sheen (skeletons); chitin and scale a hard glossy highlight (spiders, crabs, dragons); slimes look wet. Heroes and other people are judged surface by surface from their colours. Metal, gems and glowing parts keep their own shading. Also fixed: crabs threw an error every time they tried to cast.
+
 ## 2.87.0
 
 Some larger rooms in crypts, stone halls, water halls and overgrown ruins now have a raised platform or a sunken court in the middle, 32 units up or down, with stone retaining walls and a stair on two sides. The edges can't be walked over: you, your companions and enemies use the stairs, and enemies path round to them. Everyone stands at the right height, and ground spells, aiming and health bars follow the floor. Doorways and corridors stay at floor level.
