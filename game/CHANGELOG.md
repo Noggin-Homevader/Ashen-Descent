@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.79.0
+
+Each dungeon theme now has its own lighting: crypt torches burn cold blue-white, ember halls burn deep orange, flooded halls are cooler. The nearest torch now casts real shadows from you, monsters and pillars, and those shadows swing as you move between torches. The space between lights is darker, so torch pools stand out. Low graphics uses fewer lights for speed.
+
 ## 2.78.1
 
 Fixes the scabbard flashing on screen after leaving the sheath bench: the turning preview now draws inside the game's own frame and stops the moment the bench window closes (before, it kept redrawing over the game, which also cost frame rate). Fixes slow motion: when the frame rate drops below 20, the game now takes two half steps per frame instead of letting game time run slow. Lighter materials on lower settings: surface detail maps only on High, and torch highlights from the 4 nearest lights on Medium (8 on High).
