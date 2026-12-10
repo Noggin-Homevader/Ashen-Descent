@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.77.0
+
+The first stage of the graphics overhaul. Ancient stone dungeons (and crypt and flooded rooms) are now built from real 3D stonework modelled in Blender instead of painted boxes. Walls are courses of individual chamfered stones, each with its own depth, tilt and chipped corners. They stand on deep plinth blocks under a moulded cornice, some are damaged with missing or split stones and rubble at their feet, and outer corners are bound by quoin stones. Floors are raised, irregular flagstones with gaps, some cracked or broken. All of it catches the torchlight and casts shadows. Under the hood, the dungeon is split into chunks so only what the camera can see is drawn, kit pieces are drawn with GPU instancing, and every dungeon now comes from a seed, so the same seed rebuilds the same dungeon.
+
 ## 2.76.0
 
 The sheath bench is rebuilt from the ground up. Brannoch now works from seven designs: Knightly, Sylvan, Runeforged, Drakeborn, Regalia, Northern and Nightblade. Each has its own locket, mounts, body decoration and chape, modelled down to rivets, beading, leaves, runes, claws and pearls. On the Details tab you choose the chape (nine kinds), which stones are set (none, locket, locket and chape, or a full set), the jewel colour (ten stones), the cut, the metal finish (polished, blackened, gilded or verdigris) and the engraving on the locket and chape (scrollwork, oak leaf, runes or knotwork). The preview turns slowly, can zoom to the locket or chape, and can switch to a blueprint of the design with every part labelled. Scabbards are now cut close to the blade they carry, and enchant light no longer shows on a sheathed or stowed blade.
