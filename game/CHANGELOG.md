@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.89.0
+
+New in Options > TESTS: Run graphics test (about 2 minutes, from town). It builds a fixed dungeon in each of the seven themes with every feature on (platforms, sunken courts, galleries), tours each one with the camera, then walks through a gallery of all 65 Blender dungeon pieces with their names on screen. It measures frame times on your machine and shows average and worst-1% fps per theme, with piece and chunk counts (Copy results button). It returns you to town as you were; Esc stops it.
+
 ## 2.88.0
 
 Figures are now lit by material. Skin has warm light bleeding through at the shadow edge; cloth gets a soft velvet edge; leather a low sheen; fur a soft wrapped light and bright fuzzy outline (wolves, bats, bears); bone an ivory sheen (skeletons); chitin and scale a hard glossy highlight (spiders, crabs, dragons); slimes look wet. Heroes and other people are judged surface by surface from their colours. Metal, gems and glowing parts keep their own shading. Also fixed: crabs threw an error every time they tried to cast.

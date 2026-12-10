@@ -4149,7 +4149,7 @@ function playerMesh(uh,alpha){const lk=lookOf(P.cls,P.eq),o=Object.assign(lk.o,{
 const KF_=pp>=0||P.at>0?null:(window.KEYFWD?KEYFWD():null),st=chSt(P,P.x,P.y,pp>=0||P.at>0?P.face.x:KF_?KF_[0]:undefined,pp>=0||P.at>0?P.face.y:KF_?KF_[1]:undefined,true);Object.assign(st,lk.st);st.cast=(P.cs&&P.cs.t>0)||(P.at>0&&cat!='melee'&&!(w&&w.wt&&w.wt.endsWith('bow')))?1:0;
 let wa=null;WTRL.k=null;if(w){st.bow=!!w.wt?.endsWith('bow');wa=pp>=0?WA(w.wt,cat,pp,P.cmb):null;if(wa&&wa[7])WTRL.k=w.r>=2?(st.wgc||'#ffe9a0'):'#e8eefc';st.atk=pp>=0?{sw:wa?wa[0]:0,wa,p:pp,alt:(P.cmb||0)&1}:null}
 const buff=P.buff>0,top=Object.values(P.eq).some(i=>i.r>=3),fl=P.fl>0?.75:0;
-const fa=Math.sin(P._yaw||0),fb=Math.cos(P._yaw||0);
+if(window.BENCHHIDE)return;const fa=Math.sin(P._yaw||0),fb=Math.cos(P._yaw||0);
 CHM.setF(P.x+fa*aa[0]*.8,Math.max(0,-aa[1]*.4)+(window.GHT&&!DGG?GHT(P.x,P.y):0),P.y+fb*aa[0]*.8,uh,P._yaw,fl,buff?.3:0,[1,.7,.25],buff?.5:0);CHM.mc(9);
 if(GFX>=3&&GLBON&&GLBMAP[P.cls]!==undefined){CHM.glb(GLBMAP[P.cls],st,1.55);return}if(window.HERO3D){st.shd=P.shd||0;st.shth=P.shth;st.shth2=P.shthM=='sep'&&P.shth2||P.shth;HERO3D(o,st)}else CHM.human(o,st)}
 const PJ={
@@ -19524,6 +19524,7 @@ function DGK_build(){DGK.ck=[];DGK.pend=true;if(typeof DGG=='undefined'||!DGG||!
    else if(!nw&&H(i,j,87)<.035){add('dk_vo_vent_a',x,0,z,H(i,j,88)*6.28,1.2,1,[.16,.13,.12],[1.9,.75,.2]);n++}}
   else if(nw&&H(i,j,89)<.07){const hue=H(i,j,90),g=hue<.5?[.55,1.7,2.3]:[1.6,.75,2.3];add(H(i,j,91)<.5?'dk_cy_clus_a':'dk_cy_clus_b',x+(H(i,j,92)-.5)*14,0,z+(H(i,j,93)-.5)*14,H(i,j,94)*6.28,.8+H(i,j,95)*.6,.8+H(i,j,96)*.6,[c[0]*1.1,c[1]*1.1,c[2]*1.1],g);n++}}
  try{if(window.DGLVBUILD)n+=DGLVBUILD(add,gv,ch,H,colOf)||0}catch(e){console.warn('levels',e)}
+ try{if(window.DGSHOW&&window.DGSHOWK)n+=DGSHOWK(add,gv,ch,H,colOf)||0}catch(e){console.warn('show',e)}
  try{if(window.DGVERT)n+=DGVERT(add,gv,ch,H,colOf)||0}catch(e){console.warn('vert',e)}
  try{if(window.DGDRESS)n+=DGDRESS(add,gv,ch,H,colOf)||0}catch(e){console.warn('dress',e)}
  for(const[k,c]of chunks)DGK.ck.push(c);DGK.st={inst:n,chunks:DGK.ck.length};DGK.gpu=false}
@@ -20089,7 +20090,7 @@ var DGDRP={bones:{s:1.4,k:['dk_dr_bones_a','dk_dr_bones_b'],c:[.82,.78,.66]},deb
  urn:{s:1.6,k:['dk_dr_urn_a'],c:[.55,.33,.22]},candle:{s:1.3,k:['dk_dr_candle_a'],c:[.9,.85,.7],m:[2.1,1.35,.5],light:1},chain:{k:['dk_dr_chain_a'],c:[.3,.3,.33],m:[.42,.42,.46]},
  barrel:{s:1.9,k:['dk_dr_barrel_a'],c:[.44,.31,.2],m:[.32,.32,.35],block:16},crate:{s:1.7,k:['dk_dr_crate_a'],c:[.48,.36,.24],m:[.4,.32,.22],block:16},
  statue:{k:['dk_dr_statue_a'],c:null,block:13},web:{k:['dk_dr_web_a'],c:[.86,.86,.86]}};
-window.DGDRESS=function(add,gv,ch,H,colOf){if(!window.WPKM||!WPKM.dk_dr_bones_a)return 0;const D=typeof GFX!='undefined'?[.5,.85,1,1.15][Math.max(0,Math.min(3,GFX))]:1;let n=0;
+window.DGDRESS=function(add,gv,ch,H,colOf){if(window.DGSHOW)return 0;if(!window.WPKM||!WPKM.dk_dr_bones_a)return 0;const D=typeof GFX!='undefined'?[.5,.85,1,1.15][Math.max(0,Math.min(3,GFX))]:1;let n=0;
  window.DGCAND=[];
  const F=(i,j)=>gv(i,j)==0,pass=(i,j)=>F(i,j)&&((gv(i-1,j)==1&&gv(i+1,j)==1)||(gv(i,j-1)==1&&gv(i,j+1)==1));
  const keep=[];try{if(DGX&&DGX.start)keep.push([DGX.start.x,DGX.start.y,110]);if(typeof portal!='undefined'&&portal)keep.push([portal.x,portal.y,110]);if(DGX&&DGX.exit)keep.push([DGX.exit.x,DGX.exit.y,110])}catch(e){}
@@ -20129,7 +20130,7 @@ window.DGDRESS=function(add,gv,ch,H,colOf){if(!window.WPKM||!WPKM.dk_dr_bones_a)
      movement like a low wall (circles along it); the gallery is overhead and blocks nothing. One per room at most;
      galleries are kept 480 units apart.
    - Pool edges: in built-stone themes, every floor edge onto water gets a coping kerb and a step down to the water. */
-window.DGVERT=function(add,gv,ch,H,colOf){if(!window.WPKM||!WPKM.dk_vt_stair_1)return 0;let n=0;window.DGGAL=[];
+window.DGVERT=function(add,gv,ch,H,colOf){if(window.DGSHOW)return 0;if(!window.WPKM||!WPKM.dk_vt_stair_1)return 0;let n=0;window.DGGAL=[];
  const F=(i,j)=>gv(i,j)==0,pass=(i,j)=>F(i,j)&&((gv(i-1,j)==1&&gv(i+1,j)==1)||(gv(i,j-1)==1&&gv(i,j+1)==1));
  const keep=[];try{if(DGX&&DGX.start)keep.push([DGX.start.x,DGX.start.y,120]);if(DGX&&DGX.exit)keep.push([DGX.exit.x,DGX.exit.y,120]);if(typeof portal!='undefined'&&portal)keep.push([portal.x,portal.y,120]);
   for(const c of(typeof CH!='undefined'?CH:[]))keep.push([c.x,c.y,50]);for(const q of(typeof QN!='undefined'?QN:[]))if(q.fl===fl)keep.push([q.x,q.y,45])}catch(e){}
@@ -20142,7 +20143,7 @@ window.DGVERT=function(add,gv,ch,H,colOf){if(!window.WPKM||!WPKM.dk_vt_stair_1)r
   for(const[di,dj]of[[0,-1],[0,1],[-1,0],[1,0]]){const Xi=-dj,Xj=di;/* local +X along the wall */
    if(!ok(i,j,di,dj,tb)||ok(i-Xi,j-Xj,di,dj,tb))continue;/* only at the start of a run */
    let L=0;while(L<12&&ok(i+Xi*L,j+Xj*L,di,dj,tb))L++;if(L<6)continue;
-   if(H(i,j,200+di*3+dj)>PROB[tb])continue;
+   if(!window.BENCHFULL&&H(i,j,200+di*3+dj)>PROB[tb])continue;
    const cx=(i+Xi*L/2)*CSZ+20,cz=(j+Xj*L/2)*CSZ+20;if(DGGAL.some(g=>(g.x-cx)**2+(g.z-cz)**2<480*480))continue;
    let cc=1e9;for(let k=0;k<L;k++)cc=Math.min(cc,ch(i+Xi*k,j+Xj*k)||160);const G=Math.min(96,cc-62);if(G<70)continue;
    const sy=G/96,a=Math.atan2(-di,-dj),T=DGTH[tb],col=colOf(tb,i,j,210),last=Math.min(L-2,8);
@@ -20201,7 +20202,7 @@ function LVSEG(a,b){if(!LVON())return true;const dx=b.x-a.x,dy=b.y-a.y,n=Math.ce
  for(let s=1;s<=n;s++){const x=a.x+dx*s/n,y=a.y+dy*s/n,k=Math.floor(y/CSZ)*DGW+Math.floor(x/CSZ);if(k!==c){if(!LVOK(c,k))return false;c=k}}return true}
 
 /* ---------- generation ---------- */
-function DGLV_gen(bk){DGLV=null;try{if(typeof DGG=='undefined'||!DGG||!window.WPKM||!WPKM.dk_vt_flight_a||typeof DGR=='undefined'||!DGR||!DGR.length)return;
+function DGLV_gen(bk){DGLV=null;try{if(window.DGSHOW||typeof DGG=='undefined'||!DGG||!window.WPKM||!WPKM.dk_vt_flight_a||typeof DGR=='undefined'||!DGR||!DGR.length)return;
  const N=DGW*DGH,L={g:DGG,h:new Float32Array(N),r:new Int8Array(N),lo:new Float32Array(N),hi:new Float32Array(N),rects:[]};
  const seed=((window.DGLAST&&DGLAST.seed)||1)>>>0,Hs=(a,b)=>{let h=(seed^Math.imul(a+1,0x9E3779B1)^Math.imul(b+7,0x85EBCA77))>>>0;h^=h>>>16;h=Math.imul(h,0x7feb352d);h^=h>>>15;h=Math.imul(h,0x846ca68b);h^=h>>>16;return(h>>>0)/4294967296};
  const gv=(i,j)=>i<0||j<0||i>=DGW||j>=DGH?1:DGG[j*DGW+i],tok=(i,j)=>{const tb=thN(i,j);return!!(window.DGTH&&DGTH[tb])};
@@ -20209,7 +20210,7 @@ function DGLV_gen(bk){DGLV=null;try{if(typeof DGG=='undefined'||!DGG||!window.WP
  const pil=(typeof OB!='undefined'?OB:[]).filter(o=>!o.sm);
  const PROB={crypt:.6,grass:.55,water:.5,forest:.45};let made=0;
  for(let ri=1;ri<DGR.length&&made<3;ri++){const r=DGR[ri];if(r.x0==null||r.w<8||r.h<8)continue;if(DGX&&DGX.boss&&ri==2)continue;
-  const tb=thN(r.cx,r.cy);if(!PROB[tb]||Hs(ri,1)>PROB[tb])continue;
+  const tb=thN(r.cx,r.cy);if(!PROB[tb]||(!window.BENCHFULL&&Hs(ri,1)>PROB[tb]))continue;
   /* the biggest clear rectangle (3x3 to 7x7) with a ring of open floor round it, nearest the room's middle */
   const X0=(x0_,y0_,x1_,y1_)=>{for(let j=y0_-1;j<=y1_+1;j++)for(let i=x0_-1;i<=x1_+1;i++){if(gv(i,j)!==0||!tok(i,j)||L.h[j*DGW+i]||L.r[j*DGW+i])return false}
    const A=(x0_-1)*CSZ,B=(y0_-1)*CSZ,C=(x1_+2)*CSZ,D=(y1_+2)*CSZ,inb=(o,m)=>o.x>A-m&&o.x<C+m&&o.y>B-m&&o.y<D+m;return!(keep.some(o=>inb(o,20))||pil.some(o=>inb(o,o.r||20)))};
@@ -20280,6 +20281,94 @@ window.DGLVBUILD=function(add,gv,ch,H,colOf){if(!LVON()||!WPKM.dk_vt_flight_a)re
    people use "auto": each surface is judged skin, cloth or leather from its colour. window.MATON=0 turns it off. */
 var RACEMAT=r=>({goblin:1,orc:1,imp:1,cultist:9,skeleton:5,wraith:2,wolf:4,bat:4,bear:4,minotaur:4,spider:6,crab:6,dragon:6,slime:7,golem:8})[r]||9;
 var SPRMAT=s=>({skeleton:5,wolf:4,cwolf:4,cbear:4,clynx:4,cabom:1,orc:1,wraith:2,player:9})[s]||0;
+
+
+/* ==== mod 74_bench.js ==== */
+/* ================= STAGE 9: GRAPHICS TEST DUNGEON (2.89) =================
+   Options > TESTS > "Run graphics test" (in town, not in a party). The test:
+   1. builds a fixed-seed dungeon in each of the seven themes (crypt, stone halls, flooded halls, overgrown ruin,
+      cave, frozen pass, ember forge) with every feature switched on (platforms, sunken courts and galleries
+      wherever they fit), clears the foes, and films a slow camera tour through its rooms;
+   2. builds a kit gallery: every Blender dungeon piece (dk_*) set out in rows in a big hall, each one named on
+      screen as the camera passes;
+   3. measures every frame on this machine: average and worst-1% frame times per theme, with the number of kit
+      pieces, chunks, platforms and galleries in each dungeon;
+   4. shows the results (with a Copy button) and returns you to town where you were. Nothing is saved from the test
+      dungeons; your floor, map and progress are left as they were. Esc stops it at any point.
+   Results are kept in localStorage 'adBench' (the last five runs). */
+var BENCHPLAN=[{t:'crypt',n:'Bone Crypts',seed:71021},{t:'grass',n:'Ruined Halls',seed:71022},{t:'water',n:'Flooded Catacombs',seed:71023},{t:'forest',n:'Overgrown Temple',seed:71024},
+ {t:'cave',n:'Crystal Caverns',seed:71025},{t:'mount',n:'Frostpeak Pass',seed:71026},{t:'ember',n:'Ember Forge',seed:71027}];
+var BENCH={run:false,stop:false};
+/* ---- the kit gallery: called from DGK_build while DGSHOW is set ---- */
+window.DGSHOWK=function(add,gv,ch,H,colOf){window.DGSHOWL=[];if(!window.WPKM)return 0;const keys=Object.keys(WPKM).filter(k=>k.startsWith('dk_')).sort();let n=0;
+ const open=(i,j)=>{for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)if(gv(i+a,j+b)!==0)return false;return true};
+ const rooms=(typeof DGR!='undefined'?DGR:[]).slice().sort((a,b)=>b.w*b.h-a.w*a.h),spots=[];
+ for(const r of rooms){if(r.x0==null)continue;for(let j=r.y1-1;j>=r.y0+1;j-=3)for(let i=r.x0+1;i<=r.x1-1;i+=2)if(open(i,j))spots.push([i,j])}
+ const GLOW={dk_vo_vent_a:[1.9,.75,.2],dk_cy_clus_a:[.55,1.7,2.3],dk_cy_clus_b:[1.6,.75,2.3],dk_dr_candle_a:[2.1,1.35,.5]};
+ for(let q=0;q<keys.length&&q<spots.length;q++){const k=keys[q],g=WPKM[k],[i,j]=spots[q];let my=0;try{my=1e9;for(let v=1;v<g.pos.length;v+=3)my=Math.min(my,g.pos[v]/15000);if(!isFinite(my))my=0}catch(e){my=0}
+  const x=i*CSZ+20,z=j*CSZ+20,y=Math.max(0,-my*40),tb='grass',T=DGTH[tb]||{moss:[.3,.35,.3]};add(k,x,y,z,0,1,1,colOf(tb,i,j,300),GLOW[k]||T.moss);n++;DGSHOWL.push({k,x,z})}
+ return n};
+/* ---- running it ---- */
+function benchUI(){let d=document.getElementById('bench');if(d)return d;d=document.createElement('div');d.id='bench';
+ d.style.cssText='position:fixed;inset:0;z-index:9000;pointer-events:auto;font:14px Georgia,serif;color:#efe6cf';
+ d.innerHTML='<div id="benchcap" style="position:absolute;left:50%;top:18px;transform:translateX(-50%);background:rgba(14,10,6,.78);border:1px solid #7a6340;padding:8px 18px;border-radius:6px;text-align:center;min-width:320px"></div>'+
+  '<div id="benchres" style="display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(18,13,8,.95);border:1px solid #9a7c48;padding:18px 22px;border-radius:8px;max-height:84vh;overflow:auto"></div>';
+ document.body.appendChild(d);return d}
+const benchCap=(a,b)=>{const c=document.getElementById('benchcap');if(c)c.innerHTML='<b style="color:#f3cf7a">Graphics test</b> · '+a+(b?'<br><span style="opacity:.85;font-size:12px">'+b+'</span>':'')+'<br><span style="opacity:.6;font-size:11px">Esc to stop</span>'};
+const benchWait=ms=>new Promise(r=>setTimeout(r,ms));
+function benchStats(a){if(!a.length)return{avg:0,p99:0,fps:0,n:0};const s=a.slice().sort((x,y)=>x-y),avg=a.reduce((x,y)=>x+y,0)/a.length,p99=s[Math.min(s.length-1,Math.floor(s.length*.99))];return{avg:+avg.toFixed(1),p99:+p99.toFixed(1),fps:+(1000/avg).toFixed(avg>100?1:0),low:+(1000/p99).toFixed(p99>100?1:0),n:a.length}}
+async function benchGo(){if(BENCH.run)return;
+ if(typeof camp!='undefined'&&!camp){toast('Run the graphics test from town');return}
+ try{if(typeof mpPlayers=='function'&&mpPlayers().length>0){toast('Leave your party to run the graphics test');return}}catch(e){}
+ try{if(typeof om!='undefined'&&om)om.hidden=true;document.querySelectorAll('#om,.opts').forEach(e=>e.hidden=true)}catch(e){}
+ const sv={fl,seen:[...seen],x:P.x,y:P.y,hp:P.hp,mp:P.mp,TPV:window.TPV,tp:C3.tp,yaw:C3.yaw,dst:C3.dst,pt:C3.pt,cd:C3.cd,pe:C3.pe,hd:window.CAMLK?CAMLK.hd:null,FORCEL:window.FORCEL};
+ BENCH.run=true;BENCH.stop=false;const ui=benchUI();ui.style.display='';document.getElementById('benchres').style.display='none';
+ const cam={yaw:0,d:300,pt:.36};let rec=null;const res=[];let last=performance.now(),loop=true;
+ const key=e=>{if(e.key=='Escape'){BENCH.stop=true}e.stopPropagation();e.preventDefault()};window.addEventListener('keydown',key,true);window.addEventListener('keyup',key,true);
+ const tick=t=>{if(!loop)return;const dt=t-last;last=t;if(rec&&dt>0&&dt<5000)rec.push(dt);
+  try{window.TPV=1;C3.tp=1;C3.yaw=cam.yaw;C3.dst=cam.d;C3.pt=cam.pt;C3.cd=cam.d;C3.pe=cam.pt;if(window.CAMLK)CAMLK.hd=Math.PI-cam.yaw;
+   E.length=0;if(typeof ZN!='undefined')ZN.length=0;if(typeof PR!='undefined')PR.length=0;P.hp=mxh();P.mp=mxm();P.mv=null;P.tgt=null;for(const k in keys)keys[k]=0}catch(e){}
+  requestAnimationFrame(tick)};requestAnimationFrame(tick);
+ window.BENCHHIDE=1;window.BENCHFULL=1;
+ try{
+  for(let ti=0;ti<BENCHPLAN.length&&!BENCH.stop;ti++){const pl=BENCHPLAN[ti];benchCap(pl.n+' ('+(ti+1)+'/'+(BENCHPLAN.length+1)+')','building');
+   DGTEST(pl.seed,'rooms',3,pl.t);window.FORCEL=null;await benchWait(1500);
+   const rooms=DGR.slice().sort((a,b)=>b.w*b.h-a.w*a.h).slice(0,6);rec=[];
+   for(let ri=0;ri<rooms.length&&!BENCH.stop;ri++){const r=rooms[ri];P.x=r.px;P.y=r.py;benchCap(pl.n+' ('+(ti+1)+'/'+(BENCHPLAN.length+1)+')','room '+(ri+1)+' of '+rooms.length);
+    const t0=performance.now();while(performance.now()-t0<1600&&!BENCH.stop){cam.yaw+=.012;cam.pt=.34+Math.sin(cam.yaw*1.7)*.06;await benchWait(16)}}
+   const st=benchStats(rec);rec=null;
+   res.push(Object.assign({theme:pl.n,kit:(window.DGK&&DGK.st&&DGK.st.inst)||0,chunks:(window.DGK&&DGK.st&&DGK.st.chunks)||0,plat:(window.DGLV&&DGLV.g===DGG?DGLV.rects.length:0),gal:(window.DGGAL||[]).length},st))}
+  if(!BENCH.stop){benchCap('Kit gallery ('+(BENCHPLAN.length+1)+'/'+(BENCHPLAN.length+1)+')','building');window.DGSHOW=1;DGTEST(71030,'hall',3,'grass');window.FORCEL=null;await benchWait(1800);window.DGSHOW=0;window.BENCHLT=1;
+   const L=window.DGSHOWL||[];rec=[];cam.d=210;cam.pt=.3;cam.yaw=0;
+   for(let q=0;q<L.length&&!BENCH.stop;q+=3){const grp=L.slice(q,q+3),cx=grp.reduce((a,o)=>a+o.x,0)/grp.length,cz=Math.max(...grp.map(o=>o.z));P.x=cx;P.y=cz+70;
+    benchCap('Kit gallery: pieces '+(q+1)+'–'+(q+grp.length)+' of '+L.length,grp.map(o=>o.k).join(' · '));await benchWait(1100)}
+   const st=benchStats(rec);rec=null;res.push(Object.assign({theme:'Kit gallery ('+L.length+' pieces)',kit:(DGK.st&&DGK.st.inst)||0,chunks:(DGK.st&&DGK.st.chunks)||0,plat:0,gal:0},st))}
+ }catch(e){console.warn('bench',e)}
+ /* back to town as you were */
+ loop=false;rec=null;window.BENCHLT=0;window.BENCHHIDE=0;window.BENCHFULL=0;window.DGSHOW=0;window.FORCEL=sv.FORCEL||null;window.removeEventListener('keydown',key,true);window.removeEventListener('keyup',key,true);
+ try{fl=sv.fl;seen.length=0;seen.push(...sv.seen);E.length=0;enterCamp(0);P.x=sv.x;P.y=sv.y;P.hp=sv.hp;P.mp=sv.mp}catch(e){console.warn('bench return',e)}
+ try{window.TPV=sv.TPV;C3.tp=sv.tp;C3.yaw=sv.yaw;C3.dst=sv.dst;C3.pt=sv.pt;C3.cd=sv.cd;C3.pe=sv.pe;if(window.CAMLK&&sv.hd!=null)CAMLK.hd=sv.hd}catch(e){}
+ BENCH.run=false;benchShow(res,BENCH.stop)}
+function benchShow(res,stopped){const ui=benchUI(),box=document.getElementById('benchres');document.getElementById('benchcap').style.display='none';box.style.display='';
+ let gpu='';try{const gl=document.createElement('canvas').getContext('webgl'),x=gl&&gl.getExtension('WEBGL_debug_renderer_info');gpu=x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):''}catch(e){}
+ const rec={when:new Date().toISOString(),ver:(window.VER||''),gfx:(typeof GFXN!='undefined'?GFXN[GFX]:GFX),gpu,stopped:!!stopped,res};
+ try{const a=JSON.parse(localStorage.getItem('adBench')||'[]');a.unshift(rec);localStorage.setItem('adBench',JSON.stringify(a.slice(0,5)))}catch(e){}
+ const th='style="text-align:left;padding:4px 10px;border-bottom:1px solid #6a5434;color:#f3cf7a;font-weight:normal"',td='style="padding:4px 10px;border-bottom:1px solid #3a2e1e"';
+ let h='<div style="font-size:18px;color:#f3cf7a;margin-bottom:4px">Graphics test '+(stopped?'(stopped early)':'results')+'</div><div style="opacity:.75;font-size:12px;margin-bottom:10px">Graphics: '+rec.gfx+(gpu?' · '+gpu:'')+'</div>';
+ h+='<table style="border-collapse:collapse;font-size:13px"><tr><th '+th+'>Dungeon</th><th '+th+'>Avg fps</th><th '+th+'>Worst 1% fps</th><th '+th+'>Avg frame</th><th '+th+'>Kit pieces</th><th '+th+'>Chunks</th><th '+th+'>Platforms</th><th '+th+'>Galleries</th></tr>';
+ for(const r of res)h+='<tr><td '+td+'>'+r.theme+'</td><td '+td+'>'+r.fps+'</td><td '+td+'>'+r.low+'</td><td '+td+'>'+r.avg+' ms</td><td '+td+'>'+r.kit+'</td><td '+td+'>'+r.chunks+'</td><td '+td+'>'+r.plat+'</td><td '+td+'>'+r.gal+'</td></tr>';
+ h+='</table><div style="margin-top:14px;display:flex;gap:10px;justify-content:flex-end"><button id="benchcopy" style="padding:6px 14px">Copy results</button><button id="benchclose" style="padding:6px 14px">Close</button></div>';
+ box.innerHTML=h;
+ document.getElementById('benchclose').onclick=()=>{ui.remove()};
+ document.getElementById('benchcopy').onclick=()=>{const t='Ashen Descent graphics test '+rec.when+' · '+rec.gfx+(gpu?' · '+gpu:'')+'\n'+res.map(r=>r.theme+': '+r.fps+' fps avg, '+r.low+' fps worst 1%, '+r.avg+' ms, '+r.kit+' kit pieces, '+r.chunks+' chunks, '+r.plat+' platforms, '+r.gal+' galleries').join('\n');
+  try{navigator.clipboard.writeText(t);toast('Results copied')}catch(e){prompt('Copy the results:',t)}}}
+window.benchGo=benchGo;
+/* ---- the Options entry ---- */
+if(typeof optDraw=='function'){const _od=optDraw;optDraw=function(){_od.apply(this,arguments);try{const p=(typeof om!='undefined'&&om)?om.querySelector('.op'):document.querySelector('.op');if(!p||p.querySelector('#benchopt'))return;
+ const h=document.createElement('h3');h.textContent='TESTS';const r=document.createElement('div');r.className='or';r.id='benchopt';const s=document.createElement('span');s.textContent='Graphics test (about 2 min)';
+ const b=document.createElement('button');b.textContent='Run';b.onclick=()=>{benchGo()};r.append(s,b);p.append(h,r)}catch(e){}}}
+/* the gallery is lit by two work lamps that follow the camera */
+{const _l=lights3;lights3=function(){const a=_l();try{if(window.BENCHLT&&typeof P!='undefined'){a.length=Math.min(a.length,6);a.unshift({x:P.x,y:P.y-60,h:90,r:260,c:[1.25,1.15,1]},{x:P.x-90,y:P.y-20,h:60,r:200,c:[.7,.75,.85]})}}catch(e){}return a}}
 
 
 </script></body></html>
