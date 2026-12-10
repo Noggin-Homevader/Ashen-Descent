@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.84.0
+
+Every passage up to three cells wide now opens into its rooms under a real stone arch: rusticated jambs, a moulded impost, voussoirs with a keystone and coursed stone above (pointed arches in the crypts). Volcanic halls get clusters of hexagonal basalt columns along their walls and glowing lava vents with broken crust in the open floor. Caves get glowing crystal clusters (cyan or violet) at the foot of their walls.
+
 ## 2.83.0
 
 Elementals are now made of their element. The Mage's Fire Elemental is a molten core in a shell of flame, with black obsidian plates split by glowing seams, a rock mask with burning eyes under a crown of fire, a tail of flame and rising embers. The Shaman's Living Stone is stacked boulders split by glowing cracks, mossy shoulders, huge rock fists and shards circling its head. In the dungeon, the elemental golems are now true elementals: Water (a rising swirl with foam rings, streaming water hair and wave fists over a whirlpool), Fire, Storm (a thundercloud lit from within, lightning cracking across it, a funnel of cloud below), Ice (clear faceted crystals that flash like gems, a shard crown, icicle claws) and Earth, plus a new Wind Elemental of whirling gusts with leaves caught in it. Gold and wood golems stay golems.
