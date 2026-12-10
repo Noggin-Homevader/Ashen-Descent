@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.85.0
+
+Dungeons are now dressed by rule: crypts get bone piles, wall urns, hanging chains, candle clusters that light the floor, hooded statues and cobwebs in corners; stone halls get barrels and crates against walls; caves, mountains and ember floors get fallen masonry and bones. Props stay clear of passages, arches, pillars, chests, gathering nodes, the entrance and the portal. Big props block movement. Density follows the graphics setting.
+
 ## 2.84.0
 
 Every passage up to three cells wide now opens into its rooms under a real stone arch: rusticated jambs, a moulded impost, voussoirs with a keystone and coursed stone above (pointed arches in the crypts). Volcanic halls get clusters of hexagonal basalt columns along their walls and glowing lava vents with broken crust in the open floor. Caves get glowing crystal clusters (cyan or violet) at the foot of their walls.
