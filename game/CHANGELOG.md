@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.81.0
+
+A new Scabbard Book of seven designs, each after real fittings: Gothic (quatrefoil locket, lancet chape with a knop), Norse (Borre ring-chain band, openwork chape with raven heads), Ottoman (filigree and granulation, stones in petalled bezels, an onion finial), Regalia (gilt cartouche, claw-set stone, acanthus, pearls, fleur-de-lis), Eastern (horn collar, cord knob and braided cord, end cap), Sylvan (leaf locket and vine) and Dwarven (stepped riveted bands, stones in stepped collets). Scabbard bodies now show their material: pebble-grain leather with stitched seams, tooled leather, wood grain under lacquer, planished metal, drakehide redone after crocodile leather, and shagreen (ray skin) for shadowhide. Fittings are polished metal that reflects light. Engraving is cut into the fittings: acanthus scrolls, an oak sprig, a real runic inscription, an interlace band. The Blueprint view and the design cards are traced live from the 3D scabbard. Older scabbards are drawn with the nearest new design.
+
 ## 2.80.0
 
 Grafts: the Charnel House blueprint is now drawn from the Abomination's real 3D model, traced as blueprint line-work and turning slowly. Click any graft (or View on blueprint) to see it on your Abomination before sewing it on, picked out in gold. If you have not found the rare part, Sister Morrow can supply one for Cinders, so every graft can be made. The Abomination now grips its weapon in its fist, blade out from the hand, instead of the hilt sitting inside its arm. Scabbard stones are now real cut gems (faceted, table-cut, pear and cabochon) in proper settings: bezels, claw prongs and stepped collets, with sparkle that moves as they turn. New stones: diamond, turquoise, coral, lapis, jade, pearl.
