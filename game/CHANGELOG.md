@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.86.0
+
+Built-stone rooms with a long straight wall can now have a raised gallery: a stone stair climbs along the wall to a walkway on stepped corbels with a turned-baluster balustrade and a doorway behind it. The stair blocks movement like a low wall; the gallery is overhead and blocks nothing. Pools in built-stone themes get a coping kerb and a step down to the water. Movement and combat stay on the flat floor.
+
 ## 2.85.0
 
 Dungeons are now dressed by rule: crypts get bone piles, wall urns, hanging chains, candle clusters that light the floor, hooded statues and cobwebs in corners; stone halls get barrels and crates against walls; caves, mountains and ember floors get fallen masonry and bones. Props stay clear of passages, arches, pillars, chests, gathering nodes, the entrance and the portal. Big props block movement. Density follows the graphics setting.
