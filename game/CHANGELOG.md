@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.87.0
+
+Some larger rooms in crypts, stone halls, water halls and overgrown ruins now have a raised platform or a sunken court in the middle, 32 units up or down, with stone retaining walls and a stair on two sides. The edges can't be walked over: you, your companions and enemies use the stairs, and enemies path round to them. Everyone stands at the right height, and ground spells, aiming and health bars follow the floor. Doorways and corridors stay at floor level.
+
 ## 2.86.0
 
 Built-stone rooms with a long straight wall can now have a raised gallery: a stone stair climbs along the wall to a walkway on stepped corbels with a turned-baluster balustrade and a doorway behind it. The stair blocks movement like a low wall; the gallery is overhead and blocks nothing. Pools in built-stone themes get a coping kerb and a step down to the water. Movement and combat stay on the flat floor.
