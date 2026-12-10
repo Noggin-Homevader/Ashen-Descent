@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.82.0
+
+Built dungeons now have real stone columns: a moulded base, a shaft of drums (some fluted) and a capital, sized to the ceiling. Crypt walls have burial niches cut into them, some with a skull and bones. Forest ruins are overgrown, with ivy hanging from the walls and roots over their feet. Caves have dripstone columns where a stalagmite met a stalactite, stalactite clusters along the walls and stalagmites at their feet; the frozen halls get icicles and ice-crusted columns. The leaning rock spires in caves are gone, and the stonework's blocks and flagstones now sit nearly true instead of tilting.
+
 ## 2.81.0
 
 A new Scabbard Book of seven designs, each after real fittings: Gothic (quatrefoil locket, lancet chape with a knop), Norse (Borre ring-chain band, openwork chape with raven heads), Ottoman (filigree and granulation, stones in petalled bezels, an onion finial), Regalia (gilt cartouche, claw-set stone, acanthus, pearls, fleur-de-lis), Eastern (horn collar, cord knob and braided cord, end cap), Sylvan (leaf locket and vine) and Dwarven (stepped riveted bands, stones in stepped collets). Scabbard bodies now show their material: pebble-grain leather with stitched seams, tooled leather, wood grain under lacquer, planished metal, drakehide redone after crocodile leather, and shagreen (ray skin) for shadowhide. Fittings are polished metal that reflects light. Engraving is cut into the fittings: acanthus scrolls, an oak sprig, a real runic inscription, an interlace band. The Blueprint view and the design cards are traced live from the 3D scabbard. Older scabbards are drawn with the nearest new design.
