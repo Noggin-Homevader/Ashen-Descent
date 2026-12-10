@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.78.0
+
+Stage 3 of the graphics overhaul. Every surface in the world now has a material: stone, rock, wood, metal, bone, straw, earth, moss, crystal, water or plaster. Each is shaded by how rough or polished it is. Torches and daylight now leave real highlights that move as you walk past, polished surfaces catch soft reflections, metal tints its own shine, and rough earth and thatch stay matte. Stone, wood and metal also carry fine surface detail (pitted grain and hairline cracks, wood grain, brushed and pitted metal) projected onto them from every side, so it never stretches on walls and fades out at a distance.
+
 ## 2.77.0
 
 The first stage of the graphics overhaul. Ancient stone dungeons (and crypt and flooded rooms) are now built from real 3D stonework modelled in Blender instead of painted boxes. Walls are courses of individual chamfered stones, each with its own depth, tilt and chipped corners. They stand on deep plinth blocks under a moulded cornice, some are damaged with missing or split stones and rubble at their feet, and outer corners are bound by quoin stones. Floors are raised, irregular flagstones with gaps, some cracked or broken. All of it catches the torchlight and casts shadows. Under the hood, the dungeon is split into chunks so only what the camera can see is drawn, kit pieces are drawn with GPU instancing, and every dungeon now comes from a seed, so the same seed rebuilds the same dungeon.
