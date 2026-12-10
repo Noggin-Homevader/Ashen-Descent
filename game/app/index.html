@@ -4133,7 +4133,7 @@ const pa=m.at>0?Math.sin(m.at/.22*Math.PI):0;const tint=lerpC([1,1,1],R3.hc(T.co
 CHM.setF(m.x+Math.sin(m._yaw||0)*pa*5,0,m.y+Math.cos(m._yaw||0)*pa*5,uh,m._yaw,fl,fl?0:al,tint,T.alpha?.4:0);
 const pl=T.pal||{};
 if(T.spr=='cabom'){if(m.at>0&&!m._ain){m._ain=1;m._an=(m._an||0)+1;m._at0=performance.now()}if(!(m.at>0))m._ain=0;const au=window.ABUT!=null?ABUT:m._at0?(performance.now()-m._at0)/520:9;st.abu=au<1?au:-1;st.abn=m._an|0;st.atk=au<1?{sw:Math.sin(au*Math.PI)*1.2,wa:null}:null}else st.atk=m.at>0&&(T.wp||T.spr=='wolf'||T.spr=='wraith'||T.spr=='cwolf'||T.spr=='cbear'||T.spr=='clynx')?{sw:pa*1.2,wa:null}:null;
-if(T.spr=='wolf')(window.BEAST3D?BEAST3D.wolf:CHM.wolf)({cl:pl.a,cl2:pl.b,ey:pl.c},st);else if(window.COMP3D&&COMP3D[T.spr])COMP3D[T.spr]({cl:pl.a,cl2:pl.b,ey:pl.c},st);
+if(window.ELEMMIN&&ELEMMIN(m,T,st)){}else if(T.spr=='wolf')(window.BEAST3D?BEAST3D.wolf:CHM.wolf)({cl:pl.a,cl2:pl.b,ey:pl.c},st);else if(window.COMP3D&&COMP3D[T.spr])COMP3D[T.spr]({cl:pl.a,cl2:pl.b,ey:pl.c},st);
 else if(T.spr=='skeleton')(window.SKEL||CHM.human)({hd:'skull',sk:pl.a,cl:pl.a,cl2:pl.b,tr:pl.c,bone:1,ey:T.col,hs:1.1,bt:pl.b,gl:pl.a,bd:m.t=='bgolem'?1.5:m.t=='skbulwark'?1.25:1,...(T.hum||{})},Object.assign(st,{wt:T.wp,wb:T.wb,wc:T.wc2||(T.col=='#7aff9a'?'#d8e8dc':'#e8e4d4'),bow:T.wp&&T.wp.endsWith('bow')}));
 else if(T.spr=='wraith')(window.MON3D?(q,s2)=>MON3D(q,s2,null):CHM.human)({rsg:'wraith',hd:'hood',sk:'#0b0814',fc:'#120a1c',cl:pl.b,cl2:pl.c||pl.b,tr:pl.a,robe:1,float:1,ey:pl.a,hs:1.08},st);
 else if(T.spr=='orc')(window.MON3D?(q,s2)=>MON3D(q,s2,null):CHM.human)({rsg:'orc',hd:'bark',sk:'#6a4a2a',cl:'#5a3a1a',cl2:'#4a3a1a',tr:'#4a9a2a',bd:1.4,ey:'#c8ff5a',hs:1.1,bt:'#3a2a14',gl:'#5a3a1a',pad:'#2e7a1e'},Object.assign(st,{wt:T.wp,wb:T.wb,wc:'#6a4a2a'}));
@@ -19914,6 +19914,145 @@ var SBTX=(function(){
    if(ok){trace(cv);TH[k]=cv.toDataURL();document.querySelectorAll('img.sh6t[data-d="'+k+'"]').forEach(i=>i.src=TH[k])}}}}catch(e){}return r}}
  {const st=document.createElement('style');st.textContent=`.sh5thumb img.sh6t{width:100%;height:100%;object-fit:contain;display:block;background:#1d4f8f}#shpv.bpm{border-radius:6px;box-shadow:0 0 0 2px #0d2a52}`;document.head.appendChild(st)}
 })();
+
+
+/* ==== mod 69_elementals.js ==== */
+/* ================= ELEMENTALS (2.83) =================
+   Elementals are now bodies of their element, not robes or stone golems. Shared build: no legs (except stone), a
+   torso that rises out of a column of its element, a head with bright eyes, arms that swing and strike, things that
+   orbit and fall away from it. Six kinds:
+     fire    a molten core inside a shell of flame tongues, plates of black obsidian on shoulders, chest and forearms
+             split by glowing seams, a rock mask with burning eyes under a crown of flame, a tail of fire, embers rising
+     stone   (Living Stone, earth elementals) stacked boulders split by green-glowing cracks, moss on the shoulders,
+             huge rock fists, stumpy rock legs, shards that orbit the head
+     water   a rising swirl of water with foam rings, a cresting wave for a hood, arms that pour into curled wave fists,
+             a whirlpool at its foot, droplets circling
+     ice     clear faceted ice crystals (lit like gems: facet flashes, deep colour) on a core of cold light, a shard
+             crown, icicle claws, a ring of frost and shards at its foot
+     storm   a rolling thundercloud body lit from within, lightning cracking across it and down its arms, a funnel below
+     wind    spiralling ribbons of air round an empty middle, a masked face of swirls, gust arms, leaves caught in it
+   Used by: the Mage's Fire Elemental, the Shaman's Living Stone, and the dungeon's elemental foes (water, fire, storm,
+   ice, stone, and a new wind elemental). Gold and wood golems stay golems. */
+var ELEM3D=(function(){
+ const TAU=Math.PI*2,KC={},kc=h=>KC[h]||(KC[h]=CHM.K(h)),mx=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t],
+  add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],len=a=>Math.hypot(a[0],a[1],a[2])||1e-6,nrm=a=>mul(a,1/len(a)),
+  hs=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+ const P=(p,r,c,o)=>CHM.P(p[0],p[1],p[2],r[0],r[1],r[2],c,o||{});
+ /* an ellipsoid laid along a segment */
+ const seg=(A,B,rx,rz,c,o)=>{const d=sub(B,A),L=len(d),n=mul(d,1/L),m=mx(A,B,.5);CHM.P(m[0],m[1],m[2],rx,L*.55,rz,c,Object.assign({pv:m,ax:-Math.asin(Math.max(-1,Math.min(1,n[2]))),az:Math.atan2(n[0],-n[1])},o||{}))};
+ /* a tapering tongue (flame, water pour, icicle, ribbon) along points: radius from r0 to r1 */
+ const tongue=(pts,r0,r1,c,o,flat)=>{const R=pts.map((p,i)=>{const t=i/(pts.length-1),r=r0+(r1-r0)*Math.pow(t,.8);return{c:p,rx:Math.max(.002,r),rz:Math.max(.002,r*(flat||1))}});CHM.lof(R,c,o||{})};
+ /* ---- faceted shards for ice: a hexagonal prism with pyramid ends, flat faces ---- */
+ let SH=null;function shardMesh(){if(SH)return SH;const Pp=[],N=[],I=[],tri=(a,b,c)=>{const u=sub(b,a),w=sub(c,a);let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=len(n);n=mul(n,1/l);const g=add(add(a,b),c);if(n[0]*g[0]+n[1]*g[1]*.2+n[2]*g[2]<0){n=mul(n,-1);const t=b;b=c;c=t}for(const p of[a,b,c]){I.push(Pp.length);Pp.push(p);N.push(n)}};
+  const ring=(y,r)=>{const o=[];for(let i=0;i<6;i++){const a=i/6*TAU;o.push([Math.cos(a)*r,y,Math.sin(a)*r*.85])}return o},A=ring(-.62,1),B=ring(.55,1),top=[0,1,0],bot=[0,-.9,0];
+  for(let i=0;i<6;i++){const j=(i+1)%6;tri(A[i],A[j],B[j]);tri(A[i],B[j],B[i]);tri(B[i],B[j],top);tri(A[j],A[i],bot)}
+  const nv=Pp.length,pos=new Int16Array(nv*3),nr=new Int8Array(nv*3);for(let i=0;i<nv;i++)for(let k=0;k<3;k++){pos[i*3+k]=Math.round(Pp[i][k]*15000);nr[i*3+k]=Math.round(N[i][k]*127)}
+  const nt=I.length/3;return SH={nv,nt,pos,nr,mat:new Uint8Array(nv),sh:new Uint8Array(nv).fill(255),idx:new Uint16Array(I),cnt:[nt,nt,nt,nt,nt]}}
+ /* a shard from A to B (its long axis), half-width w */
+ const shard=(A,B,w,c)=>{if(!CHM.wmxF)return seg(A,B,w,w,c,{em:2.2,n:.6});const d=sub(B,A),L=len(d),Y=mul(d,1/L),up=Math.abs(Y[1])>.9?[1,0,0]:[0,1,0];let X=[Y[1]*up[2]-Y[2]*up[1],Y[2]*up[0]-Y[0]*up[2],Y[0]*up[1]-Y[1]*up[0]];X=nrm(X);const Z=[X[1]*Y[2]-X[2]*Y[1],X[2]*Y[0]-X[0]*Y[2],X[0]*Y[1]-X[1]*Y[0]],m=mx(A,B,.5),h=L/1.9;
+  CHM.wmxF(shardMesh(),(x,y,z)=>[m[0]+X[0]*x*w+Y[0]*y*h+Z[0]*z*w,m[1]+X[1]*x*w+Y[1]*y*h+Z[1]*z*w,m[2]+X[2]*x*w+Y[2]*y*h+Z[2]*z*w],X,Y,Z,[[c[0],c[1],c[2],2.2]],0)};
+ /* ---- the shared skeleton: hover, lean, shoulders, elbows, hands, with the strike ---- */
+ function rig(st,o,legs){const t=(st.t||Date.now())/1000,id=st.id||0,mv=st.mv||0,a=st.atk,sw=a?Math.max(-1.3,Math.min(1.3,a.sw||0)):0,dead=st.dead;
+  let dd=dead!==undefined?Math.min(1,dead*1.5):0;const bob=legs?0:.03*Math.sin(t*2.1+id),hov=legs?0:.12,lean=.06+mv*.12+sw*.12+dd*.4;
+  const base=[0,hov+bob-dd*.2,0],ch=[0,.74+bob-dd*.3,.02],cl=Math.cos(lean),sl=Math.sin(lean),U=p=>{const y=p[1]-.45,z=p[2];return[p[0],.45+y*cl-z*sl+bob-dd*.3,y*sl+z*cl]};
+  const arm=sd=>{const S=U([sd*.24,.9,0]),isW=sd==1,ph=t*1.3+(sd>0?0:1.7),idle=.12*Math.sin(ph),ang=(isW?-sw*1.6:sw*.35)+idle-.1,az=sd*(.28+.05*Math.sin(ph*.7)),
+    dir=q=>{const y=-Math.cos(q+lean),z=-Math.sin(q+lean);return[-y*Math.sin(az),y*Math.cos(az),z]},E=add(S,mul(dir(ang),.24)),H=add(E,mul(dir(ang-.5-(isW?Math.max(0,sw)*.8:0)),.24));return{S,E,H,sd}};
+  return{t,id,mv,sw,dd,base,ch:U(ch),head:U([0,1.04,.04]),U,arms:[arm(-1),arm(1)],gone:dd}}
+ /* floating motes: rise and fade on a loop (embers, droplets, snow, leaves) */
+ const motes=(R,t,n,c,sz,spd,rad,h,o,id)=>{for(let i=0;i<n;i++){const f=(t*spd+hs(i,id||0))%1,a=hs(i,7)*TAU+t*(.4+hs(i,3)*.6),r=rad*(.4+.6*hs(i,9));P([Math.cos(a)*r,R+f*h,Math.sin(a)*r],[sz*(1-f*.6),sz*(1-f*.6),sz*(1-f*.6)],c,Object.assign({lo:1},o||{}))}};
+ /* ================= the kinds ================= */
+ const K={
+  fire(st,o){const R=rig(st,o),t=R.t,fl=k=>.85+.15*Math.sin(t*13+k*2.1)+.08*Math.sin(t*21+k*5.3);
+   const core=kc('#fff0a8'),y1=kc('#ffa020'),y2=kc('#f05010'),rd=kc('#b8200a'),ob=kc('#1e1412'),ob2=kc('#2e211c'),seam=kc('#ff8a20');
+   P(R.ch,[.11,.13,.1],core,{em:1.2});
+   for(let k=0;k<11;k++){const a=k/11*TAU+t*.6,r=.12+.03*Math.sin(k*1.7),b=add(R.ch,[Math.cos(a)*r,-.2+.06*hs(k,1),Math.sin(a)*r*.8]),L=(.42+.12*hs(k,2))*fl(k),pts=[];
+    for(let i=0;i<6;i++){const q=i/5;pts.push(add(b,[Math.cos(a)*.05*q+Math.sin(t*4+k+q*3)*.03*q,L*q,Math.sin(a)*.05*q]))}tongue(pts,.085,.004,k%3?y2:rd,{em:.6,seg:6})}
+   for(let k=0;k<7;k++){const a=k/7*TAU-t*.9,b=add(R.ch,[Math.cos(a)*.06,-.12,Math.sin(a)*.05]),L=.34*fl(k+20),pts=[];for(let i=0;i<5;i++){const q=i/4;pts.push(add(b,[Math.sin(t*5+k+q*4)*.02*q,L*q,0]))}tongue(pts,.05,.003,y1,{em:.85,seg:5})}
+   /* obsidian plates with glowing seams */
+   for(const[dx,dy,dz,rx,ry,rz,az]of[[-.09,.06,.1,.08,.09,.03,.2],[.09,.05,.1,.08,.1,.03,-.2],[0,-.08,.11,.07,.06,.03,0]]){const p=add(R.ch,[dx,dy,dz]);P(p,[rx,ry,rz],ob,{n:.5,az});P(add(p,[0,0,-.004]),[rx*1.06,ry*1.06,rz*.6],seam,{em:.9,n:.5,az})}
+   /* the tail of fire below */
+   {const pts=[];for(let i=0;i<8;i++){const q=i/7;pts.push([Math.sin(t*3+q*5)*.05*q,R.ch[1]-.12-q*(R.ch[1]-.1),R.ch[2]+Math.cos(t*2.6+q*4)*.04*q])}tongue(pts,.16,.02,rd,{em:.6,seg:9});
+    const p2=pts.map((p,i)=>add(p,[0,.02,.0]));tongue(p2,.08,.005,y1,{em:.85,seg:7})}
+   P([0,.01,0],[.2,.01,.2],y2,{em:.7,lo:1});
+   /* head: a rock mask, burning eyes, crown of flame */
+   const H=R.head;P(H,[.085,.1,.08],ob,{n:.55});P(add(H,[0,-.02,.06]),[.07,.06,.03],ob2,{n:.6});
+   for(const sd of[-1,1])P(add(H,[sd*.032,.01,.077]),[.018,.009,.01],core,{em:1.6});
+   for(let k=0;k<7;k++){const a=(k-3)*.32,b=add(H,[Math.sin(a)*.06,.07,Math.cos(a)*.02-.02]),L=(.2+.1*hs(k,5))*fl(k+40),pts=[];for(let i=0;i<5;i++){const q=i/4;pts.push(add(b,[Math.sin(a)*.04*q+Math.sin(t*6+k+q*3)*.02*q,L*q,-.08*q*q]))}tongue(pts,.03,.002,k%2?y2:y1,{em:.75,seg:5})}
+   /* arms: flame limbs with obsidian forearms and rock fists */
+   for(const A of R.arms){const ptsA=[A.S,mx(A.S,A.E,.5),A.E];tongue(ptsA,.06,.045,y2,{em:.6,seg:7});P(A.S,[.085,.075,.08],ob,{n:.5});P(add(A.S,[0,.01,.0]),[.09,.03,.085],seam,{em:.8,n:.5});
+    seg(A.E,A.H,.055,.05,ob,{n:.5});seg(mx(A.E,A.H,.3),mx(A.E,A.H,.8),.058,.02,seam,{em:.8,n:.5});P(A.H,[.065,.06,.065],ob2,{n:.5});
+    for(let k=0;k<4;k++){const b=add(A.H,[(hs(k,A.sd+3)-.5)*.06,.02,(hs(k,A.sd+5)-.5)*.06]),L=.14*fl(k+60+A.sd*10),pts=[];for(let i=0;i<4;i++){const q=i/3;pts.push(add(b,[0,L*q,0]))}tongue(pts,.03,.002,y1,{em:.75,seg:5})}}
+   motes(.2,t,10,kc('#ffc040'),.012,.5,.3,1.3,{em:1.5},R.id)},
+  stone(st,o){const R=rig(st,o,true),t=R.t,s1=kc(o.sk||'#7a7468'),s2=mx(s1,[0,0,0],.32),s3=mx(s1,[1,1,1],.15),gl=kc(o.tr||'#5aff6a'),moss=kc('#4a6a2a'),pul=.7+.3*Math.sin(t*2.2+R.id);
+   const crack=(p,r,az)=>P(p,[r[0]*1.03,Math.min(r[0],r[1])*.06,r[2]*1.03],gl,{em:.9*pul,n:.55,az});
+   /* legs: stumpy rock pillars */
+   for(const sd of[-1,1]){const g=Math.sin(t*4*(R.mv>.05?1:0)+(sd>0?0:Math.PI))*R.mv,H=R.U([sd*.13,.42,0]),F=[sd*.15,.08+Math.max(0,g)*.05,g*.1];seg(H,F,.1,.11,s2,{n:.5});P(F,[.11,.08,.13],s1,{n:.5})}
+   /* torso: three boulders stacked, cracks glowing between */
+   const C=R.ch;P(add(C,[0,-.18,0]),[.2,.13,.17],s2,{n:.55,az:.1});crack(add(C,[0,-.09,0]),[.19,.1,.16],.1);P(C,[.25,.17,.2],s1,{n:.55,az:-.08});crack(add(C,[0,.03,.01]),[.22,.1,.18],-.08);
+   P(add(C,[.02,.17,-.02]),[.22,.1,.17],s3,{n:.55,az:.15});P(add(C,[-.08,.25,-.04]),[.13,.04,.1],moss,{n:.8});P(add(C,[.1,.26,-.03]),[.1,.03,.08],moss,{n:.8});
+   P(add(C,[0,0,.17]),[.05,.05,.03],gl,{em:1.1*pul});
+   /* head: a wedge of rock, deep-set eyes, orbiting shards */
+   const H=add(R.head,[0,-.04,0]);P(H,[.1,.08,.09],s1,{n:.5,az:.05});P(add(H,[0,.05,-.01]),[.11,.04,.1],s2,{n:.5});for(const sd of[-1,1])P(add(H,[sd*.035,.0,.082]),[.017,.01,.01],gl,{em:1.5*pul});
+   for(let k=0;k<5;k++){const a=k/5*TAU+t*.9,r=.2+.03*Math.sin(t*2+k),p=add(H,[Math.cos(a)*r,.06+.04*Math.sin(t*1.7+k*2),Math.sin(a)*r]);P(p,[.03,.045,.03],k%2?s1:s3,{n:.5,az:a,ax:t+k})}
+   /* arms: rock chunks hanging apart at the joints, enormous fists */
+   for(const A of R.arms){P(A.S,[.12,.11,.12],s1,{n:.5});crack(A.S,[.11,.1,.11],0);seg(A.S,A.E,.075,.08,s2,{n:.5});seg(A.E,A.H,.085,.09,s1,{n:.5});crack(mx(A.E,A.H,.5),[.085,.07,.09],0);
+    P(add(A.H,mul(nrm(sub(A.H,A.E)),.05)),[.12,.11,.12],s3,{n:.5});P(add(A.H,mul(nrm(sub(A.H,A.E)),.06)),[.125,.012,.125],gl,{em:.7*pul,n:.5})}
+   motes(.05,t,6,kc('#8a8070'),.012,.25,.35,.4,{},R.id)},
+  water(st,o){const R=rig(st,o),t=R.t,w1=kc(o.sk||'#2f7fd8'),w2=mx(w1,[1,1,1],.35),w3=mx(w1,[0,0,.1],.35),foam=kc('#eaf8ff'),eye=kc(o.tr||'#b0f0ff');
+   const shimmer=k=>({em:.22+.1*Math.sin(t*3+k),mt:.6});
+   /* the column: a twisting swell from the whirlpool to the chest */
+   {const R2=[];for(let i=0;i<10;i++){const q=i/9,y=.02+q*(R.ch[1]+.05),r=.17*(1-q)*(1-q)+.07+.05*Math.sin(q*3.1)+.02*Math.sin(t*3+q*8);R2.push({c:[Math.sin(t*1.5+q*4)*.03,y,Math.cos(t*1.3+q*4)*.03],rx:r,rz:r*.85,fd:.08,fq:5,fp:t*2-q*6})}CHM.lof(R2,w1,shimmer(0))}
+   P(R.ch,[.16,.14,.12],w1,shimmer(1));P(add(R.ch,[0,.04,.05]),[.1,.07,.07],w2,shimmer(2));
+   for(const y of[.25,.5])P([0,y,0],[.24-y*.15,.012,.2-y*.12],foam,{em:.2});
+   P([0,.006,0],[.34,.012,.34],w3,{em:.15,mt:.5});for(let k=0;k<3;k++){const r=.14+k*.08;CHM.lof([0,1,2,3,4,5,6,7,8,9,10,11,12].map(i=>{const a=i/12*TAU+t*(1.5-k*.3);return{c:[Math.cos(a)*r,.02+k*.004,Math.sin(a)*r],rx:.012,rz:.006}}),foam,{em:.25,seg:4,open:1})}
+   /* head: a wave cresting over a face of deeper water, glowing eyes */
+   const H=R.head;P(H,[.09,.1,.085],w3,shimmer(3));for(const sd of[-1,1])P(add(H,[sd*.033,.0,.075]),[.018,.011,.01],eye,{em:1.4});
+   for(let k=0;k<5;k++){const sx=(k-2)*.03,pts=[];for(let i=0;i<7;i++){const q=i/6;pts.push(add(H,[sx*(1+q*.6),.08-q*q*.32+Math.sin(t*3+k+q*4)*.01,-.03-q*.12]))}tongue(pts,.03,.008,k%2?w1:w2,shimmer(4+k))}P(add(H,[0,.085,.01]),[.06,.02,.05],foam,{em:.25,lo:1})
+   /* arms: water pouring from the shoulders into curled wave fists */
+   for(const A of R.arms){const pts=[A.S,add(mx(A.S,A.E,.5),[0,Math.sin(t*3+A.sd)*.02,0]),A.E,mx(A.E,A.H,.6),A.H];tongue(pts,.075,.05,w1,shimmer(5+A.sd));P(A.H,[.075,.07,.075],w2,shimmer(7));
+    const c=[];for(let i=0;i<7;i++){const a=i/6*4.2+t*2;c.push(add(A.H,[Math.cos(a)*.06*(1-i/9),Math.sin(a)*.06*(1-i/9)+.02,.03]))}tongue(c,.025,.006,foam,{em:.3})}
+   motes(.1,t,10,w2,.014,.35,.3,1.0,{em:.3,mt:.5},R.id)},
+  ice(st,o){const R=rig(st,o),t=R.t,ic=kc(o.sk||'#bfe8ff'),ic2=kc('#8fd0f6'),core=kc(o.tr||'#c8f4ff'),frost=kc('#e6f6ff');
+   P(R.ch,[.08,.09,.07],core,{em:1.1});
+   const C=R.ch;for(let k=0;k<9;k++){const a=k/9*TAU,el=(hs(k,1)-.3)*1.1,d=[Math.cos(a)*Math.cos(el),Math.sin(el)+.25,Math.sin(a)*Math.cos(el)*.8],A=add(C,mul(d,.04)),B=add(C,mul(d,.2+.08*hs(k,2)));shard(A,B,.07,k%2?ic:ic2)}
+   for(let k=0;k<6;k++){const a=k/6*TAU+t*.3,A=[Math.cos(a)*.05,.12,Math.sin(a)*.05],B=[Math.cos(a)*.03,C[1]-.1,Math.sin(a)*.03];shard(A,B,.06,ic2)}
+   P([0,.01,0],[.3,.01,.3],frost,{em:.18});for(let k=0;k<7;k++){const a=k/7*TAU+.4,A=[Math.cos(a)*.22,0,Math.sin(a)*.22],B=add(A,[Math.cos(a)*.05,.1+.08*hs(k,4),Math.sin(a)*.05]);shard(A,B,.035,ic)}
+   const H=R.head;shard(add(H,[0,-.08,0]),add(H,[0,.06,0]),.1,ic2);for(const sd of[-1,1])P(add(H,[sd*.03,0,.07]),[.016,.009,.01],core,{em:1.6});
+   for(let k=0;k<5;k++){const a=(k-2)*.4,A=add(H,[Math.sin(a)*.05,.05,-.02]),B=add(A,[Math.sin(a)*.07,.13+.04*(k==2),-.03]);shard(A,B,.03,ic)}
+   for(const A of R.arms){shard(add(A.S,[0,-.04,0]),add(A.S,[A.sd*.06,.12,0]),.07,ic2);shard(A.S,A.E,.06,ic);shard(A.E,A.H,.065,ic2);
+    const dv=nrm(sub(A.H,A.E));for(let k=0;k<3;k++){const off=[(k-1)*.035,0,(k-1)*.01],B=add(add(A.H,off),mul(dv,.12));shard(add(A.H,off),B,.022,ic)}}
+   motes(.05,t,12,frost,.008,.3,.35,1.2,{em:.4},R.id)},
+  storm(st,o){const R=rig(st,o),t=R.t,c1=kc(o.sk||'#4c5470'),c2=mx(c1,[1,1,1],.3),c3=mx(c1,[0,0,0],.35),bolt=kc(o.tr||'#ffe85a'),fl=Math.max(0,Math.sin(t*9+R.id*3))**8;
+   const C=R.ch;for(let k=0;k<12;k++){const a=k/12*TAU+t*.35,el=hs(k,1)*1.2-.4,p=add(C,[Math.cos(a)*.15*Math.cos(el),Math.sin(el)*.12,Math.sin(a)*.12*Math.cos(el)]);P(p,[.1,.085,.09].map(v=>v*(.8+.4*hs(k,2))),el>.3?c2:k%2?c1:c3,{n:1,em:.05+fl*.25*hs(k,3)})}
+   P(C,[.1,.09,.08],bolt,{em:.6+fl*.8});
+   for(let i=0;i<14;i++){const q=i/13,y=.03+q*(C[1]-.14),a=t*3.5+q*9,r=.02+.12*q*q;P([Math.cos(a)*r,y,Math.sin(a)*r],[.03+.07*q,.03+.05*q,.03+.07*q],i%3?c1:c2,{n:1,em:.04})}
+   const zz=(A,B,n,k)=>{const pts=[A];for(let i=1;i<n;i++){const q=i/n,j=(hs(i+Math.floor(t*12),k)-.5)*.08;pts.push(add(mx(A,B,q),[j,j*.5,-j*.7]))}pts.push(B);tongue(pts,.009,.004,bolt,{em:1.6,seg:4})};
+   if(fl>.15){zz(add(C,[-.12,.08,.08]),add(C,[.1,-.1,.1]),5,1);zz(add(C,[.0,-.12,.0]),[0,.03,0],5,2)}
+   const H=R.head;P(H,[.1,.08,.09],c3,{n:1});P(add(H,[0,.05,-.02]),[.12,.06,.1],c1,{n:1});for(const sd of[-1,1])P(add(H,[sd*.035,0,.08]),[.02,.01,.01],bolt,{em:1.6});
+   for(const A of R.arms){P(A.S,[.1,.09,.09],c1,{n:1});seg(A.S,A.E,.07,.07,c3,{n:1});seg(A.E,A.H,.075,.075,c1,{n:1});P(A.H,[.08,.075,.08],c2,{n:1,em:fl*.3});
+    if(fl>.3||R.sw>.3)zz(A.E,add(A.H,mul(nrm(sub(A.H,A.E)),.14)),4,A.sd+5)}
+   motes(.1,t,6,c2,.03,.2,.35,.6,{em:.03},R.id)},
+  wind(st,o){const R=rig(st,o),t=R.t,a1=kc(o.sk||'#d4f0e8'),a2=kc('#a8d8cc'),eye=kc(o.tr||'#eaffff'),leaf=kc('#7a9a3a'),leaf2=kc('#9a6a2a');
+   const C=R.ch;for(let k=0;k<16;k++){const pts=[],q0=k/15,y0=.04+q0*(C[1]+.1),ph=hs(k,1)*TAU+t*(3.2-q0*1.2),r0=.05+.19*Math.sin(.3+q0*2.4)*(1-q0*.25);for(let i=0;i<9;i++){const q=i/8,a=ph+q*1.5,y=y0+q*.06;pts.push([Math.cos(a)*r0,y,Math.sin(a)*r0*.85])}tongue(pts,.006,.022,k%2?a1:a2,{em:.3,seg:4},.22)}
+   const H=R.head;P(H,[.08,.09,.075],a2,{em:.2});for(let k=0;k<2;k++){const pts=[];for(let i=0;i<10;i++){const q=i/9,a=q*TAU*1.2+t*3+k*3.1;pts.push(add(H,[Math.cos(a)*.09*(1-q*.4),.02+q*.06,Math.sin(a)*.08*(1-q*.4)]))}tongue(pts,.012,.004,a1,{em:.3,seg:4},.3)}
+   for(const sd of[-1,1])P(add(H,[sd*.03,0,.072]),[.018,.008,.01],eye,{em:1.5});
+   for(const A of R.arms){P(A.H,[.04,.04,.04],a2,{em:.2});for(let k=0;k<5;k++){const q0=k/4,c=q0<.5?mx(A.S,A.E,q0*2):mx(A.E,A.H,q0*2-1),ph=t*6+k*1.9,pts=[];for(let i=0;i<6;i++){const q=i/5,a=ph+q*2;pts.push(add(c,[Math.cos(a)*.05,Math.sin(a)*.05,Math.sin(a+1.3)*.03]))}tongue(pts,.005,.016,k%2?a1:a2,{em:.3,seg:4},.25)}}
+   for(let i=0;i<9;i++){const a=t*(1.8+hs(i,1))+hs(i,2)*TAU,r=.18+.12*hs(i,3),y=.15+((t*.3+hs(i,4))%1)*.9;P([Math.cos(a)*r,y,Math.sin(a)*r],[.022,.004,.014],i%2?leaf:leaf2,{az:a*2,ax:a,lo:1})}}};
+ /* which kind for a golem element, a summon */
+ const GK={lava:'fire',fire:'fire',water:'water',storm:'storm',ice:'ice',earth:'stone',wind:'wind'};
+ return{draw(kind,o,st){const f=K[kind];if(!f)return false;f(st,o||{});return true},GK,K}})();
+/* ---- the dungeon's elementals: golem variants of these elements draw as elementals, under new names ---- */
+{try{
+ if(typeof VEL!='undefined'&&!VEL.wind)VEL.wind={col:'#cfffee',eff:'chill',m:[.95,1.08,1.05]};
+ const NM={water:['Water Elemental','Tidal Elemental','Leviathan Spirit'],lava:['Fire Elemental','Magma Elemental','Heart of the Forge'],storm:['Storm Elemental','Thunderhead','The Living Storm'],
+  ice:['Ice Elemental','Glacier Elemental','Winter Sentinel'],earth:['Earth Elemental','Runestone Elemental','The Green Heart']};
+ if(window.GOLV){for(const v of GOLV)if(NM[v.el])v.nm=NM[v.el];
+  if(!GOLV.find(v=>v.el=='wind')){const v={id:'gwd',el:'wind',nm:['Wind Elemental','Gale Elemental','The Howling Gale'],pal:{a:'#d4f0e8',b:'#a8d8cc',c:'#eaffff'}};Object.assign(v,typeof VEL!='undefined'?VEL.wind:{});v.orb=v.pal.c;GOLV.push(v)}}
+ const _g=GOLEM3D;GOLEM3D=function(o,st,e){try{const k=o&&o.gel&&ELEM3D.GK[o.gel];if(k&&ELEM3D.draw(k,o,st))return}catch(err){console.warn('elem',err)}return _g.apply(this,arguments)};
+}catch(e){console.warn('elem init',e)}}
+/* ---- summons: the Fire Elemental and the Shaman's Living Stone ---- */
+window.ELEMMIN=function(m,T,st){try{if(m.t!='felem')return false;const stone=/livingstone|stone/i.test(m.sid||'');
+ const o=stone?{sk:'#7a7468',tr:'#7affb0'}:{};const sw=st.atk&&st.atk.sw||0;return ELEM3D.draw(stone?'stone':'fire',o,Object.assign(st,{atk:sw?{sw}:null}))}catch(e){return false}};
 
 
 </script></body></html>
