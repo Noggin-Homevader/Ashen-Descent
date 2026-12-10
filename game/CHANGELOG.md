@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.83.0
+
+Elementals are now made of their element. The Mage's Fire Elemental is a molten core in a shell of flame, with black obsidian plates split by glowing seams, a rock mask with burning eyes under a crown of fire, a tail of flame and rising embers. The Shaman's Living Stone is stacked boulders split by glowing cracks, mossy shoulders, huge rock fists and shards circling its head. In the dungeon, the elemental golems are now true elementals: Water (a rising swirl with foam rings, streaming water hair and wave fists over a whirlpool), Fire, Storm (a thundercloud lit from within, lightning cracking across it, a funnel of cloud below), Ice (clear faceted crystals that flash like gems, a shard crown, icicle claws) and Earth, plus a new Wind Elemental of whirling gusts with leaves caught in it. Gold and wood golems stay golems.
+
 ## 2.82.0
 
 Built dungeons now have real stone columns: a moulded base, a shaft of drums (some fluted) and a capital, sized to the ceiling. Crypt walls have burial niches cut into them, some with a skull and bones. Forest ruins are overgrown, with ivy hanging from the walls and roots over their feet. Caves have dripstone columns where a stalagmite met a stalactite, stalactite clusters along the walls and stalagmites at their feet; the frozen halls get icicles and ice-crusted columns. The leaning rock spires in caves are gone, and the stonework's blocks and flagstones now sit nearly true instead of tilting.
