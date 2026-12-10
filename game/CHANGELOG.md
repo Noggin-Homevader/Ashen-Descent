@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.78.1
+
+Fixes the scabbard flashing on screen after leaving the sheath bench: the turning preview now draws inside the game's own frame and stops the moment the bench window closes (before, it kept redrawing over the game, which also cost frame rate). Fixes slow motion: when the frame rate drops below 20, the game now takes two half steps per frame instead of letting game time run slow. Lighter materials on lower settings: surface detail maps only on High, and torch highlights from the 4 nearest lights on Medium (8 on High).
+
 ## 2.78.0
 
 Stage 3 of the graphics overhaul. Every surface in the world now has a material: stone, rock, wood, metal, bone, straw, earth, moss, crystal, water or plaster. Each is shaded by how rough or polished it is. Torches and daylight now leave real highlights that move as you walk past, polished surfaces catch soft reflections, metal tints its own shine, and rough earth and thatch stay matte. Stone, wood and metal also carry fine surface detail (pitted grain and hairline cracks, wood grain, brushed and pitted metal) projected onto them from every side, so it never stretches on walls and fades out at a distance.
