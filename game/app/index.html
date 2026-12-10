@@ -2609,7 +2609,7 @@ mf:SHD_S+SHD_N+'uniform vec4 uIM[6];uniform sampler2D uTD0;uniform sampler2D uTD
 qv:'attribute vec2 aQ;uniform mat4 uVP;uniform vec3 uPos;uniform vec3 uR;uniform vec3 uU;uniform vec2 uS;varying vec2 vT;varying vec3 vW;void main(){vec3 p=uPos+uR*(aQ.x*uS.x)+uU*(aQ.y*uS.y);vW=p;vT=aQ+.5;gl_Position=uVP*vec4(p,1.);}',
 qf:SHD_S+'uniform vec4 uL[8];uniform vec3 uLC[8];vec3 dl(vec3 p,vec3 n){vec3 s=vec3(0.);for(int i=0;i<8;i++){if(uL[i].w<1.5)break;vec3 d=uL[i].xyz-p;float l=length(d);float a=max(1.-l/uL[i].w,0.);a*=a;float nd=max(dot(n,d/max(l,.001)),0.)*.75+.25;s+=uLC[i]*a*nd;}return s;}uniform float uLit;uniform sampler2D uTex;uniform vec4 uTint;uniform vec3 uFog;uniform vec3 uEye;uniform vec2 uFR;uniform float uF;varying vec2 vT;varying vec3 vW;void main(){vec4 t=texture2D(uTex,vT)*uTint;float f=clamp((length(vW-uEye)-uFR.x)/(uFR.y-uFR.x),0.,1.)*uF;if(uLit>.5){t.rgb+=t.rgb*dl(vW,vec3(0.,1.,0.))*1.5;float sh=shd(vW,vec3(0.,1.,0.));t.rgb*=1.-.55*(1.-sh);}float dd2=length(vW-uEye);float hf=exp(-max(vW.y,0.)*.03)*.32*clamp(dd2/uFR.y*1.6,0.,1.)*uF;f=1.-(1.-f)*(1.-hf);t.rgb=mix(t.rgb,uFog*t.a,f);gl_FragColor=t;}',
 cv:'attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;attribute float aE;uniform mat4 uVP;varying vec3 vC;varying vec3 vW;varying vec3 vN;varying float vE;void main(){vW=aP;vC=aC;vN=aN;vE=aE;gl_Position=uVP*vec4(aP,1.);}',
-cf:SHD_S+'uniform vec4 uL[8];uniform vec3 uLC[8];vec3 dl(vec3 p,vec3 n){vec3 s=vec3(0.);for(int i=0;i<8;i++){if(uL[i].w<1.5)break;vec3 d=uL[i].xyz-p;float l=length(d);float a=max(1.-l/uL[i].w,0.);a*=a;float nd=smoothstep(-.3,.75,dot(n,d/max(l,.001)))*.82+.18;s+=uLC[i]*a*nd;}return s;}vec3 dlr(vec3 p){vec3 s=vec3(0.);for(int i=0;i<8;i++){if(uL[i].w<1.5)break;vec3 d=uL[i].xyz-p;float l=length(d);float a=max(1.-l/uL[i].w,0.);s+=uLC[i]*a*a;}return s;}uniform vec3 uAmb;uniform vec3 uSun;uniform vec3 uFog;uniform vec3 uEye;uniform vec2 uFR;uniform vec3 uLD;varying vec3 vC;varying vec3 vW;varying vec3 vN;varying float vE;void main(){float vM=max(-vE,0.);float vEm=max(vE,0.);vec3 n=normalize(vN);float d=smoothstep(-.12,.58,dot(n,uLD));float wr=max(dot(n,uLD)*.5+.5,0.);float hm=.5+.5*(n.y*.5+.5)+.12*n.y;vec3 vv=normalize(uEye-vW);float nv=1.-max(dot(n,vv),0.);float rim=pow(nv,2.2);float sh=shd(vW,n);vec3 col=vC*(uAmb*hm*1.32*(1.-.45*(1.-sh))+uSun*(d*.82*sh+wr*.2)+dl(vW,n)*.95);float r3=pow(nv,3.);col+=rim*.1*(uAmb+uSun+uFog*.5)*(.2+vC*1.1)+(vC*.7+.12)*r3*(uSun*.6*sh+dlr(vW)*.8+vec3(.07,.08,.11));col*=.96+.1*n.y;col=mix(vec3(dot(col,vec3(.3,.59,.11))),col,1.18);{float lum=dot(vC,vec3(.3,.59,.11));float sat=max(vC.r,max(vC.g,vC.b))-min(vC.r,min(vC.g,vC.b));float met=max(vM,smoothstep(.5,.88,lum)*(1.-smoothstep(.1,.3,sat))*.55);vec3 rf=reflect(-vv,n);float hz=rf.y;vec3 lit=clamp(uAmb+uSun,vec3(.35),vec3(1.4));vec3 env=(mix(vec3(.035,.035,.04),vec3(.6,.62,.68),smoothstep(-.35,.75,hz))+vec3(.72,.66,.58)*exp(-abs(hz-.05)*6.)*.55)*lit;env*=.42+.58*pow(1.-max(dot(n,vv),0.),2.5);float strk=.9+.1*sin(vW.y*2.3+vW.x*.4);col=mix(col,col*.35+vC*env*1.1*strk,met*.9);vec3 hv=normalize(normalize(uLD)+vv);float nh=max(dot(n,hv),0.);vec3 hk=normalize(vv+vec3(.35,.8,.1));float nk=max(dot(n,normalize(hk+vv)),0.);float sp=(pow(nh,60.)*1.5+pow(nh,10.)*.2)*met*(.3+uSun.r)+pow(nk,40.)*met*.55;for(int i=0;i<8;i++){vec3 d=uL[i].xyz-vW;float l=length(d);float a=max(1.-l/uL[i].w,0.);vec3 h2=normalize(d/max(l,.001)+vv);sp+=(pow(max(dot(n,h2),0.),48.)*1.3+pow(max(dot(n,h2),0.),8.)*.15)*met*a*a*uLC[i].r;}col+=sp*mix(vec3(1.,.96,.88),vC*1.4+.2,met*.5)*sh;}if(uSP.z>.5){float L=dot(col,vec3(.3,.59,.11));float Lq=(floor(L*5.)+smoothstep(.2,.8,fract(L*5.)))/5.;col*=mix(1.,Lq/max(L,.001),.45);col=mix(col*vec3(.86,.86,1.12),col*vec3(1.05,1.01,.94),smoothstep(.08,.5,Lq));col+=rim*.22*(uSun+uAmb)*vec3(1.,.9,.8)*smoothstep(.0,.4,L+.2);col=mix(vec3(dot(col,vec3(.3,.59,.11))),col,1.12);}col=mix(col,vec3(.6)+(vec3(1.)-exp(-max(col-.6,0.)*2.4))*.19,step(vec3(.6),col));col=mix(col,vC*1.35,vEm);float dd=length(vW-uEye);float f=clamp((dd-uFR.x)/(uFR.y-uFR.x),0.,1.);float hf=exp(-max(vW.y,0.)*.03)*.32*clamp(dd/uFR.y*1.6,0.,1.);f=1.-(1.-f)*(1.-hf);gl_FragColor=vec4(mix(col,uFog,f),1.-smoothstep(.12,.8,vEm)*(1.-f));}',
+cf:SHD_S+'uniform vec4 uL[8];uniform vec3 uLC[8];vec3 dl(vec3 p,vec3 n){vec3 s=vec3(0.);for(int i=0;i<8;i++){if(uL[i].w<1.5)break;vec3 d=uL[i].xyz-p;float l=length(d);float a=max(1.-l/uL[i].w,0.);a*=a;float nd=smoothstep(-.3,.75,dot(n,d/max(l,.001)))*.82+.18;s+=uLC[i]*a*nd;}return s;}vec3 dlr(vec3 p){vec3 s=vec3(0.);for(int i=0;i<8;i++){if(uL[i].w<1.5)break;vec3 d=uL[i].xyz-p;float l=length(d);float a=max(1.-l/uL[i].w,0.);s+=uLC[i]*a*a;}return s;}uniform vec3 uAmb;uniform vec3 uSun;uniform vec3 uFog;uniform vec3 uEye;uniform vec2 uFR;uniform vec3 uLD;varying vec3 vC;varying vec3 vW;varying vec3 vN;varying float vE;void main(){float vM=max(-vE,0.);float vEm=vE>1.5?0.:max(vE,0.);float gG=0.;vec3 n=normalize(vN);float d=smoothstep(-.12,.58,dot(n,uLD));float wr=max(dot(n,uLD)*.5+.5,0.);float hm=.5+.5*(n.y*.5+.5)+.12*n.y;vec3 vv=normalize(uEye-vW);float nv=1.-max(dot(n,vv),0.);float rim=pow(nv,2.2);float sh=shd(vW,n);vec3 col=vC*(uAmb*hm*1.32*(1.-.45*(1.-sh))+uSun*(d*.82*sh+wr*.2)+dl(vW,n)*.95);float r3=pow(nv,3.);col+=rim*.1*(uAmb+uSun+uFog*.5)*(.2+vC*1.1)+(vC*.7+.12)*r3*(uSun*.6*sh+dlr(vW)*.8+vec3(.07,.08,.11));col*=.96+.1*n.y;col=mix(vec3(dot(col,vec3(.3,.59,.11))),col,1.18);{float lum=dot(vC,vec3(.3,.59,.11));float sat=max(vC.r,max(vC.g,vC.b))-min(vC.r,min(vC.g,vC.b));float met=max(vM,smoothstep(.5,.88,lum)*(1.-smoothstep(.1,.3,sat))*.55);vec3 rf=reflect(-vv,n);float hz=rf.y;vec3 lit=clamp(uAmb+uSun,vec3(.35),vec3(1.4));vec3 env=(mix(vec3(.035,.035,.04),vec3(.6,.62,.68),smoothstep(-.35,.75,hz))+vec3(.72,.66,.58)*exp(-abs(hz-.05)*6.)*.55)*lit;env*=.42+.58*pow(1.-max(dot(n,vv),0.),2.5);float strk=.9+.1*sin(vW.y*2.3+vW.x*.4);col=mix(col,col*.35+vC*env*1.1*strk,met*.9);vec3 hv=normalize(normalize(uLD)+vv);float nh=max(dot(n,hv),0.);vec3 hk=normalize(vv+vec3(.35,.8,.1));float nk=max(dot(n,normalize(hk+vv)),0.);float sp=(pow(nh,60.)*1.5+pow(nh,10.)*.2)*met*(.3+uSun.r)+pow(nk,40.)*met*.55;for(int i=0;i<8;i++){vec3 d=uL[i].xyz-vW;float l=length(d);float a=max(1.-l/uL[i].w,0.);vec3 h2=normalize(d/max(l,.001)+vv);sp+=(pow(max(dot(n,h2),0.),48.)*1.3+pow(max(dot(n,h2),0.),8.)*.15)*met*a*a*uLC[i].r;}col+=sp*mix(vec3(1.,.96,.88),vC*1.4+.2,met*.5)*sh;}if(uSP.z>.5){float L=dot(col,vec3(.3,.59,.11));float Lq=(floor(L*5.)+smoothstep(.2,.8,fract(L*5.)))/5.;col*=mix(1.,Lq/max(L,.001),.45);col=mix(col*vec3(.86,.86,1.12),col*vec3(1.05,1.01,.94),smoothstep(.08,.5,Lq));col+=rim*.22*(uSun+uAmb)*vec3(1.,.9,.8)*smoothstep(.0,.4,L+.2);col=mix(vec3(dot(col,vec3(.3,.59,.11))),col,1.12);}col=mix(col,vec3(.6)+(vec3(1.)-exp(-max(col-.6,0.)*2.4))*.19,step(vec3(.6),col));if(vE>1.5&&vE<3.5){float gt=fract(vE);vec3 gc=vC;vec3 rf=reflect(-vv,n);float NdV=max(dot(n,vv),0.);float Fr=.07+.93*pow(1.-NdV,5.);vec3 lt=clamp(uAmb+uSun+dl(vW,n)*.6,vec3(.25),vec3(1.6));float lv=dot(lt,vec3(.33));vec3 env=(mix(vec3(.02,.02,.03),vec3(.62,.66,.74),smoothstep(-.3,.8,rf.y))+vec3(.95,.85,.65)*exp(-abs(rf.y-.12)*7.)*.7)*lt;vec3 Ls=normalize(uLD);float pw=gt<.35?260.:gt<.6?140.:90.;vec3 sp=uSun*pow(max(dot(n,normalize(Ls+vv)),0.),pw)*7.*sh;for(int i=0;i<8;i++){if(uL[i].w<1.5)break;vec3 d=uL[i].xyz-vW;float l=length(d);float a=max(1.-l/uL[i].w,0.);sp+=uLC[i]*a*a*pow(max(dot(n,normalize(d/max(l,.001)+vv)),0.),pw)*6.;}if(gt<.35){float hs=fract(sin(dot(floor(n*23.),vec3(12.9898,78.233,37.719)))*43758.5453);float fi=pow(abs(sin(dot(rf,vec3(5.3,3.1,4.7))+hs*6.283)),10.);col=gc*gc*(.12+.38*lv)+gc*fi*(.55+.9*lv)+vec3(fi*fi)*.35*lv+env*Fr*.55+sp*(.7+.3*gc);gG=clamp(dot(sp,vec3(.33))*.5+fi*fi*.35,0.,.85);}else if(gt<.6){float df=max(dot(n,Ls),0.)*.8+.35;col=gc*(uAmb*.9+uSun*df*sh+dl(vW,n))*1.05+env*Fr*(gt>.52?.45:.3)+sp*.55;if(gt>.52)col+=vec3(.22,.18,.26)*pow(1.-NdV,2.)*lv;gG=clamp(dot(sp,vec3(.33))*.3,0.,.5);}else{float co=pow(NdV,1.5);col=gc*gc*(.15+.35*lv)+gc*co*(.45+.7*lv)+env*Fr*.6+sp*.8;if(gt>.85)col+=vec3(.35,.5,1.)*pow(NdV,5.)*.55*lv;gG=clamp(dot(sp,vec3(.33))*.4,0.,.7);}}col=mix(col,vC*1.35,vEm);float dd=length(vW-uEye);float f=clamp((dd-uFR.x)/(uFR.y-uFR.x),0.,1.);float hf=exp(-max(vW.y,0.)*.03)*.32*clamp(dd/uFR.y*1.6,0.,1.);f=1.-(1.-f)*(1.-hf);gl_FragColor=vec4(mix(col,uFog,f),1.-max(smoothstep(.12,.8,vEm),gG)*(1.-f));}',
 pv:'attribute vec3 aP;attribute vec4 aC;attribute float aS;uniform mat4 uVP;uniform float uK;varying vec4 vC;void main(){vec4 c=uVP*vec4(aP,1.);gl_Position=c;gl_PointSize=max(1.,aS*uK/max(c.w,1.));vC=aC;}',
 fv:'attribute vec2 aQ;varying vec2 vT;void main(){vT=aQ+.5;gl_Position=vec4(aQ*2.,0.,1.);}',
 bx:'uniform sampler2D uTex;varying vec2 vT;void main(){vec4 t=texture2D(uTex,vT);vec3 c=t.rgb;float l=max(c.r,max(c.g,c.b));float g=clamp((1.-t.a)*1.5,0.,1.);gl_FragColor=vec4(c*max(g*smoothstep(.04,.45,l),smoothstep(.94,1.,l)*.22),1.);}',
@@ -10153,11 +10153,11 @@ function BONE2(A0,B0,A,B){/* the rigid motion taking rest segment A0->B0 onto A-
   let handW=null;const swg=Math.sin(ph)*mv;
   for(const sd of[-1,1]){const s=sd>0?'L':'R',S=U([sd*.27,.92,0]),isW=sd==1;let ang=-sd*swg*.4-.1;if(isW&&at>0&&!o.abom)ang=-2.2+at*2.6;let az=sd*.2;if(o.abom&&window.ABARM){const q=ABARM(sd,ang,!!o.wt);if(q){ang=q[0];az=q[1]}}const dir=a=>{const y=-Math.cos(a+lean),z=-Math.sin(a+lean);return[-y*Math.sin(az),y*Math.cos(az),z]};
    const E_=add(S,mul(dir(ang),.24)),Wr=add(E_,mul(dir(ang-.35),.22));const b=n=>MNB.findIndex(x=>x[0]==n);
-   B[b('F'+s+'ua')]=BONE2(R0['F'+s+'ua'][1],R0['F'+s+'ua'][2],S,E_);B[b('F'+s+'fa')]=BONE2(R0['F'+s+'fa'][1],R0['F'+s+'fa'][2],E_,Wr);if(isW)handW=Wr}
+   B[b('F'+s+'ua')]=BONE2(R0['F'+s+'ua'][1],R0['F'+s+'ua'][2],S,E_);B[b('F'+s+'fa')]=BONE2(R0['F'+s+'fa'][1],R0['F'+s+'fa'][2],E_,Wr);if(isW){handW=Wr;if(o.abom){const fd=nrm(sub(Wr,E_)),bd=dir(ang-.35-1.5708-(window.ABTILT!=null?ABTILT:.45));handW=add(Wr,mul(fd,window.ABGRIP!=null?ABGRIP:.085));window._ABW={ax:Math.atan2(bd[2],bd[1])*(window.ABWS||1),az:-az*.6,tw:0}}}}
   const pal=[hide,mx(hide,K('#c8a888'),.38),hide2,K('#1a120c'),ey,K('#e8dcc0'),K('#c8a040'),K('#3a2416'),K('#4a4a52')];pal[4]=[ey[0],ey[1],ey[2],.9];while(pal.length<16)pal.push(hide);
   if(o.vel&&window.ELSKIN)ELSKIN(o.vel,'wolf',pal,t,id);st._B=B;st._BN=MNB;st._K=[1,1,1,0];
   if(o.abom&&window.ABDRAW)ABDRAW(B,o,st);else CHM.skE(CHM.skL(SKMINO,'mino'),B,pal,CRIG.SHOW,CRIG.SHOW,1,1,1,0);
-  if(handW&&!(o.abom&&!o.wt)){const WK=o.abom?.82:1.6;try{STFSUB=null;WTHM='f'}catch(_){}CHM.wsc(WK);CHM.weapon(o.abom?o.wt:'greatsword',o.abom?'#c8ccd2':'#8a8a90',mul(handW,1/WK),at>0?at*1.4:0,null,1,o.abom?(o.wtr||0):(o.r||1),o.abom?o.wb:'Greataxe',o.abom?(o.wgc||'#ffffff'):'#ff4a2a');CHM.wsc(1/WK)}}})();
+  if(handW&&!(o.abom&&!o.wt)){const WK=o.abom?.82:1.6;try{STFSUB=null;WTHM='f'}catch(_){}CHM.wsc(WK);const _wa0=window.WABS;if(o.abom&&window._ABW)WABS=_ABW;try{CHM.weapon(o.abom?o.wt:'greatsword',o.abom?'#c8ccd2':'#8a8a90',mul(handW,1/WK),at>0?at*1.4:0,null,1,o.abom?(o.wtr||0):(o.r||1),o.abom?o.wb:'Greataxe',o.abom?(o.wgc||'#ffffff'):'#ff4a2a');}finally{WABS=_wa0}CHM.wsc(1/WK)}}})();
 
 /* ---- the gobtaur: a Blender war-horse body (deep chest, rounded croup, feathered hooves, draped barding) skinned to the
    legs the game already animates; the goblin rider is still drawn on top at the withers ---- */
@@ -19305,8 +19305,10 @@ var SHCH5={shoe:{n:'Shoe',d:'A long chape ending in a turned shoe.',g:40},leaf:{
  facet:{n:'Faceted',d:'A six-sided chape with peened rivets.',g:50},claw:{n:'Claw and orb',d:'Three talons grip a stone orb.',g:90},
  fleur:{n:'Fleur',d:'A three-petalled fleur with pearls.',g:70},lobe:{n:'Three-lobed',d:'A Northern chape of three round lobes.',g:50},
  needle:{n:'Needle',d:'A long dark point.',g:40},trefoil:{n:'Trefoil',d:'Pierced in three lobes, with a ball finial.',g:50},drake:{n:'Drake-head',d:'A snouted drake\'s head with gem eyes.',g:110}};
-var SHJEW={ruby:{n:'Ruby',c:'#d0213a'},sapphire:{n:'Sapphire',c:'#2a5ad8'},emerald:{n:'Emerald',c:'#1fa35a'},amethyst:{n:'Amethyst',c:'#8a3ad0'},
- topaz:{n:'Topaz',c:'#f0a91e'},aqua:{n:'Aquamarine',c:'#5fd0e0'},onyx:{n:'Onyx',c:'#1a1a22'},moon:{n:'Moonstone',c:'#dfe6f0'},blood:{n:'Bloodstone',c:'#3a5a3a'},garnet:{n:'Garnet',c:'#7a1424'}};
+var SHJEW={ruby:{n:'Ruby',c:'#c4122f'},sapphire:{n:'Sapphire',c:'#1f4cd0'},emerald:{n:'Emerald',c:'#14a05c'},amethyst:{n:'Amethyst',c:'#9045d8'},
+  topaz:{n:'Topaz',c:'#f2a41c'},aqua:{n:'Aquamarine',c:'#86d8ea'},garnet:{n:'Garnet',c:'#9a1428'},diamond:{n:'Diamond',c:'#f2f6ff'},
+  onyx:{n:'Onyx',c:'#16161b'},moon:{n:'Moonstone',c:'#e4eaf2'},blood:{n:'Bloodstone',c:'#2e5236'},turq:{n:'Turquoise',c:'#3ec2b2'},
+  coral:{n:'Coral',c:'#e0563c'},lapis:{n:'Lapis',c:'#2a4cae'},jade:{n:'Jade',c:'#45a06a'},pearl:{n:'Pearl',c:'#f0e8dc'}};
 var SHSTN={none:{n:'None',d:'Plain metal bosses where stones would sit.',g:0},lk:{n:'Locket',d:'Stones on the locket only.',g:40},lc:{n:'Locket and chape',d:'Stones on the locket and the chape.',g:70},full:{n:'Full set',d:'Every setting the design has, down the body too.',g:120}};
 var SHCUT={sig:{n:'Design\'s own'},cab:{n:'Cabochon'},facet:{n:'Faceted'},tear:{n:'Teardrop'},table:{n:'Table-cut'}};
 var SHMF={pol:{n:'Polished',d:'Bright metal.',g:0},blk:{n:'Blackened',d:'Dark mounts, bright edges.',g:30},gil:{n:'Gilded',d:'Gold in every line and recess.',g:60},ver:{n:'Verdigris',d:'An old green patina in the recesses.',g:30}};
@@ -19335,13 +19337,11 @@ function sh5Pal(S,sh){const K=CHM.K,dk=(c,k)=>[c[0]*k,c[1]*k,c[2]*k],li=(c,k)=>c
  /* ---- set stones ---- */
  const js=sh.js||'lk',roles=js=='none'?'':js=='lk'?'L':js=='lc'?'LC':'LCR',A_=SH5A['sd_'+sh.d+'_'+kind]||{},AC=SH5A['sc_'+ch+'_'+kind]||{},K=CHM.K;
  const sc=(u)=>at(u)[1]/.05,J=K((SHJEW[sh.j]||SHJEW.ruby).c),M=pal[2],T=Date.now()/1000;
- const stone=(a,s)=>{const[x,y,sz,role,cut0]=a,u=-y,k=sc(u),zt=role=='R'?.0205:.0226,cut=(sh.jc&&sh.jc!='sig')?sh.jc:(cut0||(SHDES[sh.d]||{}).cut||'cab'),r=sz*k;
-  const b=map(x,y,s*zt),c=map(x,y,s*(zt+.004)),set=roles.includes(role);
-  CHM.P(b[0],b[1],b[2],r*1.3,r*1.3,r*1.3,M,{lo:1,mt:.8,n:1});if(!set)return;
-  const sp=.18+.12*Math.sin(T*1.7+x*90+y*40),gc=[J[0],J[1],J[2]],o_={lo:cut=='cab'?1:0,em:sp,n:cut=='facet'?2.2:cut=='table'?.4:1};
-  if(cut=='tear'){const d=map(x,y+sz*.9,s*(zt+.003));CHM.P(c[0],c[1],c[2],r,r,r,gc,o_);CHM.P(d[0],d[1],d[2],r*.62,r*.62,r*.62,gc,o_)}
-  else CHM.P(c[0],c[1],c[2],r*1.02,r*1.02,r*1.02,gc,o_);
-  const hl=map(x-sz*.3,y+sz*.3,s*(zt+.006));CHM.P(hl[0],hl[1],hl[2],r*.22,r*.22,r*.22,[1,1,1],{lo:1,em:.6})};
+ const stone=(a,s)=>{const[x,y,sz,role,cut0,set0]=a,u=-y,k=sc(u),zt=role=='R'?.0195:.0215,cut=(sh.jc&&sh.jc!='sig')?sh.jc:(cut0||(SHDES[sh.d]||{}).cut||'cab'),r=sz*k*1.15;
+  const b=map(x,y,s*zt),on=roles.includes(role),X=[XA[0]*s,XA[1]*s,XA[2]*s],Y=[-ax[0],-ax[1],-ax[2]],Z=[ZA[0]*s,ZA[1]*s,ZA[2]*s];
+  const st=set0||(SHDES[sh.d]||{}).set||(cut=='table'?'collet':cut=='facet'||cut=='oval'?'prong4':'bezel');
+  if(!on){CHM.P(b[0],b[1],b[2],r*1.1,r*1.1,r*.55,M,{lo:1,mt:.8,n:1});return}
+  if(window.GEMS)GEMS.draw(b,X,Y,Z,r,J,sh.j||'ruby',cut,st,[pal[2],pal[3]])};
  for(const s of[1,-1]){for(const a of(A_.st||[]))stone(a,s);for(const a of(AC.st||[]))stone(a,s)}
  /* ---- engraving: fine raised lines on the locket and chape faces ---- */
  const en=sh.en||'none';if(en!='none'){const lc=pal[3],R=(pts,s,r)=>{const k=sc(-pts[0][1]);CHM.lof(pts.map(p=>({c:map(p[0],p[1],s*.0222),rx:r*k,rz:r*k,x:XA})),lc,{seg:4})};
@@ -19601,6 +19601,185 @@ lights3=function(){const a=_l(),now=performance.now(),dt=Math.min(.1,(now-S.t)/1
  const g=tgt||(S.k<.05?D0:S.d);for(let i=0;i<3;i++)S.d[i]+=(g[i]-S.d[i])*e;const n=Math.hypot(...S.d)||1;S.d=S.d.map(v=>v/n);
  setSun(S.d);if(S.k>.05&&tgt!==null||S.k>.05&&bi>0){const hz=Math.hypot(S.d[0],S.d[2])||1,s_=Math.max(8,S.ds-12)/hz;window.SHEYE=[P.x+S.d[0]*s_,4+S.d[1]*s_,P.y+S.d[2]*s_]}else window.SHEYE=null;LPS[0]=S.k;LPS[1]=window.DGLK||0;return a};
 window.DGLDBG=()=>({k:S.k,d:S.d.slice(),lps:LPS.slice(),torch:window.DGLT,bud:LBUD()});
+})();
+
+
+/* ==== mod 65_gems.js ==== */
+/* ================= SET STONES (2.80) =================
+   Real cut stones in real settings, built as geometry the first time they are needed:
+     cuts:     facet (round brilliant: table, star and kite facets, upper girdle facets, a pavilion to the culet),
+               oval and pear (the same cut on an oval or pear girdle), table (the old square table cut: a large flat
+               table, four bevels, a stepped pavilion), cab (a smooth domed cabochon).
+     settings: bezel (a rim of metal rubbed over the stone's edge), petal (a bezel on a scalloped seat, as on Ottoman
+               and Tibetan mounts), prong4 / prong6 (claws rising past the girdle and bent over the crown, on a basket
+               ring), collet (a stepped square box for a table-cut stone).
+   Stones are shaded by type in the character shader (vertex code 2.x): transparent stones show facet reflections, a
+   deep body colour and flashes of light that move as the view turns; opaque stones (turquoise, coral, onyx, bloodstone)
+   are polished, with a sharp highlight; cabochons glow from the core and darken to the rim; moonstone carries a blue
+   sheen. */
+var GEMS=(function(){
+ const TAU=Math.PI*2,C={};
+ // optical type of each stone: tr transparent, op opaque polished, cb translucent (as a cabochon), mo moonstone
+ const OPT={ruby:'tr',sapphire:'tr',emerald:'tr',amethyst:'tr',topaz:'tr',aqua:'tr',garnet:'tr',diamond:'tr',citrine:'tr',
+  onyx:'op',blood:'op',turq:'op',coral:'op',jade:'op',lapis:'op',pearl:'pe',moon:'mo'};
+ function code(stone,cut){const o=OPT[stone]||'tr';if(o=='mo')return 2.9;if(o=='pe')return 2.55;if(o=='op')return 2.5;return cut=='cab'?2.75:2.2}
+ /* a mesh builder: flat (faceted) or smooth triangles, then packed the way the gear packs are (CHM.wmxF reads it) */
+ function MB(){const P=[],N=[],M=[],I=[];return{P,N,M,I,
+  v(p,n,m){P.push(p);N.push(n);M.push(m);return P.length-1},
+  flat(a,b,c,m,ctr){const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],w=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(x=>x/l);
+   if(ctr){const g=[(a[0]+b[0]+c[0])/3-ctr[0],(a[1]+b[1]+c[1])/3-ctr[1],(a[2]+b[2]+c[2])/3-ctr[2]];if(g[0]*n[0]+g[1]*n[1]+g[2]*n[2]<0){n=n.map(x=>-x);const t=b;b=c;c=t}}
+   I.push(this.v(a,n,m),this.v(b,n,m),this.v(c,n,m))},
+  tri(i,j,k){I.push(i,j,k)},
+  pack(sh){const nv=P.length,pos=new Int16Array(nv*3),nr=new Int8Array(nv*3),mat=new Uint8Array(nv),s=new Uint8Array(nv);
+   for(let i=0;i<nv;i++){for(let k=0;k<3;k++){pos[i*3+k]=Math.round(P[i][k]*15000);nr[i*3+k]=Math.round(Math.max(-1,Math.min(1,N[i][k]))*127)}mat[i]=M[i];s[i]=sh?sh(P[i],M[i]):255}
+   const nt=I.length/3;return{nv,nt,pos,nr,mat,sh:s,idx:new Uint16Array(I),cnt:[nt,nt,nt,nt,nt]}}}}
+ /* girdle outline: round, oval, pear (the point toward -y, the scabbard's tip) */
+ function gird(shape,a){let x=Math.cos(a),y=Math.sin(a);if(shape=='oval'){x*=.8;y*=1.08}else if(shape=='pear'){const d=Math.max(0,-y);x*=.82*(1-.55*d*d);y=y*1.1-.45*d*d}else if(shape=='sq'){const r=1/Math.max(Math.abs(Math.cos(a-TAU/8)),Math.abs(Math.sin(a-TAU/8)));x*=r*.86;y*=r*.86}return[x,y]}
+ /* a faceted stone: girdle radius 1 at z 0; crown up to .34, pavilion down to -.82 */
+ function brilliant(shape){const b=MB(),N=shape=='round'?10:12,ctr=[0,0,-.1],G=[],T=[],Cr=[];
+  for(let i=0;i<N*2;i++){const[x,y]=gird(shape,i/(N*2)*TAU);G.push([[x,y,.02],[x,y,-.02]])}
+  for(let i=0;i<N;i++){const[x,y]=gird(shape,(i+.5)/N*TAU);T.push([x*.56,y*.56,.34]);const[x2,y2]=gird(shape,i/N*TAU);Cr.push([x2*.82,y2*.82,.17])}
+  const tc=[0,0,.34];for(let i=0;i<N;i++)b.flat(tc,T[i],T[(i+1)%N],0,ctr);                    // the table
+  for(let i=0;i<N;i++){const j=(i+1)%N;b.flat(T[(i+N-1)%N],Cr[i],T[i],0,ctr);                  // star facets
+   b.flat(Cr[i],Cr[j],T[i],0,ctr);                                                             // kite facets
+   const ga=G[2*i][0],gm=G[2*i+1][0],gb=G[(2*i+2)%(2*N)][0];b.flat(Cr[i],ga,gm,0,ctr);b.flat(Cr[j],gm,gb,0,ctr);b.flat(Cr[i],gm,Cr[j],0,ctr)}
+  for(let k=0;k<2*N;k++){const a=G[k],c=G[(k+1)%(2*N)];b.flat(a[0],a[1],c[1],0,ctr);b.flat(a[0],c[1],c[0],0,ctr)}   // the girdle
+  const cu=[0,0,-.82],PM=[];for(let i=0;i<N;i++){const[x,y]=gird(shape,(i+.5)/N*TAU);PM.push([x*.5,y*.5,-.42])}
+  for(let i=0;i<N;i++){const j=(i+1)%N,ga=G[2*i][1],gm=G[2*i+1][1],gb=G[(2*i+2)%(2*N)][1];b.flat(ga,gm,PM[i],0,ctr);b.flat(gm,gb,PM[i],0,ctr);b.flat(PM[i],gb,PM[j],0,ctr);b.flat(PM[i],PM[j],cu,0,ctr)}
+  return b}
+ function tablecut(){const b=MB(),ctr=[0,0,-.1],R=[],Tt=[],Pv=[];
+  for(let i=0;i<4;i++){const a=TAU*(i+.5)/4,c=Math.cos(a)*1.25,s=Math.sin(a)*1.25;R.push([[c*.8,s*.8,.03],[c*.8,s*.8,-.03]]);Tt.push([c*.5,s*.5,.3]);Pv.push([c*.22,s*.22,-.55])}
+  b.flat(Tt[0],Tt[1],Tt[2],0,ctr);b.flat(Tt[0],Tt[2],Tt[3],0,ctr);
+  for(let i=0;i<4;i++){const j=(i+1)%4;b.flat(Tt[i],R[i][0],R[j][0],0,ctr);b.flat(Tt[i],R[j][0],Tt[j],0,ctr);
+   b.flat(R[i][0],R[i][1],R[j][1],0,ctr);b.flat(R[i][0],R[j][1],R[j][0],0,ctr);
+   b.flat(R[i][1],Pv[i],Pv[j],0,ctr);b.flat(R[i][1],Pv[j],R[j][1],0,ctr)}
+  b.flat(Pv[0],Pv[2],Pv[1],0,ctr);b.flat(Pv[0],Pv[3],Pv[2],0,ctr);return b}
+ function cabochon(shape){const b=MB(),NA=20,NR=6,idx=[];
+  for(let r=0;r<=NR;r++){const t=r/NR*Math.PI/2,ca=Math.cos(t),sa=Math.sin(t),row=[];
+   for(let i=0;i<NA;i++){const[x,y]=gird(shape,i/NA*TAU),h=.62;const n=[x*ca/1,y*ca,sa/h*.62];const l=Math.hypot(...n);row.push(b.v([x*ca,y*ca,sa*h],n.map(q=>q/l),0))}idx.push(row)}
+  for(let r=0;r<NR;r++)for(let i=0;i<NA;i++){const j=(i+1)%NA,a=idx[r][i],c=idx[r][j],d=idx[r+1][j],e=idx[r+1][i];b.tri(a,c,d);b.tri(a,d,e)}
+  return b}
+ /* metal: a lathe round the stone (prof: [r, z] pairs), smooth or flat-sided */
+ function lathe(b,shape,prof,m,n,rmod){const rows=[];n=n||20;
+  for(let k=0;k<prof.length;k++){const row=[];for(let i=0;i<n;i++){const a=shape=='sq'?(i+.5)/n*TAU:i/n*TAU,[x,y]=shape=='sq'?[Math.cos(a),Math.sin(a)]:gird(shape,a),rm=rmod?rmod(a,k):1;row.push([x*prof[k][0]*rm,y*prof[k][0]*rm,prof[k][1]])}rows.push(row)}
+  const nrm=(k,i)=>{const p=rows[k][i],q=rows[Math.min(prof.length-1,k+1)][i],o=rows[Math.max(0,k-1)][i],t=[q[0]-o[0],q[1]-o[1],q[2]-o[2]],c=rows[k][(i+1)%n],d=rows[k][(i+n-1)%n],u=[c[0]-d[0],c[1]-d[1],c[2]-d[2]];
+   let v=[t[1]*u[2]-t[2]*u[1],t[2]*u[0]-t[0]*u[2],t[0]*u[1]-t[1]*u[0]];const l=Math.hypot(...v)||1;v=v.map(x=>x/l);if(v[0]*p[0]+v[1]*p[1]<-1e-6&&Math.abs(v[2])<.9)v=v.map(x=>-x);return v};
+  const id=rows.map((row,k)=>row.map((p,i)=>b.v(p,nrm(k,i),m)));
+  for(let k=0;k<prof.length-1;k++)for(let i=0;i<n;i++){const j=(i+1)%n,a=id[k][i],c=id[k][j],d=id[k+1][j],e=id[k+1][i];b.tri(a,c,d);b.tri(a,d,e)}}
+ function tube(b,pts,rr,m,seg){seg=seg||6;let prev=null,up=[0,0,1];
+  for(let k=0;k<pts.length;k++){const p=pts[k],q=pts[Math.min(pts.length-1,k+1)],o=pts[Math.max(0,k-1)];let t=[q[0]-o[0],q[1]-o[1],q[2]-o[2]];const tl=Math.hypot(...t)||1;t=t.map(x=>x/tl);
+   let s1=[t[1]*up[2]-t[2]*up[1],t[2]*up[0]-t[0]*up[2],t[0]*up[1]-t[1]*up[0]];if(Math.hypot(...s1)<.1)s1=[1,0,0];const l1=Math.hypot(...s1);s1=s1.map(x=>x/l1);const s2=[t[1]*s1[2]-t[2]*s1[1],t[2]*s1[0]-t[0]*s1[2],t[0]*s1[1]-t[1]*s1[0]];
+   const row=[];for(let i=0;i<seg;i++){const a=i/seg*TAU,n=[s1[0]*Math.cos(a)+s2[0]*Math.sin(a),s1[1]*Math.cos(a)+s2[1]*Math.sin(a),s1[2]*Math.cos(a)+s2[2]*Math.sin(a)];row.push(b.v([p[0]+n[0]*rr[k],p[1]+n[1]*rr[k],p[2]+n[2]*rr[k]],n,m))}
+   if(prev)for(let i=0;i<seg;i++){const j=(i+1)%seg;b.tri(prev[i],prev[j],row[j]);b.tri(prev[i],row[j],row[i])}prev=row}
+  const e=pts[pts.length-1],tip=b.v([e[0],e[1],e[2]+rr[rr.length-1]*.6],[0,0,1],m);for(let i=0;i<seg;i++)b.tri(prev[i],prev[(i+1)%seg],tip)}
+ function setting(kind,shape){const b=MB();
+  if(kind=='bezel'||kind=='petal'){
+   lathe(b,shape,[[1.5,-.12],[1.5,.0],[1.16,.02],[1.16,.16],[1.1,.24],[.98,.25],[.9,.19]],1,24);
+   if(kind=='petal')lathe(b,shape,[[1.95,-.12],[1.95,-.04],[1.6,.04],[1.2,.02]],1,40,(a,k)=>k<2?1+.11*Math.cos(a*10):1);
+   else lathe(b,shape,[[1.62,-.12],[1.62,-.06],[1.5,.0]],2,24)}
+  else if(kind=='collet'){lathe(b,'sq',[[1.75,-.12],[1.75,.02],[1.5,.05],[1.5,.13],[1.24,.16],[1.24,.25],[1.02,.27],[.94,.22]],1,4)}
+  else{const nc=kind=='prong6'?6:4;lathe(b,shape,[[1.2,-.12],[1.2,-.04],[.95,-.02]],1,20);
+   const ring=[];for(let i=0;i<=24;i++){const[x,y]=gird(shape,i/24*TAU);ring.push([x*.9,y*.9,-.28])}tube(b,ring,new Array(25).fill(.07),2,5);
+   for(let c=0;c<nc;c++){const a=(c+.5)/nc*TAU,[x,y]=gird(shape,a),P=[[.72,-.4],[.9,-.28],[1.06,-.05],[1.08,.1],[1.02,.22],[.86,.31]].map(q=>[x*q[0],y*q[0],q[1]]);tube(b,P,[.15,.15,.14,.13,.12,.1],1,6)}}
+  return b}
+ /* the cached, packed meshes */
+ function get(key,f){return C[key]||(C[key]=f().pack())}
+ function stone(cut){const shape=cut=='tear'?'pear':cut=='oval'?'oval':'round';
+  if(cut=='table')return get('t',tablecut);if(cut=='cab')return get('c',()=>cabochon('round'));if(cut=='cabo')return get('co',()=>cabochon('oval'));
+  return get('b_'+shape,()=>brilliant(shape))}
+ function mount(kind,cut){const shape=cut=='tear'?'pear':cut=='oval'||cut=='cabo'?'oval':'round';return get('s_'+kind+'_'+(cut=='table'?'sq':shape),()=>setting(kind,cut=='table'?'sq':shape))}
+ /* draw one set stone. base: its seat in the frame the caller's map uses; X across, Y toward the mouth, Z out of the
+    face; r: girdle radius; stone colour, stone name, cut, setting kind; mt: [metal, metal dark] palette entries */
+ function draw(base,X,Y,Z,r,col,stoneName,cut,kind,mt){if(!CHM.wmxF)return;
+  const lift=kind=='prong4'||kind=='prong6'?.32:.06,mp=(x,y,z)=>[base[0]+(X[0]*x+Y[0]*y+Z[0]*(z+lift))*r,base[1]+(X[1]*x+Y[1]*y+Z[1]*(z+lift))*r,base[2]+(X[2]*x+Y[2]*y+Z[2]*(z+lift))*r];
+  const c=code(stoneName,cut),pal=[[col[0],col[1],col[2],c],mt[0],mt[1]];
+  if(kind&&kind!='none')CHM.wmxF(mount(kind,cut),mp,X,Y,Z,pal,0);
+  CHM.wmxF(stone(cut),mp,X,Y,Z,pal,0)}
+ return{draw,code,OPT,stone,mount}})();
+
+
+/* ==== mod 66_abombp.js ==== */
+/* ================= THE CHARNEL HOUSE BLUEPRINT, REDRAWN (2.80) =================
+   The Grafts tab's blueprint is now drawn from the Abomination's own 3D model: it is rendered, turned slowly, and
+   traced into white line-work on blueprint paper. Every graft can be viewed on it before it is sewn on: click a graft's
+   card and the blueprint shows the Abomination wearing it, the new part picked out in gold. Callouts point at the real
+   head, back, arms, hide and weapon. A rare part you have not found can be bought from Sister Morrow, at a price, so a
+   graft is never out of reach. */
+(()=>{
+ const BP={cv:null,sv:null,live:0,f:0,key:'',yaw:.45,t0:0};window.ABBP=BP;
+ /* ---- grafting: a missing part can be bought ---- */
+ window.abPartCost=k=>Math.round((900+90*Math.max(1,P.lv||1))/10)*10;
+ abCan=window.abCan=function(k){const G=GRAFT[k],A=abInit();for(const m in G.m)if(abHaveM(m)<G.m[m])return false;const own=((A.parts||{})[G.p]|0)>0;return P.gold>=abGraftCost(k)+(own?0:abPartCost(k))};
+ abGraft=window.abGraft=function(k){const G=GRAFT[k],A=abInit();A.parts=A.parts||{};const own=(A.parts[G.p]|0)>0,cost=abGraftCost(k)+(own?0:abPartCost(k));
+  if(!abCan(k))return toast('You need the materials and '+cost+' Cinders'+(own?'':' (Sister Morrow will supply the '+ABPART[G.p].n+')')+'.');
+  if(own)A.parts[G.p]--;for(const m in G.m){if(typeof kTake=='function')kTake(m,G.m[m]);else P.mats[m]-=G.m[m]}P.gold-=cost;A.gr=A.gr||{};A.gr[G.s]=k;if(ABM.pv)delete ABM.pv[G.s];
+  toast('Sister Morrow sews the '+G.n+' onto '+compName()+'.');try{compRefresh()}catch(e){}try{saveGame()}catch(e){}abDraw()};
+ window.abPreview=function(s,k){ABM.pv=ABM.pv||{};if(ABM.pv[s]==k||(abInit().gr||{})[s]==k)delete ABM.pv[s];else ABM.pv[s]=k;ABM.sel=s;abDraw()};
+ /* ---- ABDRAW honours a show-group override (used to pick one part out for the gold highlight) ---- */
+ {const _ad=window.ABDRAW;if(_ad){const f=function(B,o,st){if(!window.ABSGO)return _ad.apply(this,arguments);if(!window.SKABOM)return;const K=CHM.K,pal=[];for(let i=0;i<16;i++)pal.push(K('#ffffff'));
+   CHM.skE(CHM.skL(SKABOM,'abom'),B,pal,ABSGO,ABSH,1,1,1,0)};window.ABDRAW=ABDRAW=f}}
+ /* ---- the render: inside the game's own frame (so the shared canvas never flashes), into the blueprint canvas ---- */
+ const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+ const app=(M,p)=>[M[0]*p[0]+M[1]*p[1]+M[2]*p[2]+M[9],M[3]*p[0]+M[4]*p[1]+M[5]*p[2]+M[10],M[6]*p[0]+M[7]*p[1]+M[8]*p[2]+M[11]];
+ function shot(o,st,yaw,SC){const VWc=VW,VHc=VH,asp=VWc/VHc,eye=[40,60,290],proj=R3.M4.persp(.62,asp,5,4000),vp=R3.M4.mul(proj,R3.M4.look(eye,[40,57,0]));
+  R3.begin(vp,eye,[0,1,0],true);R3.setLights([{x:-140,y:180,h:160,r:700,c:[.95,.9,.85]},{x:170,y:-120,h:90,r:700,c:[.5,.55,.65]},{x:0,y:220,h:-40,r:600,c:[.3,.3,.3]}]);CHM.paint(false);CHM.hq(true);
+  CHM.setF(0,0,0,SC,yaw,0,0,null,0);BEAST3D.minotaur(o,st);CHM.flush();CHM.hq(false);R3.finish();return vp}
+ function grab(c3,W,H){const x=document.createElement('canvas');x.width=W;x.height=H;const g=x.getContext('2d'),cw=c3.width,ch=c3.height,a=W/H;let sw=ch*a*.9,sh=ch*.9;if(sw>cw){sw=cw;sh=cw/a}
+  g.drawImage(c3,(cw-sw)/2,(ch-sh)/2,sw,sh,0,0,W,H);return{d:g.getImageData(0,0,W,H).data,sx:(cw-sw)/2,sy:(ch-sh)/2,sw,sh,cw,ch}}
+ function render(){const cv=BP.cv;if(!cv||!cv.isConnected||cv.offsetParent===null||!ABM.on||ABM.tab!='graft'){BP.live=0;return}
+  if(typeof R3=='undefined'||!R3.ready||!G3.on||!window.BEAST3D||!window.SKABOM)return;
+  const A=abInit(),gr0=A.gr,pv=ABM.pv||{},gr=Object.assign({},gr0||{},pv);const t=performance.now();BP.yaw=.42+Math.sin((t-BP.t0)/2600)*.38;
+  const w=A.eq.main,el=(EC2[abElem()]||['#9aff7a'])[0],o={abom:1,wt:w?w.wt:null,wb:w?w.wb:null,wtr:w?Math.min(4,w.r||0):0,wgc:'#ffffff',cl:'#9aa48c',cl2:'#4a3a2e',ey:el};
+  const st={t:Date.now(),mv:0,ph:0,id:0,gat:0,abu:-1},SC=96,W=cv.width,H=cv.height,c3=document.getElementById('c3');
+  let full,mask,vp;A.gr=gr;try{vp=shot(o,st,BP.yaw,SC);full=grab(c3,W,H);
+   const sel=ABM.sel||'head',G=GRAFT[gr[sel]];const sg=new Array(16).fill(0);let o2=Object.assign({},o);
+   if(sel=='wpn'){o2.wt=o.wt}else{o2.wt=null;if(G)sg[G.g]=1;else if(sel=='head')sg[1]=1}
+   window.ABSGO=sg;try{if(sel=='wpn'||sg.some(v=>v)){shot(o2,{t:st.t,mv:0,ph:0,id:0,gat:0,abu:-1},BP.yaw,SC);mask=grab(c3,W,H)}}finally{window.ABSGO=null}}
+  finally{A.gr=gr0}
+  /* trace: blueprint paper, a pale fill for the body, white line-work from the shading, gold for the picked-out part */
+  const g=cv.getContext('2d'),img=g.createImageData(W,H),o_=img.data,d=full.d,bg=[d[0],d[1],d[2]],L=new Float32Array(W*H),M=new Uint8Array(W*H),Mk=new Uint8Array(W*H);
+  for(let i=0;i<W*H;i++){const r=d[i*4],gg=d[i*4+1],b=d[i*4+2];L[i]=(r*.3+gg*.59+b*.11)/255;M[i]=Math.abs(r-bg[0])+Math.abs(gg-bg[1])+Math.abs(b-bg[2])>18?1:0;
+   if(mask){const m=mask.d;Mk[i]=Math.abs(m[i*4]-bg[0])+Math.abs(m[i*4+1]-bg[1])+Math.abs(m[i*4+2]-bg[2])>18?1:0}}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,p=i*4;let r=29,gg=79,b=143;if(((x+3)%24==0)||((y+3)%24==0)){r+=12;gg+=14;b+=18}
+   if(x>0&&y>0&&x<W-1&&y<H-1){const gx=L[i+1]-L[i-1]+.5*(L[i-W+1]-L[i-W-1]+L[i+W+1]-L[i+W-1]),gy=L[i+W]-L[i-W]+.5*(L[i+W-1]-L[i-W-1]+L[i+W+1]-L[i-W+1]);
+    const sil=(M[i]!=M[i+1]||M[i]!=M[i-1]||M[i]!=M[i+W]||M[i]!=M[i-W])?1:0,km=Mk[i]&&(!Mk[i+1]||!Mk[i-1]||!Mk[i+W]||!Mk[i-W]);
+    let e=Math.min(1,Math.hypot(gx,gy)*2.2);e=e<.2?0:e;if(M[i]){r+=10;gg+=16;b+=24}
+    if(Mk[i]){r=r*.6+255*.18;gg=gg*.6+210*.18;b=b*.6+122*.12}
+    const lw=Math.max(sil?1:0,e*.85),lc=Mk[i]?[255,214,130]:[226,238,255];r+=(lc[0]-r)*lw;gg+=(lc[1]-gg)*lw;b+=(lc[2]-b)*lw;if(km){r=255;gg=210;b=110}}
+   o_[p]=r;o_[p+1]=gg;o_[p+2]=b;o_[p+3]=255}
+  g.putImageData(img,0,0);
+  /* callouts: real points on the model, through the same view */
+  const cy=Math.cos(BP.yaw),sy=Math.sin(BP.yaw),F=p=>[SC*(p[0]*cy+p[2]*sy),SC*p[1],SC*(-p[0]*sy+p[2]*cy)],B=st._B||[],
+   P2=p=>{const q=F(p),v=vp,x=v[0]*q[0]+v[4]*q[1]+v[8]*q[2]+v[12],y=v[1]*q[0]+v[5]*q[1]+v[9]*q[2]+v[13],w_=v[3]*q[0]+v[7]*q[1]+v[11]*q[2]+v[15];
+    const px=(x/w_*.5+.5)*full.cw,py=(1-(y/w_*.5+.5))*full.ch;return[(px-full.sx)/full.sw*W,(py-full.sy)/full.sh*H]};
+  const T0=B[0]||[1,0,0,0,1,0,0,0,1,0,0,0],T1=B[1]||T0;
+  BP.pts={head:P2(app(T1,[0,1.1,.16])),back:P2(app(T0,[.05,.95,-.2])),arms:P2(app(B[9]||T0,[.36,.5,.12])),hide:P2(app(T0,[-.06,.74,.2])),wpn:P2(app(B[9]||T0,[.37,.5,.4]))};
+  labels()}
+ function labels(){const sv=BP.sv;if(!sv||!BP.pts)return;const A=abInit(),gr=A.gr||{},pv=ABM.pv||{},w=A.eq.main,gl='#ffd27a',sel=ABM.sel||'head';
+  const rows=[['head','HEAD',70],['back','BACK',140],['arms','ARMS',210],['hide','HIDE',280],['wpn','WEAPON',350]];let h='';
+  for(const[s,lab,y]of rows){const p=BP.pts[s];if(!p)continue;const k=pv[s]||gr[s],G=GRAFT[k],prev=!!pv[s],val=s=='wpn'?(w?w.n:''):(G?G.n:''),sub=s=='wpn'?(w?(abTH(w)?'two-handed':'one-handed'):''):(G?G.d:'');
+   h+=`<g class="abcall${sel==s?' on':''}" onclick="ABM.sel='${s}';abDraw()" style="cursor:pointer"><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="${prev?'#7affc8':gl}" stroke="#0d2a52"/><path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)} L370 ${y+4} L388 ${y+4}" fill="none" stroke="${prev?'#7affc8':gl}" stroke-width="1"/>
+    <text x="392" y="${y}" fill="#fff" font-size="12" font-weight="700" letter-spacing="1.5">${lab}${prev?' · PREVIEW':''}</text><text x="392" y="${y+16}" fill="${val?'#ffe9a8':'#9fb8d8'}" font-size="12">${val||'(empty)'}</text>${sub?`<text x="392" y="${y+30}" fill="#bcd2ee" font-size="10.5">${sub}</text>`:''}</g>`}
+  sv.querySelector('.abcl').innerHTML=h}
+ /* the blueprint's frame: the canvas (filled by the render) under an overlay for the title and callouts */
+ abBlueprint=window.abBlueprint=function(sel){const A=abInit(),el=abElem(),S=abStats();BP.t0=BP.t0||performance.now();
+  return`<div class="abbpw"><canvas class="abbpc" width="600" height="420"></canvas><svg class="abbp" viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="584" height="404" fill="none" stroke="#ffffff30"/>
+   <text x="20" y="30" fill="#fff" font-size="15" font-weight="700" letter-spacing="2">${compName().toUpperCase()}</text><text x="20" y="48" fill="#bcd2ee" font-size="11">ABOMINATION · LEVEL ${A.lv} · ${el.toUpperCase()}</text>
+   <g class="abcl"></g><path d="M40 395 L340 395" stroke="#ffffff50"/><text x="150" y="410" fill="#bcd2ee" font-size="10">STR ${S.STR} · VIT ${S.VIT}</text>
+   <text x="580" y="30" text-anchor="end" fill="#9fb8d8" font-size="10">${Object.keys(ABM.pv||{}).length?'previewing: click the card again to clear':'click a graft to view it here'}</text></svg></div>`};
+ /* after the window is drawn: find the canvas, start the render; cards show their graft on the blueprint when clicked */
+ {const _d=abDraw;abDraw=window.abDraw=function(){const r=_d.apply(this,arguments);try{if(!ABM.on||ABM.tab!='graft')return r;const box=document.querySelector('#ovc .abom .abgr');if(!box)return r;
+  BP.cv=box.querySelector('.abbpc');BP.sv=box.querySelector('svg.abbp');BP.live=1;BP.f=0;labels();
+  const sel=ABM.sel||'head';if(sel=='wpn')return r;const A=abInit(),keys=Object.keys(GRAFT).filter(k=>GRAFT[k].s==sel),cards=box.querySelectorAll('.kgrid .kc');
+  cards.forEach((c,i)=>{const k=keys[i];if(!k)return;const G=GRAFT[k],own=((A.parts||{})[G.p]|0)>0,on=(ABM.pv||{})[sel]==k;c.classList.toggle('pv',on);c.style.cursor='pointer';
+   c.onclick=e=>{if(e.target.closest('button'))return;abPreview(sel,k)};
+   const b=c.querySelector('button.pri');if(b){b.disabled=!abCan(k);if(!own)b.textContent=((A.gr||{})[sel]?'Replace':'Graft')+' (+'+abPartCost(k)+'c for the part)'}
+   if(!own){const n=document.createElement('small');n.className='abbuy';n.textContent='No '+ABPART[G.p].n+' yet: Sister Morrow has one in her jars for '+abPartCost(k)+' Cinders.';c.querySelector('.kb').before(n)}
+   const pb=document.createElement('button');pb.textContent=on?'Hide preview':'View on blueprint';pb.onclick=e=>{e.stopPropagation();abPreview(sel,k)};const kb=c.querySelector('.kb');if(kb)kb.prepend(pb)})}catch(e){console.warn('abbp',e)}return r}}
+ {const _u=window.update;window.update=update=function(dt){const r=_u.apply(this,arguments);try{if(BP.live){BP.f++;if(BP.f%4==1)render()}}catch(e){console.warn('abbp render',e);BP.live=0}return r}}
+ {const st=document.createElement('style');st.textContent=`.abom .abbpw{position:relative;width:100%;max-width:760px;margin:8px auto;border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px #0d2a52,0 6px 18px #0008;background:#1d4f8f;aspect-ratio:600/420}
+ .abom .abbpw .abbpc{position:absolute;inset:0;width:100%;height:100%}.abom .abbpw svg.abbp{position:absolute;inset:0;width:100%;height:100%;margin:0;box-shadow:none;border-radius:0}
+ .abom .kc.pv{border-color:#7affc8;box-shadow:0 0 0 2px #7affc855}.abom .abbuy{color:#ffd27a}`;document.head.appendChild(st)}
 })();
 
 

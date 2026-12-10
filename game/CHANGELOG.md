@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.80.0
+
+Grafts: the Charnel House blueprint is now drawn from the Abomination's real 3D model, traced as blueprint line-work and turning slowly. Click any graft (or View on blueprint) to see it on your Abomination before sewing it on, picked out in gold. If you have not found the rare part, Sister Morrow can supply one for Cinders, so every graft can be made. The Abomination now grips its weapon in its fist, blade out from the hand, instead of the hilt sitting inside its arm. Scabbard stones are now real cut gems (faceted, table-cut, pear and cabochon) in proper settings: bezels, claw prongs and stepped collets, with sparkle that moves as they turn. New stones: diamond, turquoise, coral, lapis, jade, pearl.
+
 ## 2.79.0
 
 Each dungeon theme now has its own lighting: crypt torches burn cold blue-white, ember halls burn deep orange, flooded halls are cooler. The nearest torch now casts real shadows from you, monsters and pillars, and those shadows swing as you move between torches. The space between lights is darker, so torch pools stand out. Low graphics uses fewer lights for speed.
