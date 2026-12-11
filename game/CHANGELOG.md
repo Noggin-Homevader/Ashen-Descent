@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.89.2
+
+The Charnel House and the Beast Pen are now rooms you walk into. In the Charnel House your Abomination stands in the ritual circle, the stitching slab by the right wall is the Graft Station, and its current blueprint with level, element, stats, grafts and weapon hangs on the back wall (F at any of them). The Beast Pen is a barn with a stall for each companion, each wearing its own barding and collar: F at a stall makes it your companion (Hunters) and opens its gear; feed bins, tack wall and lectern open the pantry, gear and guide. Your heals, Renew and every ward you gain now give the Abomination the same share of its health they give you.
+
 ## 2.89.1
 
 Fixed: after leaving a dungeon its 3D walls and pieces kept drawing in town as giant stone towers. Corridors and small rooms are taller (at least 240 and 264 units), so the camera no longer has to zoom right in to see through doorways, and doorway arches are rebuilt as piers plus an arch head sized to the passage, opening up near its ceiling. Fixed the Rune seal health/mana orb going grey with every rune unlit while the number read full (one bad frame stuck in its animation).
