@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.89.5
+
+The portal's temple is rebuilt as a real temple: walled cella with lit lancet windows, a carved arch on the back wall framing the ring, a four-column portico, gabled slate roof and a pediment with a gilded sun-disc. In town the portal sits cleanly inside it (its outdoor obelisks and standing stones are left out there). Bows are now held by the riser, the wood in the middle, not by the string.
+
 ## 2.89.4
 
 Rimehold's garden (and every town's) rebuilt: one unbroken ring wall with four lantern gateways, paved paths to a ring walk round a stone obelisk, hedge-edged lawns, planters and benches facing the middle (the old garden turned its stones the wrong way so the wall read as loose posts). No more avenue lamps or Christmas tree inside it. Charnel House: nothing covers the blueprint panel now, you can walk right up to it, the writing is twice as sharp and larger, and Turn buttons (◀ ⟲ ▶) rotate the model, on the wall and in the Grafts tab.
