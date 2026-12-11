@@ -6746,7 +6746,7 @@ var WEAP3D=(()=>{
   const PZ=WPOSEOF(wt,sw,wa,side,h),wax=PZ.ax,waz=PZ.az,hx=PZ.o[0],hy=PZ.o[1],hz=PZ.o[2],pull=wa?wa[3]||0:0,glo=wa?wa[4]||0:0;
   const cA=Math.cos(wax),sA=Math.sin(wax),cZ=Math.cos(waz),sZ=Math.sin(waz);
   const cT=Math.cos(PZ.tw||0),sT=Math.sin(PZ.tw||0);
-  const Wv=p=>{const px=p[0]*cT+p[2]*sT,pz=-p[0]*sT+p[2]*cT,y1=p[1]*cA-pz*sA,z1=p[1]*sA+pz*cA;return[px*cZ-y1*sZ,px*sZ+y1*cZ,z1]},YO_=(wt=='mace'||wt=='axe')?.12:(wt=='greatsword'&&/Greataxe|Maul/.test(wb||''))?.06:0,W=p=>{const v=Wv([p[0],p[1]+YO_,p[2]]);return[hx+v[0],hy+v[1],hz+v[2]]};
+  const Wv=p=>{const px=p[0]*cT+p[2]*sT,pz=-p[0]*sT+p[2]*cT,y1=p[1]*cA-pz*sA,z1=p[1]*sA+pz*cA;return[px*cZ-y1*sZ,px*sZ+y1*cZ,z1]},YO_=(wt=='mace'||wt=='axe')?.12:(wt=='greatsword'&&/Greataxe|Maul/.test(wb||''))?.06:0,BZ_=bow?.075:0,W=p=>{const v=Wv([p[0],p[1]+YO_,p[2]-BZ_]);return[hx+v[0],hy+v[1],hz+v[2]]};
   const XA=Wv([1,0,0]),YA=Wv([0,1,0]);
   /* where the haft is, so the hand can close round it */
   WGRIP={a:YA,o:[hx*SK,hy*SK,hz*SK],r:(wt=='dagger'||wt=='wand'?.012:/Maul|Greataxe/.test(wb)||wt=='staff'||wt=='scythe'||wt=='spear'?.02:bow?.016:.017)*SK,wt};
@@ -7143,13 +7143,13 @@ var PORTAL3D=(()=>{const PP=CHM.P,K=CHM.K,LF=CHM.lof,KC={},kc=h=>KC[h]||(KC[h]=K
     PP(x,30.5,z,1.5,2.4,1.5,kc('#efe2c8'),{n:1.2});const w=WW(x,33.5,z);FIRE.add(w[0],w[1],w[2],1.4,4.6,FIRE.std,k+3)}}
   WW=(X,Yy,Z)=>[p.x+X*Math.cos(p._yw)+Z*Math.sin(p._yw),Yy,p.y-X*Math.sin(p._yw)+Z*Math.cos(p._yw)];frame(q,t);for(const r of q.races.slice(0,3))crest(q,r,r==q.race,t);
   /* obelisks with live braziers */
-  for(const sd of[-1,1]){const x=sd*(R+30);PP(x,10,0,7,4,7,S2,{n:.4});PP(x,40,0,5,30,5,S1,{n:.45});PP(x,72,0,7,3,7,S2,{n:.4});PP(x,75.5,0,5.6,1.2,5.6,mixc(A,kc('#ffd27a'),.3),{em:1,lo:1});PP(x+sd*.1,40,5.4,1.2,18,.6,A,{em:.7,lo:1})}
+  if(!camp)for(const sd of[-1,1]){const x=sd*(R+30);PP(x,10,0,7,4,7,S2,{n:.4});PP(x,40,0,5,30,5,S1,{n:.45});PP(x,72,0,7,3,7,S2,{n:.4});PP(x,75.5,0,5.6,1.2,5.6,mixc(A,kc('#ffd27a'),.3),{em:1,lo:1});PP(x+sd*.1,40,5.4,1.2,18,.6,A,{em:.7,lo:1})}
   /* motes drawn in toward the eye */
   for(let k=0;k<22;k++){const u=((t*.35+k*.0457)%1),a=(k*2.4+t*.9)*q.dir,r=(R+30)*(1-u);PP(Math.cos(a)*r,Y+Math.sin(a)*r,8*(1-u),.8,.8,.8,u>.5?Bc:A,{em:.8,lo:1})}
-  runeStones(p,q,t);
+  if(!camp)runeStones(p,q,t);
   /* world-space hooks: braziers burn with real fire, the vortex is shaded on the GPU */
   const cy=Math.cos(p._yw),sy=Math.sin(p._yw),W_=(X,Yy,Z)=>[p.x+X*cy+Z*sy,Yy,p.y-X*sy+Z*cy];
-  for(const sd of[-1,1]){const w=W_(sd*(R+30),76,0);FIRE.add(w[0],w[1],w[2],7,20,q.boss?FIRE.of('#ff3a3a'):FIRE.of(q.S.acc=='#9a7aff'?'#7a5aff':null))}
+  if(!camp)for(const sd of[-1,1]){const w=W_(sd*(R+30),76,0);FIRE.add(w[0],w[1],w[2],7,20,q.boss?FIRE.of('#ff3a3a'):FIRE.of(q.S.acc=='#9a7aff'?'#7a5aff':null))}
   if(window.FXON){const Rv=R-5.5,X=[cy*Rv,0,-sy*Rv],Yv=[0,Rv,0];FXQ.vtx.push({o:W_(0,Y,0),X,Y:Yv,a:A,b:Bc,c:q.C,k:[q.arms,q.twist,q.speed,q.seed],st:[q.dark?1:0,.9,0,q.dir]})}}})();
 
 /* ================= MINIONS: levels raise health, damage and armour; stats shown in tooltips ================= */
@@ -9116,7 +9116,7 @@ townLayout();
  for(let x=W/2-GDW;x<=W/2-GSW-10;x+=22){add(x,GZ1+6)}for(let x=W/2+GSW+10;x<=W/2+GDW;x+=22){add(x,GZ1+6)}
  for(let z=GZ1;z<=GZ2;z+=20){add(W/2-GSW-14,z,12);add(W/2+GSW+14,z,12)}
  for(const sd of[-1,1])add(W/2+sd*(GSW+26),GZ2+4,18);
- for(const sd of[-1,1])for(const z of[40,GZ1-30])add(W/2+sd*112,z,13);add(SCP.x,SCP.y,40)}}catch(e){console.warn('gate',e)}return r}}
+ for(const sd of[-1,1]){for(let z=14;z<=236;z+=16)add(W/2+sd*138,z,12);for(const x of[74])add(W/2+sd*x,248,13)}for(let x=W/2-130;x<=W/2+130;x+=16)add(x,10,12);add(SCP.x,SCP.y,40)}}catch(e){console.warn('gate',e)}return r}}
 /* the gate dais, stair, balustrades, braziers and pavilion (static town mesh) */
 var GATEB=function(m,J,H_,Q,T,stone,stone2,slate,BR,FL,tor,rects,snowcap){const gx=W/2,DH=GDH,Z1=GZ1,Z2=GZ2,DW=GDW,SW=GSW,EX=T.ex,mar=EX=='stars'?'#e8e2d4':stone,trim=EX=='stars'?'#c8a040':stone2,gold='#c8a040',ns=10,dz=(Z2-Z1)/ns;
  {const rr=[gx-DW-40,-10,gx+DW+40,Z2+40];rr.h=DH+30;/* the gate grounds are open air: the camera only has to clear the dais and its rails */rr.nc=1;rects.push(rr)}
@@ -9142,25 +9142,50 @@ var GATEB=function(m,J,H_,Q,T,stone,stone2,slate,BR,FL,tor,rects,snowcap){const 
  const post=(x,z)=>{m.box(x,DH,z,7,22,7,J(trim,.04));m.blob(x,DH+25,z,4,4,4,J(mar,.04),0,6,3)};
  const rail=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),hx=Math.abs(x1-x0)>Math.abs(z1-z0);m.box((x0+x1)/2,DH+18,(z0+z1)/2,hx?L:4,3,hx?4:L,J(mar,.04));m.box((x0+x1)/2,DH,(z0+z1)/2,hx?L:3,3,hx?3:L,J(trim,.04));const n=Math.floor(L/9);for(let k=1;k<n;k++){const t=k/n;m.cyl(x0+(x1-x0)*t,DH+3,z0+(z1-z0)*t,1.6,15,5,J(mar,.05))}};
  for(const sd of[-1,1]){rail(gx+sd*DW,8,gx+sd*DW,Z1-2);rail(gx+sd*DW,Z1-2,gx+sd*(SW+16),Z1-2);for(let z=8;z<=Z1;z+=40)post(gx+sd*DW,Math.min(z,Z1-2));post(gx+sd*DW,Z1-2);post(gx+sd*(SW+16),Z1-2)}
- /* the pavilion: six columns, a carved entablature and an eight-sided roof over the portal */
- const PY=DH+2,CH=150,cols=[];for(const sd of[-1,1])for(const z of[42,GPZ,Z1-28])cols.push([gx+sd*112,z]);
- for(const[x,z]of cols){m.box(x,PY,z,26,8,26,J(trim,.04));m.box(x,PY+8,z,22,6,22,J(mar,.05));m.cyl(x,PY+14,z,9,CH-26,12,J(mar,.06));for(let k=0;k<8;k++){const a=k/8*6.2832;m.box(x+Math.cos(a)*8.6,PY+16,z+Math.sin(a)*8.6,1.6,CH-30,1.6,J(trim,.05),0,-a)}
-  m.cyl(x,PY+CH-12,z,11,4,12,J(trim,.04));m.box(x,PY+CH-8,z,26,8,26,J(mar,.05));m.box(x,PY+CH-2,z,30,4,30,J(trim,.04))}
- const EY=PY+CH+2;for(const sd of[-1,1]){m.box(gx+sd*112,EY,GPZ,34,22,Z1-28-42+40,J(mar,.06),BR);m.box(gx+sd*112,EY+22,GPZ,38,4,Z1-28-42+46,J(trim,.04))}
- for(const z of[42,Z1-28]){m.box(gx,EY,z,224+34,22,34,J(mar,.06),BR);m.box(gx,EY+22,z,224+40,4,38,J(trim,.04));m.box(gx,EY+6,z+(z>GPZ?17.5:-17.5),180,10,1.5,H_(T.ban),.15);
-  for(let k=-6;k<=6;k++)m.box(gx+k*15,EY+2,z+(z>GPZ?18.5:-18.5),4,4,1.4,H_(gold),.25)}
- /* hanging banners between the front columns */
- for(const sd of[-1,1]){const x=gx+sd*56,z=Z1-28+6;m.box(x,EY-62,z,30,62,1.5,H_(T.ban));m.box(x,EY-3,z,34,3,2.4,J('#3a2a1a',.04));m.box(x,EY-44,z+1,10,10,1,H_(gold),.35,.785);for(let q=-1;q<=1;q++)m.cone(x+q*10,EY-62,z,4,-8,4,H_(T.ban))}
- /* roof: octagonal, tiered, with a crown and a beacon */
- const RY=EY+26;m.cyl(gx,RY,GPZ,150,6,8,J(trim,.05),0,Math.PI/8);m.cone(gx,RY+6,GPZ,154,62,8,J(slate,.06),0,Math.PI/8);
- for(let k=0;k<8;k++){const a=k/8*6.2832+Math.PI/8;m.box(gx+Math.cos(a)*76,RY+36,GPZ+Math.sin(a)*76,4,4,168,J(trim,.05),0,-a);m.cone(gx+Math.cos(a)*150,RY+6,GPZ+Math.sin(a)*150,5,16,5,J(trim,.05))}
- m.cyl(gx,RY+60,GPZ,34,22,8,J(mar,.06),0,Math.PI/8);for(let k=0;k<8;k++){const a=k/8*6.2832;m.box(gx+Math.cos(a)*30,RY+64,GPZ+Math.sin(a)*30,8,14,2,H_(T.fire[0]),.7,-a+Math.PI/2)}
- m.cone(gx,RY+82,GPZ,40,46,8,J(slate,.06),0,Math.PI/8);m.cyl(gx,RY+126,GPZ,2.4,26,6,H_(gold),.2);m.blob(gx,RY+156,GPZ,7,10,7,H_(T.fire[1]),0,8,4,1);tor.push({x:gx,y:GPZ,nx:0,ny:0,_y:RY+150});
- snowcap(gx,RY+40,GPZ,90);
- /* underside: a coffered ceiling and a great iron chandelier ring of candles over the portal */
- m.box(gx,RY-1,GPZ,240,1.5,(Z1-28)-42+34,J('#2a1e14',.05));for(let k=-3;k<=3;k++)m.box(gx+k*34,RY-6,GPZ,3,5,(Z1-28)-42+30,J('#3a2a1a',.05));
- for(let k=0;k<16;k++){const a=k/16*6.2832;m.box(gx+Math.cos(a)*44,RY-48,GPZ+Math.sin(a)*44,18,2.2,2.2,H_('#2a2a30'),0,-a+Math.PI/2);if(k%2==0){m.cyl(gx+Math.cos(a)*44,RY-46,GPZ+Math.sin(a)*44,1.8,5,5,H_('#efe6d0'));m.blob(gx+Math.cos(a)*44,RY-38,GPZ+Math.sin(a)*44,1.4,2.4,1.4,H_(T.lamp),0,5,3,1)}}
- for(let k=0;k<4;k++){const a=k*1.5708+.785;m.box(gx+Math.cos(a)*22,RY-24,GPZ+Math.sin(a)*22,1,46,1,H_('#2a2a30'),0,0)}tor.push({x:gx,y:GPZ,nx:0,ny:0,_y:RY-40});
+ /* the Gate Temple (2.89.4): a walled cella the portal stands inside, not an open pavilion. Solid side and back walls with
+    pilasters and lit lancet windows, a carved arch on the back wall framing the ring, a portico of four columns under a
+    gabled roof and a pediment with a gilded sun-disc. The ring stands on its dais in the middle of the cella. */
+ {const PY=DH+2,X0=138,WT=16,ZB=8,ZF=228,WH=176,EY=PY+WH,cz=(ZB+ZF)/2,len=ZF-ZB,RT=EY+30,RH=74,dark=J('#20160e',.04);
+  /* back wall, with plinth, string course and cornice */
+  m.box(gx,PY,ZB,X0*2+WT,WH,WT,J(mar,.05),BR);m.box(gx,PY,ZB+1,X0*2+WT+6,10,WT+6,J(trim,.04),BR);m.box(gx,PY+WH*.55,ZB+WT/2+1,X0*2,3,3,J(trim,.04));
+  /* the arch framing the ring on the back wall: a stepped surround, voussoirs and a keystone, a dark recess behind */
+  {const AY=PY+72,AR=76,z=ZB+WT/2;
+   for(let k=0;k<=18;k++){const a=Math.PI*k/18,x=gx+Math.cos(a)*AR,y=AY+Math.sin(a)*AR;m.box(x,y-7,z+3,14,14,6,J(k==9?gold:trim,.05),k==9?.15:0,0)}
+   for(const sd of[-1,1])m.box(gx+sd*AR,PY,z+3,14,AY-PY,6,J(trim,.05),BR);
+   for(let k=0;k<=24;k++){const a=Math.PI*k/24,x=gx+Math.cos(a)*(AR-9),y=AY+Math.sin(a)*(AR-9);m.box(x,PY,z+.8,2*Math.PI*(AR-9)/48+1,Math.max(.5,y-PY),1.5,dark,0,0)}
+   for(const sd of[-1,1])m.box(gx+sd*(AR-4.5),PY,z+.8,9,AY-PY,1.5,dark)}
+  /* side walls: pilasters, lancet windows glowing warm, cornice */
+  for(const sd of[-1,1]){const x=gx+sd*X0;m.box(x,PY,cz,WT,WH,len,J(mar,.05),BR);m.box(x,PY,cz,WT+6,10,len+4,J(trim,.04),BR);m.box(x,PY+WH*.55,cz,WT+3,3,len,J(trim,.04));
+   for(let k=0;k<=4;k++){const z=ZB+k*len/4;m.box(x+sd*3,PY,z,WT+4,WH,14,J(trim,.05),BR);m.box(x+sd*3,EY-10,z,WT+8,10,18,J(trim,.04))}
+   for(let k=0;k<4;k++){const z=ZB+(k+.5)*len/4;for(const s2 of[-1,1]){m.box(x+s2*(WT/2+.4),PY+70,z,.8,62,14,H_('#ffc070'),.75);m.blob(x+s2*(WT/2+.4),PY+132,z,.6,8,7,H_('#ffc070'),.75,6,3);m.box(x+s2*(WT/2+.6),PY+66,z,1.4,4,20,J(trim,.04))}}}
+  /* entablature right round, with a gilded frieze */
+  m.box(gx,EY,cz+12,X0*2+WT+12,20,len+44,J(mar,.06),BR);m.box(gx,EY+20,cz+12,X0*2+WT+20,5,len+52,J(trim,.04));
+  for(let k=-8;k<=8;k++)m.box(gx+k*16,EY+7,ZF+34.6,5,5,1.4,H_(gold),.25);m.box(gx,EY+4,ZF+34,X0*2,2,1.2,H_(gold),.2);m.box(gx,EY+15,ZF+34,X0*2,2,1.2,H_(gold),.2);
+  /* the portico: four columns and two antae on the front of the dais */
+  for(const x of[gx-X0,gx-74,gx+74,gx+X0]){const z=ZF+20,ante=Math.abs(x-gx)>100;m.box(x,PY,z,28,8,28,J(trim,.04));m.box(x,PY+8,z,24,6,24,J(mar,.05));
+   if(ante)m.box(x,PY+14,z,20,WH-26,20,J(mar,.06),BR);else{m.cyl(x,PY+14,z,10,WH-26,14,J(mar,.06));for(let k=0;k<12;k++){const a=k/12*6.2832;m.box(x+Math.cos(a)*9.6,PY+16,z+Math.sin(a)*9.6,1.6,WH-30,1.6,J(trim,.05),0,-a)}}
+   m.cyl(x,PY+WH-12,z,12,4,14,J(trim,.04));m.box(x,PY+WH-8,z,28,8,28,J(mar,.05))}
+  for(const sd of[-1,1])m.box(gx+sd*X0,PY,ZF+10,WT,WH,24,J(mar,.05),BR);
+  /* the gable roof over cella and portico, slate on both slopes, a ridge, eaves and the pediment */
+  {const z0=ZB-14,z1=ZF+40,xe=X0+WT/2+16,y0=RT,y1=RT+RH,sl=J(slate,.06),sn=EX=='snow';
+   for(const sd of[-1,1]){const a=[gx+sd*xe,y0,z0],b=[gx,y1,z0],c=[gx,y1,z1],d=[gx+sd*xe,y0,z1],nx=sd*RH,ny=xe,l=Math.hypot(nx,ny);
+    Q(m,a,b,c,d,sn?H_('#e8eef4'):sl,0,[nx/l*20,ny/l*20,0]);Q(m,[a[0],a[1]-6,a[2]],[b[0],b[1]-6,b[2]],[c[0],c[1]-6,c[2]],[d[0],d[1]-6,d[2]],dark,0,[-nx/l*20,-ny/l*20,0]);
+    for(let k=1;k<10;k++){const t=k/10,x=gx+sd*xe*(1-t),y=y0+RH*t;m.box(x,y-.5,(z0+z1)/2,3,2,z1-z0,sn?H_('#d8e2ec'):J(slate,.08),0,0)}
+    m.box(gx+sd*xe,y0-6,(z0+z1)/2,6,6,z1-z0,J(trim,.04))}
+   m.box(gx,y1-3,(z0+z1)/2,10,8,z1-z0+6,J(trim,.04));
+   for(const z of[z0,z1]){const f=z>cz?1:-1;m.tri([gx-xe+10,y0,z-f*2],[gx,y1-6,z-f*2],[gx+xe-10,y0,z-f*2],J(mar,.05),0,[gx,y0+20,z-f*30]);
+    for(const sd of[-1,1]){const L=Math.hypot(xe,RH),an=Math.atan2(RH,xe);for(let k=0;k<12;k++){const t=(k+.5)/12;m.box(gx+sd*xe*(1-t),y0+RH*t-3,z,L/12+1,6,8,J(trim,.04),0,0)}}
+    m.box(gx,y0-2,z,xe*2,6,8,J(trim,.04))}
+   /* the sun-disc in the front pediment and a beacon on the ridge */
+   {const z=z1+1.5,y=y0+RH*.42;m.cyl(gx,y-14,z-2,15,3,16,H_(gold),.35);for(let k=0;k<12;k++){const a=k/12*6.2832;m.box(gx+Math.cos(a)*21,y+Math.sin(a)*21-2,z,3,10,1.5,H_(gold),.3,0)}}
+   m.cyl(gx,y1+4,z1-10,5,10,8,J(trim,.04));m.cyl(gx,y1+14,z1-10,2,18,6,H_(gold),.2);m.blob(gx,y1+36,z1-10,5,8,5,H_(T.fire[1]),0,8,4,1);tor.push({x:gx,y:z1-10,nx:0,ny:0,_y:y1+36});
+   for(const z of[z0,z1])for(const sd of[-1,1])m.cone(gx+sd*xe,y0,z,5,14,5,J(trim,.05))}
+  /* inside: a dark coffered ceiling, two tall braziers beside the ring, banners on the side walls */
+  m.box(gx,EY-2,cz,X0*2-WT,2,len-WT,dark);for(let k=-3;k<=3;k++)m.box(gx+k*34,EY-8,cz,3,6,len-WT,J('#3a2a1a',.05));
+  for(const sd of[-1,1]){const x=gx+sd*104,z=GPZ+12;m.cyl(x,PY,z,11,6,10,J(trim,.05));m.cyl(x,PY+6,z,4,58,8,H_('#2a2a30'));m.cyl(x,PY+64,z,13,5,10,H_('#3a3a40'));m.blob(x,PY+70,z,9,3,9,H_('#ff6a1a'),0,8,3,1);tor.push({x,y:z,nx:0,ny:0,_y:PY+84,f:1,fy:PY+69,fw:9,fh:24})}
+  for(const sd of[-1,1])for(const z of[ZB+52,ZF-40]){const x=gx+sd*(X0-WT/2-1.5);m.box(x,PY+64,z,1.5,96,30,H_(T.ban));m.box(x,PY+158,z,3,3,36,J('#3a2a1a',.04));m.box(x-sd*.8,PY+120,z,1,12,12,H_(gold),.35,0);for(let q=-1;q<=1;q++)m.cone(x,PY+64,z+q*10,4,-8,4,H_(T.ban))}
+  tor.push({x:gx,y:GPZ,nx:0,ny:0,_y:EY-30});
+  if(EX=='snow')for(let k=0;k<14;k++){const x=gx-X0+8+k*(X0*2-16)/13;m.cone(x,RT-6,ZF+46,1.6,-(8+(k*37%9)),4,H_('#dff0fa'),.1)}}
  /* lamps on the dais corners and ember urns at the stair foot */
  for(const sd of[-1,1])for(const z of[16,Z1-14]){const x=gx+sd*(DW-14);m.cyl(x,DH,z,8,10,8,J(trim,.05));m.cyl(x,DH+10,z,2,40,6,H_('#2a2018'));m.box(x,DH+49,z,10,3,10,H_('#2a2018'));for(const[a_,b_]of[[-3.6,-3.6],[3.6,-3.6],[3.6,3.6],[-3.6,3.6]])m.box(x+a_,DH+51,z+b_,.9,11,.9,H_('#2a2018'));m.cyl(x,DH+52,z,2.2,1.4,8,H_('#ffb04a'),.9);m.cone(x,DH+62,z,8,7,4,H_('#2a2018'),0,Math.PI/4);tor.push({x,y:z,nx:0,ny:0,_y:DH+56,f:'lamp',fy:DH+52.5,fw:2.4,fh:8})}
  for(const sd of[-1,1]){const x=gx+sd*(SW+60),z=Z2+40;m.cyl(x,0,z,14,22,10,J(trim,.05));m.cyl(x,22,z,16,3,10,J(mar,.05));m.blob(x,25.5,z,10,2.6,10,H_('#ff6a1a'),0,8,3,1);tor.push({x,y:z,nx:0,ny:0,_y:34,f:1,fy:25,fw:9,fh:22})}};
