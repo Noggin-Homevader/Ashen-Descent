@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.89.3
+
+Spell effects drawn at fixed heights now rise and sink with raised platforms and sunken courts: particles, bolts and beams, nova rings and the flowing spell particles of projectiles, impacts and ground spells. Before, a fire nova on a platform burned inside it.
+
 ## 2.89.2
 
 The Charnel House and the Beast Pen are now rooms you walk into. In the Charnel House your Abomination stands in the ritual circle, the stitching slab by the right wall is the Graft Station, and its current blueprint with level, element, stats, grafts and weapon hangs on the back wall (F at any of them). The Beast Pen is a barn with a stall for each companion, each wearing its own barding and collar: F at a stall makes it your companion (Hunters) and opens its gear; feed bins, tack wall and lectern open the pantry, gear and guide. Your heals, Renew and every ward you gain now give the Abomination the same share of its health they give you.
