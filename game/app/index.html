@@ -2955,7 +2955,7 @@ function buildShop(m,mc){const T=townTh(),H_=hc,J=(c,a)=>m.jit(H_(c),a||.06),BR=
  if(id!='gam'){tor.push({x:SRW/2,y:200,nx:0,ny:0,_y:112},{x:SRW/2,y:410,nx:0,ny:0,_y:112})}
  for(const z of(id=='gld'?[230,690]:[270,470]))for(const s of[0,1]){const x=s?SRW-4:4,nx=s?-1:1;m.box(x,70,z,4,14,8,[.2,.2,.24]);m.blob(x+nx*4,84,z,3.2,4,3.2,H_(T.lamp),0,6,3,1);tor.push({x:x+nx*3,y:z,nx,ny:0,_y:82})}
  /* rug and the counter with the keeper behind it */
- if(id!='gld'&&id!='charnel'&&!(id=='gam'&&window.TELLROOM)){m.box(SRW/2,.3,330,240,.4,300,H_(id=='gam'?'#3a0a2a':a1),0);m.box(SRW/2,.5,330,220,.4,280,J(id=='gam'?'#5a1a4a':a2,.05),0);m.box(SRW/2,.7,330,200,.4,260,H_(id=='gam'?'#3a0a2a':a1),0)}
+ if(id!='gld'&&id!='charnel'&&id!='kennel'&&!(id=='gam'&&window.TELLROOM)){m.box(SRW/2,.3,330,240,.4,300,H_(id=='gam'?'#3a0a2a':a1),0);m.box(SRW/2,.5,330,220,.4,280,J(id=='gam'?'#5a1a4a':a2,.05),0);m.box(SRW/2,.7,330,200,.4,260,H_(id=='gam'?'#3a0a2a':a1),0)}
  const kp=shopKeeperPos();
  if(id!='gam'&&!(id=='smi'&&window.SMIROOM)&&!(id=='tra'&&window.TRADEROOM)&&!(id=='sup'&&window.APOTHROOM2)&&id!='charnel'){m.box(SRW/2,0,kp.z+34,240,27,22,J(wood,.06),TM.PK);m.box(SRW/2,27,kp.z+34,252,3,30,J(wood2,.05),TM.TB);for(const s of[-1,1])m.box(SRW/2+s*120,0,kp.z+34,6,30,26,J(wood2,.05),TM.TB)}
  /* back wall shelving with clutter */
@@ -3089,7 +3089,7 @@ function buildShop(m,mc){const T=townTh(),H_=hc,J=(c,a)=>m.jit(H_(c),a||.06),BR=
   for(const d of GAMSLOTS)if(d.k=='card'){m.cyl(d.x,0,d.z,10,40,8,J('#2a1018',.05));m.cyl(d.x,40,d.z,14,3,10,J('#c8a040',.04))}
   {const d=GAMSLOTS.find(q=>q.k=='dice');if(d){m.cyl(d.x,0,d.z,30,30,14,J('#2a1018',.05));m.cyl(d.x,30,d.z,30,1,14,H_('#1a5a3a'),.12)}}
   for(let k=0;k<40;k++)m.blob(R(30,SRW-30),R(0,2),R(30,SRH-30),R(3,8),R(1,2),R(3,8),H_(pick(['#c070ff','#ffd23a'])),0,5,2,.6)}
- DGX.tor=tor;window.TOWNR=(id=='gam'&&window.TELL&&TELL.rects)?TELL.rects.slice():(window.SHOPRECTS&&SHOPRECTS[id])?SHOPRECTS[id].slice():[]}
+ try{if(window.SHOPROOMX)SHOPROOMX(id,m,J,H_,Q,T,tor)}catch(e){console.warn('shoproomx',e)}DGX.tor=tor;window.TOWNR=(id=='gam'&&window.TELL&&TELL.rects)?TELL.rects.slice():(window.SHOPRECTS&&SHOPRECTS[id])?SHOPRECTS[id].slice():[]}
 
 function R_(a,b){return a+Math.random()*(b-a)}
 function dgSet(m,bk,p,gv,jit,tc){const R=R_,ok=(i,j)=>{for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)if(gv(i+a,j+b)!=0)return false;return true},placed=[],shafts=[],st=[.5,.5,.52],stD=[.36,.36,.38],mo=[.28,.5,.2],wd=[.42,.27,.13],fe=[.3,.3,.36];
@@ -18722,7 +18722,7 @@ function CHLAB(m,J,H_,Q,T,tor,BR,FL){const W=SRW,D=SRH,EX=T.ex,gc='#7aff9a';
  /* a flagstone floor, darker toward the walls, with drains */
  m.box(W/2,.25,D/2,W-20,.4,D-20,J('#2e2a2c',.05),FL);m.box(W/2,.5,330,320,.3,300,J('#3a3638',.06),FL);
  /* the heart of the room: the stitching slab on the ritual circle */
- P_('lb_circle',W/2,320,46);P_('lb_slab',W/2,320,36);tor.push({x:W/2+60,y:290,nx:0,ny:0,_y:110});
+ P_('lb_circle',W/2,320,46);/* 2.89.2: the Abomination stands in the circle; the stitching slab is the Graft Station by the right wall */P_('lb_slab',W-205,340,36,Math.PI/2);tor.push({x:W/2+60,y:290,nx:0,ny:0,_y:110});tor.push({x:W-205,y:340,nx:0,ny:0,_y:90});
  /* the left wall: embalming vat in the corner, specimen tanks along the wall */
  P_('lb_vat',110,105,38*1.12,.3);tor.push({x:110,y:105,nx:0,ny:0,_y:50});
  for(const z of[270,400])P_('lb_tank',52,z,34*1.3,Math.PI/2);for(const z of[270,400])tor.push({x:56,y:z,nx:0,ny:0,_y:40});
@@ -18731,7 +18731,7 @@ function CHLAB(m,J,H_,Q,T,tor,BR,FL){const W=SRW,D=SRH,EX=T.ex,gc='#7aff9a';
  /* the right wall: shelves and the coffins */
  P_('lb_shelf',W-14,240,42,-Math.PI/2);P_('lb_coffin',W-20,430,38,-Math.PI/2);
  for(const[x,z]of[[W-60,240],[W-120,60],[200,60],[W/2,560]])tor.push({x,y:z,nx:0,ny:0,_y:96})}
-var SHOPRECTS=window.SHOPRECTS||{};window.SHOPRECTS=SHOPRECTS;SHOPRECTS.charnel=[[340,290,420,350],[40,40,180,170],[20,230,90,440],[730,190,760,290],[720,390,760,480],[300,0,460,40],[560,0,700,30]];
+var SHOPRECTS=window.SHOPRECTS||{};window.SHOPRECTS=SHOPRECTS;SHOPRECTS.charnel=[[525,295,585,385],[40,40,180,170],[20,230,90,440],[730,190,760,290],[720,390,760,480],[300,0,460,40],[560,0,700,30]];
 /* inside, the keeper is Sister Morrow at her desk */
 {const _e=enterShop;enterShop=function(id){const r=_e.apply(this,arguments);try{if(id=='charnel'){FP.x=110;FP.y=105;window.FPC=[.45,1,.6];window.FPR=380;window.FPH=60}}catch(e){}return r}}
 /* ---- the building: a squat mausoleum of dark stone, a green-glassed cupola, slit windows and a door between skull pillars ---- */
@@ -19771,13 +19771,15 @@ var GEMS=(function(){
   CHM.setF(0,0,0,SC,yaw,0,0,null,0);BEAST3D.minotaur(o,st);CHM.flush();CHM.hq(false);R3.finish();return vp}
  function grab(c3,W,H){const x=document.createElement('canvas');x.width=W;x.height=H;const g=x.getContext('2d'),cw=c3.width,ch=c3.height,a=W/H;let sw=ch*a*.9,sh=ch*.9;if(sw>cw){sw=cw;sh=cw/a}
   g.drawImage(c3,(cw-sw)/2,(ch-sh)/2,sw,sh,0,0,W,H);return{d:g.getImageData(0,0,W,H).data,sx:(cw-sw)/2,sy:(ch-sh)/2,sw,sh,cw,ch}}
- function render(){const cv=BP.cv;if(!cv||!cv.isConnected||cv.offsetParent===null||!ABM.on||ABM.tab!='graft'){BP.live=0;return}
-  if(typeof R3=='undefined'||!R3.ready||!G3.on||!window.BEAST3D||!window.SKABOM)return;
-  const A=abInit(),gr0=A.gr,pv=ABM.pv||{},gr=Object.assign({},gr0||{},pv);const t=performance.now();BP.yaw=.42+Math.sin((t-BP.t0)/2600)*.38;
+ function render(){const cv=BP.cv;if(!cv||!cv.isConnected||cv.offsetParent===null||!ABM.on||ABM.tab!='graft'){BP.live=0;return}trace(cv)}
+ /* 2.89.2: the trace is also used for the blueprint on the Charnel House wall (abBPTrace) */
+ function trace(cv,nopv){
+  if(typeof R3=='undefined'||!R3.ready||!G3.on||!window.BEAST3D||!window.SKABOM)return false;
+  const A=abInit(),gr0=A.gr,pv=ABM.pv||{},gr=Object.assign({},gr0||{},nopv?{}:pv);const t=performance.now();BP.yaw=.42+Math.sin((t-BP.t0)/2600)*.38;
   const w=A.eq.main,el=(EC2[abElem()]||['#9aff7a'])[0],o={abom:1,wt:w?w.wt:null,wb:w?w.wb:null,wtr:w?Math.min(4,w.r||0):0,wgc:'#ffffff',cl:'#9aa48c',cl2:'#4a3a2e',ey:el};
   const st={t:Date.now(),mv:0,ph:0,id:0,gat:0,abu:-1},SC=96,W=cv.width,H=cv.height,c3=document.getElementById('c3');
   let full,mask,vp;A.gr=gr;try{vp=shot(o,st,BP.yaw,SC);full=grab(c3,W,H);
-   const sel=ABM.sel||'head',G=GRAFT[gr[sel]];const sg=new Array(16).fill(0);let o2=Object.assign({},o);
+   const sel=nopv?'none':(ABM.sel||'head'),G=GRAFT[gr[sel]];const sg=new Array(16).fill(0);let o2=Object.assign({},o);
    if(sel=='wpn'){o2.wt=o.wt}else{o2.wt=null;if(G)sg[G.g]=1;else if(sel=='head')sg[1]=1}
    window.ABSGO=sg;try{if(sel=='wpn'||sg.some(v=>v)){shot(o2,{t:st.t,mv:0,ph:0,id:0,gat:0,abu:-1},BP.yaw,SC);mask=grab(c3,W,H)}}finally{window.ABSGO=null}}
   finally{A.gr=gr0}
@@ -19799,7 +19801,7 @@ var GEMS=(function(){
     const px=(x/w_*.5+.5)*full.cw,py=(1-(y/w_*.5+.5))*full.ch;return[(px-full.sx)/full.sw*W,(py-full.sy)/full.sh*H]};
   const T0=B[0]||[1,0,0,0,1,0,0,0,1,0,0,0],T1=B[1]||T0;
   BP.pts={head:P2(app(T1,[0,1.1,.16])),back:P2(app(T0,[.05,.95,-.2])),arms:P2(app(B[9]||T0,[.36,.5,.12])),hide:P2(app(T0,[-.06,.74,.2])),wpn:P2(app(B[9]||T0,[.37,.5,.4]))};
-  labels()}
+  if(!nopv)labels();return true}
  function labels(){const sv=BP.sv;if(!sv||!BP.pts)return;const A=abInit(),gr=A.gr||{},pv=ABM.pv||{},w=A.eq.main,gl='#ffd27a',sel=ABM.sel||'head';
   const rows=[['head','HEAD',70],['back','BACK',140],['arms','ARMS',210],['hide','HIDE',280],['wpn','WEAPON',350]];let h='';
   for(const[s,lab,y]of rows){const p=BP.pts[s];if(!p)continue;const k=pv[s]||gr[s],G=GRAFT[k],prev=!!pv[s],val=s=='wpn'?(w?w.n:''):(G?G.n:''),sub=s=='wpn'?(w?(abTH(w)?'two-handed':'one-handed'):''):(G?G.d:'');
@@ -19821,6 +19823,7 @@ var GEMS=(function(){
    const b=c.querySelector('button.pri');if(b){b.disabled=!abCan(k);if(!own)b.textContent=((A.gr||{})[sel]?'Replace':'Graft')+' (+'+abPartCost(k)+'c for the part)'}
    if(!own){const n=document.createElement('small');n.className='abbuy';n.textContent='No '+ABPART[G.p].n+' yet: Sister Morrow has one in her jars for '+abPartCost(k)+' Cinders.';c.querySelector('.kb').before(n)}
    const pb=document.createElement('button');pb.textContent=on?'Hide preview':'View on blueprint';pb.onclick=e=>{e.stopPropagation();abPreview(sel,k)};const kb=c.querySelector('.kb');if(kb)kb.prepend(pb)})}catch(e){console.warn('abbp',e)}return r}}
+ window.abBPTrace=trace;
  {const _u=window.update;window.update=update=function(dt){const r=_u.apply(this,arguments);try{if(BP.live){BP.f++;if(BP.f%4==1)render()}}catch(e){console.warn('abbp render',e);BP.live=0}return r}}
  {const st=document.createElement('style');st.textContent=`.abom .abbpw{position:relative;width:100%;max-width:760px;margin:8px auto;border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px #0d2a52,0 6px 18px #0008;background:#1d4f8f;aspect-ratio:600/420}
  .abom .abbpw .abbpc{position:absolute;inset:0;width:100%;height:100%}.abom .abbpw svg.abbp{position:absolute;inset:0;width:100%;height:100%;margin:0;box-shadow:none;border-radius:0}
@@ -20370,6 +20373,124 @@ if(typeof optDraw=='function'){const _od=optDraw;optDraw=function(){_od.apply(th
  const b=document.createElement('button');b.textContent='Run';b.onclick=()=>{benchGo()};r.append(s,b);p.append(h,r)}catch(e){}}}
 /* the gallery is lit by two work lamps that follow the camera */
 {const _l=lights3;lights3=function(){const a=_l();try{if(window.BENCHLT&&typeof P!='undefined'){a.length=Math.min(a.length,6);a.unshift({x:P.x,y:P.y-60,h:90,r:260,c:[1.25,1.15,1]},{x:P.x-90,y:P.y-20,h:60,r:200,c:[.7,.75,.85]})}}catch(e){}return a}}
+
+
+/* ==== mod 75_abomcare.js ==== */
+/* ================= THE ABOMINATION TAKES YOUR HEALS AND WARDS (2.89.1) =================
+   Heals and wards already reached followers, but as a flat amount sized for you: on the Abomination, which has many
+   times your health, a big heal barely moved its bar and a ward soaked one blow. Now:
+   - your heals on it (group heals, single-target heals, Renew) restore the same share of its health they would of
+     yours;
+   - every ward or shield you gain (your spells, and your minions' wards on you) also shields the Abomination while it
+     is within 520 units, for the same share of its health and the same time, capped at three quarters of its health;
+   - healer minions already healed it by a share of its health; that is unchanged.
+   Other followers are unchanged. */
+const ABIS=m=>!!(m&&m.t=='cabom'&&m.hp>0),abK=m=>{try{return Math.max(1,Math.min(25,m.mh/Math.max(1,mxh())))}catch(e){return 1}};
+{const _ah=allyHeal;allyHeal=function(m,a){try{if(ABIS(m))a*=abK(m)}catch(e){}return _ah.call(this,m,a)}}
+/* Renew on it: the base loop heals the flat amount; top it up to the same share */
+{let lt=performance.now();setInterval(()=>{const t=performance.now(),dt=Math.min(.5,(t-lt)/1000);lt=t;try{if(!P||!started)return;const m=COMP&&COMP.m;if(ABIS(m)&&m.rgT>t)m.hp=Math.min(m.mh,m.hp+HREF()*.03*dt*(abK(m)-1))}catch(e){}},200)}
+{const _sa=shAdd;let lastTx=0;shAdd=function(id,amt,dur){const r=_sa.apply(this,arguments);try{const m=COMP&&COMP.m;if(ABIS(m)&&amt>0&&dist(m,P)<520){const now=performance.now(),w=Math.min(m.mh*.75,amt/Math.max(1,mxh())*m.mh),cur=(m.shv>0&&now<(m.shT||0))?m.shv:0;
+   m.shv=Math.round(Math.min(m.mh*.75,Math.max(cur,w)));m.shT=Math.max(m.shT||0,now+Math.max(2,dur||8)*1000);if(now-lastTx>1500){lastTx=now;FT.push({x:m.x,y:m.y-(m.r||20)-14,t:.8,s:'Shielded',c:'#7ac8ff'})}}}catch(e){}return r}}
+
+
+/* ==== mod 76_rooms.js ==== */
+/* ================= THE CHARNEL HOUSE AND THE BEAST PEN, AS ROOMS YOU VISIT (2.89.2) =================
+   Both keepers used to open their panel the moment you clicked them. Now you walk in through the door, like the
+   other shops:
+   - The Charnel House: your Abomination stands in the ritual circle (press F at it for its body and level). The
+     stitching slab by the right wall is the Graft Station (F opens the grafts). On the back wall hangs its current
+     blueprint, traced live from its model, with its level, element, health, damage, armour, Strength and Vitality,
+     its grafts and its weapon.
+   - The Beast Pen is a barn: a stall for each companion (wolf, lynx, bear) with its trough, hay and name board, each
+     animal wearing its own barding and collar. F at a stall makes that companion yours (Hunters choose) and opens its
+     gear; the feed bins open the pantry, the tack wall the gear, the lectern the Keeper's Guide. Maren still stands
+     at her counter.
+   Walk out through the door to return to town. */
+try{if(!BLD.includes('kennel'))BLD.push('kennel');if(!BLD.includes('charnel'))BLD.push('charnel');SRSZ.kennel=[960,720]}catch(e){console.warn('rooms',e)}
+const RR_=(a,b)=>a+Math.random()*(b-a);
+var SHOPRECTS=window.SHOPRECTS||{};window.SHOPRECTS=SHOPRECTS;
+SHOPRECTS.kennel=[[0,250,172,590],[788,250,960,425],[905,465,960,610],[110,60,230,150],[770,80,840,140]];
+var KSTALL={wolf:{x:86,z:330,side:1},lynx:{x:86,z:510,side:1},bear:{x:874,z:338,side:-1}};
+var ROOMS={pets:{},bpc:null,bpt:0,signs:{}};
+/* ---- in town: walk to the door and step inside (the keepers' own panels open inside, at the counter) ---- */
+try{const _ng=NPCGO;NPCGO=function(id){if((id=='kennel'||id=='charnel')&&camp&&!SHOPIN){const n=CNP.find(q=>q.id==id);if(!n)return _ng.apply(this,arguments);
+  if(dist(P,n)<120){enterShop(id);return}P.tgt=null;P.mv={x:n.x,y:n.y};NPCGOP={id,until:Date.now()+9000};return}return _ng.apply(this,arguments)}}catch(e){console.warn('rooms',e)}
+{const _e=enterShop;enterShop=function(id){const r=_e.apply(this,arguments);try{
+  if(id=='kennel'){FP.x=SRW/2;FP.y=SRH/2;window.FPC=[1.15,.86,.58];window.FPR=640;window.FPH=120}
+  if(id=='charnel'&&P.cls=='Necromancer')CPO.push({x:SRW/2,y:320,r:36});
+  ROOMS.bpt=0}catch(e){console.warn('rooms enter',e)}return r}}
+/* ---- the barn ---- */
+function KENROOM(m,J,H_,T,tor){const W=SRW,D=SRH,oak='#6a4a2a',oak2='#4a3220',straw='#c8a860',tb=J(oak,.06),
+  tp=[J(oak),J('#3a2818'),H_('#34343a'),H_('#a8acb4'),J(T.st2||'#6a6460'),J('#c8a868'),H_('#8a2a2a'),H_('#ffb040')],te=[TM.PK,TM.TB,0,0,0,0,0,1],
+  Y=(k,x,z,r,s)=>{if(typeof TPS=='function')TPS(m,k,x,0,z,s||100,r||0,tp,te)};
+ /* straw over the boards, thick in the stalls */
+ for(let k=0;k<26;k++)m.blob(RR_(200,W-200),.4,RR_(220,D-80),RR_(6,14),RR_(.3,.7),RR_(5,11),J('#7a5e30',.12),0,6,2,.8);
+ const stall=(cx,cz,side,w,d)=>{const x0=side>0?0:W-d,x1=side>0?d:W,fx=side>0?x1:x0;
+  for(const z of[cz-w/2,cz+w/2]){m.box((x0+x1)/2,0,z,d,54,6,tb,TM.PK);m.box((x0+x1)/2,54,z,d+4,4,8,J(oak2,.05),TM.TB)}
+  /* the front: a half gate and two posts */
+  for(const z of[cz-w/2,cz+w/2])m.box(fx,0,z,10,92,10,J(oak2,.05),TM.TB);m.box(fx,88,cz,12,6,w+8,J(oak2,.05),TM.TB);
+  m.box(fx,8,cz-w/4,4,38,w/2-6,tb,TM.PK);m.box(fx,26,cz-w/4,5,4,w/2-6,J(oak2,.05),TM.TB);
+  for(let k=0;k<18;k++)m.blob(x0+RR_(14,d-14),.6,cz+RR_(-w/2+12,w/2-12),RR_(8,16),RR_(1,2.5),RR_(8,14),J('#8a6a36',.14),0,6,2,.8);
+  Y('tw_trough',side>0?x0+26:x1-26,cz+w/2-30,side>0?Math.PI/2:-Math.PI/2,80);Y('tw_barrel',side>0?x0+22:x1-22,cz-w/2+24,0,70);
+  tor.push({x:fx+(side>0?14:-14),y:cz,nx:0,ny:0,_y:96})};
+ stall(KSTALL.wolf.x,KSTALL.wolf.z,1,160,172);stall(KSTALL.lynx.x,KSTALL.lynx.z,1,160,172);stall(KSTALL.bear.x,KSTALL.bear.z,-1,176,172);
+ /* feed bins and sacks at the back left, a lectern with the Guide at the back right */
+ for(let k=0;k<3;k++){m.box(130+k*36,0,100,32,34,44,tb,TM.PK);m.box(130+k*36,34,100,34,3,46,J(oak2,.05),TM.TB);m.blob(130+k*36,34,100,13,6,18,J(['#c8a860','#8a5a3a','#a8b870'][k],.1),0,8,3,.9)}
+ Y('tw_crates',60,150,0,80);
+ m.cyl(805,0,110,8,52,8,J(oak2,.05));m.box(805,52,110,40,4,30,J(oak,.05),TM.TB,-.3);m.box(805,57,110,30,2,22,J('#e8dcc0',.05));
+ /* the tack wall: barding on pegs, collars on a rail, a saddle rack */
+ m.box(948,0,535,18,110,140,J(oak2,.05),TM.TB);
+ Y('tw_rack',938,500,-Math.PI/2,95);Y('tw_dryrack',938,575,-Math.PI/2,90);
+ for(const z of[480,520,560,600]){m.cyl(940,96,z,1.2,1.2,6,H_('#2a2a2a'));m.box(938,82,z,3,12,9,J('#6a3a1e',.08));m.box(937,80,z,4,3,10,H_('#a8823a'))}
+ Y('tw_rack',925,640,-Math.PI/2,90);Y('tw_wood',40,660,Math.PI/2,80);Y('tw_barrel',920,680,0,80);
+ /* beams and lanterns overhead */
+ for(const z of[240,480])m.box(W/2,SRWH-12,z,W,10,12,J(oak2,.05),TM.TB);
+ for(const[x,z]of[[300,240],[660,240],[300,480],[660,480]]){m.cyl(x,SRWH-34,z,1,22,4,H_('#2a2a2a'));m.box(x,SRWH-44,z,10,12,10,H_('#ffc070'),.9);tor.push({x,y:z,nx:0,ny:0,_y:SRWH-38})}}
+window.SHOPROOMX=function(id,m,J,H_,Q,T,tor){
+  if(id=='kennel')KENROOM(m,J,H_,T,tor);
+  if(id=='charnel'){/* the blueprint's frame on the back wall */const x=215,y0=40,y1=144,hw=74;m.box(x,y0-6,3,hw*2+14,6,6,J('#2a2018',.05),TM.TB);m.box(x,y1,3,hw*2+14,6,6,J('#2a2018',.05),TM.TB);
+   for(const s of[-1,1])m.box(x+s*(hw+4),y0-6,3,6,y1-y0+12,6,J('#2a2018',.05),TM.TB);m.box(x,y0,1.2,hw*2,y1-y0,1,H_('#0e1c30'));tor.push({x,y:30,nx:0,ny:0,_y:150})}};
+/* ---- stations ---- */
+{const _sd=shopDisp;shopDisp=function(){const r=_sd.apply(this,arguments);try{const id=SHOPIN&&SHOPIN.id;
+  if(id=='charnel'){r.push({k:'gft',x:SRW-205,z:340,h:40,r:46,nocol:1,bd:1});r.push({k:'abp',x:215,z:34,h:92,r:40,nocol:1,bd:1});if(P.cls=='Necromancer')r.push({k:'abm',x:SRW/2,z:320,h:70,r:40,nocol:1,bd:1})}
+  if(id=='kennel'){for(const k of kenPets()){const s=KSTALL[k];r.push({k:'kst',pet:k,x:s.side>0?150:SRW-150,z:s.z,h:40,r:44,nocol:1,bd:1})}
+   r.push({k:'kfd',x:166,z:120,h:34,r:46,nocol:1,bd:1});r.push({k:'kgr',x:930,z:535,h:60,r:46,nocol:1,bd:1});r.push({k:'kbk',x:805,z:110,h:56,r:30,nocol:1,bd:1})}}catch(e){console.warn('rooms disp',e)}return r}}
+const RSAY={gft:['Use the Graft Station','Graft new parts onto your Abomination'],abp:['Study the blueprint','Your Abomination, part by part'],abm:['Look over your Abomination','Its body, level and gear'],
+ kfd:['Open the feed bins','The pantry'],kgr:['Look over the tack wall','Barding and collars'],kbk:["Read the Keeper's Guide",'How companions work']};
+function kenPets(){try{if(compOk()&&!compPicks())return[compKind()||'bear'];return['wolf','lynx','bear']}catch(e){return['wolf','lynx','bear']}}
+{const _s=STNOF;STNOF=function(d){try{if(d&&RSAY[d.k])return RSAY[d.k];if(d&&d.k=='kst'){const k=d.pet,mine=compOk()&&compKind()==k;return[mine?'Tend '+compName():compOk()&&compPicks()?'Choose the '+COMPK[k].nm:'Look at the '+COMPK[k].nm,mine?'Your companion: gear and bond':compOk()&&compPicks()?'Make it your companion':"Maren's beast"]}}catch(e){}return _s.apply(this,arguments)}}
+{const _a=dispAct;dispAct=function(d){try{if(d&&(d.k=='gft'||d.k=='abp')){stipHide();abOpen('graft');return true}if(d&&d.k=='abm'){stipHide();abOpen('body');return true}
+  if(d&&d.k=='kfd'){stipHide();kennelOpen('pantry');return true}if(d&&d.k=='kgr'){stipHide();kennelOpen('gear');return true}if(d&&d.k=='kbk'){stipHide();kennelOpen('guide');return true}
+  if(d&&d.k=='kst'){stipHide();const k=d.pet;if(!compOk()){toast("Only Rangers keep a companion. This one is Maren's.");kennelOpen('guide');return true}
+   if(compPicks()&&compKind()!=k){P.comp={k,nm:''};COMP.cd=0;if(COMP.m){MIN=MIN.filter(q=>q!==COMP.m);COMP.m=null}toast('The '+COMPK[k].nm+' will follow you now.');try{if(window.compFixSkill)compFixSkill()}catch(e){}try{saveGame()}catch(e){}}
+   kennelOpen('gear');return true}}catch(e){console.warn('rooms act',e)}return _a.apply(this,arguments)}}
+{const _t=dispTip;dispTip=function(d){try{if(d&&(RSAY[d.k]||d.k=='kst')){const L=STNOF(d);return'<b>'+L[0]+'</b><br><small>'+L[1]+'</small><span class="hint">Walk up and press F</span>'}}catch(e){}return _t.apply(this,arguments)}}
+/* ---- what stands in the rooms: the animals, the Abomination, the blueprint and the name boards ---- */
+function roomFig(key,t,x,z,yaw){let m=ROOMS.pets[key];const T=MT[t];if(!T)return null;if(!m||m.t!==t){m=ROOMS.pets[key]={t,x,y:z,r:T.r,hp:1,mh:1,at:0,fl:0,_yaw:yaw,id:Math.random()*9,o:0,mv:0,cd:9,life:1e9}}m.x=x;m.y=z;m._yaw=yaw;return m}
+function signCv(txt,sub){const k=txt+'|'+sub;let c=ROOMS.signs[k];if(c)return c;c=document.createElement('canvas');c.width=256;c.height=96;const g=c.getContext('2d');
+ g.fillStyle='#4a3220';g.fillRect(0,0,256,96);g.strokeStyle='#2a1a10';g.lineWidth=6;g.strokeRect(3,3,250,90);g.fillStyle='#f0dcb0';g.font='bold 34px Georgia,serif';g.textAlign='center';g.fillText(txt,128,48);g.font='20px Georgia,serif';g.fillStyle='#d8c090';g.fillText(sub,128,78);c._v=1;return ROOMS.signs[k]=c}
+{const _w=window.WORLDDRAW;window.WORLDDRAW=function(vis){if(_w)try{_w(vis)}catch(e){}if(!SHOPIN||!started)return;try{const id=SHOPIN.id;
+  if(id=='kennel'){for(const k of kenPets()){const s=KSTALL[k],t=COMPK[k].t,m=roomFig(k,t,s.x,s.z,s.side>0?Math.PI/2:-Math.PI/2);if(!m)continue;CHM.hq(true);minionMesh(m,m.r*3*1.15);
+    const mine=compOk()&&compKind()==k,nm=mine?compName():COMPK[k].nm,sub=compOk()?('Bond '+((P.cbond&&P.cbond[k]&&P.cbond[k].lv)|0)):"Maren's",fx=s.side>0?178:SRW-178;
+    FXQ.tex.push({cv:signCv(nm,sub),o:[fx,108,s.z],X:[0,0,-26*s.side],Y:[0,10,0],c:[.9,.84,.74]})}}
+  if(id=='charnel'){if(P.cls=='Necromancer'){const m=roomFig('abom','cabom',SRW/2,320,0);if(m){CHM.hq(true);minionMesh(m,m.r*3*1.15)}}
+   const c=ROOMS.bpc;if(c)FXQ.tex.push({cv:c,o:[215,92,2.5],X:[72,0,0],Y:[0,50,0],c:[1,1,1]})}}catch(e){console.warn('rooms draw',e)}}}
+/* the wall blueprint: traced from the model inside the game's frame every few seconds, with its numbers beside it */
+function abPanel(){const W=600,H=420;let c=ROOMS.bpc;if(!c){c=ROOMS.bpc=document.createElement('canvas');c.width=W;c.height=H;c._v=0}const g=c.getContext('2d');
+ const nec=P.cls=='Necromancer';let ok=false;if(nec)try{ok=window.abBPTrace?abBPTrace(c,true):false}catch(e){ok=false}
+ if(!ok){g.fillStyle='#1d4f8f';g.fillRect(0,0,W,H);g.strokeStyle='#ffffff18';for(let x=0;x<W;x+=24){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=24){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}}
+ g.strokeStyle='#ffffff40';g.lineWidth=2;g.strokeRect(8,8,W-16,H-16);g.fillStyle='#fff';g.textAlign='left';
+ if(!nec){g.font='bold 26px Georgia,serif';g.fillText('NO ABOMINATION RAISED',40,190);g.font='18px Georgia,serif';g.fillStyle='#bcd2ee';g.fillText('Only Necromancers raise one. Sister Morrow',40,224);g.fillText('keeps her plans on the wall all the same.',40,248);c._v++;return}
+ const A=abInit(),S=abStats(),el=(typeof abElem=='function'?abElem():'Death'),gr=A.gr||{},w=A.eq.main,p=x=>Math.round(x*100);
+ g.font='bold 22px Georgia,serif';g.fillText(String(compName()||'Abomination').toUpperCase(),24,40);g.font='15px Georgia,serif';g.fillStyle='#bcd2ee';g.fillText('ABOMINATION · LEVEL '+A.lv+' · '+String(el).toUpperCase(),24,62);
+ const X=380;g.fillStyle='#0d2a52cc';g.fillRect(X-12,78,W-X-10,H-96);g.fillStyle='#fff';g.font='bold 15px Georgia,serif';g.fillText('STATS',X,100);
+ const rows=[['Health','×'+S.hp.toFixed(2)],['Damage','×'+S.dm.toFixed(2)],['Armour',p(Math.min(.75,.25+S.ar))+'%'],['Strength',S.STR],['Vitality',S.VIT]];
+ g.font='14px Georgia,serif';rows.forEach(([a,b],i)=>{g.fillStyle='#bcd2ee';g.fillText(a,X,124+i*20);g.fillStyle='#ffe9a8';g.textAlign='right';g.fillText(String(b),W-30,124+i*20);g.textAlign='left'});
+ g.fillStyle='#fff';g.font='bold 15px Georgia,serif';g.fillText('GRAFTS',X,238);g.font='13px Georgia,serif';
+ [['head','Head'],['back','Back'],['arms','Arms'],['hide','Hide']].forEach(([s,l],i)=>{const G=gr[s]&&GRAFT[gr[s]];g.fillStyle='#bcd2ee';g.fillText(l,X,260+i*19);g.fillStyle=G?'#ffd27a':'#7f9cc0';g.textAlign='right';g.fillText(G?G.n:'(empty)',W-30,260+i*19);g.textAlign='left'});
+ g.fillStyle='#bcd2ee';g.fillText('Weapon',X,345);g.fillStyle=w?'#ffe9a8':'#7f9cc0';g.textAlign='right';g.fillText(w?String(w.n).slice(0,24):'(none)',W-30,345);g.textAlign='left';
+ if(S.fed){g.fillStyle='#9be39b';g.fillText('Well Fed',X,368)}c._v++}
+{const _u=window.update;window.update=update=function(dt){const r=_u.apply(this,arguments);try{if(SHOPIN&&SHOPIN.id=='charnel'&&started){const t=performance.now();if(t-ROOMS.bpt>2500){ROOMS.bpt=t;abPanel()}}}catch(e){console.warn('rooms panel',e)}return r}}
 
 
 </script></body></html>
