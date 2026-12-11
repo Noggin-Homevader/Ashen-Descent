@@ -2492,12 +2492,12 @@ $('ovc').innerHTML=h;$('ov').hidden=false}
 function go(x,y,d){const l=dist(P,{x,y})||1;P.x+=(x-P.x)/l*d;P.y+=(y-P.y)/l*d;P.face={x:(x-P.x)/l,y:(y-P.y)/l}}
 function update(dt){if(HS>0){HS-=dt;return}if(!started)return;mpTick(dt);if(over){if(MP.run)updW(dt);return}if(!$('ov').hidden&&!MP.run)return;const s=st(),sp=110*(1+s.spd/100)*(P.bf.spd>0?1+BFM('spd'):1)*(P.ct>0?.5:1)*(P.slw>0?.55:1);
 P.vx=dt>0?Math.max(-220,Math.min(220,(P.x-(P.lx??P.x))/dt)):0;P.vy=dt>0?Math.max(-220,Math.min(220,(P.y-(P.ly??P.y))/dt)):0;P.lx=P.x;P.ly=P.y;for(const k in P.bf)P.bf[k]-=dt;P.buff-=dt;P.cur=(P.cur||0)-dt;WZT(dt);P.iv-=dt;P.at-=dt;P.ct-=dt;P.slw=(P.slw||0)-dt;if(P.dot>0){P.dot-=dt;P.dtk=(P.dtk||0)-dt;if(P.dtk<=0){P.dtk=.6;HSRC=P.dsrc||{how:'dot'};hitP(P.dtd||1);burst(P.x,P.y,4,P.dtc||'#ff7a2a',40,.4,2)}}if(P.dot<=0&&P.dot!==undefined)P.dot=0;P.fl-=dt;P.hurt-=dt;amb();mpG()||mpEach(()=>EVTU(dt));if(P.eq.Weapon&&P.eq.Weapon.r>=2&&Math.random()<.25)pt(P.x+(P.face.x<0?-17:17),P.y-6,RC[P.eq.Weapon.r],2,.5,R(-5,5),-R(10,25));if(P.eq.Ring&&Math.random()<.1)pt(P.x+R(-14,14),P.y+R(-18,10),RC[P.eq.Ring.r],2,.6,0,-20);P.mp=Math.min(mxm(),P.mp+(2+P.lv*.15)*dt*(P.bf.mpr>0?1+BFM('mpr'):1));P.hp=Math.min(mxh(),P.hp+.07*dt);for(const k in P.cd)P.cd[k]-=dt*(P.bf.cdr>0?1+BFM('cdr'):1);
-if(P.dgcd>0)P.dgcd-=dt;if(P.rl&&P.rl.t>0){const n_=3;for(let i=0;i<n_;i++){P.x+=P.rl.dx*P.rl.sp*dt/n_;P.y+=P.rl.dy*P.rl.sp*dt/n_;P.x=Math.max(14,Math.min(W-14,P.x));P.y=Math.max(camp?128:50,Math.min(H-14,P.y));push(P,10)}P.rl.t-=dt;P.iv=Math.max(P.iv,.1);P.mv=null;if(Math.random()<.8)burst(P.x,P.y+10,2,'#cdbf9c',40,.3,2.4);updW(dt);return}
+if(P.dgcd>0)P.dgcd-=dt;if(P.rl&&P.rl.t>0){const n_=3;for(let i=0;i<n_;i++){P.x+=P.rl.dx*P.rl.sp*dt/n_;P.y+=P.rl.dy*P.rl.sp*dt/n_;P.x=Math.max(14,Math.min(W-14,P.x));P.y=Math.max(camp?(SHOPIN&&SHOPIN.id=='charnel'?30:128):50,Math.min(H-14,P.y));push(P,10)}P.rl.t-=dt;P.iv=Math.max(P.iv,.1);P.mv=null;if(Math.random()<.8)burst(P.x,P.y+10,2,'#cdbf9c',40,.3,2.4);updW(dt);return}
 const [vx,vy]=TPmv(),b0=bs();if(TCH.on)TCH.tg=tchTgt();
 if(vx||vy){const l=Math.hypot(vx,vy),mg=Math.min(1,l);P.x+=vx/l*sp*dt*mg;P.y+=vy/l*sp*dt*mg;{const kf=window.KEYFWD&&KEYFWD();P.face=kf?{x:kf[0],y:kf[1]}:{x:vx/l,y:vy/l}}P.tgt=P.mv=null}
 else if(P.tgt&&E.includes(P.tgt)){autoSet();if(dist(P,P.tgt)>rangeOf('auto')||(DGG&&!los(P,P.tgt)))goP(P.tgt.x,P.tgt.y,sp*dt);else{autoSet();cast('auto')}}
 else{P.tgt=null;if(P.mv&&dist(P,P.mv)>4)goP(P.mv.x,P.mv.y,sp*dt);else{P.mv=null;autoSet();const n=near();if(AUTO&&n&&dist(P,n)<rangeOf('auto'))cast('auto')}}
-P.x=Math.max(14,Math.min(W-14,P.x));P.y=Math.max(camp?128:50,Math.min(H-14,P.y));push(P,10);updW(dt)}
+P.x=Math.max(14,Math.min(W-14,P.x));P.y=Math.max(camp?(SHOPIN&&SHOPIN.id=='charnel'?30:128):50,Math.min(H-14,P.y));push(P,10);updW(dt)}
 var SAFE={t:0,x:0,y:0,r:440,f:0};{const _s=spawn;spawn=function(){const r=_s.apply(this,arguments);SAFE.f=camp?0:1;return r}}
 function shAdd(id,amt,dur){const s_=S[id]||{};P.shs=P.shs||{};P.shs[id]={v:amt,t:dur,m:dur,f:s_.wf,x:s_.wq||0,el:s_.t};if(s_.wf=='spd')P.bf.spd=Math.max(P.bf.spd||0,dur);shSync()}
 function shSync(){const sh=P.shs||{};let tot=0;for(const k in sh)tot+=sh[k].v;const cap=mxh()*.75;if(tot>cap){const f=cap/tot;for(const k in sh)sh[k].v*=f;tot=cap}P.ab=tot}
@@ -2794,7 +2794,7 @@ if(!window.BONFIRE)for(let i=0;i<14;i++)m.blob(FP.x+Math.cos(i*.449)*27,3,FP.y+M
 if(!window.BONFIRE){m.box(FP.x-6,2,FP.y+3,26,5,5,H_('#4a2e18'),0,.5);m.box(FP.x+8,2,FP.y-2,26,5,5,H_('#3a2410'),0,-.6)}
 if(!window.BONFIRE)for(let i=0;i<6;i++){const a=i/6*6.2832+.26,x=FP.x+Math.cos(a)*92,z=FP.y+Math.sin(a)*92;m.box(x,0,z,44,8,10,J(EX=='stars'?stone:'#5a3a20',.08),0,-a+Math.PI/2);m.box(x,8,z,43,2,9,J(EX=='stars'?T.pl:'#7a5230',.06),0,-a+Math.PI/2);snowcap(x,10,z,14)}
 const lamp=(x,z)=>{m.cyl(x,0,z,2.2,62,6,H_('#2a2018'));m.box(x,60,z,10,3,10,H_('#2a2018'));for(const[a_,b_]of[[-3.6,-3.6],[3.6,-3.6],[3.6,3.6],[-3.6,3.6]])m.box(x+a_,63,z+b_,.9,13,.9,H_('#2a2018'));m.cyl(x,63,z,2.2,1.4,8,H_('#ffb04a'),.9);m.cone(x,76,z,8,7,4,H_('#2a2018'),0,Math.PI/4);snowcap(x,80,z,6);tor.push({x,y:z,nx:0,ny:0,_y:62,f:'lamp',fy:63.5,fw:2.4,fh:8.5})};
-for(let z=GZ2+90;z<H-120;z+=170)if(Math.abs(z-FP.y)>200&&!(window.FOUNT&&Math.abs(z-FOUNT.z)<120&&Math.abs(W/2-FOUNT.x)<60))for(const sd of[-1,1])lamp(W/2+sd*92,z);
+for(let z=GZ2+90;z<H-120;z+=170)if(Math.abs(z-FP.y)>200&&!(window.FOUNT&&Math.abs(z-FOUNT.z)<120&&Math.abs(W/2-FOUNT.x)<60)&&!(window.T4&&T4.garden&&Math.abs(z-T4.garden.z)<265&&Math.abs(W/2-T4.garden.x)<60))for(const sd of[-1,1])lamp(W/2+sd*92,z);
 if(!window.BONFIRE)for(const[dx,dz]of[[-170,-170],[170,-170],[-170,170],[170,170]]){const x=FP.x+dx,z=FP.y+dz;m.cyl(x,0,z,5,20,8,H_('#3a3a40'));m.cyl(x,20,z,9,6,10,H_('#2a2a30'),0,12);m.blob(x,25.5,z,7,2.6,7,H_('#ff6a1a'),0,8,3,1);m.blob(x,26.5,z,4,1.6,4,H_('#ffd27a'),0,6,3,1);tor.push({x,y:z,nx:0,ny:0,_y:30,f:1,fy:25,fw:8,fh:24})}
 /* centrepiece: well, frozen fountain, lava font, mushroom ring, shipwreck mast, star obelisk */
 if(!window.BONFIRE){const wx=FP.x+260,wz=FP.y-60;rects.push([wx-34,wz-34,wx+34,wz+34]);
@@ -16601,15 +16601,41 @@ function TOWN4(m,J,H_,Q,T,rects,tor,snowcap,BR,FL){try{const W=TW4,H=TH4,EX=T.ex
   const mar=EX=='stars'?'#e8e2d4':stone;m.box(x,38,z,14,30,10,J(mar,.06),0,ry);m.box(x,68,z,22,26,12,J(mar,.06),0,ry);m.blob(x,102,z,7,8,7,J(mar,.05),0,8,4);for(const s of[-1,1])m.box(x+Math.cos(ry)*s*13,72,z-Math.sin(ry)*s*13,7,22,8,J(mar,.06),0,ry);
   m.box(x+Math.sin(ry)*10,40,z+Math.cos(ry)*10,2.4,70,1.2,J('#9aa0a8',.04),0,ry);m.box(x+Math.sin(ry)*10,96,z+Math.cos(ry)*10,14,2.4,3,J(stone2,.04),0,ry)};
  for(const st of[T4.craftSt,T4.mktSt]){const x=st,z=PZ.z;statue(x+(st<cx?-110:110),z-110,st<cx?1.57:-1.57)}
- /* ---- the fountain garden: a low wall with gateways, hedges, flower beds and paths ---- */
- {const g=T4.garden,R0=250,beds=['#e05a5a','#ffd23a','#e0e0ff','#ff9ad0','#9a7aff','#ff8a3a'];m.cyl(g.x,0,g.z,R0,.26,36,J(EX=='snow'?'#e8eef4':EX=='lava'?'#2a1a14':'#3a5a2a',.08));
-  for(let k=0;k<36;k++){const a=k/36*6.2832;if(k%9==0)continue;const x=g.x+Math.cos(a)*R0,z=g.z+Math.sin(a)*R0;for(const q of[-.5,0,.5]){const b=a+q*.1745;ob(g.x+Math.cos(b)*R0,g.z+Math.sin(b)*R0,13)}m.box(x,0,z,46,16,10,J(stone2,.05),BR,-a+1.57);m.box(x,16,z,48,3,12,J(stone,.04),0,-a+1.57)}
-  for(let k=0;k<4;k++){const a=k/4*6.2832;const x=g.x+Math.cos(a)*R0,z=g.z+Math.sin(a)*R0;for(const s of[-1,1]){const px=x+Math.cos(a+1.57)*s*26,pz=z+Math.sin(a+1.57)*s*26;m.box(px,0,pz,12,40,12,J(stone2,.05),BR);m.blob(px,44,pz,6,6,6,J(stone,.04),0,6,3)}}
-  for(let k=0;k<4;k++){const a=k/4*6.2832;m.box(g.x+Math.cos(a)*(R0/2+20),.3,g.z+Math.sin(a)*(R0/2+20),k%2?28:R0-40,.2,k%2?R0-40:28,J(sv,.05))}
-  for(let k=0;k<8;k+=(window.T4YARD?2:1)){const a=k/8*6.2832+.39,r=R0*.62,x=g.x+Math.cos(a)*r,z=g.z+Math.sin(a)*r;ob(x,z,36);m.cyl(x,0,z,40,5,10,J(stone2,.05));m.cyl(x,5,z,36,1,10,J('#3a2a1a',.1));for(let q=0;q<14;q++){const b=rn()*6.2832,rr=rn()*30;m.blob(x+Math.cos(b)*rr,9,z+Math.sin(b)*rr,3.4,3.4,3.4,H_(beds[(k+q)%beds.length]),.3,5,3,.18)}}
-  for(let k=0;k<8;k++){const a=k/8*6.2832,x=g.x+Math.cos(a)*(R0-26),z=g.z+Math.sin(a)*(R0-26);if(k%2==0)continue;ob(x,z,16);m.box(x,0,z,38,18,14,J(EX=='snow'?'#2a4a3a':'#2a4a22',.12),TM.LF,-a+1.57)}
-  for(let k=0;k<4;k++){const a=k/4*6.2832+.785;bench(g.x+Math.cos(a)*(R0*.36),g.z+Math.sin(a)*(R0*.36),-a+1.57)}
-  rects.push(...[0,1,2,3].map(k=>{const a=k/4*6.2832+.785,x=g.x+Math.cos(a)*R0,z=g.z+Math.sin(a)*R0;return[x-30,z-30,x+30,z+30]}))}
+ /* ---- the walled garden (2.89.4): one unbroken ring wall with four gateways, paved paths from each gate to a ring walk
+    round a stone monument, four lawns edged with clipped hedges, a raised planter in each lawn and benches facing the middle.
+    (The old garden turned its wall stones, hedges and benches the wrong way round the circle, so the wall read as loose
+    posts; its round flower beds sat in the paths.) ---- */
+ {const g=T4.garden,R0=250,GA=.16,snowy=EX=='snow',lawnC=snowy?'#e8eef4':EX=='lava'?'#2a1a14':'#3a5a2a',hedC=snowy?'#2c4c3a':'#2a4a22',paveC=sv,TAU=6.2832;
+  m.cyl(g.x,0,g.z,R0+6,.26,48,J(lawnC,.06));
+  const P_=(a,r)=>[g.x+Math.cos(a)*r,g.z+Math.sin(a)*r];
+  const arc=(r,a0,a1,y,h,th,col,em,step)=>{const n=Math.max(1,Math.ceil((a1-a0)*r/(step||20)));for(let i=0;i<n;i++){const a=a0+(i+.5)/n*(a1-a0),[x,z]=P_(a,r);m.box(x,y,z,(a1-a0)/n*r+1.4,h,th,col,em,a+1.5708)}};
+  /* the ring wall, unbroken between the gateways, with a coping course on top */
+  for(let q=0;q<4;q++){const a0=q*TAU/4+GA,a1=(q+1)*TAU/4-GA;arc(R0,a0,a1,0,20,12,J(stone2,.04),BR);arc(R0,a0,a1,20,3.5,16,J(stone,.03),0);if(snowy)arc(R0,a0,a1,23.5,1.6,14,H_('#eef4fa'),0);
+   for(let a=a0;a<=a1+.001;a+=(a1-a0)/Math.ceil((a1-a0)*R0/18)){const[x,z]=P_(a,R0);ob(x,z,11)}
+   /* buttress piers every so often so the wall reads as built, not extruded */
+   for(let k=1;k<4;k++){const a=a0+(a1-a0)*k/4,[x,z]=P_(a,R0+2);m.box(x,0,z,14,26,18,J(stone2,.05),BR,a+1.5708);m.box(x,26,z,16,3,20,J(stone,.04),0,a+1.5708)}}
+  /* gateways: tall piers with lanterns, paved through */
+  for(let q=0;q<4;q++){const a=q*TAU/4;for(const s of[-1,1]){const[x,z]=P_(a+s*(GA+.02),R0);m.box(x,0,z,18,44,18,J(stone2,.05),BR,a);m.box(x,44,z,22,4,22,J(stone,.04),0,a);m.box(x,48,z,10,8,10,J('#2a2018',.04),0,a);m.cyl(x,49,z,3,5,8,H_('#ffb04a'),.9);m.cone(x,56,z,8,6,4,H_('#2a2018'),0,a+.785);if(snowy)snowcap(x,62,z,5);ob(x,z,13)}
+   const[lx,lz]=P_(a,R0);tor.push({x:lx,y:lz,nx:0,ny:0,_y:54})}
+  /* paths: gate to ring walk, and the ring walk itself */
+  for(let q=0;q<4;q++){const a=q*TAU/4,r0=92,r1=R0+8,[x,z]=P_(a,(r0+r1)/2);m.box(x,.3,z,r1-r0,.22,64,J(paveC,.04),TM.CB,a);for(const s of[-1,1]){const[ex,ez]=[x-Math.sin(a)*s*33,z+Math.cos(a)*s*33];m.box(ex,.3,ez,r1-r0,2.2,4,J(stone,.04),0,a)}}
+  arc(76,0,TAU,.3,.22,34,J(paveC,.04),TM.CB,14);arc(94,0,TAU,.3,2.2,4,J(stone,.04),0,14);
+  /* the monument: a stepped plinth and an obelisk, lit at its foot */
+  m.cyl(g.x,0,g.z,56,4,24,J(stone2,.04),BR);m.cyl(g.x,4,g.z,44,5,20,J(stone,.04));m.box(g.x,9,g.z,34,10,34,J(stone2,.04),BR,.785);
+  m.box(g.x,19,g.z,24,74,24,J(stone,.05),BR,.785);m.box(g.x,93,g.z,27,4,27,J(stone2,.04),0,.785);m.cone(g.x,97,g.z,19,26,4,J(stone,.05),0,1.5708);
+  if(snowy){m.cone(g.x,113,g.z,9,10,4,H_('#eef4fa'),0,1.5708)}ob(g.x,g.z,58);
+  for(let k=0;k<4;k++){const a=k/4*TAU+.785,[x,z]=P_(a,50);m.cyl(x,9,z,5,3,8,J('#2a2018',.04));m.blob(x,13,z,3,3,3,H_('#ffb04a'),.9,6,3,1)}
+  tor.push({x:g.x,y:g.z,nx:0,ny:0,_y:40});
+  /* each lawn: a clipped hedge along the inside of the wall, a raised stone planter of low evergreens, a bench facing the monument */
+  for(let q=0;q<4;q++){const a0=q*TAU/4+.36,a1=(q+1)*TAU/4-.36,am=(a0+a1)/2;
+   arc(R0-20,a0,a1,0,16,12,J(hedC,.1),TM.LF,16);arc(R0-20,a0,a1,16,3,9,J(snowy?'#e4ecf2':hedC,.08),TM.LF,16);for(let a=a0;a<=a1+.001;a+=.12){const[x,z]=P_(a,R0-20);ob(x,z,9)}
+   {const[x,z]=P_(am,172);m.box(x,0,z,80,11,34,J(stone2,.04),BR,am+1.5708);m.box(x,11,z,84,2.5,38,J(stone,.04),0,am+1.5708);m.box(x,11,z,74,1,28,J('#3a2a1a',.1),0,am+1.5708);
+    for(let i=0;i<5;i++){const t=(i-2)*15,bx=x-Math.sin(am)*t,bz=z+Math.cos(am)*t,rr=i%2?7:9;m.blob(bx,12+rr*.7,bz,rr,rr*.9,rr,J(hedC,.12),0,7,4);if(snowy)m.blob(bx,12+rr*1.35,bz,rr*.7,rr*.35,rr*.7,H_('#eef4fa'),0,7,3)}
+    ob(x,z,26);ob(x-Math.sin(am)*28,z+Math.cos(am)*28,18);ob(x+Math.sin(am)*28,z-Math.cos(am)*28,18)}
+   {const[x,z]=P_(am,116),tx=Math.cos(am),tz=Math.sin(am),rot=am+1.5708,wc=J(timber,.06);
+    m.box(x,10,z,46,3,13,wc,TM.PK,rot);m.box(x+tx*6,13,z+tz*6,46,13,2.4,wc,TM.PK,rot);
+    for(const s of[-1,1]){const lx=x-Math.sin(am)*s*18,lz=z+Math.cos(am)*s*18;m.box(lx,0,lz,4,10,12,J(stone2,.05),0,rot)}ob(x,z,16)}}
+  rects.push(...[0,1,2,3].map(k=>{const a=k/4*TAU+.785,[x,z]=P_(a,R0);return[x-30,z-30,x+30,z+30]}))}
  /* ---- the canal: stone banks, dark water, and three arched bridges ---- */
  {const cz=T4.canalZ,x0=240,x1=W-240,bw=46,brs=[cx,T4.craftSt,T4.mktSt].sort((a,b)=>a-b);
   Q(m,[x0,.2,cz-bw],[x0,.2,cz+bw],[x1,.2,cz+bw],[x1,.2,cz-bw],H_(EX=='lava'?'#ff5a14':EX=='snow'?'#bfe4f4':'#1e4a5c'),EX=='lava'?TM.LA:EX=='snow'?.1:TM.WA,[0,1,0]);
@@ -17658,11 +17684,11 @@ try{townLayout()}catch(e){}
    for(let q=0;q<4;q++){const b=q/4*6.2832+a;m.box(px+Math.cos(b)*5.4,44,pz+Math.sin(b)*5.4,1.2,6,1.2,H_(gold),.15,-b)}
    for(let q=0;q<5;q++){const b=q/5*6.2832;m.blob(px+Math.cos(b)*3,49.6,pz+Math.sin(b)*3,2.2,1.3,2.2,H_(q%2?'#ff6a1a':'#ffb040'),0,6,3,1)}}
   /* the ember channel: a gilded trough on the middle step, glowing all the way round */
-  for(let k=0;k<40;k++){const a=k/40*6.2832;m.box(x+Math.cos(a)*79,6,z+Math.sin(a)*79,12.6,.8,4.4,H_(k%3?'#ff6a1a':'#ffb040'),.95,-a+1.5708);
-   for(const rr of[76.4,81.6])m.box(x+Math.cos(a)*rr,6,z+Math.sin(a)*rr,12.6,1.6,.9,H_(gold),.15,-a+1.5708)}
+  for(let k=0;k<40;k++){const a=k/40*6.2832;m.box(x+Math.cos(a)*79,6,z+Math.sin(a)*79,12.6,.8,4.4,H_(k%3?'#ff6a1a':'#ffb040'),.95,a+1.5708);
+   for(const rr of[76.4,81.6])m.box(x+Math.cos(a)*rr,6,z+Math.sin(a)*rr,12.6,1.6,.9,H_(gold),.15,a+1.5708)}
   tor.push({x,y:z,nx:0,ny:0,_y:70,_abs:1});
   /* the garden's old tree, where the fountain was */
-  if(window.T4TREE&&T4.garden)T4TREE(T4.garden.x,T4.garden.z,2.1)}catch(e){console.warn('hollowfire',e)}return r}}
+  }catch(e){console.warn('hollowfire',e)}return r}}
 /* the fountain's fire: flames in the four braziers, a low ring of fire licking up from the ember channel, sparks */
 var HFT=performance.now();
 {const _fx=window.FXPASS;window.FXPASS=FXPASS=function(gl,VP,eye){try{if(typeof camp!='undefined'&&camp&&!(typeof SHOPIN!='undefined'&&SHOPIN)&&typeof FOUNT!='undefined'&&FOUNT.built&&typeof FXQ!='undefined'&&FXQ.fire&&window.FIRE){
@@ -19775,7 +19801,7 @@ var GEMS=(function(){
  /* 2.89.2: the trace is also used for the blueprint on the Charnel House wall (abBPTrace) */
  function trace(cv,nopv){
   if(typeof R3=='undefined'||!R3.ready||!G3.on||!window.BEAST3D||!window.SKABOM)return false;
-  const A=abInit(),gr0=A.gr,pv=ABM.pv||{},gr=Object.assign({},gr0||{},nopv?{}:pv);const t=performance.now();BP.yaw=.42+Math.sin((t-BP.t0)/2600)*.38;
+  const A=abInit(),gr0=A.gr,pv=ABM.pv||{},gr=Object.assign({},gr0||{},nopv?{}:pv);const t=performance.now();BP.yaw=BP.man?BP.uy:.42+Math.sin((t-BP.t0)/2600)*.38;
   const w=A.eq.main,el=(EC2[abElem()]||['#9aff7a'])[0],o={abom:1,wt:w?w.wt:null,wb:w?w.wb:null,wtr:w?Math.min(4,w.r||0):0,wgc:'#ffffff',cl:'#9aa48c',cl2:'#4a3a2e',ey:el};
   const st={t:Date.now(),mv:0,ph:0,id:0,gat:0,abu:-1},SC=96,W=cv.width,H=cv.height,c3=document.getElementById('c3');
   let full,mask,vp;A.gr=gr;try{vp=shot(o,st,BP.yaw,SC);full=grab(c3,W,H);
@@ -19810,7 +19836,7 @@ var GEMS=(function(){
   sv.querySelector('.abcl').innerHTML=h}
  /* the blueprint's frame: the canvas (filled by the render) under an overlay for the title and callouts */
  abBlueprint=window.abBlueprint=function(sel){const A=abInit(),el=abElem(),S=abStats();BP.t0=BP.t0||performance.now();
-  return`<div class="abbpw"><canvas class="abbpc" width="600" height="420"></canvas><svg class="abbp" viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="584" height="404" fill="none" stroke="#ffffff30"/>
+  return`<div class="abbpw" style="position:relative"><div class="abrot" style="position:absolute;right:14px;bottom:14px;z-index:3;display:flex;gap:6px"><button onclick="abRot(-1)" title="Turn left">◀</button><button onclick="abRot(0)" title="Let it sway">⟲</button><button onclick="abRot(1)" title="Turn right">▶</button></div><canvas class="abbpc" width="600" height="420"></canvas><svg class="abbp" viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="584" height="404" fill="none" stroke="#ffffff30"/>
    <text x="20" y="30" fill="#fff" font-size="15" font-weight="700" letter-spacing="2">${compName().toUpperCase()}</text><text x="20" y="48" fill="#bcd2ee" font-size="11">ABOMINATION · LEVEL ${A.lv} · ${el.toUpperCase()}</text>
    <g class="abcl"></g><path d="M40 395 L340 395" stroke="#ffffff50"/><text x="150" y="410" fill="#bcd2ee" font-size="10">STR ${S.STR} · VIT ${S.VIT}</text>
    <text x="580" y="30" text-anchor="end" fill="#9fb8d8" font-size="10">${Object.keys(ABM.pv||{}).length?'previewing: click the card again to clear':'click a graft to view it here'}</text></svg></div>`};
@@ -19824,6 +19850,8 @@ var GEMS=(function(){
    if(!own){const n=document.createElement('small');n.className='abbuy';n.textContent='No '+ABPART[G.p].n+' yet: Sister Morrow has one in her jars for '+abPartCost(k)+' Cinders.';c.querySelector('.kb').before(n)}
    const pb=document.createElement('button');pb.textContent=on?'Hide preview':'View on blueprint';pb.onclick=e=>{e.stopPropagation();abPreview(sel,k)};const kb=c.querySelector('.kb');if(kb)kb.prepend(pb)})}catch(e){console.warn('abbp',e)}return r}}
  window.abBPTrace=trace;
+ /* 2.89.4: turn the model by hand (◀ ▶), or ⟲ to let it sway again; the Charnel House wall panel follows the same angle */
+ window.abRot=function(d){if(!d){BP.man=0}else{if(!BP.man){BP.uy=BP.yaw;BP.man=1}BP.uy+=d*.5}BP.f=0;try{if(window.ROOMS)ROOMS.bpt=0}catch(e){}};
  {const _u=window.update;window.update=update=function(dt){const r=_u.apply(this,arguments);try{if(BP.live){BP.f++;if(BP.f%4==1)render()}}catch(e){console.warn('abbp render',e);BP.live=0}return r}}
  {const st=document.createElement('style');st.textContent=`.abom .abbpw{position:relative;width:100%;max-width:760px;margin:8px auto;border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px #0d2a52,0 6px 18px #0008;background:#1d4f8f;aspect-ratio:600/420}
  .abom .abbpw .abbpc{position:absolute;inset:0;width:100%;height:100%}.abom .abbpw svg.abbp{position:absolute;inset:0;width:100%;height:100%;margin:0;box-shadow:none;border-radius:0}
@@ -20448,8 +20476,8 @@ function KENROOM(m,J,H_,T,tor){const W=SRW,D=SRH,oak='#6a4a2a',oak2='#4a3220',st
  for(const[x,z]of[[300,240],[660,240],[300,480],[660,480]]){m.cyl(x,SRWH-34,z,1,22,4,H_('#2a2a2a'));m.box(x,SRWH-44,z,10,12,10,H_('#ffc070'),.9);tor.push({x,y:z,nx:0,ny:0,_y:SRWH-38})}}
 window.SHOPROOMX=function(id,m,J,H_,Q,T,tor){
   if(id=='kennel')KENROOM(m,J,H_,T,tor);
-  if(id=='charnel'){/* the blueprint's frame on the back wall */const x=215,y0=40,y1=144,hw=74;m.box(x,y0-6,3,hw*2+14,6,6,J('#2a2018',.05),TM.TB);m.box(x,y1,3,hw*2+14,6,6,J('#2a2018',.05),TM.TB);
-   for(const s of[-1,1])m.box(x+s*(hw+4),y0-6,3,6,y1-y0+12,6,J('#2a2018',.05),TM.TB);m.box(x,y0,1.2,hw*2,y1-y0,1,H_('#0e1c30'));tor.push({x,y:30,nx:0,ny:0,_y:150})}};
+  if(id=='charnel'){/* the blueprint's frame on the back wall */const x=215,y0=40,y1=144,hw=74;m.box(x,0,2,hw*2+20,y1+10,8,J('#1a120c',.05),TM.TB);m.box(x,y0-6,11,hw*2+14,6,6,J('#2a2018',.05),TM.TB);m.box(x,y1,11,hw*2+14,6,6,J('#2a2018',.05),TM.TB);
+   for(const s of[-1,1])m.box(x+s*(hw+4),y0-6,11,6,y1-y0+12,6,J('#2a2018',.05),TM.TB);m.box(x,y0,9.2,hw*2,y1-y0,1,H_('#0e1c30'))}};
 /* ---- stations ---- */
 {const _sd=shopDisp;shopDisp=function(){const r=_sd.apply(this,arguments);try{const id=SHOPIN&&SHOPIN.id;
   if(id=='charnel'){r.push({k:'gft',x:SRW-205,z:340,h:40,r:46,nocol:1,bd:1});r.push({k:'abp',x:215,z:34,h:92,r:40,nocol:1,bd:1});if(P.cls=='Necromancer')r.push({k:'abm',x:SRW/2,z:320,h:70,r:40,nocol:1,bd:1})}
@@ -20474,23 +20502,32 @@ function signCv(txt,sub){const k=txt+'|'+sub;let c=ROOMS.signs[k];if(c)return c;
     const mine=compOk()&&compKind()==k,nm=mine?compName():COMPK[k].nm,sub=compOk()?('Bond '+((P.cbond&&P.cbond[k]&&P.cbond[k].lv)|0)):"Maren's",fx=s.side>0?178:SRW-178;
     FXQ.tex.push({cv:signCv(nm,sub),o:[fx,108,s.z],X:[0,0,-26*s.side],Y:[0,10,0],c:[.9,.84,.74]})}}
   if(id=='charnel'){if(P.cls=='Necromancer'){const m=roomFig('abom','cabom',SRW/2,320,0);if(m){CHM.hq(true);minionMesh(m,m.r*3*1.15)}}
-   const c=ROOMS.bpc;if(c)FXQ.tex.push({cv:c,o:[215,92,2.5],X:[72,0,0],Y:[0,50,0],c:[1,1,1]})}}catch(e){console.warn('rooms draw',e)}}}
+   const c=ROOMS.bpc;if(c)FXQ.tex.push({cv:c,o:[215,92,10.4],X:[72,0,0],Y:[0,50,0],c:[1,1,1]})}}catch(e){console.warn('rooms draw',e)}}}
 /* the wall blueprint: traced from the model inside the game's frame every few seconds, with its numbers beside it */
-function abPanel(){const W=600,H=420;let c=ROOMS.bpc;if(!c){c=ROOMS.bpc=document.createElement('canvas');c.width=W;c.height=H;c._v=0}const g=c.getContext('2d');
- const nec=P.cls=='Necromancer';let ok=false;if(nec)try{ok=window.abBPTrace?abBPTrace(c,true):false}catch(e){ok=false}
+function abPanel(){const W=600,H=420,K=2;let c=ROOMS.bpc;if(!c){c=ROOMS.bpc=document.createElement('canvas');c.width=W*K;c.height=H*K;c._v=0}const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);
+ const nec=P.cls=='Necromancer';let ok=false;if(nec)try{ok=window.abBPTrace?abBPTrace(c,true):false}catch(e){ok=false}g.setTransform(K,0,0,K,0,0);
  if(!ok){g.fillStyle='#1d4f8f';g.fillRect(0,0,W,H);g.strokeStyle='#ffffff18';for(let x=0;x<W;x+=24){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=24){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}}
- g.strokeStyle='#ffffff40';g.lineWidth=2;g.strokeRect(8,8,W-16,H-16);g.fillStyle='#fff';g.textAlign='left';
- if(!nec){g.font='bold 26px Georgia,serif';g.fillText('NO ABOMINATION RAISED',40,190);g.font='18px Georgia,serif';g.fillStyle='#bcd2ee';g.fillText('Only Necromancers raise one. Sister Morrow',40,224);g.fillText('keeps her plans on the wall all the same.',40,248);c._v++;return}
+ g.strokeStyle='#ffffff60';g.lineWidth=3;g.strokeRect(6,6,W-12,H-12);g.textAlign='left';g.shadowColor='#000a';g.shadowBlur=4;
+ const T=(t,x,y,f,col,al)=>{g.font=f;g.fillStyle=col;g.textAlign=al||'left';g.fillText(t,x,y)};
+ if(!nec){T('NO ABOMINATION RAISED',36,190,'bold 30px Georgia,serif','#fff');T('Only Necromancers raise one. Sister Morrow',36,228,'21px Georgia,serif','#d8e6f8');T('keeps her plans on the wall all the same.',36,256,'21px Georgia,serif','#d8e6f8');c._v++;return}
  const A=abInit(),S=abStats(),el=(typeof abElem=='function'?abElem():'Death'),gr=A.gr||{},w=A.eq.main,p=x=>Math.round(x*100);
- g.font='bold 22px Georgia,serif';g.fillText(String(compName()||'Abomination').toUpperCase(),24,40);g.font='15px Georgia,serif';g.fillStyle='#bcd2ee';g.fillText('ABOMINATION · LEVEL '+A.lv+' · '+String(el).toUpperCase(),24,62);
- const X=380;g.fillStyle='#0d2a52cc';g.fillRect(X-12,78,W-X-10,H-96);g.fillStyle='#fff';g.font='bold 15px Georgia,serif';g.fillText('STATS',X,100);
- const rows=[['Health','×'+S.hp.toFixed(2)],['Damage','×'+S.dm.toFixed(2)],['Armour',p(Math.min(.75,.25+S.ar))+'%'],['Strength',S.STR],['Vitality',S.VIT]];
- g.font='14px Georgia,serif';rows.forEach(([a,b],i)=>{g.fillStyle='#bcd2ee';g.fillText(a,X,124+i*20);g.fillStyle='#ffe9a8';g.textAlign='right';g.fillText(String(b),W-30,124+i*20);g.textAlign='left'});
- g.fillStyle='#fff';g.font='bold 15px Georgia,serif';g.fillText('GRAFTS',X,238);g.font='13px Georgia,serif';
- [['head','Head'],['back','Back'],['arms','Arms'],['hide','Hide']].forEach(([s,l],i)=>{const G=gr[s]&&GRAFT[gr[s]];g.fillStyle='#bcd2ee';g.fillText(l,X,260+i*19);g.fillStyle=G?'#ffd27a':'#7f9cc0';g.textAlign='right';g.fillText(G?G.n:'(empty)',W-30,260+i*19);g.textAlign='left'});
- g.fillStyle='#bcd2ee';g.fillText('Weapon',X,345);g.fillStyle=w?'#ffe9a8':'#7f9cc0';g.textAlign='right';g.fillText(w?String(w.n).slice(0,24):'(none)',W-30,345);g.textAlign='left';
- if(S.fed){g.fillStyle='#9be39b';g.fillText('Well Fed',X,368)}c._v++}
+ g.shadowBlur=0;g.fillStyle='#08182ee0';g.fillRect(12,12,346,62);g.shadowBlur=4;
+ T(String(compName()||'Abomination').toUpperCase(),22,42,'bold 26px Georgia,serif','#fff');T('LEVEL '+A.lv+' · '+String(el).toUpperCase(),22,66,'bold 17px Georgia,serif','#cfe0f6');
+ const X=362;g.shadowBlur=0;g.fillStyle='#06142ae8';g.fillRect(X-12,12,W-X,H-24);g.strokeStyle='#ffffff40';g.lineWidth=1.5;g.strokeRect(X-12,12,W-X,H-24);g.shadowBlur=3;
+ const RW=W-22,row=(a,b,y,cb)=>{T(a,X,y,'19px Georgia,serif','#d8e6f8');T(String(b),RW,y,'bold 19px Georgia,serif',cb||'#ffe9a8','right')};
+ T('STATS',X,42,'bold 20px Georgia,serif','#fff');
+ [['Health','×'+S.hp.toFixed(2)],['Damage','×'+S.dm.toFixed(2)],['Armour',p(Math.min(.75,.25+S.ar))+'%'],['Strength',S.STR],['Vitality',S.VIT]].forEach(([a,b],i)=>row(a,b,70+i*26));
+ T('GRAFTS',X,210,'bold 20px Georgia,serif','#fff');
+ [['head','Head'],['back','Back'],['arms','Arms'],['hide','Hide']].forEach(([s_,l],i)=>{const G=gr[s_]&&GRAFT[gr[s_]];row(l,G?String(G.n).slice(0,15):'—',238+i*26,G?'#ffd27a':'#8fa8c8')});
+ T('WEAPON',X,352,'bold 20px Georgia,serif','#fff');T(w?String(w.n).slice(0,20):'(none)',X,378,'bold 18px Georgia,serif',w?'#ffe9a8':'#8fa8c8');
+ if(S.fed)T('Well Fed',RW,352,'bold 17px Georgia,serif','#9be39b','right');g.shadowBlur=0;c._v++}
 {const _u=window.update;window.update=update=function(dt){const r=_u.apply(this,arguments);try{if(SHOPIN&&SHOPIN.id=='charnel'&&started){const t=performance.now();if(t-ROOMS.bpt>2500){ROOMS.bpt=t;abPanel()}}}catch(e){console.warn('rooms panel',e)}return r}}
+/* 2.89.4: standing at the blueprint panel shows turn buttons (◀ ⟲ ▶) that rotate the model on the wall */
+{const _u=window.update;window.update=update=function(dt){const r=_u.apply(this,arguments);try{let el=document.getElementById('abwrot');const near=typeof SHOPIN!='undefined'&&SHOPIN&&SHOPIN.id=='charnel'&&P.cls=='Necromancer'&&Math.hypot(P.x-215,P.y-40)<130;
+ if(near&&!el){el=document.createElement('div');el.id='abwrot';el.style.cssText='position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:40;display:flex;gap:8px;align-items:center;padding:6px 10px;background:#0b1a30e8;border:1px solid #6f8fb8;border-radius:8px;color:#d8e6f8;font:600 14px Georgia,serif';
+  el.innerHTML='<button data-d="-1">◀</button><span>Turn the blueprint</span><button data-d="0" title="Let it sway">⟲</button><button data-d="1">▶</button>';
+  el.querySelectorAll('button').forEach(b=>{b.style.cssText='font:700 16px Georgia,serif;padding:4px 12px;cursor:pointer;background:#1d4f8f;color:#fff;border:1px solid #9fc0e8;border-radius:6px';b.onclick=e=>{e.stopPropagation();if(window.abRot)abRot(+b.dataset.d);ROOMS.bpt=0}});document.body.appendChild(el)}
+ if(!near&&el)el.remove()}catch(e){}return r}}
 
 
 </script></body></html>

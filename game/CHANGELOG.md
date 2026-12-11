@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.89.4
+
+Rimehold's garden (and every town's) rebuilt: one unbroken ring wall with four lantern gateways, paved paths to a ring walk round a stone obelisk, hedge-edged lawns, planters and benches facing the middle (the old garden turned its stones the wrong way so the wall read as loose posts). No more avenue lamps or Christmas tree inside it. Charnel House: nothing covers the blueprint panel now, you can walk right up to it, the writing is twice as sharp and larger, and Turn buttons (◀ ⟲ ▶) rotate the model, on the wall and in the Grafts tab.
+
 ## 2.89.3
 
 Spell effects drawn at fixed heights now rise and sink with raised platforms and sunken courts: particles, bolts and beams, nova rings and the flowing spell particles of projectiles, impacts and ground spells. Before, a fire nova on a platform burned inside it.
