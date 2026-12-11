@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.89.1
+
+Fixed: after leaving a dungeon its 3D walls and pieces kept drawing in town as giant stone towers. Corridors and small rooms are taller (at least 240 and 264 units), so the camera no longer has to zoom right in to see through doorways, and doorway arches are rebuilt as piers plus an arch head sized to the passage, opening up near its ceiling. Fixed the Rune seal health/mana orb going grey with every rune unlit while the number read full (one bad frame stuck in its animation).
+
 ## 2.89.0
 
 New in Options > TESTS: Run graphics test (about 2 minutes, from town). It builds a fixed dungeon in each of the seven themes with every feature on (platforms, sunken courts, galleries), tours each one with the camera, then walks through a gallery of all 65 Blender dungeon pieces with their names on screen. It measures frame times on your machine and shows average and worst-1% fps per theme, with piece and chunk counts (Copy results button). It returns you to town as you were; Esc stops it.
