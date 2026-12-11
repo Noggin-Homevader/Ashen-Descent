@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.89.6
+
+Wolves (wild and companion) and the lynx rebuilt with real fur: clumps of fur as geometry, painted with strands and lighter tips. Wolves: a heavy mane over neck and shoulders, a hanging throat ruff, cheek tufts, a ridge down the back, feathered forelegs and hocks, shaggy haunches, a bushy brush of a tail with a pale tip, cream socks. Lynx: leaner build, long black ear tufts, a big pale cheek ruff, spiky back, striped coat, whiskers, hooked claws, short black-tipped tail, and a spiked collar and girth band.
+
 ## 2.89.5
 
 The portal's temple is rebuilt as a real temple: walled cella with lit lancet windows, a carved arch on the back wall framing the ring, a four-column portico, gabled slate roof and a pediment with a gilded sun-disc. In town the portal sits cleanly inside it (its outdoor obelisks and standing stones are left out there). Bows are now held by the riser, the wood in the middle, not by the string.
