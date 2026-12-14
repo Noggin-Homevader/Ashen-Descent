@@ -491,7 +491,7 @@ if(slot=='Shoulder')s.arm=A_((il*.35+RI(1,2)));if(slot=='Hands'){s.arm=A_((il*.2
 
 for(let n=[0,2,3,4][r];n>0;n--){const k=Math.random()<.3?MAINA[cl]:pick(PLG);s[k]=(s[k]||0)+{str:AV,dex:AV,vit:AV,ene:AV,lck:AV,dmg:()=>1+Math.round(il*R(.5,1)),hp:()=>Math.round(il*R(2,4))+4,mp:()=>Math.round(il*R(1,2))+3,crit:()=>RI(2,5),arm:()=>1+Math.round(il*R(.3,.6)),spd:()=>RI(3,7),cdr:()=>RI(1,3)}[k]()}
 if(r>=2&&!AT.some(k=>s[k])){const k=pick(AT);s[k]=1+Math.round(il*R(.1,.2))}
-const sty=slot=='Armor'?RI(0,3):slot=='Helm'&&window.HELW&&HELW[cl]?pick(HELW[cl]):RI(0,2),b=slot=='Weapon'?wb:slot=='Offhand'?ob:slot=='Armor'?ARMN[cl][sty]:slot=='Helm'?HELN[cl][sty]:NX[slot]?NX[slot][GW[cl]][sty%NX[slot][GW[cl]].length]:pick(c.n[slot]);const _it={k:'gear',th:slot=='Weapon'?(Math.random()<.5?'g':'f'):undefined,wt,wb,ot,ob,sty,slot,cl,n:r==3?pick(['Doom','Dawn','Ember','Void'])+'brand '+b:pick(['Rusty','Sturdy','Wicked','Gilded','Cursed','Ancient','Savage'])+' '+b,r,il,st:s};if(slot=='Weapon'&&r==3&&!_it.nw&&Math.random()<.5&&wt!='wand'&&wt!='crossbow')applyNW(_it);if(wt=='shortbow'||wt=='longbow'){_it.bw=pick(BWP[Math.min(3,r)]);_it.n=(r==3?_it.n.split(' ')[0]+' ':'')+BW[_it.bw].n+' '+b}return _it}
+const sty=slot=='Armor'?(window.ARMSTY?ARMSTY(cl):RI(0,3)):slot=='Helm'&&window.HELW&&HELW[cl]?pick(HELW[cl]):(window.HELSTY?HELSTY(cl):RI(0,2)),b=slot=='Weapon'?wb:slot=='Offhand'?ob:slot=='Armor'?ARMN[cl][sty]:slot=='Helm'?HELN[cl][sty]:NX[slot]?NX[slot][GW[cl]][sty%NX[slot][GW[cl]].length]:pick(c.n[slot]);const _it={k:'gear',th:slot=='Weapon'?(Math.random()<.5?'g':'f'):undefined,wt,wb,ot,ob,sty,slot,cl,n:r==3?pick(['Doom','Dawn','Ember','Void'])+'brand '+b:pick(['Rusty','Sturdy','Wicked','Gilded','Cursed','Ancient','Savage'])+' '+b,r,il,st:s};if(slot=='Weapon'&&r==3&&!_it.nw&&Math.random()<.5&&wt!='wand'&&wt!='crossbow')applyNW(_it);if(wt=='shortbow'||wt=='longbow'){_it.bw=pick(BWP[Math.min(3,r)]);_it.n=(r==3?_it.n.split(' ')[0]+' ':'')+BW[_it.bw].n+' '+b}return _it}
 const KITS={Warrior:[{n:'Sword & Shield',d:'Longsword and Kite Shield. Steady offence behind a guard.',w:'Longsword',o:'Kite Shield'},{n:'Greatsword',d:'Two-handed. Slow, heavy hits and no shield.',w:'Greatsword'},{n:'Axe & Buckler',d:'War Axe with a light buckler. Quicker but less armor.',w:'War Axe',o:'Buckler'}],
 Paladin:[{n:'Blade & Aegis',d:'Holy Blade with an Aegis shield. The classic oathkeeper.',w:'Holy Blade',o:'Aegis'},{n:'Halberd',d:'Two-handed polearm. Long reach, no shield.',w:'Halberd'},{n:'Hammer & Shield',d:'Warhammer with a Holy Shield. Slow and sturdy.',w:'Warhammer',o:'Holy Shield'}],
 Rogue:[{n:'Dual Daggers',d:'Dagger and Parrying Dagger. Fast, high crit.',w:'Dagger',o:'Parrying Dagger'},{n:'Sword & Dirk',d:'Short Sword and Dirk. A little more punch per hit.',w:'Short Sword',o:'Dirk'},{n:'Stiletto',d:'One precise blade, hands free for nothing else.',w:'Stiletto'}],
@@ -1032,7 +1032,7 @@ if(Sh){const ss=styOf(Sh);o.str=Sh.r;o.ps=cls=='Necromancer'&&ss==1?4:[1,2,3][ss
 if(Hd){o.glm=mx(B.gl,RC[Hd.r],.08*Hd.r);if(heavy)o.gnt=1}if(Lg){o.lg=mx(o.cl2,RC[Lg.r],.1*Lg.r);if(heavy)o.gv=1}if(Ft){o.bt=mx(B.bt,RC[Ft.r],.07*Ft.r);if(styOf(Ft)==1)o.cuff=mx('#3a2a1c',RC[Ft.r],.2)}
 const cnt={};Object.values(eq).forEach(i=>{const s=sidOf(i);if(s)cnt[s]=(cnt[s]||0)+1});let em=0;for(const id in cnt){const d=SETD[id];if(d.ac&&cnt[id]>=2)o.tr=d.ac;if(cnt[id]>=Object.keys(d.p).length-(d.cl?0:0)&&cnt[id]>=3){em=.2;o.rune=d.ac}}
 o.hcl=o.hcl||o.cl;const st={};if(W){st.wt=W.wt;const nwd=W.nw&&NW[W.nw],wac=nwd?nwd.ac:W.set&&SETD[sidOf(W)]?SETD[sidOf(W)].ac:RC[W.r];st.wc=nwd?nwd.bc:mx('#cfd6dc',wac,[0,.25,.45,.6,.35][W.r]);st.wtr=W.r;st.wth=thOf(W);st.wb=wbOf(W)+(W.bw!==undefined?'|'+W.bw:'');st.wgc=wac}
-if(Of){if(Of.ot=='quiver'){o.quiver=1}else st.off={ot:Of.ot,ob:obOf(Of),tr:Of.r,gc:RC[Of.r],mc:tMetal(Of.r),sv:window.shSeed?shSeed(Of):0}}
+if(Of){if(Of.ot=='quiver'){o.quiver=1;o.qv=Of.qv||(typeof P!='undefined'&&P?P.qv:null)||null}else st.off={ot:Of.ot,ob:obOf(Of),tr:Of.r,gc:RC[Of.r],mc:tMetal(Of.r),sv:window.shSeed?shSeed(Of):0}}
 if(A)subLook(o,cls,sn,eq);indiv(o,cls,eq);if(A&&styOf(A)===3){for(const k of['robe','coat','cape','cloak','plate','mail','scale','mant','stole','rl','emb','mg','book','fur','bare','ps','pad','spk','shirtx'])delete o[k];Object.assign(o,ARM0[cls]);if(ar>=1&&ar<4)o.cl=mx(o.cl,RC[ar],.08*ar);o.shirt=1}o.bd=(o.bd||1)*(A?(o.plate>=2?1:o.plate?.94:.88):.8);grit(o,cls);o.hero=1;o.hcls=cls;o.atr=ar;delete o.cape;{const Cp=eq.Cape;if(Cp){const CAPC={Warrior:'#8a2018',Paladin:'#2f4f90',Rogue:'#2a2630',Ranger:'#3f5a2a',Mage:'#3a2a70',Necromancer:'#2a1a40',Shaman:'#6a4a2a'},v=lkS(Cp)%3;o.cape=mx(mx(CAPC[cls]||'#6a2a2a',Cp.r>=2?RC[Cp.r]:'#000000',Cp.r>=2?.2:v*.1),'#000000',v==1?.18:0);o.capest=styOf(Cp)%3;o.capetr=Cp.r>=1?RC[Cp.r]:'#9a8458'}}o.es=(o.es||1)*1.25;o.bd*=.86;{const AH={Warrior:['#d8dae2','#d2452a','short'],Mage:['#3a2060','#b050d8','long'],Rogue:['#a6a4c4','#cfd8ff','pony'],Paladin:['#f4e8b8','#f0a030','short'],Ranger:['#e8d27c','#5ac8e8','pony'],Necromancer:['#e4e0f4','#c070ff','long'],Shaman:['#8a5a38','#7aff9a','braid']}[cls];if(AH){o.hr=o.hr&&A?mx(AH[0],o.hr,.2):AH[0];o.irs=AH[1];o.hairs=AH[2]}}o.ani=1;o.up=(o.up||0)+.24;o.ys=(o.ys||1)*1.0;o.hs=(o.hs||1)*.66;o.tw=(o.tw||.94)*.92;o.bd*=.92;o.al=1.55;return{o,st,em}}
 
 /* ---- per-item individuality: every piece of gear seeds its own colors and extras ---- */
@@ -3674,8 +3674,8 @@ function offhand(o,hd,sd,mtc,gc){const tr0=o.tr||0,ob0=o.ob||'',ot0=o.ot;{let k=
 if(ot0=='shield'){k=window.SHKEY?SHKEY(ob0,o):'sh_round';if(window.SHPLOAD)SHPLOAD()}
 else if(ot0=='orb'){if(/Grimoire/.test(ob0)){k='tome';wx=-.5;hy0+=-.02}else if(/Skull/.test(ob0)){k='orb_skull';hy0+=Math.sin(tt)*.01-.02}else{k=/Crystal/.test(ob0)?'orb_crystal':'orb_plain';hy0+=Math.sin(tt)*.02-.02}}
 else if(ot0=='dagger'){if(o.dwt&&window.dwDraw&&dwDraw(o,hx0,hy0,hz0))return;k='dagger';wx=-.3}
-else if(ot0=='quiver'){if(/Trap/.test(ob0)){k='traps';hy0=.22;hz0=-.03}else{k='quiver';hx0=-.1*Math.sign(hd[0]||1);hy0=.46;hz0=-.19;wx=.25}}
-if(k){let pl_=wmPal(tr0,gc,null,null,typeof mtc=='string'&&mtc[0]=='#'?mtc:null);if(window.SHPAL)pl_=SHPAL(pl_,k,gc,mtc);wmesh(k,hx0,hy0,hz0,wx,0,tr0,pl_,Date.now()/1000);return}}
+else if(ot0=='quiver'){if(/Trap/.test(ob0)){k='traps';hy0=.22;hz0=-.03}else{k='quiver';const Q_=window.QVLOOK?QVLOOK(o.qv||(typeof P!='undefined'&&P?P.qv:null)):null,sg_=Math.sign(hd[0]||1);if(Q_&&Q_.pl=='hip'){hx0=.17*sg_;hy0=.1;hz0=-.06;wx=-.3}else if(Q_&&Q_.pl=='low'){hx0=-.02*sg_;hy0=.33;hz0=-.2;wx=.3;window.QVWZ=1.15*sg_}else{hx0=-.1*sg_;hy0=.46;hz0=-.19;wx=.25}window.QVQ=Q_}}
+if(k){let pl_=wmPal(tr0,gc,null,null,typeof mtc=='string'&&mtc[0]=='#'?mtc:null);if(window.SHPAL)pl_=SHPAL(pl_,k,gc,mtc);let wz_=0,sc_=1;if(k=='quiver'&&window.QVQ){const q=QVQ,C_=h=>{const c=K(h);return[c[0],c[1],c[2],0]};pl_=pl_.slice();pl_[2]=C_(q.r);pl_[3]=C_(q.st);pl_[5]=C_(q.t);pl_[6]=C_(q.f);pl_[7]=C_(q.l);sc_=q.s;wz_=window.QVWZ||0;window.QVWZ=0;window.QVQ=null}wmesh(k,hx0,hy0,hz0,wx,wz_,tr0,pl_,Date.now()/1000,sc_);return}}
 const tr=o.tr||0,ob=o.ob||'',ac=K(gc||'#ffffff'),mt=K(typeof mtc=='string'&&mtc[0]=='#'?mx(mtc,'#0d0b12',.45):mtc),gd=K(tr>=2?'#e0b030':'#8a7a5a'),dk=K('#6a4a24'),x=hd[0],y=hd[1],z=hd[2],Q=(a,b,c,rx,ry,rz,col,op)=>P(x+a,y+b,z+c,rx,ry,rz,col,Object.assign({lo:1},op));
 if(o.ot=='shield'){const tw=/Tower/.test(ob),kt=/Kite|Aegis|Holy/.test(ob),bk=/Buckler/.test(ob),w=bk?.1:tw?.125:.115,h=bk?.1:tw?.26:kt?.2:.14,zc=.1,rim=tr>=1?gd:K('#7a7f86');
 Q(0,0,zc,w,h,.028,dk,{n:.6,lo:1});Q(0,0,zc+.02,w*.9,h*.92,.018,mt,{n:.55,lo:0});if(kt){Q(0,-h*.7,zc+.02,w*.62,h*.4,.018,mt,{n:.55,lo:0})}
@@ -6197,8 +6197,8 @@ var HERO3D=(()=>{
   const CAPED=!!(o.cape||o.cloak);
   if(o.standard){const sp=U([0,.75,(-.11-(CAPED?.04:0))*B]);PP(sp[0],sp[1]+.2,sp[2],.007,.42,.007,kc('#3a2a18'),{lo:1});PP(sp[0]+.06,sp[1]+.48,sp[2],.06,.09,.005,col(o.standard),{lo:1,az:Math.sin(t*2)*.08});PP(sp[0],sp[1]+.63,sp[2],.014,.02,.014,kc('#d8b04a'),{lo:1,em:.3})}
   if(o.quiver&&typeof wmxT=='function'&&window.TGX&&TGX.ok&&TGX.ready&&window.TGKD&&TGKD.tg_quiver){/* the textured quiver (texgear.js): tooled leather, brass rim, buckled straps, fletched arrows */
-   const w_=st.ws||1,qp=U([-.05*w_,.72,-.1-(CAPED?.045:0)]),O0=U([0,0,0]),Uv=v=>{const a_=U(v);return[a_[0]-O0[0],a_[1]-O0[1],a_[2]-O0[2]]},a=.35*w_,t=.2,Yq=[-Math.sin(a),Math.cos(a)*Math.cos(t),-Math.cos(a)*Math.sin(t)],Xq=[Math.cos(a),Math.sin(a),0],Zq=[Xq[1]*Yq[2]-Xq[2]*Yq[1],Xq[2]*Yq[0]-Xq[0]*Yq[2],Xq[0]*Yq[1]-Xq[1]*Yq[0]],c4=(c,e)=>[c[0],c[1],c[2],e],L0=kc('#5a3a1e');
-   wmxT('tg_quiver',qp,Uv(Xq),Uv(Yq),Uv(Zq),[c4(L0,0),c4(dk(L0,.62),0),c4(kc('#b08a3a'),-.6),c4(lth,0),c4(kc('#8a6a42'),0),c4(kc('#e8e0d0'),0)],0,null)}
+   const QV=window.QVLOOK?QVLOOK(o.qv||(typeof P!='undefined'&&P?P.qv:null)):null,qs=QV?QV.s:1,w_=st.ws||1,qp=U(QV&&QV.pl=='hip'?[.12*w_,.47,-.05]:QV&&QV.pl=='low'?[-.07*w_,.6,-.11-(CAPED?.045:0)]:[-.05*w_,.72,-.1-(CAPED?.045:0)]),O0=U([0,0,0]),Uv=v=>{const a_=U(v);return[(a_[0]-O0[0])*qs,(a_[1]-O0[1])*qs,(a_[2]-O0[2])*qs]},a=(QV&&QV.pl=='hip'?-.25:QV&&QV.pl=='low'?.85:.35)*w_,t=QV&&QV.pl=='hip'?.45:.2,Yq=[-Math.sin(a),Math.cos(a)*Math.cos(t),-Math.cos(a)*Math.sin(t)],Xq=[Math.cos(a),Math.sin(a),0],Zq=[Xq[1]*Yq[2]-Xq[2]*Yq[1],Xq[2]*Yq[0]-Xq[0]*Yq[2],Xq[0]*Yq[1]-Xq[1]*Yq[0]],c4=(c,e)=>[c[0],c[1],c[2],e],L0=kc(QV?QV.l:'#5a3a1e');
+   wmxT('tg_quiver',qp,Uv(Xq),Uv(Yq),Uv(Zq),[c4(L0,0),c4(dk(L0,.62),0),c4(kc(QV?QV.r:'#b08a3a'),-.6),c4(QV?kc(QV.st):lth,0),c4(kc(QV?QV.t:'#8a6a42'),0),c4(kc(QV?QV.f:'#e8e0d0'),0)],0,null)}
   else if(o.quiver){/* worn over the cape */const qp=U([-.05*(st.ws||1),.72,-.1-(CAPED?.045:0)]);PP(qp[0],qp[1],qp[2],.026,.12,.026,kc('#5a3a1e'),{pv:qp,ax:lean+.2,az:.35*(st.ws||1),lo:1});for(let k=0;k<3;k++)PP(qp[0]+(k-1)*.012,qp[1]+.13,qp[2]-.02,.006,.03,.006,kc('#e8e0d0'),{lo:1})}
   /* ---- arms: stance, two-handed grips, sheathing ---- */
   const ws=st.wt?(st.ws||1):0;let handW=null,handO=null;
@@ -19468,7 +19468,7 @@ function sh5Html(){const s=SHSEL||shthNow(),now=shthNow(),{need,c}=sh5Cost(s),ok
   +grid('Cut',Object.keys(SHCUT).map(k=>btn('jc',k,SHCUT[k].n,k=='sig'&&D?SHCUT[D.cut].n:'',(s.jc||'sig')==k,(now.jc||'sig')==k&&!!now.d)).join(''))
   +grid('Metal finish',opt('mf',SHMF,'pol'),(SHMF[s.mf||'pol']||{}).d)
   +grid('Engraving',opt('en',SHENG,'none'),(s.en||'none')=='rune'?'Runes on the locket, and up to five runes of your choosing cut down the body.':'Cut into the faces of the locket and the chape.')+((s.en||'none')=='rune'?shRunePick(s,now):'')}
- const tabs=[['des','Design'],['mat','Materials'],['det','Details']].map(([k,l])=>`<button class="sh5tab${T==k?' on':''}" onclick="sh5Tab('${k}')">${l}</button>`).join('');
+ const tabs=[['des','Design'],['mat','Materials'],['det','Details'],['qv','Quiver']].map(([k,l])=>`<button class="sh5tab${T==k?' on':''}" onclick="sh5Tab('${k}')">${l}</button>`).join('');
  const views=[['whole','Whole'],['locket','Locket'],['chape','Chape']].map(([k,l])=>`<button class="${!SH5V.bp&&SH5V.view==k?'on':''}" onclick="sh5View('${k}')">${l}</button>`).join('')+`<button class="${SH5V.bp?'on':''}" onclick="sh5View('bp')" ${s.d?'':'disabled'}>Blueprint</button>`;
  const tk=SH5V.tok=(SH5V.tok||0)+1;setTimeout(()=>{sh5Loop(tk)},40);
  const title=s.d?`${D.n} scabbard`:`${nm(s.b)} sheath`,sub=[nm(s.b)+' body',CMAT[s.t].n.split(' ')[0]+' mounts',s.w?CMAT[s.w].n.split(' ')[0]+' wrap':null,s.d&&(s.js||'lk')!='none'?(SHJEW[s.j||'ruby'].n+' · '+SHSTN[s.js||'lk'].n.toLowerCase()):null,s.d&&(s.mf||'pol')!='pol'?SHMF[s.mf].n:null,s.d&&(s.en||'none')!='none'?SHENG[s.en].n:null].filter(Boolean).join(' · ');
@@ -19477,7 +19477,7 @@ function sh5Html(){const s=SHSEL||shthNow(),now=shthNow(),{need,c}=sh5Cost(s),ok
   ${chg?`<div class="shcost">${Object.entries(need).filter(([k])=>k!='_s').map(([k,n])=>`<span class="${((P.cm||{})[k]||0)>=n?'':'no'}"><i style="background:${CMAT[k].c}"></i>${n} ${CMAT[k].n.split(' ')[0]}</span>`).join('')}<span class="${P.gold>=c?'':'no'}">${c}c</span></div><button class="pri" ${ok?'':'disabled'} onclick="sh5Make()">${s.d?'Forge this scabbard':'Choose a design'}</button><button onclick="SHSEL=null;showShop()">Reset</button>`:'<small class="shnote">This is the scabbard you wear.</small>'}</div>
  <div class="sh5m"><p class="shnote">Brannoch works from his Scabbard Book: seven designs, cut to whichever blade you carry. The body takes 3 of a material, the mounts 2, a wrap 1.</p>
   ${shthDual()?`<div class="shr shdw"><h4>Two blades</h4><div class="shg"><button class="shc${shthSep()?'':' on'}" onclick="shthMode('same')"><b>Matching pair</b><small>one design, both hips</small></button><button class="shc${shthSep()?' on':''}" onclick="shthMode('sep')"><b>Separate</b><small>each blade its own</small></button>${shthSep()?`<button class="shc${SHED=='m'?' on':''}" onclick="shthEd('m')"><b>Main hand</b><small>&nbsp;</small></button><button class="shc${SHED=='o'?' on':''}" onclick="shthEd('o')"><b>Off hand</b><small>&nbsp;</small></button>`:''}</div></div>`:''}
-  <div class="sh5tabs">${tabs}</div>${body}</div></div>`}
+  <div class="sh5tabs">${tabs}</div>${T=='qv'?qvHtml():body}</div></div>`}
 {const _st=shopTiles;shopTiles=function(){if(SHT=='shth')return sh5Html();return _st.apply(this,arguments)}}
 {const st=document.createElement('style');st.textContent=`
 .sh5{display:grid;grid-template-columns:220px 1fr;gap:14px;align-items:start}
@@ -19515,6 +19515,24 @@ function shRunePick(s,now){const r=shRunes(s),slot=Math.min(SHRSLOT,Math.min(4,r
  const pick=SHRUNE.map((g,k)=>`<button class="shc" title="${g[0]}" onclick="shRuneSet(${slot},${k})" style="min-width:44px;text-align:center"><b style="font-size:20px;font-family:serif">${SHRUNEC[k]}</b><br><small>${g[0]}</small></button>`).join('');
  return`<div class="sh5g"><h4 style="margin:10px 0 6px;letter-spacing:1px">RUNES (${r.length} / 5)</h4><div style="display:flex;gap:6px;flex-wrap:wrap">${slots}${r.length?`<button class="shc" onclick="shRuneSet(${Math.min(slot,r.length-1)},-1)">Remove</button>`:''}</div>
   <p class="shnote" style="margin:6px 0">Pick a slot, then a rune. They are cut down the body from the locket to the chape, 10 Cinders each.</p><div style="display:flex;gap:5px;flex-wrap:wrap">${pick}</div></div>`}
+
+/* ================= 3.0.3: quivers =================
+   A Quiver tab at the sheath bench: size, where it hangs and a finish. Free to change; it applies to whatever quiver
+   you carry (P.qv). */
+var QVSZ={s:{n:'Small',d:'A short hunting quiver',s:.78},m:{n:'Medium',d:'The everyday size',s:.9},l:{n:'Large',d:'A war quiver, full to the brim',s:1.05}};
+var QVPL={back:{n:'Back',d:'High on the back, over the shoulder'},low:{n:'Low back',d:'Slung across the small of the back'},hip:{n:'Hip',d:'On the belt at the hip'}};
+var QVFN={rng:{n:"Ranger's",l:'#5a3a1e',r:'#b08a3a',st:'#3a2a1a',t:'#8a6a42',f:'#e8e0d0'},blk:{n:'Nightstalker',l:'#1e1a1c',r:'#b8c2ce',st:'#2a2426',t:'#4a4448',f:'#3a3a3e'},
+ roy:{n:'Royal',l:'#6a1e1e',r:'#d8a944',st:'#3a1410',t:'#a07a3a',f:'#c83a2a'},bon:{n:'Bonehunter',l:'#c8b890',r:'#e8dcc0',st:'#7a6a50',t:'#a8987a',f:'#9aa0a8'},
+ elv:{n:'Sylvan',l:'#3a5a2a',r:'#c8d0d8',st:'#2a3a1e',t:'#6a8a4a',f:'#8ad07a'},stm:{n:'Stormwatch',l:'#2a3a5a',r:'#c8d0d8',st:'#1a2238',t:'#4a5a7a',f:'#6ab0ff'}};
+function QVLOOK(q){q=q||{};const F=QVFN[q.f]||QVFN.rng;return{s:(QVSZ[q.sz]||QVSZ.m).s,pl:QVPL[q.pl]?q.pl:'back',l:F.l,r:F.r,st:F.st,t:F.t,f:F.f}}
+function qvSet(k,v){P.qv=Object.assign({sz:'m',pl:'back',f:'rng'},P.qv||{});P.qv[k]=v;try{const o=P.eq&&P.eq.Offhand;if(o&&o.ot=='quiver')o.qv=Object.assign({},P.qv)}catch(e){}try{if(typeof saveGame=='function')saveGame(true)}catch(e){}showShop()}
+function qvHtml(){const q=Object.assign({sz:'m',pl:'back',f:'rng'},P.qv||{}),b=(k,v,T)=>`<button class="shc${q[k]==v?' on':''}" onclick="qvSet('${k}','${v}')"><b>${T[v].n}</b><small>${T[v].d||'&nbsp;'}</small></button>`;
+ const fin=Object.keys(QVFN).map(v=>`<button class="shc${q.f==v?' on':''}" onclick="qvSet('f','${v}')"><i style="background:linear-gradient(90deg,${QVFN[v].l} 0 55%,${QVFN[v].r} 55% 70%,${QVFN[v].f} 70%)"></i><b>${QVFN[v].n}</b><small>&nbsp;</small></button>`).join('');
+ const has=P.eq&&P.eq.Offhand&&P.eq.Offhand.ot=='quiver';
+ return`<p class="shnote">${has?'Brannoch refits your quiver while you wait. Changes are free and show on your hero at once.':'You are not carrying a quiver; these settings apply when you do.'}</p>
+  <div class="shr"><h4>Size</h4><div class="shg">${Object.keys(QVSZ).map(v=>b('sz',v,QVSZ)).join('')}</div></div>
+  <div class="shr"><h4>Worn</h4><div class="shg">${Object.keys(QVPL).map(v=>b('pl',v,QVPL)).join('')}</div></div>
+  <div class="shr"><h4>Finish</h4><div class="shg">${fin}</div></div>`}
 
 
 /* ==== mod 62_dgkit.js ==== */
@@ -20673,6 +20691,72 @@ function durRepair(){const c=durCost();if(!c)return;if(P.gold<c)return toast('Re
 setInterval(()=>{try{let b=document.getElementById('durbtn');const smi=typeof SHOPIN!='undefined'&&SHOPIN&&SHOPIN.id=='smi',c=smi?durCost():0;
  if(smi&&c>0){if(!b){b=document.createElement('button');b.id='durbtn';b.style.cssText='position:fixed;right:18px;top:120px;z-index:45;padding:8px 14px;font:700 14px Georgia,serif;color:#ffe9a8;background:linear-gradient(#5a3a1c,#3a2410);border:1px solid #c9a24a;border-radius:8px;cursor:pointer;box-shadow:0 4px 14px #000a';b.onclick=durRepair;document.body.appendChild(b)}b.textContent='⚒ Repair all ('+c+' Cinders)'}
  else if(b)b.remove()}catch(e){}},700);
+
+/* ================= 3.0.3: companions sized against their hero =================
+   Companions used to multiply a large monster-sized base by every bonus (level, bond, barding, manuals, food), so a level
+   168 War Bear reached 100x its hero's health. Now a companion's health is a share of its hero's, and its damage a
+   share of the hero's hit; its own progression still counts, but on a logarithmic curve (each doubling of the old
+   multiplier adds half again), so a fully trained bear ends near 3-4x its hero's health and a lynx near its hero's. */
+var COMPSZ={bear:{h:1.0,d:.5},wolf:{h:.5,d:.7},lynx:{h:.35,d:.9},abom:{h:1.1,d:.6}};
+{const _ca=compApply;compApply=window.compApply=function(m){const r=_ca.apply(this,arguments);try{if(!m||!m._b)return r;const k=Object.keys(COMPK).find(q=>COMPK[q].t==m.t),Z=COMPSZ[k];if(!Z)return r;
+ const S=compStatsFor(k),lg=v=>1+.5*Math.log2(Math.max(1,v)),f=m.mh?m.hp/m.mh:1,H=(typeof mxh=='function'?mxh():1000);
+ m.mh=Math.max(1,Math.round(H*Z.h*lg(S.hp)));m.hp=Math.max(1,Math.round(m.mh*Math.min(1,f)));m.k=m._b.k*Z.d*lg(S.dm);if(m.k0)m.k0=m.k}catch(e){}return r}}
+setInterval(()=>{try{if(typeof COMP!='undefined'&&COMP.m&&!COMP.m.dead){const H=mxh();if(Math.abs((COMP._H||0)-H)>H*.05){COMP._H=H;compApply(COMP.m)}}}catch(e){}},3000);
+
+
+/* ==== mod 81_fashion.js ==== */
+/* ================= 3.0.3: FASHION: more armour and helm styles per class =================
+   Each class had three armour looks (plus the starting shirt) and three helms. Five more armour looks per class
+   (indices 4-8, after the shirt at 3) and two more helms (where a class had three), built from the same parts the
+   figure code already draws (plate, mail, robe, coat, fur, cloak, cape, pauldrons, studs, sashes, emblems) with their
+   own colours. New drops roll any of the class's looks. */
+var ARMX={
+ Warrior:[['Brigandine',{cl:'#5a3a2a',cl2:'#3a2418',mail:'#8d969f',studs:1,ps:1,pad:'#4a2e1e',sash:'#7a1f14',cuff:'#2a1a10'}],
+  ['Gladiator Harness',{cl:'#8a5a2a',cl2:'#4a3018',bare:1,ps:2,studs:1,sash:'#b8352a',cape:'#6a1a14',coll:0}],
+  ['Blackened Plate',{cl:'#3a383e',cl2:'#1e1c22',plate:2,ps:1,pad:'#5a1a1a',cape:'#3a0e0e',gv:1,gnt:1}],
+  ['Wolfguard Mail',{cl:'#6a6a70',cl2:'#3a3a40',mail:'#9aa0a8',fur:'#8a7a6a',ps:2,cloak:'#3a3226',sash:'#3a2a1c'}],
+  ['Champion Tabard',{cl:'#2a3a7a',cl2:'#1a2450',plate:1,ps:1,pad:'#e0c050',sash:'#e0c050',cape:'#2a3a7a',gnt:1}]],
+ Mage:[['Ember Vestments',{cl:'#a8321e',cl2:'#6a1a10',robe:1,emb:'star',sash:'#f0a030',hem:'#f0a030',stole:'#2a1410'}],
+  ['Frostweave Robe',{cl:'#cfe6f4',cl2:'#6a9ab8',robe:1,rl:1.1,emb:'star',sash:'#4a7aa8',cape:'#8ab8d8',ps:3,pad:'#e8f4ff'}],
+  ['Scholar Coat',{cl:'#4a3a2a',cl2:'#2a2018',coat:1,sash:'#c8a060',cuff:'#6a4a2a',studs:1}],
+  ['Starlit Mantle',{cl:'#1a1a3a',cl2:'#0e0e24',robe:1,emb:'star',sash:'#d8c8ff',cape:'#2a2050',hem:'#d8c8ff',ps:3,pad:'#6a5ab0'}],
+  ['Verdant Robe',{cl:'#3a6a3a',cl2:'#24482a',robe:1,emb:'rune',sash:'#c8a050',hem:'#9be39b',stole:'#5a3a1e'}]],
+ Rogue:[['Nightblade Leathers',{cl:'#1e1c22',cl2:'#121014',sash:'#4a1a2a',cuff:'#121014',studs:1,cloak:'#1a181c'}],
+  ['Corsair Coat',{cl:'#7a2a22',cl2:'#3a1410',coat:1,sash:'#e0c050',cuff:'#2a1a10',cape:'#2a1a10'}],
+  ['Viper Vest',{cl:'#3a5a2a',cl2:'#22381a',sash:'#1a2a12',studs:1,cuff:'#1a2a12',ps:1,pad:'#2a3a1e'}],
+  ['Ashen Wrap',{cl:'#8a8680',cl2:'#4a4844',cloak:'#5a5650',sash:'#2a2826',cuff:'#2a2826'}],
+  ['Duskmail',{cl:'#3a2e4a',cl2:'#221a2e',mail:'#7a7484',studs:1,ps:1,pad:'#2a2236',sash:'#a878e8'}]],
+ Paladin:[['Sunforged Plate',{cl:'#f0d890',cl2:'#b8902a',plate:2,ps:1,pad:'#fff0b0',pm:'#f8e8a8',emb:'cross',cape:'#c83a2a',gv:1,gnt:1}],
+  ['Templar Surcoat',{cl:'#f4f0e4',cl2:'#b82a2a',emb:'cross',mail:'#a8b0b8',sash:'#b82a2a',cape:'#f4f0e4'}],
+  ['Dawnguard Mail',{cl:'#d8dce4',cl2:'#7a8290',mail:'#c8ccd4',ps:2,pad:'#e8c850',emb:'cross',cape:'#e8c850'}],
+  ['Grey Warden',{cl:'#6a7078',cl2:'#3a4048',plate:1,ps:2,pad:'#4a5058',cloak:'#3a3e44',emb:'cross',sash:'#2a2e34'}],
+  ['Crimson Oath',{cl:'#7a1a1a',cl2:'#3a0e0e',plate:2,ps:1,pad:'#c8a040',emb:'cross',cape:'#4a0e0e',gnt:1}]],
+ Ranger:[['Woodstalker',{cl:'#3a5a2a',cl2:'#22381a',sash:'#2a1a10',studs:1,quiver:1,cuff:'#2a1a10',cloak:'#2a4a20'}],
+  ['Snow Tracker',{cl:'#d8dce0',cl2:'#8a9098',fur:'#f0ece4',sash:'#5a6068',quiver:1,cloak:'#c8ccd0',cuff:'#5a6068'}],
+  ['Redfeather Coat',{cl:'#8a2a1e',cl2:'#4a1610',coat:1,sash:'#e0b050',quiver:1,cuff:'#3a1a10',ps:1,pad:'#5a2a1a'}],
+  ['Marsh Leathers',{cl:'#4a4a2a',cl2:'#2a2a18',studs:1,quiver:1,sash:'#6a5a2a',cape:'#3a4a2a',cuff:'#2a2a18'}],
+  ['Hawk Brigandine',{cl:'#6a5a4a',cl2:'#3a3028',mail:'#9aa0a8',ps:1,pad:'#8a6a3a',quiver:1,cape:'#4a3a2a',sash:'#2a2018'}]],
+ Necromancer:[['Crypt Vestments',{cl:'#2a2a2e',cl2:'#18181c',robe:1,mg:1,scale:'#4a4a52',hem:'#7aff9a',stole:'#121214',mant:'#202024',gem:'#7aff9a',book:'#1a1a1e'}],
+  ['Bloodbound Robe',{cl:'#4a0e14',cl2:'#2a080c',robe:1,mg:1,scale:'#6a1a22',hem:'#ff4a5a',stole:'#1a0608',mant:'#2a0a0e',gem:'#ff4a5a',book:'#2a0a0e',ps:4}],
+  ['Ossuary Coat',{cl:'#c8bea8',cl2:'#7a7060',coat:1,mg:1,scale:'#a8a090',hem:'#2a2a2a',stole:'#3a3430',sash:'#3a3430',gem:'#7aff9a'}],
+  ['Frostgrave Shroud',{cl:'#3a4a5a',cl2:'#1e2a36',robe:1,mg:1,scale:'#6a8aa8',hem:'#9fe8ff',stole:'#121a22',mant:'#22303e',gem:'#9fe8ff',book:'#22303e'}],
+  ['Plague Doctor Coat',{cl:'#2a3020',cl2:'#161a10',coat:1,mg:1,scale:'#3a4430',hem:'#9aff5a',stole:'#121510',sash:'#4a3a1e',gem:'#9aff5a',studs:1}]],
+ Shaman:[['Thunder Mantle',{cl:'#2a3a6a',cl2:'#1a2448',robe:1,mg:1,hem:'#ffe94a',stole:'#6ab0ff',sash:'#ffe94a',emb:'rune',ps:3,pad:'#6ab0ff'}],
+  ['Earthen Hides',{cl:'#6a5a3a',cl2:'#4a3a24',robe:1,mg:1,hem:'#c8a060',stole:'#3a2a18',sash:'#8a6a3a',fur:'#a8987a'}],
+  ['Tidecaller Robe',{cl:'#1e5a6a',cl2:'#123a48',robe:1,mg:1,hem:'#9fe8ff',stole:'#e8e0c8',sash:'#e8e0c8',emb:'rune'}],
+  ['Ember Totem Coat',{cl:'#7a3a1a',cl2:'#4a200e',coat:1,mg:1,sash:'#ffb040',studs:1,cuff:'#3a1a0e',cape:'#4a200e'}],
+  ['Spiritwalker Shroud',{cl:'#e8e4d8',cl2:'#8a8678',robe:1,mg:1,hem:'#9be39b',stole:'#3f7a4e',sash:'#3f7a4e',cape:'#c8c4b8',ps:3,pad:'#9be39b'}]]};
+var HELX={Warrior:[['Barbute',{hd:'helm',hv:'sallet'}],['Plumed Helm',{hd:'helm',hv:'open',plume:'#e0c050'}]],
+ Rogue:[['Crimson Hood',{hd:'rhood',hcl:'#6a1a1a',trim:'#e0c050',ey:'#ffd93a'}],['Shadow Cowl',{hd:'rhood',hv:'cowl',hcl:'#1e1c22',trim:'#4a4a58',ey:'#ff6a6a'}]],
+ Paladin:[['Gilded Greathelm',{hd:'helm',hv:'great',plume:'#f0e6b8'}],['Sun Circlet',{hd:'circ',hv:'gem'}]],
+ Ranger:[['Snow Hood',{hd:'hoodface',hcl:'#d8dce0'}],['Crimson Cap',{hd:'hoodface',hv:'cap',hcl:'#8a2a1e'}]],
+ Necromancer:[['Bone Crown',{hd:'circ',hv:'none',hcl:'#c8bea8',paint:1,hr:'#14141c',ey:'#ff4a5a'}],['Frost Hood',{hd:'hat',hv:'point',hcl:'#3a4a5a',paint:1,ey:'#9fe8ff'}]],
+ Shaman:[['Spirit Hood',{hd:'hoodface',hcl:'#3f7a4e'}],['Grey Wolf Pelt',{hd:'pelt',hv:'wolf'}]]};
+(function(){try{for(const c in ARMX){const A=ARM[c],N=ARMN[c];if(!A||!N)continue;while(N.length<4)N.push(N.length==3?'Shirt':N[0]);ARMX[c].forEach(([n,o],i)=>{A[4+i]=Object.assign({},ARM0[c]||{},o);N[4+i]=n})}
+ for(const c in HELX){const H=HEL[c],N=HELN[c];if(!H||!N||H.length!=3)continue;HELX[c].forEach(([n,o])=>{H.push(o);N.push(n)})}}catch(e){console.warn('fashion',e)}})();
+/* every armour look a drop may roll (the starting shirt, index 3, never) */
+function ARMSTY(cl){const n=(ARM[cl]||[]).length;const L=[];for(let i=0;i<n;i++)if(i!=3&&ARM[cl][i])L.push(i);return L.length?L[Math.floor(Math.random()*L.length)]:Math.floor(Math.random()*3)}
+function HELSTY(cl){const n=(HEL[cl]||[]).length||3;return Math.floor(Math.random()*n)}
 
 
 </script></body></html>
