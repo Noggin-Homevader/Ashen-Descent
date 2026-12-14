@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.2.2
+
+Fixes the screen turning brown and blank when a fight starts (3.2.0). The new layer that draws enemy cast bars picked up the game's default canvas background and covered the view; it is now transparent, and so is the F9 AI debug view. The error log (Options > Interface > Troubleshooting) now also records errors that slipped past the game's own handling, and is kept between sessions.
+
 ## 3.2.1
 
 Reading a Return Scroll now writes a return circle on the ground under you. The outer track is the scroll's limit: a bright arc runs round it as the 2.5 seconds fill, with a tick every quarter second. Twelve runes are written in one by one and a gate glyph burns brighter as the reading nears its end. In a party run a dashed ring marks the scroll's reach: everyone inside it comes home with you. If damage breaks the reading, the circle turns red and shatters. The reading bar now shows the scroll it uses and how many your belt holds.
