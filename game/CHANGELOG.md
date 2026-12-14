@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.2.1
+
+Reading a Return Scroll now writes a return circle on the ground under you. The outer track is the scroll's limit: a bright arc runs round it as the 2.5 seconds fill, with a tick every quarter second. Twelve runes are written in one by one and a gate glyph burns brighter as the reading nears its end. In a party run a dashed ring marks the scroll's reach: everyone inside it comes home with you. If damage breaks the reading, the circle turns red and shatters. The reading bar now shows the scroll it uses and how many your belt holds.
+
 ## 3.2.0
 
 Enemy AI stage 2. Monster families fight differently: wolves, lynx and bats bite and fall back; goblins, spiders, imps and crabs spread round you and may break and run when badly hurt (to their healer if they have one); orcs, bears, golems and slimes push straight in; skeletons hold steady; wraiths blink after a hero who kites them. Archers and casters step back when you close in. Enemy mages and clerics now channel spells with a cast bar over their heads; stun them or hit them hard while casting to interrupt. A pack that is losing calls the nearest idle pack in sight for help. Balance: monsters are no longer sized for a stronger hero than the one fighting them (a rank F monster now takes about 26 hits as intended, not 50-230 for a fresh hero), and hero base health is doubled.
