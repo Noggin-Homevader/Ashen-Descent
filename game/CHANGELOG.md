@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 2.89.7
+
+Every town was checked for buildings and fences that overlap something else. Cinderreach's Beast Pen sat across the ward wall, a staircase and the lava canal; its layout now matches the other towns (canal and pen in their own rows, Charnel House clear of the canal). The garden is a little smaller so its wall no longer runs into the stairs below it, and houses keep clear of the garden wall. Hunters can no longer pick the Abomination as a companion; it belongs to Necromancers (a Hunter who had it gets the wolf back).
+
 ## 2.89.6
 
 Wolves (wild and companion) and the lynx rebuilt with real fur: clumps of fur as geometry, painted with strands and lighter tips. Wolves: a heavy mane over neck and shoulders, a hanging throat ruff, cheek tufts, a ridge down the back, feathered forelegs and hocks, shaggy haunches, a bushy brush of a tail with a pale tip, cream socks. Lynx: leaner build, long black ear tufts, a big pale cheek ruff, spiky back, striped coat, whiskers, hooked claws, short black-tipped tail, and a spiked collar and girth band.
