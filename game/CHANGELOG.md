@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.2.0
+
+Enemy AI stage 2. Monster families fight differently: wolves, lynx and bats bite and fall back; goblins, spiders, imps and crabs spread round you and may break and run when badly hurt (to their healer if they have one); orcs, bears, golems and slimes push straight in; skeletons hold steady; wraiths blink after a hero who kites them. Archers and casters step back when you close in. Enemy mages and clerics now channel spells with a cast bar over their heads; stun them or hit them hard while casting to interrupt. A pack that is losing calls the nearest idle pack in sight for help. Balance: monsters are no longer sized for a stronger hero than the one fighting them (a rank F monster now takes about 26 hits as intended, not 50-230 for a fresh hero), and hero base health is doubled.
+
 ## 3.1.0
 
 Enemy AI stage 1: monsters now read how you move (kiting, backpedalling, circling). Packs split roles: some chase, some cut you off where you're heading, some flank. Wind-ups track you for most of the swing, and higher ranks lunge to punish backpedalling. Press F9 for a debug overlay showing each monster's rank, role, action and reason.

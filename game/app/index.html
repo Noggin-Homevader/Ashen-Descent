@@ -20642,14 +20642,24 @@ eLv=window.eLv=function(e){if(e._lv!=null)return e._lv;if(!P)return 1;rkRoll(e);
  let lv=rkMLV(fl)+RK.LV[e.rkk]+(e.boss||e.hb?0:Math.floor(Math.random()*3)-1);lv=Math.max(1,lv);e._lv=lv;
  const w=(RATT[e.race]||[2,2,2,2,1]).slice(),rm=ROLEA[e.t];if(rm)for(let i=0;i<5;i++)w[i]+=rm[i];const tot=w.reduce((a,b)=>a+b,0)||1,pts=(8+lv*5)*(e.boss?2:e.uq?1.6:e.cmd?1.5:e.mut?1.3:1);
  e._at=w.map(v=>Math.round(pts*v/tot));e._cr=Math.min(20,2+e._at[1]*.08+e._at[4]*.06);return lv};
+/* 3.2: the floor's reference hero, capped by the real one. A monster is sized for the damage and health of a hero at the
+   floor's level (CORE/HPREF), but never for more than the hero in front of it has: a fresh hero in starting gear on floor 3
+   used to face monsters built for a level-8 hero (232 hits for a rank F goblin, against the 26 meant). Floor: 35% of the
+   reference, so being underpowered still shows. Health is read before the 3.2 base-health boost (RKF.hp). */
+var RKF={hp:2,on:1};
+function rkRefDmg(L){const C=CORE(L);if(!RKF.on)return C;let h=C;try{h=PDMG()}catch(_){}return Math.min(C,Math.max(.35*C,h))}
+function rkRefHP(L){const C=HPREF(L);if(!RKF.on)return C;let h=C;try{h=mxh()/RKF.hp}catch(_){}return Math.min(C,Math.max(.35*C,h))}
+/* hero base health x2 (class base and per level; gear health unchanged) */
+try{if(!SCALE2._hpx){SCALE2._hpx=RKF.hp;for(const k in SCALE2.HPB)SCALE2.HPB[k]*=RKF.hp;SCALE2.HPL*=RKF.hp}}catch(_){}
 /* sizing: health and damage from the floor's reference hero, the rank and the type */
 const RKROLEH={grunt:1,brute:1,archer:.85,mage:.85,cleric:.9},RKROLED={grunt:1,brute:1.1,archer:.85,mage:1.05,cleric:.7};
 lvTick=window.lvTick=function(){requestAnimationFrame(lvTick);if(!P||!started||camp||!E||!E.length)return;let guest=false;try{guest=mpG()}catch(e){}
  for(const e of E){if(e._lvs)continue;e._lvs=1;eLv(e);if(guest||e.ally)continue;
   const L=rkMLV(fl),k=e.rkk,rm=(RD[e.race]&&RD[e.race].mod)||[1,1],big=e.boss||e.hb;
   const rh=Math.max(.6,Math.min(2.2,rm[0]||1))*(big?RK.BOSSX:(RKROLEH[e.t]||1)),rd=Math.max(.7,Math.min(1.5,rm[1]||1))*(big?1.3:(RKROLED[e.t]||1));
-  let H=RK.HOMEHITS*CORE(L)*RK.HP[k]*rh*rkVar(e.trk)*(MP.hs||1);
-  let Dm=RK.HOMEDMG/SCALE2.TAKEN*HPREF(L)*RK.DM[k]*rd*rkVar(e.trk)*(MP.ds||1)*(L<4?.8:1);
+  const pw=rkRefDmg(L),ph=rkRefHP(L);
+  let H=RK.HOMEHITS*pw*RK.HP[k]*rh*rkVar(e.trk)*(MP.hs||1);
+  let Dm=RK.HOMEDMG/SCALE2.TAKEN*ph*RK.DM[k]*rd*rkVar(e.trk)*(MP.ds||1)*(L<4?.8:1);
   const fr=e.mh>0?e.hp/e.mh:1;e.mh=Math.max(10,H);e.hp=e.mh*fr;e.dm=Math.max(2,Dm);e._pw=undefined}};
 /* the rank letter on the target bar is the monster's real rank */
 {const _ro=rankOf;rankOf=window.rankOf=function(e){if(e&&e.trk!=null&&!e.ally&&RKS[e.trk])return RKS[e.trk];return _ro.apply(this,arguments)}}
@@ -20836,10 +20846,124 @@ function aiDbgDraw(){requestAnimationFrame(aiDbgDraw);if(!AI.dbg)return;const c3
  const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);if(!E||camp)return;const sx=c.width/(c3.width||c.width),sy=c.height/(c3.height||c.height);g.font='11px monospace';
  const T=aiPT(P);g.fillStyle='#000a';g.fillRect(8,c.height-74,260,64);g.fillStyle='#bfe9ff';g.fillText('hero  kite '+T.kite.toFixed(2)+'  back '+T.back.toFixed(2)+'  circle '+T.circ.toFixed(2),14,c.height-56);g.fillText('speed '+Math.round(Math.hypot(T.vx,T.vy))+'  AI '+(AI.on?'on':'off')+'  (F9 to hide)',14,c.height-40);
  for(const e of E){if(e.dead||!e.ag)continue;let s=null;try{s=scr3(e.x,e.y,(e.r||12)*3.2+(window.GHT?GHT(e.x,e.y):0))}catch(_){}if(!s)continue;const x=s.x*sx,y=s.y*sy,A=e._ai;
-  const lines=[(RK&&RK.N[e.trk]||'?')+' '+(e.race||'')+' '+(e._role||(e.rng?'ranged':'-')),A?A.act+': '+A.why:'(no decision)',A?Object.entries(A.sc).filter(q=>q[1]>0).map(q=>q[0].slice(0,3)+' '+q[1].toFixed(2)).join(' '):''];
+  const lines=[(RK&&RK.N[e.trk]||'?')+' '+(e.race||'')+' '+(e._role||(e.rng?'ranged':'-'))+(e._dbx?' '+e._dbx:''),A?A.act+': '+A.why:'(no decision)',A?Object.entries(A.sc).filter(q=>q[1]>0).map(q=>q[0].slice(0,3)+' '+q[1].toFixed(2)).join(' '):''];
   g.fillStyle='#000a';g.fillRect(x-4,y-40,Math.max(...lines.map(t=>g.measureText(t).width))+8,40);g.fillStyle='#ffe9a8';lines.forEach((t,i)=>g.fillText(t,x,y-28+i*12));
   if(A){let a=null;try{a=scr3(A.gx,A.gy,4+(window.GHT?GHT(A.gx,A.gy):0))}catch(_){}if(a){g.strokeStyle=A.act=='intercept'?'#ff9a3a':A.act=='flank'?'#7ac8ff':A.act=='dash'?'#ff4a4a':'#9be39b';g.beginPath();g.moveTo(x,y);g.lineTo(a.x*sx,a.y*sy);g.stroke();g.strokeRect(a.x*sx-3,a.y*sy-3,6,6)}}}}
 requestAnimationFrame(aiDbgDraw);
+
+
+/* ==== mod 83_ai2.js ==== */
+/* ================= 3.2 ENEMY AI, PART 2: ARCHETYPES, MORALE, RANGED SPACING, CALLS FOR HELP, CASTS =================
+   Builds on 82_ai.js (tracker, squads, decisions). Five additions:
+   1. ARCHETYPES by race - how a monster family fights:
+        skirmisher (wolf, lynx, bat): darts in, bites, falls back (hit-and-run), circles while it waits its turn;
+        swarm (goblin, spider, imp, crab): everyone but the first spreads round you; panics when badly hurt;
+        brute (orc, minotaur, gobtaur, bear, golem, slime): no flanking, no retreat, keeps its charge;
+        soldier (skeleton): steady line, no dash, never routs;
+        phaser (wraith): blinks after a kiting hero instead of dashing;
+        fanatic (cultist): never routs, rushes casters' targets.
+   2. MORALE: swarm and skirmisher monsters below their break point run to a healer (or away from you) for a few
+      seconds, once; a monster with nowhere to go fights on. Bosses, uniques, commanders and guards never break.
+   3. RANGED SPACING: archers and casters (rank E and up) step back when you close in, sidestep walls, and stand
+      still to cast.
+   4. CALLS FOR HELP: a pack that is losing (a quarter of its health gone, or a member under half) shouts once;
+      the nearest idle pack in sight joins. Rank raises the shout's reach. Leaders shout at once.
+   5. TELEGRAPHED CASTS: enemy mages and clerics now channel before a spell (a cast bar over the head; longer for
+      big spells). A stun, or a heavy hit while casting, interrupts it and puts their spells back on cooldown.
+      Bosses are not interrupted by damage. */
+var AIARC={wolf:'skirm',lynx:'skirm',bat:'skirm',goblin:'swarm',spider:'swarm',imp:'swarm',crab:'swarm',orc:'brute',minotaur:'brute',gobtaur:'brute',bear:'brute',golem:'brute',slime:'brute',dragon:'brute',skeleton:'soldier',wraith:'phaser',cultist:'fanatic'};
+var AIARP={
+ skirm:{flank:1,dash:1,hr:1,brk:.22,nm:'skirmisher'},
+ swarm:{flank:1.4,dash:.8,hr:0,brk:.3,nm:'swarm'},
+ brute:{flank:0,dash:1.2,hr:0,brk:0,nm:'brute'},
+ soldier:{flank:.6,dash:0,hr:0,brk:0,nm:'soldier'},
+ phaser:{flank:1,dash:0,blink:1,hr:0,brk:0,nm:'phaser'},
+ fanatic:{flank:.8,dash:1,hr:0,brk:0,nm:'fanatic'},
+ none:{flank:1,dash:1,hr:0,brk:0,nm:'-'}};
+function aiArch(e){return AIARP[AIARC[e.race]]||AIARP.none}
+function aiNoBreak(e){return e.boss||e.uq||e.hb||e.cmd||e.grd||e.bv||e.sm}
+/* ---- archetype weights on the 3.1 decision ---- */
+{const _d=aiDecide;aiDecide=function(e,p){_d.apply(this,arguments);const A=e._ai;if(!A)return;const P_=aiArch(e),S=A.sc,R_=aiRank(e);
+ if(S.flank)S.flank*=P_.flank;if(e._role=='engage'&&P_.flank>1.2&&e._sqn>=3&&e._sqi>0)S.flank=Math.max(S.flank||0,.6);
+ if(S.dash)S.dash*=P_.dash;
+ if(P_.blink&&R_>=2&&!(e._bkcd>0)){const d=Math.hypot(p.x-e.x,p.y-e.y),T=aiPT(p);if(d>EENG(e)*1.8&&d<360&&T.kite>.3)S.blink=.4+.6*T.kite}
+ let best=A.act,bv=S[best]||0;for(const k in S)if(S[k]>bv){bv=S[k];best=k}
+ if(best!=A.act){if(best=='blink'){aiBlink(e,p);A.why='you are kiting: blink after you'}else if(best=='flank'){const T=aiPT(p),sp=Math.hypot(T.vx,T.vy),a=Math.atan2(e.y-p.y,e.x-p.x),b=Math.atan2(-(T.vy||1e-3),-(T.vx||1e-3)),ang=(sp>40?b:a)+(e._fl||1)*.9,r=EENG(e)*.6;A.gx=p.x+Math.cos(ang)*r;A.gy=p.y+Math.sin(ang)*r;A.why='swarm: spread round you'}
+  if(best!='dash'&&A.act=='dash'){e._dash=0;e._dcd=0}A.act=best}}}
+{const _s=aiSquads;aiSquads=function(){_s.apply(this,arguments);const by={};for(const e of E){if(!e.ag||!aiMelee(e))continue;(by[e.pk]=by[e.pk]||[]).push(e)}for(const k in by)by[k].forEach((e,i)=>{e._sqi=i})}}
+function aiBlink(e,p){const g=aiPredict(p,.25,.1),a=Math.atan2(g.y-e.y,g.x-e.x),r=EENG(e)*.9;let tx=g.x-Math.cos(a)*r,ty=g.y-Math.sin(a)*r;if(!aiWalk(tx,ty)){tx=g.x;ty=g.y}if(!aiWalk(tx,ty))return;
+ try{FX.push({x:e.x,y:e.y,r:30,t:.35,T:.35,c:'#b9a0ff',k:'nova',ty:'Shadow',sc:.7})}catch(_){}e.x=tx;e.y=ty;e._bkcd=6.5+Math.random()*2;e.cd=Math.max(e.cd||0,.25);
+ try{FX.push({x:tx,y:ty,r:30,t:.35,T:.35,c:'#b9a0ff',k:'nova',ty:'Shadow',sc:.7});FT.push({x:tx,y:ty-e.r-14,t:.6,s:'Blink',c:'#c9b4ff'})}catch(_){}}
+/* ---- moving away: used by hit-and-run, morale and ranged spacing ---- */
+function aiAway(e,from,sp,dt,to){let tx,ty;if(to){tx=to.x;ty=to.y}else{const dx=e.x-from.x,dy=e.y-from.y,l=Math.hypot(dx,dy)||1;tx=e.x+dx/l*90;ty=e.y+dy/l*90;
+  if(!aiWalk(tx,ty)){const s=(e._ws||(e._ws=Math.random()<.5?1:-1));tx=e.x-dy/l*90*s;ty=e.y+dx/l*90*s;if(!aiWalk(tx,ty)){e._ws=-s;return false}}}
+ if(DGG&&to&&typeof NAVW=='function'){const w=NAVW(e,tx,ty);if(w){tx=w.x;ty=w.y}}
+ try{const a_=steer(e,tx,ty,dt);tx=a_[0];ty=a_[1]}catch(_){}const l=Math.hypot(tx-e.x,ty-e.y);if(l<2)return true;const st=Math.min(l,sp*dt);e.x+=(tx-e.x)/l*st;e.y+=(ty-e.y)/l*st;e.mv=1;return true}
+function aiRetreatPt(e){let best=null,bd=1e9;for(const o of E){if(o==e||o.dead||o.pk!=e.pk||!o.cleric)continue;const d=Math.hypot(o.x-e.x,o.y-e.y);if(d<bd){bd=d;best=o}}return best&&bd<700?{x:best.x,y:best.y}:null}
+/* melee overrides: while falling back or routed, MV and the strafe both move away instead */
+function aiBackOff(e,q,dt){if(e._flee>0){let tg=P;try{tg=mpTgt(e)||P}catch(_){}return aiAway(e,tg,e.sp*q*1.05,dt,e._fto)}
+ if(e._hr>0){let tg=P;try{tg=mpTgt(e)||P}catch(_){}return aiAway(e,tg,e.sp*q*.95,dt)}return false}
+{const _mv=MV;MV=window.MV=function(e,d,dx,dy,q,dt){if(AI.on&&aiBackOff(e,q,dt))return;return _mv.apply(this,arguments)}}
+{const _es=ESTRAFE;ESTRAFE=window.ESTRAFE=function(e,d,dx,dy,q,dt){if(AI.on&&aiBackOff(e,q,dt))return;if(AI.on&&e.wu>0)return;return _es.apply(this,arguments)}}
+/* ranged: step back when the hero closes in, hold still to cast */
+{const _air=AIR;AIR=window.AIR=function(e,d,dx,dy,q,dt){if(AI.on&&!mpG_()){if(e._cs)return;const R_=aiRank(e);let tg=P;try{tg=mpTgt(e)||P}catch(_){}
+  if(R_>=1&&!e.boss&&e.rng&&d<e.rng*.42&&d>1&&(!DGG||e.los)){e._kb=(e._kb||0)+dt;if(e._kb<2.2&&aiAway(e,tg,e.sp*q*1.1,dt)){if(e._ai0!='space')e._ai0='space';return}}else e._kb=Math.max(0,(e._kb||0)-dt*.5)}
+ e._ai0='';return _air.apply(this,arguments)}}
+function mpG_(){try{return mpG()}catch(_){return false}}
+/* ---- casts: channel, cast bar, interrupt ---- */
+var CAST={T:{bolt:.55,drain:.9,rain:1.35,storm:1.25,curse:1.2,heal:.95,ward:.8,bless:.8,haste:.8,raise:1.7,wall:1,barrier:1.1},IT:.06};
+function aiCastT(e){const now=Date.now()/1000;if(!e.kit)return null;let t=0,nm='';const hurt=E.some(o=>o!=e&&!o.dead&&o.hp<o.mh*.65&&Math.hypot(o.x-e.x,o.y-e.y)<260);
+ for(const k of e.kit){if(e.kcd&&e.kcd[k]>now)continue;const ty=EKS[k]&&EKS[k][0];if(k=='heal'&&!hurt)continue;if(k=='raise'&&E.length>=26)continue;if(ty=='sup'&&k!='heal'&&k!='raise'&&Math.random()<.5)continue;const v=CAST.T[k]||.7;if(v>t){t=v;nm=EKS[k]?EKS[k][3]:k}}return t?{t,nm}:null}
+var ECAST0=ECAST;
+{const _ec=ECAST;ECAST=window.ECAST=function(e,d){if(!AI.on||!AI.cast)return _ec.apply(this,arguments);
+ if(e._cs)return true;
+ if(!e.kit){if(!EKIT[e.race])return _ec.apply(this,arguments);const rk=e.boss||e.cmd?3:e.ldr?2:(e.grd||e.mut)?1:0;e.rk=rk;e.kit=EKIT[e.race][e.cleric?'cleric':'mage'].filter(k=>EKS[k][2]<=rk);e.kcd={}}
+ const c=aiCastT(e);if(!c)return _ec.apply(this,arguments);const R_=aiRank(e),T=c.t*(e.boss?1.15:1)*(R_>=4?.85:1);
+ e._cs={t:0,T,nm:c.nm,hp0:e.hp,big:c.t>=1.1};e.cd=0;return true}}
+function aiCastTick(e,dt){const c=e._cs;if(!c)return;if(e.dead){delete e._cs;return}c.t+=dt;e.cd=Math.min(e.cd,0);
+ const R_=aiRank(e),th=e.mh*(CAST.IT+.015*R_)*(c.big?1:1.3);
+ if(e.st>0||(!e.boss&&!e.bv&&c.hp0-e.hp>=th)){delete e._cs;e.cd=1.4+Math.random()*.5;const now=Date.now()/1000;if(e.kcd)for(const k in e.kcd)e.kcd[k]=Math.max(e.kcd[k]||0,now+1.5);else e.kcd={};
+  try{FT.push({x:e.x,y:e.y-e.r-22,t:.9,s:'Interrupted!',c:'#9ad0ff'});burst(e.x,e.y,8,'#9ad0ff',80,.3,2)}catch(_){}AI.nint=(AI.nint||0)+1;return}
+ if(DGG&&!e.los&&!e.cleric){c.nl=(c.nl||0)+dt;if(c.nl>1.2){delete e._cs;e.cd=.4;return}}
+ if(c.t>=c.T){delete e._cs;const _r=P;let tg=P;try{tg=mpTgt(e)||P}catch(_){}P=tg;try{const d=Math.hypot(P.x-e.x,P.y-e.y)||1;e.cd=0;
+  if(!ECAST0(e,d)&&e.mage&&d<e.rng+60){e.cd=3;e.at=.34;ZN.push({x:P.x,y:P.y,t:1,r:44,src:e,t0:Date.now(),dm:e.dm*1.3})}else if(e.cd<=0)e.cd=1}finally{P=_r}AI.nfire=(AI.nfire||0)+1}}
+AI.cast=1;
+/* ---- calls for help ---- */
+function aiHelp(){const packs={};for(const e of E){if(e.dead||e.ally)continue;const k=e.pk;if(k==null)continue;const p=packs[k]||(packs[k]={m:[],ag:0,hp:0,mh:0,low:0,ldr:0});p.m.push(e);if(e.ag)p.ag=1;p.hp+=Math.max(0,e.hp);p.mh+=e.mh||1;if(e.hp<e.mh*.5)p.low=1;if(e.ldr||e.cmd)p.ldr=1}
+ AI.hc=AI.hc||{};const now=performance.now();
+ for(const k in packs){const p=packs[k];if(!p.ag||AI.hc[k])continue;const fighting=p.m.some(e=>e.los!==false&&Math.hypot(e.x-P.x,e.y-P.y)<620);if(!fighting)continue;
+  if(!(p.ldr||p.low||p.hp<p.mh*.75))continue;
+  const R_=Math.max(...p.m.map(aiRank)),reach=380+45*Math.min(6,R_)+(p.ldr?80:0);let best=null,bd=1e9,src=null;
+  for(const j in packs){if(j==k)continue;const q=packs[j];if(q.ag)continue;for(const a of q.m){if(a.boss||a.bv)continue;for(const b of p.m){const dd=Math.hypot(a.x-b.x,a.y-b.y);if(dd<reach&&dd<bd){let ok=true;try{if(DGG&&typeof los=='function')ok=los(a,b)}catch(_){}if(ok){bd=dd;best=j;src=b}}}}}
+  AI.hc[k]=now;if(best==null)continue;for(const a of packs[best].m){a.ag=1;a.vs=2;a.spt=3}
+  try{FT.push({x:src.x,y:src.y-src.r-24,t:1.1,s:p.ldr?'To arms!':'Help!',c:'#ffd23a'});const a=packs[best].m[0];FT.push({x:a.x,y:a.y-a.r-18,t:.9,s:'!',c:'#ffd23a'})}catch(_){}AI.ncall=(AI.ncall||0)+1}}
+/* ---- the tick ---- */
+{const _u=update;window.update=update=function(dt){const r=_u.apply(this,arguments);try{if(!AI.on||!P||!started||camp||!E||!E.length||mpG_())return r;
+ if((AI.hl_t=(AI.hl_t||0)-dt)<=0){AI.hl_t=.5;aiHelp()}
+ for(const e of E){if(e.dead||!e.ag)continue;if(e._bkcd>0)e._bkcd-=dt;
+  if(e._cs)aiCastTick(e,dt);
+  if(!aiMelee(e))continue;const P_=aiArch(e),R_=aiRank(e);
+  /* hit-and-run: the swing just finished */
+  const sw=e.wu>0;if(e._pwu&&!sw&&P_.hr&&R_>=1&&!e._pun){e._hr=.45+Math.random()*.35;e.cd=Math.max(e.cd||0,e._hr+.15)}e._pwu=sw;if(e._hr>0)e._hr-=dt;
+  /* morale */
+  if(P_.brk&&!aiNoBreak(e)&&!e._broke&&e.hp<e.mh*P_.brk*(R_>=3?.7:1)){const to=aiRetreatPt(e);let tg=P;try{tg=mpTgt(e)||P}catch(_){}
+   const dx=e.x-tg.x,dy=e.y-tg.y,l=Math.hypot(dx,dy)||1,free=aiWalk(e.x+dx/l*70,e.y+dy/l*70)||aiWalk(e.x-dy/l*70,e.y+dx/l*70)||aiWalk(e.x+dy/l*70,e.y-dx/l*70);
+   e._broke=1;if(to||free){e._flee=2.6+Math.random()*1.4;e._fto=to;try{FT.push({x:e.x,y:e.y-e.r-16,t:.8,s:to?'Falls back':'Flees!',c:'#e0d0a0'})}catch(_){}}}
+  if(e._flee>0){e._flee-=dt;e.wu=0;e.cd=Math.max(e.cd||0,.3);if(e._fto){const L=aiRetreatPt(e);if(L)e._fto=L;if(L&&Math.hypot(L.x-e.x,L.y-e.y)<60)e._flee=Math.min(e._flee,.6)}
+   if(e._ai){e._ai.act=e._fto?'fall back':'flee';e._ai.why=e._fto?'badly hurt: back to the healer':'badly hurt: running'}}
+  else if(e._hr>0&&e._ai){e._ai.act='hit & run';e._ai.why=P_.nm+': fall back after the bite'}}}catch(err){console.warn('ai2',err)}return r}}
+/* ---- cast bars (always on) and debug additions ---- */
+function aiCastDraw(){requestAnimationFrame(aiCastDraw);const c3=document.getElementById('c3');let c=document.getElementById('aicast');const any=E&&!camp&&E.some(e=>e._cs);
+ if(!any){if(c&&c._on){c.getContext('2d').clearRect(0,0,c.width,c.height);c._on=0}return}if(!c3)return;
+ if(!c){c=document.createElement('canvas');c.id='aicast';c.style.cssText='position:fixed;pointer-events:none;z-index:29;left:0;top:0';document.body.appendChild(c)}
+ const r=c3.getBoundingClientRect();if(c.width!=Math.round(r.width)||c.height!=Math.round(r.height)){c.width=Math.round(r.width);c.height=Math.round(r.height)}c.style.left=r.left+'px';c.style.top=r.top+'px';
+ const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);c._on=1;const sx=c.width/(c3.width||c.width),sy=c.height/(c3.height||c.height);g.font='bold 10px system-ui';g.textAlign='center';
+ for(const e of E){const cs=e._cs;if(!cs||e.dead)continue;let s=null;try{s=scr3(e.x,e.y,(e.r||12)*3.4+(window.GHT?GHT(e.x,e.y):0))}catch(_){}if(!s)continue;const x=s.x*sx,y=s.y*sy,w=54,f=Math.min(1,cs.t/cs.T);
+  g.fillStyle='rgba(8,6,12,.85)';g.fillRect(x-w/2-2,y-2,w+4,9);g.fillStyle=cs.big?'#ff9a3a':'#ffd86a';g.fillRect(x-w/2,y,w*f,5);g.strokeStyle=cs.big?'#ff9a3a':'#c9b070';g.lineWidth=1;g.strokeRect(x-w/2-2,y-2,w+4,9);
+  g.fillStyle='#fff';g.fillText(cs.nm||'Casting',x,y-4)}}
+requestAnimationFrame(aiCastDraw);
+/* debug: archetype or cast state after the role in the F9 view */
+{const _sq=aiSquads;aiSquads=function(){_sq.apply(this,arguments);for(const e of E)if(e.ag&&!e.dead)e._dbx=aiMelee(e)?aiArch(e).nm:(e._cs?'casting '+e._cs.nm:e._ai0||'')}}
 
 
 </script></body></html>
