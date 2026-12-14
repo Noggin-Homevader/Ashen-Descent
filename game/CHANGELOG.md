@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.0.2
+
+The town gate's portal: the swirling vortex now sits inside its ring (the ring stood on the temple dais but the vortex was drawn at ground level below it).
+
 ## 3.0.1
 
 Scabbards: with Runes engraving, pick up to five runes (Elder Futhark, 24 to choose from) in the Details tab; they are cut down the body from the locket to the chape, in your order, 10 Cinders each. Emberwood, Obsidian and the other glowing materials no longer get the three glowing streaks down the middle. Fix: caster monsters showed the wrong threat rank letter.
