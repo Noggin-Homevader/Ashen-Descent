@@ -19389,7 +19389,7 @@ function sh5Pal(S,sh){const K=CHM.K,dk=(c,k)=>[c[0]*k,c[1]*k,c[2]*k],li=(c,k)=>c
   if(!(window.SBTX&&SBTX.ready()&&SBTX.wmxF(SBTX.body(skin),map,XA,nY,ZA,skin=='hid'?[pal[0].map((v,i)=>i<3?v*.55:v)].concat(pal.slice(1)):pal)))draw(G)}
  draw(D);const ch=sh.c||(SHDES[sh.d]||{}).ch||'shoe';
  if(ch=='trefoil')draw(W.sf_tref);else if(ch=='drake')draw(W.sf_drake);else draw(W['sc_'+ch+'_'+kind]);
- if(S.wc&&W.sf_wrap)draw(W.sf_wrap);if(S.glow&&W.sf_inlay)draw(W.sf_inlay);
+ if(S.wc&&W.sf_wrap)draw(W.sf_wrap);
  /* ---- set stones ---- */
  const js=sh.js||'lk',roles=js=='none'?'':js=='lk'?'L':js=='lc'?'LC':'LCR',A_=SH5A['sd_'+sh.d+'_'+kind]||{},AC=SH5A['sc_'+ch+'_'+kind]||{},K=CHM.K;
  const sc=(u)=>at(u)[1]/.05,J=K((SHJEW[sh.j]||SHJEW.ruby).c),M=pal[2],T=Date.now()/1000;
@@ -19410,6 +19410,10 @@ function sh5Pal(S,sh){const K=CHM.K,dk=(c,k)=>[c[0]*k,c[1]*k,c[2]*k],li=(c,k)=>c
     for(let i=0;i<4;i++){const gx=cx-hw*.75+i*hw*.5,g=G_[(i+(cy*997|0))%G_.length];R(g.map(q=>[gx+q[0]*hw*.16,cy+q[1]*hh*.75]),s,.0007)}}
    else if(en=='knot'){for(const ph of[0,3.1416]){const p=[];for(let i=0;i<=18;i++){const t=i/18;p.push([cx-hw*.9+hw*1.8*t,cy+Math.sin(t*12.566+ph)*hh*.7])}R(p,s,.0007)}}};
   for(const s of[1,-1]){for(const e of(A_.en||[]))pat(e[0],e[1],e[2],e[3],s);for(const e of(AC.en||[]))pat(e[0],e[1],e[2],e[3],s)}}
+ /* the runes the owner chose, cut down the middle of the body on both faces, top to bottom */
+ if(en=='rune'){const rs=shRunes(sh),lc=pal[3],n=rs.length;if(n){const hh=Math.min(.038,(.38/n-.03)/2),hw=hh*.56,BD=(SHBANDS[kind]||[]).map(u=>-u);let yc=-.31;const ys=[];for(let i=0;i<n;i++){let g=0;while(BD.some(b=>Math.abs(b-yc)<hh+.03)&&g++<20)yc-=.02;ys.push(yc);yc-=hh*2+.03}
+  const L=(pts,s)=>{const k=sc(-pts[0][1]);CHM.lof(pts.map(p=>({c:map(p[0],p[1],s*((window.SBTX&&SBTX.faceZ?SBTX.faceZ(p[0],1.04):.0187)+.0011)),rx:.0013*k,rz:.0013*k,x:XA})),lc,{seg:4})};
+  for(const sd of[1,-1])rs.forEach((ri,i)=>{const g=SHRUNE[ri];if(!g)return;const cy=ys[i];for(const ln of g[1])L(ln.map(q=>[q[0]*hw*(sd>0?1:-1),cy+q[1]*hh]),sd)})}}
  return(SHBANDS[kind]).map(u=>map(.0735,-u,0))}catch(e){console.warn('sh5',e);return _sd.apply(this,arguments)}}}
 
 /* ================= the bench ================= */
@@ -19421,11 +19425,11 @@ function sh5View(v){if(v=='bp')SH5V.bp=!SH5V.bp;else{SH5V.view=v;SH5V.bp=0}showS
 function sh5Cost(s){const now=shthNow(),need={};let c=0;
  for(const f of['b','t','w']){if(!s[f]||s[f]==now[f])continue;need[s[f]]=(need[s[f]]||0)+SHTH_COST[f];c+=20*(CMAT[s[f]].t||1)}
  const ch=(f,T,def)=>{const a=s[f]||def,b=now[f]||def;if(a!=b){c+=((T[a]||{}).g)||0;need._s=1}};
- ch('d',SHDES,'');ch('c',SHCH5,'');ch('js',SHSTN,'lk');ch('mf',SHMF,'pol');ch('en',SHENG,'none');
+ ch('d',SHDES,'');ch('c',SHCH5,'');ch('js',SHSTN,'lk');ch('mf',SHMF,'pol');ch('en',SHENG,'none');if((s.en||'none')=='rune'&&shRunes(s).join(',')!=shRunes(now).join(',')){c+=10*shRunes(s).length;need._s=1}
  if((s.j||'ruby')!=(now.j||'ruby')&&(s.js||'lk')!='none'){c+=25;need._s=1}if((s.jc||'sig')!=(now.jc||'sig')){c+=20;need._s=1}
  return{need,c}}
 function sh5Make(){const s=SHSEL;if(!s)return;if(!s.d)return toast('Choose a design first');const{need,c}=sh5Cost(s);for(const k in need)if(k!='_s'&&((P.cm||{})[k]||0)<need[k])return toast('Not enough '+CMAT[k].n);if(P.gold<c)return toast('Not enough Cinders');
- for(const k in need)if(k!='_s')P.cm[k]-=need[k];P.gold-=c;const nw={b:s.b,t:s.t,w:s.w||null,s:'plain',d:s.d,c:s.c||SHDES[s.d].ch,j:s.j||'ruby',jc:s.jc||'sig',js:s.js||'lk',mf:s.mf||'pol',en:s.en||'none'};
+ for(const k in need)if(k!='_s')P.cm[k]-=need[k];P.gold-=c;const nw={b:s.b,t:s.t,w:s.w||null,s:'plain',d:s.d,c:s.c||SHDES[s.d].ch,j:s.j||'ruby',jc:s.jc||'sig',js:s.js||'lk',mf:s.mf||'pol',en:s.en||'none',rn:(s.en||'none')=='rune'?shRunes(s).join(','):''};
  if(SHED=='o'&&shthSep())P.shth2=nw;else P.shth=nw;SHSEL=null;try{if(typeof saveGame=='function')saveGame(true)}catch(e){}toast('Brannoch hands you the finished scabbard');showShop()}
 /* the 3D window, with a whole / locket / chape view and a slow turn */
 function SH5PREV(cv,s){try{if(typeof R3=='undefined'||!R3.ready||typeof G3=='undefined'||!G3.on||!window.WPKM||!WPKM.sp_lea_sw)return false;
@@ -19463,7 +19467,7 @@ function sh5Html(){const s=SHSEL||shthNow(),now=shthNow(),{need,c}=sh5Cost(s),ok
   +grid('Jewel colour',Object.keys(SHJEW).map(k=>btn('j',k,SHJEW[k].n,'',(s.j||'ruby')==k,(now.j||'ruby')==k&&!!now.d,false,`background:radial-gradient(circle at 35% 30%,#fff8 0 18%,${SHJEW[k].c} 40%);border-radius:50%`)).join(''),(s.js||'lk')=='none'?'Choose some stones to see the colour.':'')
   +grid('Cut',Object.keys(SHCUT).map(k=>btn('jc',k,SHCUT[k].n,k=='sig'&&D?SHCUT[D.cut].n:'',(s.jc||'sig')==k,(now.jc||'sig')==k&&!!now.d)).join(''))
   +grid('Metal finish',opt('mf',SHMF,'pol'),(SHMF[s.mf||'pol']||{}).d)
-  +grid('Engraving',opt('en',SHENG,'none'),'Cut into the faces of the locket and the chape.')}
+  +grid('Engraving',opt('en',SHENG,'none'),(s.en||'none')=='rune'?'Runes on the locket, and up to five runes of your choosing cut down the body.':'Cut into the faces of the locket and the chape.')+((s.en||'none')=='rune'?shRunePick(s,now):'')}
  const tabs=[['des','Design'],['mat','Materials'],['det','Details']].map(([k,l])=>`<button class="sh5tab${T==k?' on':''}" onclick="sh5Tab('${k}')">${l}</button>`).join('');
  const views=[['whole','Whole'],['locket','Locket'],['chape','Chape']].map(([k,l])=>`<button class="${!SH5V.bp&&SH5V.view==k?'on':''}" onclick="sh5View('${k}')">${l}</button>`).join('')+`<button class="${SH5V.bp?'on':''}" onclick="sh5View('bp')" ${s.d?'':'disabled'}>Blueprint</button>`;
  const tk=SH5V.tok=(SH5V.tok||0)+1;setTimeout(()=>{sh5Loop(tk)},40);
@@ -19489,6 +19493,28 @@ function sh5Html(){const s=SHSEL||shthNow(),now=shthNow(),{need,c}=sh5Cost(s),ok
 .sh5card b{font-size:12px}.sh5card small{font-size:10px;opacity:.75;line-height:1.2}.sh5card em{font-size:10px;font-style:normal;color:#ffd27a}
 .shnote{font-size:11px;opacity:.8;margin:4px 0}
 @media(max-width:600px){.sh5{grid-template-columns:1fr}.sh5p{position:static}}`;document.head.appendChild(st)}
+
+/* ================= 3.0.1: rune engraving of the owner's choice =================
+   With Runes chosen, up to five runes from the Elder Futhark are cut down the body (both faces), in the order picked.
+   The picker sits under Engraving in the Details tab; each changed rune costs 10 Cinders. */
+var SHRUNE=[['Fehu',[[[-.3,-1],[-.3,1]],[[-.3,.1],[.4,.5]],[[-.3,.6],[.4,1]]]],['Uruz',[[[-.4,-1],[-.4,1],[.4,.4],[.4,-1]]]],['Thurisaz',[[[-.3,-1],[-.3,1]],[[-.3,.5],[.35,0],[-.3,-.5]]]],
+ ['Ansuz',[[[-.3,-1],[-.3,1]],[[-.3,1],[.4,.5]],[[-.3,.4],[.4,-.1]]]],['Raido',[[[-.3,-1],[-.3,1],[.35,.55],[-.3,.1],[.35,-1]]]],['Kenaz',[[[.3,1],[-.3,0],[.3,-1]]]],
+ ['Gebo',[[[-.4,1],[.4,-1]],[[.4,1],[-.4,-1]]]],['Wunjo',[[[-.3,-1],[-.3,1],[.35,.55],[-.3,.1]]]],['Hagalaz',[[[-.35,-1],[-.35,1]],[[.35,-1],[.35,1]],[[-.35,.3],[.35,-.3]]]],
+ ['Naudiz',[[[0,-1],[0,1]],[[-.35,.35],[.35,-.35]]]],['Isa',[[[0,-1],[0,1]]]],['Jera',[[[-.1,.9],[-.45,.35],[-.1,-.2]],[[.1,.2],[.45,-.35],[.1,-.9]]]],
+ ['Eihwaz',[[[0,-1],[0,1]],[[0,1],[.35,.65]],[[0,-1],[-.35,-.65]]]],['Perthro',[[[-.3,-1],[-.3,1]],[[-.3,1],[.35,.6],[.35,.3]],[[-.3,-1],[.35,-.6],[.35,-.3]]]],
+ ['Algiz',[[[0,-1],[0,1]],[[0,.2],[-.4,.9]],[[0,.2],[.4,.9]]]],['Sowilo',[[[.3,1],[-.3,.3],[.3,-.3],[-.3,-1]]]],['Tiwaz',[[[0,-1],[0,1]],[[-.4,.4],[0,1],[.4,.4]]]],
+ ['Berkano',[[[-.3,-1],[-.3,1],[.35,.5],[-.3,0],[.35,-.5],[-.3,-1]]]],['Ehwaz',[[[-.35,-1],[-.35,1],[0,.4],[.35,1],[.35,-1]]]],['Mannaz',[[[-.35,-1],[-.35,1],[.35,.2]],[[.35,-1],[.35,1],[-.35,.2]]]],
+ ['Laguz',[[[-.2,-1],[-.2,1],[.35,.5]]]],['Ingwaz',[[[0,.6],[.4,0],[0,-.6],[-.4,0],[0,.6]]]],['Dagaz',[[[-.4,-1],[-.4,1],[.4,-1],[.4,1],[-.4,-1]]]],
+ ['Othala',[[[0,.9],[.35,.4],[-.35,-.4],[-.45,-1]],[[0,.9],[-.35,.4],[.35,-.4],[.45,-1]]]]];
+var SHRUNEC='ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ';
+function shRunes(s){if(!s)return[];if(s.rn==null)return(s.en||'none')=='rune'?[3,16,23]:[];return String(s.rn).split(',').filter(x=>x!=='').map(Number).filter(i=>i>=0&&i<SHRUNE.length).slice(0,5)}
+function shRuneSet(i,v){SHSEL=Object.assign({},SHSEL||shthNow());const r=shRunes(SHSEL);if(v<0)r.splice(i,1);else if(i<r.length)r[i]=v;else if(r.length<5)r.push(v);SHSEL.rn=r.join(',');showShop()}
+var SHRSLOT=0;
+function shRunePick(s,now){const r=shRunes(s),slot=Math.min(SHRSLOT,Math.min(4,r.length));
+ const slots=[0,1,2,3,4].map(i=>{const v=r[i];return`<button class="shc${i==slot?' on':''}" onclick="SHRSLOT=${i};showShop()" style="min-width:56px;text-align:center"><b style="font-size:22px;font-family:serif">${v!=null?SHRUNEC[v]:'+'}</b><br><small>${v!=null?SHRUNE[v][0]:i<=r.length?'add':''}</small></button>`}).join('');
+ const pick=SHRUNE.map((g,k)=>`<button class="shc" title="${g[0]}" onclick="shRuneSet(${slot},${k})" style="min-width:44px;text-align:center"><b style="font-size:20px;font-family:serif">${SHRUNEC[k]}</b><br><small>${g[0]}</small></button>`).join('');
+ return`<div class="sh5g"><h4 style="margin:10px 0 6px;letter-spacing:1px">RUNES (${r.length} / 5)</h4><div style="display:flex;gap:6px;flex-wrap:wrap">${slots}${r.length?`<button class="shc" onclick="shRuneSet(${Math.min(slot,r.length-1)},-1)">Remove</button>`:''}</div>
+  <p class="shnote" style="margin:6px 0">Pick a slot, then a rune. They are cut down the body from the locket to the chape, 10 Cinders each.</p><div style="display:flex;gap:5px;flex-wrap:wrap">${pick}</div></div>`}
 
 
 /* ==== mod 62_dgkit.js ==== */
@@ -20589,10 +20615,10 @@ function rkVar(r){const sd=r>=6?.03:r>=4?.05:.07;return 1+Math.max(-2*sd,Math.mi
 /* the hero's level for this floor (synced down when far above it) */
 function rkHeroLv(){try{return Math.min(P.lv||1,rkMLV(fl)+RK.SYNC)}catch(e){return 1}}
 /* roll a rank for a fresh monster */
-function rkRoll(e){if(e.rk!=null)return e.rk;const home=rkHome(fl);let k;
+function rkRoll(e){if(e.trk!=null)return e.trk;const home=rkHome(fl);let k;
  if(e.boss)k=2;else if(e.hb)k=3;else{let t=Math.random()*RK.OFF.reduce((a,b)=>a+b[1],0);k=0;for(const[o,w]of RK.OFF){if(t<w){k=o;break}t-=w}
   if(e.t=='brute'&&k<0)k=0;if(e.mut)k=Math.max(k,1);if(e.grd||e.cmd)k=Math.max(k,1);if(e.uq)k=Math.max(k,2);if(e.race=='dragon'&&e.dr)k+={whelp:0,drake:1,wyvern:1,wyrm:2,elder:3}[e.dr.k]||0;k=Math.min(k,4)}
- const r=Math.max(0,Math.min(8,home+k));e.rk=r;e.rkk=Math.max(-3,Math.min(4,r-home));return r}
+ const r=Math.max(0,Math.min(8,home+k));e.trk=r;e.rkk=Math.max(-3,Math.min(4,r-home));return r}
 /* monster level: from the floor and the rank only */
 eLv=window.eLv=function(e){if(e._lv!=null)return e._lv;if(!P)return 1;rkRoll(e);
  let lv=rkMLV(fl)+RK.LV[e.rkk]+(e.boss||e.hb?0:Math.floor(Math.random()*3)-1);lv=Math.max(1,lv);e._lv=lv;
@@ -20604,11 +20630,11 @@ lvTick=window.lvTick=function(){requestAnimationFrame(lvTick);if(!P||!started||c
  for(const e of E){if(e._lvs)continue;e._lvs=1;eLv(e);if(guest||e.ally)continue;
   const L=rkMLV(fl),k=e.rkk,rm=(RD[e.race]&&RD[e.race].mod)||[1,1],big=e.boss||e.hb;
   const rh=Math.max(.6,Math.min(2.2,rm[0]||1))*(big?RK.BOSSX:(RKROLEH[e.t]||1)),rd=Math.max(.7,Math.min(1.5,rm[1]||1))*(big?1.3:(RKROLED[e.t]||1));
-  let H=RK.HOMEHITS*CORE(L)*RK.HP[k]*rh*rkVar(e.rk)*(MP.hs||1);
-  let Dm=RK.HOMEDMG/SCALE2.TAKEN*HPREF(L)*RK.DM[k]*rd*rkVar(e.rk)*(MP.ds||1)*(L<4?.8:1);
+  let H=RK.HOMEHITS*CORE(L)*RK.HP[k]*rh*rkVar(e.trk)*(MP.hs||1);
+  let Dm=RK.HOMEDMG/SCALE2.TAKEN*HPREF(L)*RK.DM[k]*rd*rkVar(e.trk)*(MP.ds||1)*(L<4?.8:1);
   const fr=e.mh>0?e.hp/e.mh:1;e.mh=Math.max(10,H);e.hp=e.mh*fr;e.dm=Math.max(2,Dm);e._pw=undefined}};
 /* the rank letter on the target bar is the monster's real rank */
-{const _ro=rankOf;rankOf=window.rankOf=function(e){if(e&&e.rk!=null&&!e.ally&&RKS[e.rk])return RKS[e.rk];return _ro.apply(this,arguments)}}
+{const _ro=rankOf;rankOf=window.rankOf=function(e){if(e&&e.trk!=null&&!e.ally&&RKS[e.trk])return RKS[e.trk];return _ro.apply(this,arguments)}}
 /* damage the hero deals: surplus power over the floor's reference is square-rooted; fighting above your level costs */
 function rkDealt(e){try{if(!e||e.ally||camp||!RK.on)return 1;const L=rkMLV(fl),r=PDMG()/CORE(L);let f=r>1?1/Math.sqrt(r):1;
   const gap=rkHeroLv()-(e._lv||eLv(e));if(gap<0)f*=Math.max(.6,1-.08*Math.sqrt(-gap));return f}catch(_){return 1}}
