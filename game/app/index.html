@@ -16169,7 +16169,7 @@ setInterval(compFixSkill,2000);
 function compPick(){if(!compOk())return;const pk=compPicks();let ov=document.getElementById('compov');if(ov)ov.remove();ov=document.createElement('div');ov.id='compov';
  const cur=compKind();
  ov.innerHTML=`<div class="cpbox"><h2>${pk?'Choose your companion':'Your companion'}</h2><p>It follows you through town and the dungeon, fights beside you, and returns 25 seconds after it falls. ${pk?'In town, walk up to it and press F (or use your character sheet) to change it.':'Beastwardens always fight beside their war bear. You can give it a name.'}</p><div class="cprow">`+
- Object.entries(COMPK).filter(([k])=>pk||k==cur).map(([k,T])=>`<button class="cpc${cur==k?' on':''}" onclick="compSet('${k}')"><b>${T.nm}</b><i>${T.st}</i><span>${T.d}</span></button>`).join('')+
+ Object.entries(COMPK).filter(([k])=>(pk&&k!='abom')||k==cur).map(([k,T])=>`<button class="cpc${cur==k?' on':''}" onclick="compSet('${k}')"><b>${T.nm}</b><i>${T.st}</i><span>${T.d}</span></button>`).join('')+
  `</div><label class="cpnm">Name <input id="cpname" maxlength="16" placeholder="(optional)" value="${(P.comp&&P.comp.nm)||''}"></label>${!pk&&cur?`<button class="cpx" style="margin-left:8px" onclick="compSet('${cur}')">Save name</button>`:''}<button class="cpx" onclick="document.getElementById('compov').remove()">${cur?'Keep '+compName():'Later'}</button></div>`;
  document.body.appendChild(ov)}
 function compSet(k){if(!COMPK[k]||!compOk())return;const nm=((document.getElementById('cpname')||{}).value||'').replace(/[<>"'&]/g,'').trim().slice(0,16);
@@ -16630,8 +16630,8 @@ function TOWN4(m,J,H_,Q,T,rects,tor,snowcap,BR,FL){try{const W=TW4,H=TH4,EX=T.ex
     round a stone monument, four lawns edged with clipped hedges, a raised planter in each lawn and benches facing the middle.
     (The old garden turned its wall stones, hedges and benches the wrong way round the circle, so the wall read as loose
     posts; its round flower beds sat in the paths.) ---- */
- {const g=T4.garden,R0=250,GA=.16,snowy=EX=='snow',lawnC=snowy?'#e8eef4':EX=='lava'?'#2a1a14':'#3a5a2a',hedC=snowy?'#2c4c3a':'#2a4a22',paveC=sv,TAU=6.2832;
-  m.cyl(g.x,0,g.z,R0+6,.26,48,J(lawnC,.06));
+ {const g=T4.garden,R0=208,GA=.16,snowy=EX=='snow',lawnC=snowy?'#e8eef4':EX=='lava'?'#2a1a14':'#3a5a2a',hedC=snowy?'#2c4c3a':'#2a4a22',paveC=sv,TAU=6.2832;
+  g.r=R0;m.cyl(g.x,0,g.z,R0+6,.26,48,J(lawnC,.06));
   const P_=(a,r)=>[g.x+Math.cos(a)*r,g.z+Math.sin(a)*r];
   const arc=(r,a0,a1,y,h,th,col,em,step)=>{const n=Math.max(1,Math.ceil((a1-a0)*r/(step||20)));for(let i=0;i<n;i++){const a=a0+(i+.5)/n*(a1-a0),[x,z]=P_(a,r);m.box(x,y,z,(a1-a0)/n*r+1.4,h,th,col,em,a+1.5708)}};
   /* the ring wall, unbroken between the gateways, with a coping course on top */
@@ -16654,10 +16654,10 @@ function TOWN4(m,J,H_,Q,T,rects,tor,snowcap,BR,FL){try{const W=TW4,H=TH4,EX=T.ex
   /* each lawn: a clipped hedge along the inside of the wall, a raised stone planter of low evergreens, a bench facing the monument */
   for(let q=0;q<4;q++){const a0=q*TAU/4+.36,a1=(q+1)*TAU/4-.36,am=(a0+a1)/2;
    arc(R0-20,a0,a1,0,16,12,J(hedC,.1),TM.LF,16);arc(R0-20,a0,a1,16,3,9,J(snowy?'#e4ecf2':hedC,.08),TM.LF,16);for(let a=a0;a<=a1+.001;a+=.12){const[x,z]=P_(a,R0-20);ob(x,z,9)}
-   {const[x,z]=P_(am,172);m.box(x,0,z,80,11,34,J(stone2,.04),BR,am+1.5708);m.box(x,11,z,84,2.5,38,J(stone,.04),0,am+1.5708);m.box(x,11,z,74,1,28,J('#3a2a1a',.1),0,am+1.5708);
-    for(let i=0;i<5;i++){const t=(i-2)*15,bx=x-Math.sin(am)*t,bz=z+Math.cos(am)*t,rr=i%2?7:9;m.blob(bx,12+rr*.7,bz,rr,rr*.9,rr,J(hedC,.12),0,7,4);if(snowy)m.blob(bx,12+rr*1.35,bz,rr*.7,rr*.35,rr*.7,H_('#eef4fa'),0,7,3)}
-    ob(x,z,26);ob(x-Math.sin(am)*28,z+Math.cos(am)*28,18);ob(x+Math.sin(am)*28,z-Math.cos(am)*28,18)}
-   {const[x,z]=P_(am,116),tx=Math.cos(am),tz=Math.sin(am),rot=am+1.5708,wc=J(timber,.06);
+   {const[x,z]=P_(am,R0*.69);m.box(x,0,z,66,11,30,J(stone2,.04),BR,am+1.5708);m.box(x,11,z,70,2.5,34,J(stone,.04),0,am+1.5708);m.box(x,11,z,60,1,24,J('#3a2a1a',.1),0,am+1.5708);
+    for(let i=0;i<4;i++){const t=(i-1.5)*15,bx=x-Math.sin(am)*t,bz=z+Math.cos(am)*t,rr=i%2?7:9;m.blob(bx,12+rr*.7,bz,rr,rr*.9,rr,J(hedC,.12),0,7,4);if(snowy)m.blob(bx,12+rr*1.35,bz,rr*.7,rr*.35,rr*.7,H_('#eef4fa'),0,7,3)}
+    ob(x,z,26);ob(x-Math.sin(am)*22,z+Math.cos(am)*22,16);ob(x+Math.sin(am)*22,z-Math.cos(am)*22,16)}
+   {const[x,z]=P_(am,112),tx=Math.cos(am),tz=Math.sin(am),rot=am+1.5708,wc=J(timber,.06);
     m.box(x,10,z,46,3,13,wc,TM.PK,rot);m.box(x+tx*6,13,z+tz*6,46,13,2.4,wc,TM.PK,rot);
     for(const s of[-1,1]){const lx=x-Math.sin(am)*s*18,lz=z+Math.cos(am)*s*18;m.box(lx,0,lz,4,10,12,J(stone2,.05),0,rot)}ob(x,z,16)}}
   rects.push(...[0,1,2,3].map(k=>{const a=k/4*TAU+.785,[x,z]=P_(a,R0);return[x-30,z-30,x+30,z+30]}))}
@@ -17461,8 +17461,8 @@ t4Layout=function(){const v=t4Var(),W=TW4,cx=W/2;T4.v=v;
  const rows=[800,1330,1960];
  Object.assign(TLAY.smi,{cx:craftX,cz:rows[0],fx:cf});Object.assign(TLAY.arm,{cx:craftX,cz:rows[1],fx:cf});if(TLAY.gld)Object.assign(TLAY.gld,{cx:craftX,cz:rows[2],fx:cf});
  Object.assign(TLAY.sup,{cx:mktX,cz:rows[0],fx:mf});Object.assign(TLAY.tra,{cx:mktX,cz:rows[1],fx:mf});Object.assign(TLAY.gam,{cx:mktX,cz:rows[2],fx:mf});
- T4.craftSt=craftX+cf*240;T4.mktSt=mktX+mf*240;T4.plaza={x:cx,z:1110,r:300};T4.canalZ=v==2?2560:2400;T4.garden={x:cx,z:1930};
- T4.vault={x:cx-440,z:1330};T4.save={x:cx+440,z:1330};T4.pen={x:cx+(v==1?-420:420),z:v==2?2400:2700};T4.rows=rows;
+ T4.craftSt=craftX+cf*240;T4.mktSt=mktX+mf*240;T4.plaza={x:cx,z:1110,r:300};T4.canalZ=2400;/* 2.89.6: one canal line for every layout (v2 put the Beast Pen across the ward wall and the canal) */T4.garden={x:cx,z:1930};
+ T4.vault={x:cx-440,z:1330};T4.save={x:cx+440,z:1330};T4.pen={x:cx+(v==1?-420:420),z:2700};T4.rows=rows;
  /* stairs: the avenue, both side streets, at both walls */
  const R=TIERS.RUN;TIERS.st=[];for(let k=0;k<2;k++){const B=TIERS.B[k],h0=TIERS.H[k],h1=TIERS.H[k+1];for(const[x,w]of[[cx,190],[T4.craftSt,140],[T4.mktSt,140]])TIERS.st.push({x0:x-w/2,x1:x+w/2,z0:B-R,z1:B,h0,h1,B,w,x})}};
 t4Layout();
@@ -18562,6 +18562,9 @@ function CHARNEL(m,J,H_,rects,tor,T){try{const x0=CHY.x,z0=CHY.z,EX=T.ex||'',rr=
 
 /* stats grow on their own now: any unspent points from before are put in evenly */
 setInterval(()=>{try{if(P&&P.abom&&P.abom.pts>0){const A=P.abom,n=A.pts;A.str+=Math.ceil(n/2);A.vit+=Math.floor(n/2);A.pts=0;compRefresh()}}catch(e){}},2000);
+/* 2.89.7: the Abomination is the Necromancer's alone: Hunters can't choose it, and a Hunter who had it goes back to the wolf */
+{const _cs=window.compSet;if(typeof _cs=='function')window.compSet=compSet=function(k){try{if(k=='abom'&&P.cls!='Necromancer')return}catch(e){}return _cs.apply(this,arguments)}}
+setInterval(()=>{try{if(P&&P.cls!='Necromancer'&&P.comp&&P.comp.k=='abom'){P.comp.k='wolf';try{compRefresh()}catch(e){}}}catch(e){}},2000);
 
 
 /* ==== mod 43_townplan.js ==== */
@@ -18582,7 +18585,7 @@ function T4LOTS(roads,W,H,Rr,rects){const L=[],SB=24,STEP=185;
  /* the outer wards: a neat column of houses either side of town, behind the shop rows, doors facing in */
  for(const[x,f]of[[330,0],[W-330,1]])for(let z=660;z<H-260;z+=200){const hw=Rr(50,62),hd=Rr(56,70);L.push([x+Rr(-6,6),z,f,hw,hd])}
  /* no lot may overlap another: keep the first on each spot */
- const PZ=T4.plaza,bad=q=>{const x=q[0],z=q[1],mx=Math.max(q[3],q[4]);return Math.hypot(x-PZ.x,z-PZ.z)<PZ.r+mx+30||Math.hypot(x-T4.garden.x,z-T4.garden.z)<250||Math.hypot(x-T4.pen.x,z-T4.pen.z)<300+mx||(window.CHY&&Math.hypot(x-CHY.x,z-CHY.z)<200+mx)||
+ const PZ=T4.plaza,bad=q=>{const x=q[0],z=q[1],mx=Math.max(q[3],q[4]);return Math.hypot(x-PZ.x,z-PZ.z)<PZ.r+mx+30||Math.hypot(x-T4.garden.x,z-T4.garden.z)<(T4.garden.r||250)+mx+40||Math.hypot(x-T4.pen.x,z-T4.pen.z)<300+mx||(window.CHY&&Math.hypot(x-CHY.x,z-CHY.z)<200+mx)||
   Math.hypot(x-T4.vault.x,z-T4.vault.z)<170||Math.hypot(x-T4.save.x,z-T4.save.z)<170||Math.abs(z-T4.canalZ)<q[4]+90};
  const out=[];for(const q of L){if(q[0]<220||q[0]>W-220||q[1]<560||q[1]>H-200||bad(q))continue;
   if(out.some(o=>Math.abs(o[0]-q[0])<o[3]+q[3]+56&&Math.abs(o[1]-q[1])<o[4]+q[4]+56))continue;
