@@ -7150,7 +7150,7 @@ var PORTAL3D=(()=>{const PP=CHM.P,K=CHM.K,LF=CHM.lof,KC={},kc=h=>KC[h]||(KC[h]=K
   /* world-space hooks: braziers burn with real fire, the vortex is shaded on the GPU */
   const cy=Math.cos(p._yw),sy=Math.sin(p._yw),W_=(X,Yy,Z)=>[p.x+X*cy+Z*sy,Yy,p.y-X*sy+Z*cy];
   if(!camp)for(const sd of[-1,1]){const w=W_(sd*(R+30),76,0);FIRE.add(w[0],w[1],w[2],7,20,q.boss?FIRE.of('#ff3a3a'):FIRE.of(q.S.acc=='#9a7aff'?'#7a5aff':null))}
-  if(window.FXON){const Rv=R-5.5,X=[cy*Rv,0,-sy*Rv],Yv=[0,Rv,0];FXQ.vtx.push({o:W_(0,Y,0),X,Y:Yv,a:A,b:Bc,c:q.C,k:[q.arms,q.twist,q.speed,q.seed],st:[q.dark?1:0,.9,0,q.dir]})}}})();
+  if(window.FXON){const Rv=R-5.5,X=[cy*Rv,0,-sy*Rv],Yv=[0,Rv,0];FXQ.vtx.push({o:W_(0,Y+(window.GHT?GHT(p.x,p.y):0),0),X,Y:Yv,a:A,b:Bc,c:q.C,k:[q.arms,q.twist,q.speed,q.seed],st:[q.dark?1:0,.9,0,q.dir]})}}})();
 
 /* ================= MINIONS: levels raise health, damage and armour; stats shown in tooltips ================= */
 var MLV={hp:.1,dm:.07,ar:.02,b:.8};/* minions start at 80% at skill level 1 and grow each level */
