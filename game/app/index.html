@@ -20759,4 +20759,87 @@ function ARMSTY(cl){const n=(ARM[cl]||[]).length;const L=[];for(let i=0;i<n;i++)
 function HELSTY(cl){const n=(HEL[cl]||[]).length||3;return Math.floor(Math.random()*n)}
 
 
+/* ==== mod 82_ai.js ==== */
+/* ================= 3.1 ENEMY AI, PART 1: DECISION CORE, SQUADS AND ANTI-KITING =================
+   Three layers on top of the existing monster loop (see the Enemy AI plan doc):
+   - the PLAYER TRACKER (every frame): each hero's velocity, smoothed, and a kiting score (time spent moving away from
+     the melee monsters chasing it) and a back-off score (distance gained during enemy wind-ups);
+   - the SQUAD layer (2 Hz per pack): roles for the pack's melee monsters - engager (closest), interceptor, flankers;
+   - the DECISION layer (5 Hz per monster, staggered): a state (idle / combat) and one action picked by utility scores:
+     pursue (to where you are going, not where you are), intercept (cut you off ahead), flank (come in from the side),
+     dash (a gap closer, more likely the more you kite). The scores and the reason are kept for the debug view (F9).
+   - EXECUTION stays the game's own: MV walks to the action's goal point through the nav field instead of always at you.
+   Also: wind-ups track you for their first 60% (then commit, so a late step back still dodges), and from rank C a
+   dodged blow by backing off is followed by a quick punishing lunge. Intelligence rises with rank: F-E predict and
+   take turns; D adds flanking and gap closers; C adds wind-up tracking and the punish; B+ read you sooner. */
+var AI={mv:1,wind:1,on:1,dbg:0,t:0,sq:{},rng:()=>Math.random()};
+function aiRank(e){return e.trk!=null?e.trk:1}
+function aiMelee(e){return !e.rng&&!e.mage&&!e.cleric&&!e.boss&&!e.ally&&!e.dead}
+/* ---- player tracker ---- */
+function aiTrack(p,dt){if(!p)return;const T=p._ait||(p._ait={x:p.x,y:p.y,vx:0,vy:0,kite:0,back:0,circ:0,ang:null});const ivx=(p.x-T.x)/Math.max(dt,1e-3),ivy=(p.y-T.y)/Math.max(dt,1e-3);
+ const k=Math.min(1,dt/.35);if(Math.hypot(ivx,ivy)<1500){T.vx+=(ivx-T.vx)*k;T.vy+=(ivy-T.vy)*k}T.x=p.x;T.y=p.y;
+ let nm=null,nd=420;for(const e of E){if(!e.ag||!aiMelee(e))continue;const d=Math.hypot(e.x-p.x,e.y-p.y);if(d<nd){nd=d;nm=e}}
+ const sp=Math.hypot(T.vx,T.vy),dec=Math.exp(-dt/6);let away=0,circ=0;
+ if(nm&&sp>40){const ux=(p.x-nm.x)/nd,uy=(p.y-nm.y)/nd,dot=(T.vx*ux+T.vy*uy)/sp;away=dot>.5?1:0;circ=Math.abs(dot)<.35&&nd<160?1:0;
+  if(nm.wu>0&&dot>.3)T.back=Math.min(1,T.back+dt*1.5)}
+ T.kite=T.kite*dec+away*(1-dec);T.circ=T.circ*dec+circ*(1-dec);T.back*=Math.exp(-dt/8)}
+function aiPT(p){return(p&&p._ait)||{vx:0,vy:0,kite:0,back:0,circ:0}}
+function aiWalk(x,y){try{if(!DGG)return true;return !cellAt(x,y)}catch(e){return true}}
+/* where a pursuer should aim: ahead of the hero by lead seconds, never into a wall, with some error */
+function aiPredict(p,lead,err){const T=aiPT(p);let k=lead;for(let i=0;i<4;i++){const x=p.x+T.vx*k,y=p.y+T.vy*k;if(aiWalk(x,y))break;k*=.5}
+ const j=1+(Math.random()*2-1)*(err||.15);return{x:p.x+T.vx*k*j,y:p.y+T.vy*k*j}}
+/* ---- squads: roles per pack ---- */
+function aiSquads(){const by={};for(const e of E){if(!e.ag||!aiMelee(e))continue;(by[e.pk]=by[e.pk]||[]).push(e)}
+ for(const k in by){const L=by[k],tg=mpTgt?mpTgt(L[0]):P;if(!tg)continue;L.sort((a,b)=>Math.hypot(a.x-tg.x,a.y-tg.y)-Math.hypot(b.x-tg.x,b.y-tg.y));
+  L.forEach((e,i)=>{e._role=i==0?'engage':(i==1&&L.length>=2)?'intercept':(L.length>=3?'flank':'engage');e._fl=(i%2?1:-1)*(1.6+.35*Math.random());e._sqn=L.length})}}
+/* ---- decision: utility scores per action ---- */
+function aiDecide(e,p){const R_=aiRank(e),T=aiPT(p),d=Math.hypot(p.x-e.x,p.y-e.y)||1,sp=Math.hypot(T.vx,T.vy),reach=(typeof EENG=='function'?EENG(e):e.r+40);
+ const lead=sp<40?0:Math.min((.3+.15*Math.min(4,R_))*(e.sp>130?1.3:1),d/Math.max(60,e.sp||100)*.6),noise=()=>(Math.random()-.5)*.15,S={};
+ S.pursue=.5+noise();
+ S.intercept=R_>=1&&e._role=='intercept'&&sp>60&&d>reach*1.4&&T.kite>.35&&T.circ<.3?.45+.5*T.kite+noise():0;
+ S.flank=R_>=2&&e._role=='flank'&&d>reach*1.1&&d<420?.55+.2*T.circ+noise():0;
+ S.dash=R_>=2&&d>reach*1.6&&d<300&&!(e._dcd>0)?(.15+.75*T.kite)*(e.t=='brute'?1.2:1)+noise():0;
+ let best='pursue',bv=-1;for(const k in S)if(S[k]>bv){bv=S[k];best=k}
+ let g;if(best=='intercept')g=aiPredict(p,Math.min(1.4,lead*1.6+d/(e.sp||100)*.35),.2);
+ else if(best=='flank'){const a=Math.atan2(e.y-p.y,e.x-p.x),b=Math.atan2(-(T.vy||1e-3),-(T.vx||1e-3)),s=e._fl||1,ang=(sp>40?b:a)+s*.9,r=reach*.6;g={x:p.x+Math.cos(ang)*r,y:p.y+Math.sin(ang)*r};if(!aiWalk(g.x,g.y))g=aiPredict(p,lead,.15)}
+ else g=aiPredict(p,lead,.12);
+ if(best=='dash'){e._dash=.42;e._dcd=5.5+Math.random()*2.5}
+ e._ai={act:best,gx:g.x,gy:g.y,sc:S,why:best=='intercept'?'you keep running: cut you off':best=='flank'?'pack has an engager: come from the side':best=='dash'?'you are kiting: close the gap':'chase where you are heading',t:performance.now()}}
+/* ---- the tick: tracker every frame, squads at 2 Hz, decisions at 5 Hz spread over frames ---- */
+var AIF=0;
+{const _u=window.update;window.update=update=function(dt){const r=_u.apply(this,arguments);try{if(!AI.on||!P||!started||camp||!E||!E.length)return r;let guest=false;try{guest=mpG()}catch(_){}
+ aiTrack(P,dt);try{if(typeof MPP!='undefined'&&MPP)for(const q of Object.values(MPP))if(q&&q.x!=null)aiTrack(q,dt)}catch(_){}
+ if(guest)return r;AIF++;AI.t+=dt;if((AI.sq_t=(AI.sq_t||0)-dt)<=0){AI.sq_t=.5;aiSquads()}
+ for(let i=0;i<E.length;i++){const e=E[i];if(!e.ag||!aiMelee(e))continue;if(e._dcd>0)e._dcd-=dt;if(e._dash>0)e._dash-=dt;
+  if((i+AIF)%12==0||!e._ai||performance.now()-e._ai.t>260){let tg=P;try{tg=mpTgt(e)||P}catch(_){}aiDecide(e,tg)}
+  if(AI.wind)aiWind(e,dt)}}catch(err){console.warn('ai',err)}return r}}
+/* ---- wind-ups that follow, and the punish ---- */
+function aiWind(e,dt){const R_=aiRank(e);let tg=P;try{tg=mpTgt(e)||P}catch(_){}
+ if(e.wu>0){if(!e._wuS){e._wuS=1;e._wuT=e._wu0||e.wu||.32;e._wuL=0}e._wuL+=dt;
+  if(e._wuL<e._wuT*.6){const T=aiPT(tg),hs=Math.hypot(T.vx,T.vy),vm=R_>=2?Math.max(e.sp||100,hs)*1.05:(e.sp||100)*.8,dx=tg.x-e.x,dy=tg.y-e.y,l=Math.hypot(dx,dy)||1,reach=EENG(e);if(l>reach*.7){const s=Math.min(l-reach*.7,vm*dt);e.x+=dx/l*s;e.y+=dy/l*s}}}
+ else if(e._wuS){e._wuS=0;const l=Math.hypot(tg.x-e.x,tg.y-e.y),reach=EENG(e);
+  if(R_>=3&&!e._pun&&l>reach+8&&l<reach+110&&aiPT(tg).back>.2){e._pun=1;e.cd=0;e.wu=.35;e._wu0=.35;e.wk=Math.max(e.wk||0,.5);e._wuS=1;e._wuT=.35;e._wuL=0;e._ai&&(e._ai.why='you backed off: punish lunge')}
+  else e._pun=0}}
+/* ---- execution: walk to the decision's goal ---- */
+{const _mv=MV;MV=window.MV=function(e,d,dx,dy,q,dt){try{const A=e._ai;if(!AI.on||!AI.mv||!A||!aiMelee(e)||(e.cmd||e.grd)&&(!DGG||e.los))return _mv.apply(this,arguments);
+  if(DGG&&!camp&&!FLYE(e)&&!e.cl){const f=pfield(),c=Math.floor(e.x/CSZ)+Math.floor(e.y/CSZ)*DGW;if(f&&f[c]<0&&!DGG[c])return _mv.apply(this,arguments)}
+  let sp=e.sp*q;if(e.t=='brute'){e.chg=(e.chg??R(3,6))-dt;if(e.chg<=0&&d<260&&d>90){e.cz=.45;e.chg=R(5,7)}if(e.cz>0){e.cz-=dt;sp*=3.2}}
+  if(e._dash>0)sp*=2.6;
+  let tx=A.gx,ty=A.gy;const gd=Math.hypot(tx-e.x,ty-e.y);if(gd<6){tx=P.x;ty=P.y}
+  if(DGG&&!e.cl){const w=(typeof NAVW=='function'?NAVW(e,tx,ty):null);if(w){tx=w.x;ty=w.y}}
+  {const a_=steer(e,tx,ty,dt);tx=a_[0];ty=a_[1]}const l=Math.hypot(tx-e.x,ty-e.y)||1;e.x+=(tx-e.x)/l*sp*dt;e.y+=(ty-e.y)/l*sp*dt}catch(err){return _mv.apply(this,arguments)}}}
+/* ---- debug view: F9 (in any build) shows each monster's rank, role, action, reason and scores ---- */
+addEventListener('keydown',ev=>{if(ev.key=='F9'){AI.dbg=!AI.dbg;let c=document.getElementById('aidbg');if(!AI.dbg&&c)c.remove();ev.preventDefault()}});
+function aiDbgDraw(){requestAnimationFrame(aiDbgDraw);if(!AI.dbg)return;const c3=document.getElementById('c3');if(!c3)return;let c=document.getElementById('aidbg');
+ if(!c){c=document.createElement('canvas');c.id='aidbg';c.style.cssText='position:fixed;pointer-events:none;z-index:30;left:0;top:0';document.body.appendChild(c)}
+ const r=c3.getBoundingClientRect();if(c.width!=Math.round(r.width)||c.height!=Math.round(r.height)){c.width=Math.round(r.width);c.height=Math.round(r.height)}c.style.left=r.left+'px';c.style.top=r.top+'px';
+ const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);if(!E||camp)return;const sx=c.width/(c3.width||c.width),sy=c.height/(c3.height||c.height);g.font='11px monospace';
+ const T=aiPT(P);g.fillStyle='#000a';g.fillRect(8,c.height-74,260,64);g.fillStyle='#bfe9ff';g.fillText('hero  kite '+T.kite.toFixed(2)+'  back '+T.back.toFixed(2)+'  circle '+T.circ.toFixed(2),14,c.height-56);g.fillText('speed '+Math.round(Math.hypot(T.vx,T.vy))+'  AI '+(AI.on?'on':'off')+'  (F9 to hide)',14,c.height-40);
+ for(const e of E){if(e.dead||!e.ag)continue;let s=null;try{s=scr3(e.x,e.y,(e.r||12)*3.2+(window.GHT?GHT(e.x,e.y):0))}catch(_){}if(!s)continue;const x=s.x*sx,y=s.y*sy,A=e._ai;
+  const lines=[(RK&&RK.N[e.trk]||'?')+' '+(e.race||'')+' '+(e._role||(e.rng?'ranged':'-')),A?A.act+': '+A.why:'(no decision)',A?Object.entries(A.sc).filter(q=>q[1]>0).map(q=>q[0].slice(0,3)+' '+q[1].toFixed(2)).join(' '):''];
+  g.fillStyle='#000a';g.fillRect(x-4,y-40,Math.max(...lines.map(t=>g.measureText(t).width))+8,40);g.fillStyle='#ffe9a8';lines.forEach((t,i)=>g.fillText(t,x,y-28+i*12));
+  if(A){let a=null;try{a=scr3(A.gx,A.gy,4+(window.GHT?GHT(A.gx,A.gy):0))}catch(_){}if(a){g.strokeStyle=A.act=='intercept'?'#ff9a3a':A.act=='flank'?'#7ac8ff':A.act=='dash'?'#ff4a4a':'#9be39b';g.beginPath();g.moveTo(x,y);g.lineTo(a.x*sx,a.y*sy);g.stroke();g.strokeRect(a.x*sx-3,a.y*sy-3,6,6)}}}}
+requestAnimationFrame(aiDbgDraw);
+
+
 </script></body></html>

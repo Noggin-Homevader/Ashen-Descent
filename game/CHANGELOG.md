@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.1.0
+
+Enemy AI stage 1: monsters now read how you move (kiting, backpedalling, circling). Packs split roles: some chase, some cut you off where you're heading, some flank. Wind-ups track you for most of the swing, and higher ranks lunge to punish backpedalling. Press F9 for a debug overlay showing each monster's rank, role, action and reason.
+
 ## 3.0.3
 
 Quivers: at the sheath bench a new Quiver tab sets the size (small, medium, large), where it hangs (back, low back, hip) and the finish (Ranger's, Nightstalker, Royal, Bonehunter, Sylvan, Stormwatch); free to change. Fashion: five new armour looks for every class (35 in all, e.g. Brigandine, Blackened Plate, Frostweave Robe, Corsair Coat, Sunforged Plate, Snow Tracker, Bloodbound Robe, Thunder Mantle) and two new helms for most classes; new drops roll any of them. Companions: their health is now a share of their hero's and their hits a share of the hero's hit, with level, bond, gear and food still adding on a gentler curve. A fully trained War Bear ends around 3-4x its hero's health instead of 100x; wolf and lynx lower.
