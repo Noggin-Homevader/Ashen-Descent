@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.0.3
+
+Quivers: at the sheath bench a new Quiver tab sets the size (small, medium, large), where it hangs (back, low back, hip) and the finish (Ranger's, Nightstalker, Royal, Bonehunter, Sylvan, Stormwatch); free to change. Fashion: five new armour looks for every class (35 in all, e.g. Brigandine, Blackened Plate, Frostweave Robe, Corsair Coat, Sunforged Plate, Snow Tracker, Bloodbound Robe, Thunder Mantle) and two new helms for most classes; new drops roll any of them. Companions: their health is now a share of their hero's and their hits a share of the hero's hit, with level, bond, gear and food still adding on a gentler curve. A fully trained War Bear ends around 3-4x its hero's health instead of 100x; wolf and lynx lower.
+
 ## 3.0.2
 
 The town gate's portal: the swirling vortex now sits inside its ring (the ring stood on the temple dais but the vortex was drawn at ground level below it).
