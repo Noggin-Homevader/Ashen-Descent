@@ -20558,4 +20558,95 @@ function abPanel(){const W=600,H=420,K=2;let c=ROOMS.bpc;if(!c){c=ROOMS.bpc=docu
  if(!near&&el)el.remove()}catch(e){}return r}}
 
 
+/* ==== mod 80_ranks.js ==== */
+/* ================= 3.0 COMBAT STAGE 1: THREAT RANKS AND FLOOR-BASED MONSTERS =================
+   Monsters no longer follow the hero. Every floor has a monster level (the level a hero normally has there: 3 per
+   floor, the same yardstick the XP curve uses) and a home rank from its depth band (F floors 1-4, E 5-14, D 15-24,
+   C 25-39, B 40-54, A 55-74, S 75-94, SS 95-119, SSS 120+). Each monster rolls a rank relative to home: most are the
+   home rank, some below, a few above. Health doubles per rank, damage grows 1.35x per rank. A home-rank monster takes
+   20 to 25 s to kill solo for a hero with level and gear for that floor.
+   The hero against the floor:
+   - Level sync: a hero more than 6 levels above the floor fights at floor level + 6.
+   - Power surplus is square-rooted: when the hero's plain hit is r times the floor's reference hit, it lands as
+     sqrt(r) times instead (being stronger still helps, but cannot trivialise a floor).
+   - Level gap: monsters above you take less and hit harder (square root of the gap); below you, you take a little
+     less (capped).
+   - XP falls off on floors far below your level (rank 2 above home and up are exempt), and higher ranks give more. */
+var RK={N:['F','E','D','C','B','A','S','SS','SSS'],
+ BAND:[[1,0],[5,1],[15,2],[25,3],[40,4],[55,5],[75,6],[95,7],[120,8]],
+ OFF:[[-3,6],[-2,12],[-1,22],[0,40],[1,14],[2,4.5],[3,1.2],[4,.25]],
+ HP:{'-3':.125,'-2':.25,'-1':.5,0:1,1:2,2:4,3:8,4:16},
+ DM:{'-3':.45,'-2':.55,'-1':.75,0:1,1:1.35,2:1.8,3:2.45,4:3.3},
+ LV:{'-3':-3,'-2':-2,'-1':-1,0:0,1:2,2:4,3:6,4:8},
+ XP:{'-3':.25,'-2':.4,'-1':.65,0:1,1:1.8,2:3.2,3:6,4:12},
+ HOMEHITS:26,     /* plain hits a home-rank monster takes from a matching hero: about 22 s at that hero's pace */
+ HOMEDMG:.05,     /* share of a matching hero's health per home-rank blow, after armor */
+ BOSSX:2, SYNC:6, on:1};
+function rkMLV(f){return Math.max(1,3*Math.max(1,f|0)-1)}
+function rkHome(f){let b=0;for(const[s,r]of RK.BAND)if((f|0)>=s)b=r;return b}
+function rkGauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)}
+function rkVar(r){const sd=r>=6?.03:r>=4?.05:.07;return 1+Math.max(-2*sd,Math.min(2*sd,rkGauss()*sd))}
+/* the hero's level for this floor (synced down when far above it) */
+function rkHeroLv(){try{return Math.min(P.lv||1,rkMLV(fl)+RK.SYNC)}catch(e){return 1}}
+/* roll a rank for a fresh monster */
+function rkRoll(e){if(e.rk!=null)return e.rk;const home=rkHome(fl);let k;
+ if(e.boss)k=2;else if(e.hb)k=3;else{let t=Math.random()*RK.OFF.reduce((a,b)=>a+b[1],0);k=0;for(const[o,w]of RK.OFF){if(t<w){k=o;break}t-=w}
+  if(e.t=='brute'&&k<0)k=0;if(e.mut)k=Math.max(k,1);if(e.grd||e.cmd)k=Math.max(k,1);if(e.uq)k=Math.max(k,2);if(e.race=='dragon'&&e.dr)k+={whelp:0,drake:1,wyvern:1,wyrm:2,elder:3}[e.dr.k]||0;k=Math.min(k,4)}
+ const r=Math.max(0,Math.min(8,home+k));e.rk=r;e.rkk=Math.max(-3,Math.min(4,r-home));return r}
+/* monster level: from the floor and the rank only */
+eLv=window.eLv=function(e){if(e._lv!=null)return e._lv;if(!P)return 1;rkRoll(e);
+ let lv=rkMLV(fl)+RK.LV[e.rkk]+(e.boss||e.hb?0:Math.floor(Math.random()*3)-1);lv=Math.max(1,lv);e._lv=lv;
+ const w=(RATT[e.race]||[2,2,2,2,1]).slice(),rm=ROLEA[e.t];if(rm)for(let i=0;i<5;i++)w[i]+=rm[i];const tot=w.reduce((a,b)=>a+b,0)||1,pts=(8+lv*5)*(e.boss?2:e.uq?1.6:e.cmd?1.5:e.mut?1.3:1);
+ e._at=w.map(v=>Math.round(pts*v/tot));e._cr=Math.min(20,2+e._at[1]*.08+e._at[4]*.06);return lv};
+/* sizing: health and damage from the floor's reference hero, the rank and the type */
+const RKROLEH={grunt:1,brute:1,archer:.85,mage:.85,cleric:.9},RKROLED={grunt:1,brute:1.1,archer:.85,mage:1.05,cleric:.7};
+lvTick=window.lvTick=function(){requestAnimationFrame(lvTick);if(!P||!started||camp||!E||!E.length)return;let guest=false;try{guest=mpG()}catch(e){}
+ for(const e of E){if(e._lvs)continue;e._lvs=1;eLv(e);if(guest||e.ally)continue;
+  const L=rkMLV(fl),k=e.rkk,rm=(RD[e.race]&&RD[e.race].mod)||[1,1],big=e.boss||e.hb;
+  const rh=Math.max(.6,Math.min(2.2,rm[0]||1))*(big?RK.BOSSX:(RKROLEH[e.t]||1)),rd=Math.max(.7,Math.min(1.5,rm[1]||1))*(big?1.3:(RKROLED[e.t]||1));
+  let H=RK.HOMEHITS*CORE(L)*RK.HP[k]*rh*rkVar(e.rk)*(MP.hs||1);
+  let Dm=RK.HOMEDMG/SCALE2.TAKEN*HPREF(L)*RK.DM[k]*rd*rkVar(e.rk)*(MP.ds||1)*(L<4?.8:1);
+  const fr=e.mh>0?e.hp/e.mh:1;e.mh=Math.max(10,H);e.hp=e.mh*fr;e.dm=Math.max(2,Dm);e._pw=undefined}};
+/* the rank letter on the target bar is the monster's real rank */
+{const _ro=rankOf;rankOf=window.rankOf=function(e){if(e&&e.rk!=null&&!e.ally&&RKS[e.rk])return RKS[e.rk];return _ro.apply(this,arguments)}}
+/* damage the hero deals: surplus power over the floor's reference is square-rooted; fighting above your level costs */
+function rkDealt(e){try{if(!e||e.ally||camp||!RK.on)return 1;const L=rkMLV(fl),r=PDMG()/CORE(L);let f=r>1?1/Math.sqrt(r):1;
+  const gap=rkHeroLv()-(e._lv||eLv(e));if(gap<0)f*=Math.max(.6,1-.08*Math.sqrt(-gap));return f}catch(_){return 1}}
+{const _h=hurt;hurt=window.hurt=function(e,k,ty,fc){return _h.call(this,e,(k||0)*rkDealt(e),ty,fc)}}
+/* damage the hero takes: a monster above your level hits harder, one below a little softer */
+{const _hp=hitP;hitP=window.hitP=function(d){try{const e=HSRC&&HSRC.e;if(e&&!e.ally&&RK.on&&!camp){const gap=rkHeroLv()-(e._lv||eLv(e));d*=gap>0?Math.max(.6,1-.08*Math.sqrt(gap)):Math.min(1.6,1+.1*Math.sqrt(-gap))}}catch(_){}return _hp.call(this,d)}}
+/* XP: more for higher ranks, falling away on floors far below you (rank 2 above home and up are exempt) */
+{const _x=xpGain;xpGain=window.xpGain=function(e){let r=_x.apply(this,arguments);try{if(e&&e.rkk!=null){r*=RK.XP[e.rkk]||1;const over=(P.lv||1)-rkMLV(fl)-10;if(over>0&&e.rkk<2)r*=Math.max(.2,1-.06*over)}}catch(_){}return Math.max(1,Math.round(r))}}
+/* the level the floor is entered at: the synced level */
+{const _sp=spawn;spawn=window.spawn=function(){const r=_sp.apply(this,arguments);try{ELV=rkHeroLv()}catch(e){}return r}}
+/* a note the first time a save meets the new rules */
+setTimeout(function rkNote(){try{if(!P||!started){setTimeout(rkNote,3000);return}if(localStorage.getItem('ad_rk30'))return;localStorage.setItem('ad_rk30','1');
+ toast('Combat 3.0: monsters now come from the floor, not from you. Ranks F to SSS: a rank or two above the floor\'s normal is a real fight.')}catch(e){}},8000);
+
+/* ================= 3.0: ITEM DURABILITY =================
+   Every piece of gear has durability: heavier gear lasts longer (plate and two-handed weapons most, cloth, daggers and
+   wands least), better rarity a little longer. Weapons wear from blows dealt, armour from blows taken. A broken piece
+   gives no stats until it is repaired; Brannoch and every smith repairs everything at once for Cinders. Death costs
+   nothing extra (the death penalty is unchanged). */
+var DUR={warned:{}};
+function durMax(x){if(!x||x.k!='gear'||x.slot=='Pack')return 0;let b=110;const n=(x.n||'')+' '+(x.wt||'')+' '+(x.ot||'')+' '+(x.sty||'');
+ if(x.slot=='Weapon'){b=/greatsword|greataxe|maul|axe|mace|spear|scythe|hammer/i.test(n)?150:/dagger|wand|orb/i.test(n)?90:120}
+ else if(/plate|iron|steel|bastion|guard|knight|tower|kite|shield/i.test(n))b=160;else if(/mail|chain|scale/i.test(n))b=130;else if(/robe|cloth|silk|vest|cowl|hood|wrap/i.test(n))b=85;
+ return Math.round(b*(1+.1*(x.r||0)))}
+function durInit(x){const m=durMax(x);if(!m)return;if(!x.dmx){x.dmx=m;x.dur=m}}
+function durBreak(x){if(x._st0)return;x._st0=x.st;x.st={};try{toast(x.n+' broke! It gives no stats until a smith repairs it.')}catch(e){}}
+function durFix(x){x.dur=x.dmx;if(x._st0){x.st=x._st0;delete x._st0}}
+function durWear(x,n){if(!x||!x.dmx)return;x.dur=Math.max(0,x.dur-n);if(x.dur<=0)durBreak(x);else if(x.dur<=x.dmx*.2&&!DUR.warned[x.n]){DUR.warned[x.n]=1;try{toast(x.n+' is badly worn ('+Math.ceil(x.dur)+'/'+x.dmx+'). Visit a smith to repair it.')}catch(e){}}}
+setInterval(()=>{try{if(P&&P.eq)for(const x of Object.values(P.eq))if(x)durInit(x);if(P&&P.inv)for(const x of P.inv)if(x)durInit(x)}catch(e){}},2000);
+{const _h=hurt;hurt=window.hurt=function(e,k,ty,fc){try{if(e&&!e.ally&&!camp&&Math.random()<.04){const w=P.eq&&P.eq.Weapon;if(w){durInit(w);durWear(w,1)}}}catch(_){}return _h.apply(this,arguments)}}
+{const _hp=hitP;hitP=window.hitP=function(d){try{if(!camp&&d>0&&!(P.iv>0)&&Math.random()<.5){const L=Object.values(P.eq||{}).filter(x=>x&&x.slot!='Weapon'&&x.slot!='Pack');if(L.length){const x=L[Math.floor(Math.random()*L.length)];durInit(x);durWear(x,1)}}}catch(_){}return _hp.apply(this,arguments)}}
+{const _t=itemTip;itemTip=window.itemTip=function(x,nc){let r=_t.apply(this,arguments);try{if(x&&x.k=='gear'&&x.slot!='Pack'){durInit(x);const p=x.dur/x.dmx,c=x.dur<=0?'#ff4a3a':p<.2?'#ff9a3a':'#bfb3a0';r+=`<br><small style="color:${c}">Durability ${Math.ceil(x.dur)} / ${x.dmx}${x.dur<=0?' (broken: no stats)':''}</small>`}}catch(_){}return r}}
+function durCost(){let c=0;for(const x of Object.values(P.eq||{}).concat(P.inv||[]))if(x&&x.dmx&&x.dur<x.dmx)c+=(1-x.dur/x.dmx)*val(x)*.2+1;return Math.round(c)}
+function durRepair(){const c=durCost();if(!c)return;if(P.gold<c)return toast('Repairs cost '+c+' Cinders; you have '+P.gold+'.');P.gold-=c;for(const x of Object.values(P.eq||{}).concat(P.inv||[]))if(x&&x.dmx)durFix(x);DUR.warned={};toast('Everything repaired for '+c+' Cinders.');try{saveGame()}catch(e){}}
+/* in a smithy: a Repair All button while anything is worn */
+setInterval(()=>{try{let b=document.getElementById('durbtn');const smi=typeof SHOPIN!='undefined'&&SHOPIN&&SHOPIN.id=='smi',c=smi?durCost():0;
+ if(smi&&c>0){if(!b){b=document.createElement('button');b.id='durbtn';b.style.cssText='position:fixed;right:18px;top:120px;z-index:45;padding:8px 14px;font:700 14px Georgia,serif;color:#ffe9a8;background:linear-gradient(#5a3a1c,#3a2410);border:1px solid #c9a24a;border-radius:8px;cursor:pointer;box-shadow:0 4px 14px #000a';b.onclick=durRepair;document.body.appendChild(b)}b.textContent='⚒ Repair all ('+c+' Cinders)'}
+ else if(b)b.remove()}catch(e){}},700);
+
+
 </script></body></html>
