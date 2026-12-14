@@ -20966,4 +20966,50 @@ requestAnimationFrame(aiCastDraw);
 {const _sq=aiSquads;aiSquads=function(){_sq.apply(this,arguments);for(const e of E)if(e.ag&&!e.dead)e._dbx=aiMelee(e)?aiArch(e).nm:(e._cs?'casting '+e._cs.nm:e._ai0||'')}}
 
 
+/* ==== mod 84_retsig.js ==== */
+/* ================= RETURN SCROLL: THE RETURN CIRCLE =================
+   While the scroll is read, a circle is written on the ground under the hero:
+   - the outer track is the scroll's limit: a bright arc runs round it as the 2.5 s reading fills, with a tick every
+     quarter second, so you can see how long you must hold still;
+   - inside, a double ring turns slowly, twelve runes are written in one by one, and a gate glyph (a square in a
+     circle, the Arcane rune at its heart) burns brighter as the reading nears its end; motes rise faster too;
+   - in a party run, a dashed boundary marks the scroll's reach (RCLR): everyone inside it comes home with you;
+   - finished: the circle flashes white and a ring bursts outward as you are carried away;
+   - broken by damage: the circle turns red and shatters, its pieces thrown outward. */
+var RSIG={brk:0,bx:0,by:0,p:0,was:0};
+{const C=h=>CHM.K(h);
+ const arc=(x,z,r,a0,a1,n,w,col,em)=>{const st=(a1-a0)/n;for(let i=0;i<n;i++){const b0=a0+i*st,b1=b0+st;lineFlat(x+Math.cos(b0)*r,z+Math.sin(b0)*r,x+Math.cos(b1)*r,z+Math.sin(b1)*r,w,col,em)}};
+ function drawRead(x,z,p,T){const A=-Math.PI/2,hot=p>.85?1+(p-.85)*8:1,cB=C('#9ad0ff'),cW=C('#e8f4ff'),cD=C('#3a5a80');
+  /* the limit: dim track, ticks every 0.25 s, the bright arc of time read so far, and its running head */
+  polyFlat(x,z,54,60,0,.45,cD,.5);
+  for(let i=0;i<10;i++){const a=A+i/10*6.2832,on=p>=i/10;lineFlat(x+Math.cos(a)*50,z+Math.sin(a)*50,x+Math.cos(a)*58,z+Math.sin(a)*58,on?.9:.5,on?cW:cD,on?1.8:.5)}
+  if(p>0){arc(x,z,54,A,A+p*6.2832,Math.max(2,Math.ceil(p*60)),1.5,cW,2*hot);const a=A+p*6.2832;lineFlat(x+Math.cos(a)*49,z+Math.sin(a)*49,x+Math.cos(a)*59,z+Math.sin(a)*59,1.8,cW,3)}
+  /* turning double ring */
+  polyFlat(x,z,45,48,T*.15,.8,cB,1.3*hot);polyFlat(x,z,41,44,-T*.22,.45,cB,.9*hot);
+  /* twelve runes written in as the reading fills */
+  for(let i=0;i<12;i++){const due=i/12*.85;if(p<due)continue;const k=Math.min(1,(p-due)*14),a=-T*.2+i/12*6.2832;runeFlat(x+Math.cos(a)*33,z+Math.sin(a)*33,.95*(.5+.5*k),(i*5+3)%16,-a+1.57,cB,(1+(1-k)*2)*hot)}
+  /* the gate glyph */
+  const g=Math.min(1,p*1.6),R=22*g;if(g>.05){for(let i=0;i<4;i++){const a0=T*.1+i*1.5708+.785,a1=a0+1.5708;lineFlat(x+Math.cos(a0)*R,z+Math.sin(a0)*R,x+Math.cos(a1)*R,z+Math.sin(a1)*R,.7,cB,1.2*hot)}
+   polyFlat(x,z,15*g,28,-T*.3,.55,cW,1.1*hot);let ar=13;try{ar=runeOfEl('Arcane')}catch(_){}runeFlat(x,z,1.6*g,ar,T*.15,cW,1.6*hot)}}
+ function drawReach(x,z,T){const n=72,cB=C('#9ad0ff'),o=(T*.05)%(6.2832/n*2);for(let i=0;i<n;i+=2){const a0=o+i/n*6.2832,a1=a0+6.2832/n;lineFlat(x+Math.cos(a0)*RCLR,z+Math.sin(a0)*RCLR,x+Math.cos(a1)*RCLR,z+Math.sin(a1)*RCLR,.8,cB,.9)}}
+ function drawBreak(x,z,u){const cR=C('#ff5a4a'),cO=C('#ffb08a'),f=1-u,n=18;for(let i=0;i<n;i++){const a=i/n*6.2832+i*.37,r=45+u*60+(i%3)*6,s=.25*f+.05,b0=a-s,b1=a+s;
+   lineFlat(x+Math.cos(b0)*r,z+Math.sin(b0)*r,x+Math.cos(b1)*r,z+Math.sin(b1)*r,1.1*f+.2,i%2?cR:cO,2.2*f)}
+  polyFlat(x,z,22+u*30,24,0,.6*f,cR,1.6*f)}
+ RSIG.dR=drawRead;RSIG.dB=drawBreak;RSIG.dP=drawReach;
+ if(typeof SPG!="undefined"&&SPG.draw){const _d=SPG.draw;SPG.draw=function(vis){const r=_d.apply(this,arguments);try{if(!P||camp)return r;const T=performance.now()/1000;
+   if(RET.on){const p=Math.min(1,RET.t/2.5);RSIG.p=p;RSIG.bx=P.x;RSIG.by=P.y;try{CHM.lg(null)}catch(_){}drawRead(P.x,P.y,p,T);try{if(MP.run)drawReach(P.x,P.y,T)}catch(_){}}
+   else if(RSIG.brk>0){const u=1-RSIG.brk/.6;try{CHM.lg(null)}catch(_){}drawBreak(RSIG.bx,RSIG.by,u)}}catch(e){}return r}}}
+/* state changes: broken (red shatter), finished (flash and outward ring); motes rise faster as the reading fills */
+setInterval(()=>{try{if(RSIG.brk>0)RSIG.brk-=.05;
+ if(RET.on){const p=Math.min(1,RET.t/2.5);if(Math.random()<.3+p*.7)burst(P.x+R(-30,30),P.y+R(-30,30),1+(p>.6?1:0),Math.random()<.5?'#9ad0ff':'#e8f4ff',40+p*90,.6+p*.4,2)}
+ if(RSIG.was&&!RET.on){if(!camp&&started&&!over){RSIG.brk=.6;try{burst(RSIG.bx,RSIG.by,16,'#ff5a4a',140,.5,2);shake(2)}catch(_){}}
+  else{try{FX.push({x:RSIG.bx,y:RSIG.by,r:90,t:.5,T:.5,c:'#e8f4ff',k:'nova',ty:'Arcane',sc:1.2})}catch(_){}}}
+ /* about to be carried off: flash and ring while still on the floor */
+ if(RET.on&&RET.t>=2.42&&!RSIG.fl){RSIG.fl=1;try{FX.push({x:P.x,y:P.y,r:110,t:.45,T:.45,c:'#e8f4ff',k:'nova',ty:'Arcane',sc:1.3});burst(P.x,P.y,40,'#e8f4ff',220,.7,3)}catch(_){}}
+ if(!RET.on)RSIG.fl=0;RSIG.was=RET.on}catch(e){}},50);
+/* the reading bar shows the belt: how many scrolls you hold and that this reading spends one */
+setInterval(()=>{try{const b=document.getElementById('retb');if(!b||b.hidden)return;const s=b.querySelector('span'),n=relN('rs'),t='Reading the Return Scroll · uses 1 of '+n+' (belt holds '+((typeof RELMAX!='undefined'&&RELMAX.rs)||1)+')';if(s&&s.textContent!=t)s.textContent=t}catch(e){}},200);
+{const st=document.createElement('style');st.textContent='#retb{width:auto!important;min-width:220px;white-space:nowrap}';document.head.appendChild(st)}
+
+
 </script></body></html>
