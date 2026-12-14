@@ -20842,7 +20842,7 @@ function aiWind(e,dt){const R_=aiRank(e);let tg=P;try{tg=mpTgt(e)||P}catch(_){}
 addEventListener('keydown',ev=>{if(ev.key=='F9'){AI.dbg=!AI.dbg;let c=document.getElementById('aidbg');if(!AI.dbg&&c)c.remove();ev.preventDefault()}});
 function aiDbgDraw(){requestAnimationFrame(aiDbgDraw);if(!AI.dbg)return;const c3=document.getElementById('c3');if(!c3)return;let c=document.getElementById('aidbg');
  if(!c){c=document.createElement('canvas');c.id='aidbg';c.style.cssText='position:fixed;pointer-events:none;z-index:30;left:0;top:0';document.body.appendChild(c)}
- const r=c3.getBoundingClientRect();if(c.width!=Math.round(r.width)||c.height!=Math.round(r.height)){c.width=Math.round(r.width);c.height=Math.round(r.height)}c.style.left=r.left+'px';c.style.top=r.top+'px';
+ const r=c3.getBoundingClientRect();if(c.width!=Math.round(r.width)||c.height!=Math.round(r.height)){c.width=Math.round(r.width);c.height=Math.round(r.height)}c.style.left=r.left+'px';c.style.top=r.top+'px';c.style.width=r.width+'px';c.style.height=r.height+'px';
  const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);if(!E||camp)return;const sx=c.width/(c3.width||c.width),sy=c.height/(c3.height||c.height);g.font='11px monospace';
  const T=aiPT(P);g.fillStyle='#000a';g.fillRect(8,c.height-74,260,64);g.fillStyle='#bfe9ff';g.fillText('hero  kite '+T.kite.toFixed(2)+'  back '+T.back.toFixed(2)+'  circle '+T.circ.toFixed(2),14,c.height-56);g.fillText('speed '+Math.round(Math.hypot(T.vx,T.vy))+'  AI '+(AI.on?'on':'off')+'  (F9 to hide)',14,c.height-40);
  for(const e of E){if(e.dead||!e.ag)continue;let s=null;try{s=scr3(e.x,e.y,(e.r||12)*3.2+(window.GHT?GHT(e.x,e.y):0))}catch(_){}if(!s)continue;const x=s.x*sx,y=s.y*sy,A=e._ai;
@@ -20954,9 +20954,9 @@ function aiHelp(){const packs={};for(const e of E){if(e.dead||e.ally)continue;co
   else if(e._hr>0&&e._ai){e._ai.act='hit & run';e._ai.why=P_.nm+': fall back after the bite'}}}catch(err){console.warn('ai2',err)}return r}}
 /* ---- cast bars (always on) and debug additions ---- */
 function aiCastDraw(){requestAnimationFrame(aiCastDraw);const c3=document.getElementById('c3');let c=document.getElementById('aicast');const any=E&&!camp&&E.some(e=>e._cs);
- if(!any){if(c&&c._on){c.getContext('2d').clearRect(0,0,c.width,c.height);c._on=0}return}if(!c3)return;
+ if(!any){if(c&&c._on){c.getContext('2d').clearRect(0,0,c.width,c.height);c._on=0;c.style.display='none'}return}if(!c3)return;
  if(!c){c=document.createElement('canvas');c.id='aicast';c.style.cssText='position:fixed;pointer-events:none;z-index:29;left:0;top:0';document.body.appendChild(c)}
- const r=c3.getBoundingClientRect();if(c.width!=Math.round(r.width)||c.height!=Math.round(r.height)){c.width=Math.round(r.width);c.height=Math.round(r.height)}c.style.left=r.left+'px';c.style.top=r.top+'px';
+ const r=c3.getBoundingClientRect();if(c.width!=Math.round(r.width)||c.height!=Math.round(r.height)){c.width=Math.round(r.width);c.height=Math.round(r.height)}c.style.left=r.left+'px';c.style.top=r.top+'px';c.style.width=r.width+'px';c.style.height=r.height+'px';c.style.display='block';
  const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);c._on=1;const sx=c.width/(c3.width||c.width),sy=c.height/(c3.height||c.height);g.font='bold 10px system-ui';g.textAlign='center';
  for(const e of E){const cs=e._cs;if(!cs||e.dead)continue;let s=null;try{s=scr3(e.x,e.y,(e.r||12)*3.4+(window.GHT?GHT(e.x,e.y):0))}catch(_){}if(!s)continue;const x=s.x*sx,y=s.y*sy,w=54,f=Math.min(1,cs.t/cs.T);
   g.fillStyle='rgba(8,6,12,.85)';g.fillRect(x-w/2-2,y-2,w+4,9);g.fillStyle=cs.big?'#ff9a3a':'#ffd86a';g.fillRect(x-w/2,y,w*f,5);g.strokeStyle=cs.big?'#ff9a3a':'#c9b070';g.lineWidth=1;g.strokeRect(x-w/2-2,y-2,w+4,9);
@@ -20964,6 +20964,10 @@ function aiCastDraw(){requestAnimationFrame(aiCastDraw);const c3=document.getEle
 requestAnimationFrame(aiCastDraw);
 /* debug: archetype or cast state after the role in the F9 view */
 {const _sq=aiSquads;aiSquads=function(){_sq.apply(this,arguments);for(const e of E)if(e.ag&&!e.dead)e._dbx=aiMelee(e)?aiArch(e).nm:(e._cs?'casting '+e._cs.nm:e._ai0||'')}}
+
+/* 3.2.2: the game styles every canvas with a solid background and a border; overlay canvases must opt out, or they paint the
+   whole screen brown (the blank screen in a fight: the cast-bar layer appears with the first enemy spell) */
+{const st=document.createElement('style');st.textContent='#aicast,#aidbg{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;filter:none!important;opacity:1!important;animation:none!important;max-width:none!important;max-height:none!important}';document.head.appendChild(st)}
 
 
 /* ==== mod 84_retsig.js ==== */
@@ -21010,6 +21014,17 @@ setInterval(()=>{try{if(RSIG.brk>0)RSIG.brk-=.05;
 /* the reading bar shows the belt: how many scrolls you hold and that this reading spends one */
 setInterval(()=>{try{const b=document.getElementById('retb');if(!b||b.hidden)return;const s=b.querySelector('span'),n=relN('rs'),t='Reading the Return Scroll · uses 1 of '+n+' (belt holds '+((typeof RELMAX!='undefined'&&RELMAX.rs)||1)+')';if(s&&s.textContent!=t)s.textContent=t}catch(e){}},200);
 {const st=document.createElement('style');st.textContent='#retb{width:auto!important;min-width:220px;white-space:nowrap}';document.head.appendChild(st)}
+
+
+/* ==== mod 85_errlog.js ==== */
+/* ================= ERROR LOG: KEEP IT, AND CATCH WHAT SLIPS PAST =================
+   Uncaught errors and promise rejections also go into the log (Options > Interface > Troubleshooting), and the log
+   is kept between sessions (localStorage 'ad_errlog', last 30), so a crash can be read after a restart. */
+{const KEY='ad_errlog';try{const old=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(old)&&typeof ERRS!='undefined'){for(const x of old)if(x&&x.k&&!ERRS.some(y=>y.k==x.k))ERRS.push(Object.assign({},x,{old:1}));while(ERRS.length>30)ERRS.shift()}}catch(_){}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ERRS.slice(-30)))}catch(_){}};
+ if(typeof errNote=='function'){const _e=errNote;errNote=window.errNote=function(){const r=_e.apply(this,arguments);save();return r}}
+ addEventListener('error',ev=>{try{if(ev&&ev.error&&typeof errNote=='function')errNote('uncaught',ev.error)}catch(_){}});
+ addEventListener('unhandledrejection',ev=>{try{if(typeof errNote=='function')errNote('promise',ev.reason||'rejected')}catch(_){}});}
 
 
 </script></body></html>
