@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.0.0
+
+Monsters now come from the floor, not from you. Each floor has a monster level and a home rank (F floors 1-4, E 5-14, D 15-24, C 25-39, B 40-54, A 55-74, S 75-94, SS 95-119, SSS 120+). Every monster rolls a rank against that home: most are home rank, some below, a few above. Health doubles per rank and damage rises 1.35x, so a rank or two above is a real fight. A home-rank monster takes about 20-25 seconds solo with gear for that depth; floor bosses sit two ranks above home. Level sync: far above a floor you fight at floor level +6. Being stronger than a floor still helps, but your surplus power is square-rooted, and monsters above your level hit harder and shrug off more. XP rises with rank and falls away on floors far below you. Stats vary a little from monster to monster. New: item durability. Weapons wear from blows dealt, armour from blows taken; heavier gear lasts longer; broken gear gives no stats; repair everything at any smithy (Repair All button). The death penalty is unchanged.
+
 ## 2.89.7
 
 Every town was checked for buildings and fences that overlap something else. Cinderreach's Beast Pen sat across the ward wall, a staircase and the lava canal; its layout now matches the other towns (canal and pen in their own rows, Charnel House clear of the canal). The garden is a little smaller so its wall no longer runs into the stairs below it, and houses keep clear of the garden wall. Hunters can no longer pick the Abomination as a companion; it belongs to Necromancers (a Hunter who had it gets the wolf back).
