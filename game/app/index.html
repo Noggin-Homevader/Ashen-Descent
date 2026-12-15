@@ -20844,7 +20844,7 @@ function aiDbgDraw(){requestAnimationFrame(aiDbgDraw);if(!AI.dbg)return;const c3
  if(!c){c=document.createElement('canvas');c.id='aidbg';c.style.cssText='position:fixed;pointer-events:none;z-index:30;left:0;top:0';document.body.appendChild(c)}
  const r=c3.getBoundingClientRect();if(c.width!=Math.round(r.width)||c.height!=Math.round(r.height)){c.width=Math.round(r.width);c.height=Math.round(r.height)}c.style.left=r.left+'px';c.style.top=r.top+'px';c.style.width=r.width+'px';c.style.height=r.height+'px';
  const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);if(!E||camp)return;const sx=c.width/(c3.width||c.width),sy=c.height/(c3.height||c.height);g.font='11px monospace';
- const T=aiPT(P);g.fillStyle='#000a';g.fillRect(8,c.height-74,260,64);g.fillStyle='#bfe9ff';g.fillText('hero  kite '+T.kite.toFixed(2)+'  back '+T.back.toFixed(2)+'  circle '+T.circ.toFixed(2),14,c.height-56);g.fillText('speed '+Math.round(Math.hypot(T.vx,T.vy))+'  AI '+(AI.on?'on':'off')+'  (F9 to hide)',14,c.height-40);
+ const T=aiPT(P);g.fillStyle='#000a';g.fillRect(8,c.height-74,AI.habTxt?440:260,64);g.fillStyle='#bfe9ff';g.fillText('hero  kite '+T.kite.toFixed(2)+'  back '+T.back.toFixed(2)+'  circle '+T.circ.toFixed(2),14,c.height-56);g.fillText('speed '+Math.round(Math.hypot(T.vx,T.vy))+'  AI '+(AI.on?'on':'off')+'  (F9 to hide)',14,c.height-40);if(AI.habTxt)g.fillText(AI.habTxt,14,c.height-24);
  for(const e of E){if(e.dead||!e.ag)continue;let s=null;try{s=scr3(e.x,e.y,(e.r||12)*3.2+(window.GHT?GHT(e.x,e.y):0))}catch(_){}if(!s)continue;const x=s.x*sx,y=s.y*sy,A=e._ai;
   const lines=[(RK&&RK.N[e.trk]||'?')+' '+(e.race||'')+' '+(e._role||(e.rng?'ranged':'-'))+(e._dbx?' '+e._dbx:''),A?A.act+': '+A.why:'(no decision)',A?Object.entries(A.sc).filter(q=>q[1]>0).map(q=>q[0].slice(0,3)+' '+q[1].toFixed(2)).join(' '):''];
   g.fillStyle='#000a';g.fillRect(x-4,y-40,Math.max(...lines.map(t=>g.measureText(t).width))+8,40);g.fillStyle='#ffe9a8';lines.forEach((t,i)=>g.fillText(t,x,y-28+i*12));
@@ -21025,6 +21025,88 @@ setInterval(()=>{try{const b=document.getElementById('retb');if(!b||b.hidden)ret
  if(typeof errNote=='function'){const _e=errNote;errNote=window.errNote=function(){const r=_e.apply(this,arguments);save();return r}}
  addEventListener('error',ev=>{try{if(ev&&ev.error&&typeof errNote=='function')errNote('uncaught',ev.error)}catch(_){}});
  addEventListener('unhandledrejection',ev=>{try{if(typeof errNote=='function')errNote('promise',ev.reason||'rejected')}catch(_){}});}
+
+
+/* ==== mod 86_ai3.js ==== */
+/* ================= 3.3 ENEMY AI, PART 3: READING THE PLAYER =================
+   1. HABITS. The game keeps a slow running read of how the hero fights (0..1 each, learned faster deeper down):
+        kite   - runs while monsters chase (from the 3.1 tracker, averaged over about a minute of fighting);
+        aoe    - hits three or more monsters at once;
+        choke  - fights from narrow places (corridors, doorways);
+        range  - hits from far away;
+        burst  - opens fights with a flurry of big hits.
+   2. COUNTERS. Monsters of high enough rank answer the habits they have seen (stronger the higher the rank):
+        kite  (rank D+): interceptors cut you off even before you start running; more gap-closers;
+        aoe   (rank C+): melee packs keep apart so one blast catches fewer of them;
+        choke (rank C+): melee wait outside the narrows instead of queuing into them (up to 6 s), ranged keep shooting;
+        range (rank B+): melee weave from side to side as they close;
+        burst (elites, or rank B+): brace as the fight opens (less damage for a few seconds).
+      The first time each counter shows on a floor, a line in the log says what they have learned.
+   3. FLOOR MEMORY. Each elite (unique, commander, leader, guard) killed puts the floor on guard (up to 3): counters come
+      on as if the habit were stronger, and idle monsters notice the hero from further away. Resets on a new floor.
+   A monster waits at most twice (about 12 s) before it commits.
+   Toggle: AI.hab (on by default). F9 shows the habit read and the floor's alert. */
+var HAB={kite:0,aoe:0,choke:0,range:0,burst:0};AI.hab=1;
+var FMEM={fl:-1,alert:0,told:{},elites:new Set()};
+var HABRK={kite:2,aoe:3,choke:3,range:4,burst:4};
+var HABMSG={kite:'They have learned that you run: some will cut you off.',aoe:'They have seen your area attacks: the pack spreads out.',choke:'They will not follow you into the narrows: they wait outside.',range:'Wary of your reach, they weave as they come at you.',burst:'Their elites brace for your opening strike.',alert:'Word spreads through the floor: the monsters are on guard.'};
+function habLearn(){let f=0;try{f=fl||0}catch(_){}return 1+Math.min(1,f/40)}
+function habSet(k,v,a){HAB[k]+=(v-HAB[k])*Math.min(1,a*habLearn())}
+function habEff(k){return Math.min(1,HAB[k]+.15*FMEM.alert)}
+function habElite(e){return !!(e.uq||e.cmd||e.ldr||e.grd)&&!e.boss}
+/* counter strength for one monster: 0 when its rank has not unlocked it or the habit is weak */
+function habC(e,k){if(!AI.hab)return 0;const R_=aiRank(e),un=k=='burst'?(habElite(e)||R_>=HABRK.burst):R_>=HABRK[k];if(!un)return 0;const h=habEff(k);if(h<.35)return 0;return Math.min(1,(h-.35)/.4)*(R_>=5?1.2:1)}
+function habTell(k){if(FMEM.told[k])return;FMEM.told[k]=1;try{toast(HABMSG[k])}catch(_){}try{if(typeof logL=='function')logL(HABMSG[k])}catch(_){}}
+/* ---- reading the hero ---- */
+var HABW={hits:[],fight:0,quiet:9,open:0,openN:0};
+{const _h=hurt;hurt=window.hurt=function(e,k,ty,fc){try{if(e&&!e.ally&&!(typeof QT!='undefined'&&QT)&&P&&!camp){const now=performance.now();
+  if(e._brace>0)k=(k||0)*(1-.35*Math.min(1,e._braceC||1));
+  if(e._hold>0)e._hold=0;
+  HABW.hits.push({t:now,e});while(HABW.hits.length&&now-HABW.hits[0].t>300)HABW.hits.shift();const n=new Set(HABW.hits.map(h=>h.e)).size;
+  habSet('aoe',n>=3?1:0,.03);habSet('range',Math.hypot(e.x-P.x,e.y-P.y)>220?1:0,.04);
+  if(HABW.open>0&&(k||0)>=2)HABW.openN++}}catch(_){}return _h.call(this,e,k,ty,fc)}}
+function habOpen(x,y){let n=0;for(let i=0;i<8;i++){const a=i*.7854;if(aiWalk(x+Math.cos(a)*70,y+Math.sin(a)*70))n++}return n}
+/* ---- the tick ---- */
+{const _u=update;window.update=update=function(dt){const r=_u.apply(this,arguments);try{if(!AI.on||!P||!started||camp||!E||mpG_())return r;
+ let f=-1;try{f=fl}catch(_){}const dg=(typeof DGG!='undefined'&&DGG)||E;if(f!==FMEM.fl||dg!==FMEM.dg){FMEM.fl=f;FMEM.dg=dg;FMEM.alert=0;FMEM.told={};FMEM.elites=new Set();for(const e of E)if(habElite(e)&&!e.dead)FMEM.elites.add(e)}
+ /* elites lost since the last tick raise the floor's alert */
+ if(FMEM.elites.size){for(const e of [...FMEM.elites])if(e.dead||e.hp<=0||!E.includes(e)){FMEM.elites.delete(e);if(!(e.dead||e.hp<=0))continue;if(FMEM.alert<3){FMEM.alert++;if(FMEM.alert==1||FMEM.alert==3)habTell(FMEM.alert==1?'alert':'alert3')}}}
+ let near=0;for(const e of E)if(e.ag&&!e.dead&&Math.hypot(e.x-P.x,e.y-P.y)<520){near=1;break}
+ /* fight start and the opening window (for burst) */
+ if(near){if(HABW.quiet>6){HABW.open=3;HABW.openN=0}HABW.quiet=0}else HABW.quiet+=dt;
+ if(HABW.open>0){HABW.open-=dt;if(HABW.open<=0)habSet('burst',HABW.openN>=2?1:0,.25)}
+ if(near&&(HABW.s=(HABW.s||0)+dt)>=1){HABW.s=0;habSet('kite',aiPT(P).kite>.35?1:0,.02);HABW.choke=habOpen(P.x,P.y)<=3;habSet('choke',HABW.choke?1:0,.03)}
+ /* awareness: a floor on guard notices the hero from further off */
+ if(FMEM.alert>0){const R0=330,R1=R0*(1+.15*FMEM.alert);for(const e of E){if(e.ag||e.dead||e.ally||e.boss)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d>R0&&d<R1&&(!DGG||e.los)){e.ag=1;e.vs=2}}}
+ const T=performance.now()/1000;
+ /* per monster */
+ const ms=[];for(const e of E){if(e.dead||!e.ag||e.ally)continue;
+  if(e._brace>0)e._brace-=dt;if(e._hold>0){e._hold-=dt;if(e._hold<=0)e._hcd=4}if(e._hcd>0)e._hcd-=dt;
+  /* burst: brace as the fight opens */
+  if(!e._agp){e._agp=1;const c=habC(e,'burst');if(c>0){e._brace=2.5+c;e._braceC=c;habTell('burst');try{FT.push({x:e.x,y:e.y-e.r-18,t:.9,s:'Braced',c:'#ffd23a'});burst(e.x,e.y,8,'#ffd23a',70,.35,2)}catch(_){}}}
+  if(aiMelee(e))ms.push(e)}
+ /* aoe: melee keep apart */
+ for(const e of ms){const c=habC(e,'aoe');if(!c)continue;const sep=36+70*c;let px=0,py=0,k=0;for(const o of ms){if(o==e||o.pk!=e.pk)continue;const dx=e.x-o.x,dy=e.y-o.y,d=Math.hypot(dx,dy);if(d>0&&d<sep){const w=(sep-d)/sep;px+=dx/d*w;py+=dy/d*w;k++}}
+  if(k){const st=e.sp*.55*dt,nx=e.x+px*st,ny=e.y+py*st;if(aiWalk(nx,ny)){e.x=nx;e.y=ny;e._spr=1;habTell('aoe')}}}
+ /* choke: wait outside the narrows (all but the two nearest) */
+ if(HABW.choke){const ord=ms.slice().sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y));ord.forEach((e,i)=>{if(i<2||e._hold>0||e._hcd>0||(e._hn||0)>=2)return;const c=habC(e,'choke');if(c>0&&Math.random()<.5+.5*c){e._hold=6;e._hn=(e._hn||0)+1;habTell('choke')}})}
+ else for(const e of ms)if(e._hold>0){e._hold=0;e._hcd=2}
+ /* range: weave while closing */
+ for(const e of ms){const A=e._ai;if(!A||A.gx==null)continue;const c=habC(e,'range');if(!c)continue;const d=Math.hypot(P.x-e.x,P.y-e.y);if(d<EENG(e)*2)continue;
+  if(e._zz==null)e._zz=Math.random()*6.28;const px=-(P.y-e.y)/d,py=(P.x-e.x)/d,o=Math.sin(T*2.6+e._zz)*Math.min(70,d*.3)*c;A.gx+=px*o;A.gy+=py*o;A.why=(A.why||'')+' (weaving)';habTell('range')}
+ }catch(err){console.warn('ai3',err)}return r}}
+/* kite: interceptors expect you to run */
+{const _d=aiDecide;aiDecide=function(e,p){_d.apply(this,arguments);try{const A=e._ai;if(!A)return;const c=habC(e,'kite');if(!c)return;const S=A.sc,d=Math.hypot(p.x-e.x,p.y-e.y),reach=EENG(e);
+ if(S.dash)S.dash*=1+c;if(e._role=='intercept'&&d>reach*1.4&&!(S.intercept>0)){S.intercept=.5+.4*c;if(S.intercept>(S[A.act]||0)&&A.act!='intercept'){const g=aiPredict(p,.5+.3*c,.1);A.gx=g.x;A.gy=g.y;A.act='intercept';A.why='learned you run: cut you off';habTell('kite')}}}catch(_){}}}
+/* holding: stand off at the mouth of the narrows */
+function habHold(e,q,dt){if(!(e._hold>0))return false;let tg=P;try{tg=mpTgt(e)||P}catch(_){}const d=Math.hypot(e.x-tg.x,e.y-tg.y),R_=Math.max(EENG(e)*2.4,140);e.wu=0;e.cd=Math.max(e.cd||0,.25);
+ if(e._ai){e._ai.act='hold';e._ai.why='waits outside the narrows'}if(d<R_-12)aiAway(e,tg,e.sp*q*.8,dt);return true}
+{const _mv=MV;MV=window.MV=function(e,d,dx,dy,q,dt){if(AI.on&&habHold(e,q,dt))return;return _mv.apply(this,arguments)}}
+{const _es=ESTRAFE;ESTRAFE=window.ESTRAFE=function(e,d,dx,dy,q,dt){if(AI.on&&habHold(e,q,dt))return;return _es.apply(this,arguments)}}
+HABMSG.alert3='The whole floor is on guard: they notice you from further off.';
+/* debug line */
+setInterval(()=>{AI.habTxt='habits  kite '+HAB.kite.toFixed(2)+' aoe '+HAB.aoe.toFixed(2)+' choke '+HAB.choke.toFixed(2)+' range '+HAB.range.toFixed(2)+' burst '+HAB.burst.toFixed(2)+'  floor alert '+FMEM.alert},250);
+{const _sq=aiSquads;aiSquads=function(){_sq.apply(this,arguments);for(const e of E)if(e.ag&&!e.dead){const t=[];if(e._hold>0)t.push('hold');if(e._brace>0)t.push('braced');if(e._spr)t.push('spread');if(t.length)e._dbx=(e._dbx||'')+' ['+t.join(',')+']';e._spr=0}}}
 
 
 </script></body></html>
