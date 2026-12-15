@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.4.0
+
+Enemy AI stage 4. Bosses now choose their next skill for the moment instead of firing whatever comes off cooldown: close-range skills when you are near, reach skills when you are far, the family's own style, and your habits. Brutes slam, quake and charge; beasts charge, blink, howl and call the pack; casters rain, curse, spiral and ward; bone lords volley and raise; dragons rain, nova and volley. Kite a boss and it pulls you in or charges; fight it from a corridor and it floods the corridor; open with a flurry and it wards. Each boss announces the first counter it uses. From phase 2 the ground erupts in the boss's element every few seconds, more often in phase 3, always with a warning circle.
+
 ## 3.3.1
 
 The Abomination's hands are rebuilt as real fists. Its weapon sits in the right fist, gripped by the handle and fixed to the hand so it no longer slides or floats, and weapons are sized to fit the brute. It now carries what you give its off hand: your equipped shield strapped to its left forearm and turned to guard, or an off-hand weapon in its left fist. Bear-claw and golem-fist grafts are reshaped around the fists. Companion barding is now real armour, modelled for the wolf, lynx and war bear and fitted over their fur. Leather Barding: a stitched caparison, neck guard, breast collar and bridle. Studded Barding: the leather studded and iron-edged, with a leather face guard and shoulder guards. Iron Barding: padding under a back plate, side plates, rump plate, a five-plate neck guard, chest plate, ridged face plate and shoulder plates. Gilded Warplate: blackened plate with gilt trim and fluting, spines down the neck, a horned face plate with a gem, crests on chest and flanks, a dyed skirt and a scale fringe. Your collar's colours dye the barding's cloth.
