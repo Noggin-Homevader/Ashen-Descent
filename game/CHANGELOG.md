@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.5.4
+
+Goblins and orcs have new heads modelled in Blender (they were a handful of rounded blobs):
+- Goblins: a long hooked nose, a heavy brow over yellow slit eyes, huge leaf-shaped ears with gold hoops down them, a jutting underbite with crooked fangs, warts and a few wiry hairs.
+- Orcs: a broad heavy skull and brow, a massive jaw with lower tusks, a flat broad nose, small pointed ears with iron rings, black war paint across the eyes and down the chin, a scar over one eye and a black topknot.
+- Their skin keeps each monster's own colour, and an orc's eyes burn in its eye colour.
+
 ## 3.5.3
 
 The stone golem is modelled in Blender. It was a stack of rounded boxes; now it is built from rough, faceted boulders:
