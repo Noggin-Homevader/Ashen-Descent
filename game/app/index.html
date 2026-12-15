@@ -21121,7 +21121,7 @@ setInterval(()=>{AI.habTxt='habits  kite '+HAB.kite.toFixed(2)+' aoe '+HAB.aoe.t
 var ABGRIPF={main:{bone:9,p:[.37101,.42176,.15421],a:[-.16041,.79063,.59091],u:[-.11749,.57911,-.80674],o:[.98003,.19883,0]},
  off:{bone:11,p:[-.36923,.43052,.1499],a:[.16041,.79063,.59091],u:[.11749,.57911,-.80674],o:[-.98003,.19883,0]}};
 var ABWK={sword:1.55,axe:1.6,mace:1.65,dagger:1.95,greatsword:1.3,spear:1.2,scythe:1.25,staff:1.25,wand:1.9};
-var ABSHK=1.2,ABSHT=.95;
+var ABSHK=1.55,ABSHO=[-.02,.08,.05];
 /* how far back along the grip axis the weapon's origin sits, so the fist holds the grip, not the blade (abom units) */
 var ABGOFF={sword:-.05,greatsword:-.06,dagger:-.035,axe:-.01,mace:-.01,spear:0,scythe:0,staff:0};
 /* a bone's rotation (rows) and translation from the rig's 12-number matrix */
@@ -21135,25 +21135,11 @@ function abgFrame(B,side){const G=ABGRIPF[side],M=B&&B[G.bone];if(!M)return null
 /* a weapon fixed in a fist */
 function abgWeapon(F,wt,wb,tr,gc,side){const WK=ABWK[wt]||1.5,_w=window.WABS;try{STFSUB=null;WTHM='f'}catch(_){}
  const go=ABGOFF[wt]||0,hp=[F.p[0]+F.a[0]*go,F.p[1]+F.a[1]*go,F.p[2]+F.a[2]*go];CHM.wsc(WK);WABS=abgEuler(F.a,F.u);try{CHM.weapon(wt,'#c8ccd2',[hp[0]/WK,hp[1]/WK,hp[2]/WK],0,null,side,tr||0,wb,gc||'#ffffff')}finally{WABS=_w;CHM.wsc(1/WK)}}
-/* the equipped shield's own model, strapped along the left forearm: its face out, its long axis up the arm */
-function abgShield(F,it){try{const ob=(typeof obOf=='function'?obOf(it):it.ob)||'',k=window.SHKEY?SHKEY(ob,it):'sh_round';if(window.SHPLOAD)SHPLOAD();
- const g=CHM.wmLoad()[k];if(!g)return false;const tr=Math.max(0,Math.min(4,it.r|0)),gc=(typeof RC!='undefined'&&RC[tr])||'#ffffff',mc=typeof tMetal=='function'?tMetal(tr):null;
- let pal=CHM.wmPal(tr,gc,null,null,typeof mc=='string'&&mc[0]=='#'?mc:null);if(window.SHPAL)pal=SHPAL(pal,k,gc,mc);
- const fam=/Buckler/.test(ob)?'Buckler':/Tower/.test(ob)?'Tower':/Holy/.test(ob)?'Holy':/Aegis/.test(ob)?'Aegis':/Kite/.test(ob)?'Kite':/Heater/.test(ob)?'Heater':/Pavise/.test(ob)?'Pavise':/Targe/.test(ob)?'Targe':'Round';
- const sc=ABSHK*((window.SHSC&&SHSC[fam])||1),Fr=CHM.fr(),nt=g.cnt[tr],K15=sc/15000;
- /* shield local axes: x across, y up its length, z out of its face (ABSHAX can flip any of them) */
- const AX=window.ABSHAX||{x:1,y:1,z:1},up=F.u,cT=Math.cos(ABSHT),sT=Math.sin(ABSHT);let out=[F.o[0]*cT+F.a[0]*sT,F.o[1]*cT+F.a[1]*sT,F.o[2]*cT+F.a[2]*sT];{const l=Math.hypot(...out);out=out.map(v=>v/l)}
- /* face turned forward round the forearm (ABSHT), the boss over the fist, its length up the arm */
- const acr=abgCross(up,out),c=[F.p[0]+F.o[0]*.02+up[0]*.05,F.p[1]+F.o[1]*.02+up[1]*.05,F.p[2]+F.o[2]*.02+up[2]*.05];
- const X=acr.map(v=>v*AX.x),Y=up.map(v=>v*AX.y),Z=out.map(v=>v*AX.z),a=new Float32Array(nt*3*10);let q=0;
- const s=Fr.s,cy=Fr.cy,sy=Fr.sy,tk=Fr.tk,tc=Fr.tc,fl=Fr.fl,t=Date.now()/1000;
- for(let i=0;i<nt*3;i++){const v=g.idx[i],lx=g.pos[v*3]*K15,ly=g.pos[v*3+1]*K15,lz=g.pos[v*3+2]*K15,nx=g.nr[v*3]/127,ny=g.nr[v*3+1]/127,nz=g.nr[v*3+2]/127;
-  let x_=c[0]+X[0]*lx+Y[0]*ly+Z[0]*lz,y_=c[1]+X[1]*lx+Y[1]*ly+Z[1]*lz,z_=c[2]+X[2]*lx+Y[2]*ly+Z[2]*lz;x_+=y_*Fr.rl;z_+=y_*Fr.pl;y_+=z_*Fr.pt;
-  const NX=X[0]*nx+Y[0]*ny+Z[0]*nz,NY=X[1]*nx+Y[1]*ny+Z[1]*nz,NZ=X[2]*nx+Y[2]*ny+Z[2]*nz,pe=pal[g.mat[v]]||pal[0],sh=g.sh[v]/255;
-  a[q]=Fr.ox+s*(x_*cy+z_*sy);a[q+1]=Fr.oy+s*y_*Fr.ys;a[q+2]=Fr.oz+s*(-x_*sy+z_*cy);a[q+3]=NX*cy+NZ*sy;a[q+4]=NY;a[q+5]=-NX*sy+NZ*cy;
-  let r=pe[0]*sh,gg=pe[1]*sh,b=pe[2]*sh;if(pe[3]>0){r=pe[0];gg=pe[1];b=pe[2]}if(tk){r+=(tc[0]-r)*tk;gg+=(tc[1]-gg)*tk;b+=(tc[2]-b)*tk}if(fl){r+=(1-r)*fl;gg+=(1-gg)*fl;b+=(1-b)*fl}
-  a[q+6]=r;a[q+7]=gg;a[q+8]=b;a[q+9]=pe[3];q+=10}
- return CHM.raw(a)}catch(e){window.ABGERR=String(e&&e.stack||e);return false}}
+/* the equipped shield, held the way the hero holds one: upright, face forward, at the left fist, drawn by the same
+   call and with the same item look (model, paint, metal, gems); scaled up to the brute (ABSHK x the shield type's own scale) */
+function abgShield(F,it){try{const tr=Math.max(0,Math.min(4,it.r|0)),gc=(typeof RC!='undefined'&&RC[tr])||'#ffffff',mc=typeof tMetal=='function'?tMetal(tr):'#aab4be',ob=(typeof obOf=='function'?obOf(it):it.ob)||'';
+ const off={ot:'shield',ob,tr,gc,mc,sv:typeof shSeed=='function'?shSeed(it):0};const K=(window.shScale?shScale(ob):1.25)*ABSHK;
+ const hp=[F.p[0]+ABSHO[0],F.p[1]+ABSHO[1],F.p[2]+ABSHO[2]];CHM.wsc(K);try{CHM.offhand(off,[hp[0]/K,hp[1]/K,hp[2]/K],-1,mc,gc)}finally{CHM.wsc(1/K)}return true}catch(e){window.ABGERR=String(e);return false}}
 /* everything it carries, after its body */
 function ABGEAR(B,o,st){try{const A=abInit()||{eq:{}},w=A.eq.main,of=A.eq.off;
  if(w&&w.wt){const F=abgFrame(B,'main');if(F)abgWeapon(F,w.wt,typeof wbOf=='function'?wbOf(w):w.wb,Math.min(4,w.r||0),o.wgc,1)}

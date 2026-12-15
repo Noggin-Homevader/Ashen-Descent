@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.4.1
+
+- The Abomination now holds its shield the way you do: upright in its off-hand fist, face forward, painted with the shield's own colours and emblem (round, kite and tower shields).
+- Shields are scaled up to fit its size (1.55x your shield).
+
 ## 3.4.0
 
 Enemy AI stage 4. Bosses now choose their next skill for the moment instead of firing whatever comes off cooldown: close-range skills when you are near, reach skills when you are far, the family's own style, and your habits. Brutes slam, quake and charge; beasts charge, blink, howl and call the pack; casters rain, curse, spiral and ward; bone lords volley and raise; dragons rain, nova and volley. Kite a boss and it pulls you in or charges; fight it from a corridor and it floods the corridor; open with a flurry and it wards. Each boss announces the first counter it uses. From phase 2 the ground erupts in the boss's element every few seconds, more often in phase 3, always with a warning circle.
