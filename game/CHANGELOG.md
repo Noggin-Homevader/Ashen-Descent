@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.3.0
+
+Enemy AI stage 3. The game now reads how you fight (kiting, area attacks, fighting from narrow spots, attacking from range, opening with big hits) and higher-rank monsters answer it. Rank D and up cut off a hero who runs. Rank C and up spread out against area attacks and wait outside corridors instead of queuing in (they commit after a while). Rank B and up weave as they close on a ranged hero. Elites brace as a fight opens against a hero who bursts. A line in the log tells you the first time each counter shows on a floor. Killing elites puts the rest of the floor on guard: counters come on sooner and idle monsters notice you from further off. F9 shows the habit read and the floor alert.
+
 ## 3.2.2
 
 Fixes the screen turning brown and blank when a fight starts (3.2.0). The new layer that draws enemy cast bars picked up the game's default canvas background and covered the view; it is now transparent, and so is the F9 AI debug view. The error log (Options > Interface > Troubleshooting) now also records errors that slipped past the game's own handling, and is kept between sessions.
