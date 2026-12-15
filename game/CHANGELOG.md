@@ -2,6 +2,15 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.5.3
+
+The stone golem is modelled in Blender. It was a stack of rounded boxes; now it is built from rough, faceted boulders:
+- A great chest boulder split open over a glowing heart crystal, a small head sunk between mossy shoulder boulders with a burning eye slit.
+- Stacked arm stones ending in huge knuckled fists, stubby stacked legs on slab feet, crystals growing from the forearms.
+- Moss grows where the stone faces up.
+- It walks and swings like a brute, and each stone moves as a stone (no bending joints).
+- The crowned golem wears a gold crown of spikes, and gold and other golem kinds take their own colours. Elemental golems keep their elemental bodies.
+
 ## 3.5.2
 
 The Abomination is rebuilt as one solid body. Every part of it is fused into a single surface, so nothing floats and nothing has a gap.
