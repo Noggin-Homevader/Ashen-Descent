@@ -2,6 +2,18 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.5.0
+
+Dungeon floors are now one continuous floor plan at two heights instead of small platforms in the middle of rooms.
+
+- Whole rooms and the corridors around them can sit at ground level or one level up. Neighbouring rooms usually share a level, so most walking is across broad, level floors.
+- Where a corridor meets a room at the other level, there is a proper stairway in a straight stretch of that corridor: two steps long, as wide as the corridor, with a landing at each end. Some floors start on the upper level, so their stairs lead down.
+- Every stairway can be walked straight or at a slant. Monsters, your party and click-to-move all use the stairs, and nothing is ever cut off: a floor that would leave any spot unreachable is made flat instead.
+- Walls, wall plinths, props and pillars now stand on the floor beside them at either level.
+- The old raised platforms and sunken courts are gone.
+- Levels appear on built-stone floors (crypts, stone halls, water halls, forest ruins). Caves, ice and ember floors, and boss floors, stay flat.
+- F8 shows a map of the floor's levels and stairways.
+
 ## 3.4.1
 
 - The Abomination now holds its shield the way you do: upright in its off-hand fist, face forward, painted with the shield's own colours and emblem (round, kite and tower shields).
