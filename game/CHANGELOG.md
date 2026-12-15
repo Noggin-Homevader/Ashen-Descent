@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.5.1
+
+- Town life: shopkeepers no longer stand frozen. Between customers they go about their work (Brannoch walks to the anvil and hammers, sparks flying; Sera Vane, Mother Ashbloom and Old Pell tend their shelves), come back to the counter as you approach and turn to face you. They greet you when you walk in and speak up now and then about what is true of you: gear near breaking, broken gear, your wounds, a heavy or empty purse, how deep you have been.
+- Townsfolk walk the streets: walkers going between the shops, a pair stopping to talk, a guard on patrol, children running about and a crier calling out your deeds. They greet you as you pass and step around you. Speech shows in bubbles over their heads.
+- Explosions (explosive arrows and shots, bursts, blast skills without a look of their own) are now a burst of particles in the element's colours at the point of impact, with a flash, sparks and smoke. They no longer build flame spires, ice or rock spikes or a dark disc on the ground.
+- Floor bosses are a real fight: 25% more health and 54% more damage than before, and they escalate (phase 2 hits 15% harder, phase 3 enraged hits 30% harder again and moves 15% faster).
+
 ## 3.5.0
 
 Dungeon floors are now one continuous floor plan at two heights instead of small platforms in the middle of rooms.

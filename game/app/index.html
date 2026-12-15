@@ -1455,7 +1455,7 @@ function bRing(e,n,sp,k,off){const b=e.bv;for(let j=0;j<n;j++){const a=j/n*6.283
 function BPH(e){const b=e.bv;if(!b||e.dead||mpG())return;const th=[.66,.33][e.ph];if(th===undefined||e.hp>=e.mh*th)return;
 e.hp=e.mh*th;e.ph++;e.tr=2.2;e.brw=0;e.ri=0;e.st=0;e.rg=Math.min(e.rg,35);bzClr(e);e.bq=[3,e.ph>=1?4:99,e.ph>=2?5:99];e.spr=0;e.pl=0;shake(9);burst(e.x,e.y,40,b.col,210,.9,3);bRing(e,14,170,.5,0);
 FT.push({x:e.x,y:e.y-e.r-24,t:1.6,s:'PHASE '+(e.ph+1),c:b.col,z:22});toast(e.nm+': Phase '+(e.ph+1)+' of 3. '+BSKN[b.sk[e.ph]]+' unlocked!'+(e.ph==2?' It is enraged.':''));
-if(e.ph==2){e.dm*=1.15;e.sp*=1.1}if(b.pa=='aegis'){e.ab=e.mh*.08;e.abt=8}
+if(e.ph==1){e.dm*=1.15}if(e.ph==2){e.dm*=1.3;e.sp*=1.15}if(b.pa=='aegis'){e.ab=e.mh*.08;e.abt=8}
 if(E.length<40)adds(e,e.ph==1?3:4)}
 const BSKF={
 nova:(e,b)=>{bRing(e,e.ph>=2?18:12,150,.6,Math.random()*6);e.at=.3;shake(3);return 1.0},
@@ -4278,7 +4278,7 @@ else if(ty=='Shadow'||ty=='Death'){const dk=K(ty=='Death'?'#2a1a36':'#1a1030');s
 else if(ty=='Arcane'){const y=24+6*Math.sin(T*3+i)*g;SF(x,z,T*2+i);Q(0,y,0,4.5*s,9*s*g,4.5*s,C1,{n:1.8,em:.9,lo:1});SF(x,z,-T*1.4+i);Q(0,y,0,3*s,12*s*g,3*s,W,{n:1.8,em:1,lo:1});ring(x,z,6*s,y,.7,.7,C2,1,8,T*3,.8)}
 else{spire(x,z,28*hh,4.4*s,K('#e8ecf0'),.35,.5,th);spire(x+3*s,z+2*s,19*hh,3.2*s,K('#cfd6dc'),.35,.6,th+2);spire(x,z,17*hh,2*s,C1,.8,.5,th)}}
 function props(ty,x,z,r,n,s,g,c1,c2,T,rot){for(let i=0;i<n;i++){const th=(rot||0)+i/n*6.2832;prop(ty,x+Math.cos(th)*r,z+Math.sin(th)*r,th,s,g,i,c1,c2,T)}}
-function impact(f,q,T){{const bv=VS[f.sid];if(bv&&bv.b){BL[bv.b](f,q,T);return}}const ty=f.ty,[c1,c2]=EC2[ty]||[f.c||'#ffb347','#ffffff'],x=f.x,z=f.y,r=f.r,k=f.sc||1,a=1-q,e=eo(Math.min(1,q*2.2)),gr=q<.55?1:Math.max(0,1-(q-.55)/.45),C1=K(c1),C2=K(c2),W=K('#ffffff');
+function impact(f,q,T){{const bv=VS[f.sid];if(bv&&bv.b){BL[bv.b](f,q,T);return}}if(window.IMPPX&&IMPPX(f,q,T))return;const ty=f.ty,[c1,c2]=EC2[ty]||[f.c||'#ffb347','#ffffff'],x=f.x,z=f.y,r=f.r,k=f.sc||1,a=1-q,e=eo(Math.min(1,q*2.2)),gr=q<.55?1:Math.max(0,1-(q-.55)/.45),C1=K(c1),C2=K(c2),W=K('#ffffff');
 const dsc=r*.55*Math.min(1,e*1.4)*gr;SF(x,z,0);Q(0,.5,0,dsc,.7,dsc,K(ty=='Holy'?'#cfc08a':ty=='Ice'?'#4a7a98':ty=='Nature'?'#2a3a1a':'#181210'),{n:.5,lo:1});
 if(ty=='Fire'||ty=='Boom'||ty=='Primal'){const hh=(46+30*k)*e*gr;for(let i=0;i<6;i++){const t=i/5,rr=r*.27*(1-t*.68)*(1+.08*Math.sin(T*22+i*1.7));SF(x,z,0);Q(Math.sin(T*9+i)*2,hh*t*1.05+4,Math.cos(T*8+i)*2,rr,hh*.13+5,rr,mk(c1,'#fff0b0',t),{n:.9,em:1,lo:1})}
 props('Fire',x,z,r*.5,7,k,gr*e,c1,c2,T,T);ring(x,z,r*(.25+.85*e),3,3*a+.5,5*a+.5,C2,1,32,0)}
@@ -20719,7 +20719,9 @@ var RK={N:['F','E','D','C','B','A','S','SS','SSS'],
  XP:{'-3':.25,'-2':.4,'-1':.65,0:1,1:1.8,2:3.2,3:6,4:12},
  HOMEHITS:26,     /* plain hits a home-rank monster takes from a matching hero: about 22 s at that hero's pace */
  HOMEDMG:.05,     /* share of a matching hero's health per home-rank blow, after armor */
- BOSSX:2, SYNC:6, on:1};
+ BOSSX:2.5,      /* 3.5.1: floor bosses: health x2.5 a monster of their rank (was 2) */
+ BOSSD:2,        /* and damage x2 (was 1.3): a floor boss hits harder than any pack on its floor */
+ SYNC:6, on:1};
 function rkMLV(f){return Math.max(1,3*Math.max(1,f|0)-1)}
 function rkHome(f){let b=0;for(const[s,r]of RK.BAND)if((f|0)>=s)b=r;return b}
 function rkGauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)}
@@ -20750,7 +20752,7 @@ const RKROLEH={grunt:1,brute:1,archer:.85,mage:.85,cleric:.9},RKROLED={grunt:1,b
 lvTick=window.lvTick=function(){requestAnimationFrame(lvTick);if(!P||!started||camp||!E||!E.length)return;let guest=false;try{guest=mpG()}catch(e){}
  for(const e of E){if(e._lvs)continue;e._lvs=1;eLv(e);if(guest||e.ally)continue;
   const L=rkMLV(fl),k=e.rkk,rm=(RD[e.race]&&RD[e.race].mod)||[1,1],big=e.boss||e.hb;
-  const rh=Math.max(.6,Math.min(2.2,rm[0]||1))*(big?RK.BOSSX:(RKROLEH[e.t]||1)),rd=Math.max(.7,Math.min(1.5,rm[1]||1))*(big?1.3:(RKROLED[e.t]||1));
+  const rh=Math.max(.6,Math.min(2.2,rm[0]||1))*(big?RK.BOSSX:(RKROLEH[e.t]||1)),rd=Math.max(.7,Math.min(1.5,rm[1]||1))*(big?RK.BOSSD:(RKROLED[e.t]||1));
   const pw=rkRefDmg(L),ph=rkRefHP(L);
   let H=RK.HOMEHITS*pw*RK.HP[k]*rh*rkVar(e.trk)*(MP.hs||1);
   let Dm=RK.HOMEDMG/SCALE2.TAKEN*ph*RK.DM[k]*rd*rkVar(e.trk)*(MP.ds||1)*(L<4?.8:1);
@@ -21357,6 +21359,137 @@ function bossHazards(e,b,dt){if(!(e.ph>=1)||e.tr>0||!(e.ag))return;e._bhz=(e._bh
  /* one under the hero, where they are heading */
  let px=P.x,py=P.y;try{const g=aiPredict(P,.9,.05);px=g.x;py=g.y}catch(_){}ZN.push({x:px,y:py,t:1.4,r:52,src:e,t0:now,dm:e.dm*1.2,hz:1});
  AI.nhz=(AI.nhz||0)+1;if(!e._bhzt){e._bhzt=1;try{toast('The ground answers '+e.nm+': watch for eruptions.')}catch(_){}}}
+
+
+/* ==== mod 90_townlife.js ==== */
+/* ================= A TOWN THAT IS LIVED IN =================
+   SHOPKEEPERS no longer stand frozen at the counter:
+   - between customers they go about their work: Brannoch walks to the anvil and hammers (sparks fly), Sera Vane
+     straightens the racks, Mother Ashbloom tends her shelves, Old Pell counts his coin; then they come back;
+   - they turn to look at you, come back to the counter when you approach, and face you while you talk;
+   - they greet you when you walk in, and speak up now and then, about what is true of you: gear near breaking,
+     broken gear, how deep you have been, your wounds, a heavy purse, your level, a late hour.
+   TOWNSFOLK walk the streets of every town (tlFolk): walkers going between the shops, the garden and the temple, pairs
+   stopping to talk, a guard on patrol, children running about, and a crier by the fountain calling out your deeds.
+   They greet you by name as you pass, and step around you. Their clothes take the town's colours (npcDress).
+   Speech shows in bubbles over their heads (#tlbub, an overlay that opts out of the game's canvas style). */
+var TWL={on:1,folk:[],key:'',bub:[],kp:{},lastIn:null};
+const tlR=(a,b)=>a+Math.random()*(b-a),tlP=a=>a[Math.floor(Math.random()*a.length)];
+function tlName(){try{return (P&&(P.nm||P.name))||(typeof ACC!='undefined'&&ACC.name)||'friend'}catch(e){return'friend'}}
+function tlFloor(){try{return typeof fl!='undefined'?fl|0:0}catch(e){return 0}}
+function tlNight(){try{return typeof townTh=='function'&&/night|stars/.test(JSON.stringify(townTh()).slice(0,400))}catch(e){return false}}
+function tlShop(id){try{const n=(window.CNPALL||CNP).find(q=>q.id==id);return(n&&(n.ti||n.nm))||'the shops'}catch(e){return'the shops'}}
+function tlSay(o,txt,dur){TWL.bub=TWL.bub.filter(b=>b.o!==o);TWL.bub.push({o,txt,t0:performance.now(),dur:(dur||4.2)*1000})}
+/* ---------------- what is true of the hero ---------------- */
+function tlFacts(){const f={nm:tlName(),fl:tlFloor(),lv:P.lv|0,cls:P.cls||'hero'};try{let lo=null,br=0;for(const s in P.eq){const x=P.eq[s];if(!x||!x.dmx)continue;if(x.dur<=0)br++;else if(x.dur/x.dmx<.3&&(!lo||x.dur/x.dmx<lo.r))lo={x,r:x.dur/x.dmx}}f.low=lo&&lo.x;f.broken=br}catch(e){}
+ try{f.hurt=P.hp<mxh()*.6}catch(e){}f.gold=P.gold|0;try{const a=P.eq.Armor;f.arm=a;f.armLow=!a||((a.r|0)<2&&f.lv>18)}catch(e){}try{f.wpn=P.eq.Weapon}catch(e){}return f}
+function tlIn(x){try{return(typeof iname=='function'?iname(x).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim():x.n)||'that piece'}catch(e){return'that piece'}}
+const TLK={
+ smi:f=>[f.broken?`"You are carrying broken steel, ${f.nm}. Repair All, by the forge. Now."`:null,f.low?`"That ${tlIn(f.low)} is near breaking. Mend it before it fails you down there."`:null,
+  f.fl>=10?`"Floor ${f.fl}... the iron down there rings different. Bring me some."`:null,`"Mind the sparks, ${f.nm}."`,`"Hammer's warm. What are we making?"`,f.lv>=40?`"A ${f.cls} of your standing should not carry stock steel."`:null],
+ arm:f=>[f.armLow?`"Still in that? At your level? Let me find you something worth wearing."`:null,f.hurt?`"Those dents are new. Sit, I will look at the straps."`:null,`"Fresh stock came in this morning, ${f.nm}."`,`"Every slot, every class. Have a look."`,f.fl>=20?`"Floor ${f.fl}. You will want heavier plate for what lives there."`:null],
+ sup:f=>[f.hurt?`"You are bleeding on my floor, ${f.nm}. Drink something."`:null,f.fl>=15?`"The deep floors rot the blood. Take a tonic for the road."`:null,`"Breathe in. Ashbloom, sage, a little night-cap. Good for the nerves."`,`"Back in one piece. The herbs approve."`,tlNight()?`"Late to be shopping, child. The moon-herbs are at their best, though."`:null],
+ tra:f=>[f.gold>5000?`"That purse rattles, ${f.nm}. Let me lighten it for you."`:null,f.gold<100?`"Short on coin? Sell me your scraps. Pell pays... something."`:null,`"Everything has a price. Even you."`,`"Buying, selling, trading. Mostly buying."`,f.fl>=10?`"Things from floor ${f.fl} fetch a good price up here."`:null],
+ gam:f=>[`"The cards turned for you before you came in, ${f.nm}."`,`"Fortune favours the bold. Or the foolish. Shall we see which?"`],
+ def:f=>[`"Welcome back, ${f.nm}."`,`"Good to see you whole."`]};
+function tlLine(id){const f=tlFacts(),L=(TLK[id]||TLK.def)(f).filter(Boolean);const urgent=L.filter(s=>/broken|breaking|bleeding|rattles|Still in that/.test(s));return urgent.length&&Math.random()<.7?tlP(urgent):tlP(L)}
+/* ---------------- shopkeepers at work ---------------- */
+function tlKeeper(n){const k=TWL.kp[n.id]||(TWL.kp[n.id]={st:'counter',t:tlR(4,8),x:null,z:null,yaw:0,ph:0,mv:0,wx:0,wz:0,wyaw:0,said:0,next:tlR(25,40)});return k}
+const TLWALK={smi:1,arm:1,sup:1,tra:1};
+function tlWorkSpot(id,kp){if(id=='smi'&&window.SMILAY&&window.SMIROOM){const a=SMILAY.anv;return{x:a.x+34,z:a.z-4,yaw:-1.5708,hammer:1,ax:a.x,az:a.z}}
+ const s=Math.random()<.5?-1:1;return{x:kp.x+s*tlR(60,105),z:kp.z-8,yaw:Math.PI,hammer:0}}
+function tlKeepTick(n,dt){const kp=shopKeeperPos(),k=tlKeeper(n);if(k.x==null){k.x=kp.x;k.z=kp.z}
+ const talk=window.CONV&&CONV.id==n.id,pd=Math.hypot(P.x-kp.x,P.y-(kp.z+70)),near=pd<150||talk;
+ if(near&&k.st!='counter'&&k.st!='back'){k.st='back'}
+ const goTo=(tx,tz,sp)=>{const dx=tx-k.x,dz=tz-k.z,L=Math.hypot(dx,dz);if(L<3){k.mv=0;return true}const st=Math.min(L,sp*dt);k.x+=dx/L*st;k.z+=dz/L*st;k.yaw=Math.atan2(dx,dz);k.mv=1;k.ph+=dt*sp*.09;return false};
+ if(k.st=='counter'){k.mv=0;k.x=kp.x;k.z=kp.z;const want=pd<320?Math.atan2(P.x-k.x,P.y-k.z):Math.sin(performance.now()/1700)*.25;k.yaw+=(want-k.yaw)*Math.min(1,dt*4);
+  if(!near&&TLWALK[n.id]){k.t-=dt;if(k.t<=0){const w=tlWorkSpot(n.id,kp);k.wx=w.x;k.wz=w.z;k.wyaw=w.yaw;k.ham=w.hammer;k.ax=w.ax;k.az=w.az;k.st='walk'}}}
+ else if(k.st=='walk'){if(goTo(k.wx,k.wz,48)){k.st='work';k.t=tlR(5,9)}}
+ else if(k.st=='work'){k.mv=0;k.yaw+=(k.wyaw-k.yaw)*Math.min(1,dt*5);k.t-=dt;
+  if(k.ham){const ph=(performance.now()/420)%1;if(ph<k._hp){try{for(let q=0;q<5;q++)pz(k.ax+tlR(-5,5),k.az+tlR(-5,5),30,Math.random()<.5?'#ffb347':'#ffd890',2,tlR(.5,1.1),tlR(-40,40),tlR(-40,40),tlR(60,120),-80,1)}catch(e){}}k._hp=ph}
+  if(k.t<=0)k.st='back'}
+ else if(k.st=='back'){if(goTo(kp.x,kp.z,58)){k.st='counter';k.t=tlR(6,12)}}
+ /* speaking */
+ if(TWL.lastIn!==SHOPIN){TWL.lastIn=SHOPIN;k.said=0;k.greet=.7}
+ if(k.greet>0){k.greet-=dt;if(k.greet<=0&&!talk){tlSay(n,tlLine(n.id));k.said++}}
+ if(!talk){k.next-=dt;if(k.next<=0){k.next=tlR(28,45);if(pd<420)tlSay(n,tlLine(n.id))}}}
+{const _nd=NPCDRAW;NPCDRAW=function(n,t){try{if(TWL.on&&SHOPIN&&n&&n.shopKeeper&&n.id!='gam'&&n.lk){const k=tlKeeper(n);if(k.x!=null){const tk=window.CONV&&CONV.id==n.id&&CONV.typing;
+  let lk=Object.assign({},typeof npcDress=='function'?npcDress(n.lk):n.lk);if(lk.hd=='bare')delete lk.hd;const work=k.st=='work';const ham=work&&k.ham;
+  CHM.setF(k.x,0,k.z,54,k.yaw,0,0,null,0);(window.HERO3D||CHM.human)(lk,{mv:k.mv,ph:k.ph,bob:work?Math.sin(t/(ham?110:300))*.012:Math.sin(t/(tk?140:520))*(tk?.02:.012),id:13,t,ws:1,wt:ham?'mace':null,cast:(work&&Math.sin(t/(ham?65:420))>.2)||(tk&&Math.sin(t/400)>.3)?1:0});return true}}}catch(e){}return _nd.apply(this,arguments)};window.NPCDRAW=NPCDRAW}
+/* ---------------- townsfolk ---------------- */
+const TLSK=['#e8c4a0','#d8a880','#c58a62','#a06a48','#7a4e34','#f0d8c0'],TLHR=['#2a1a10','#4a2e1a','#7a4a24','#c8a060','#8a8a8a','#e8e0d0','#3a2418','#a03a1a'],
+ TLCL=['#6a4a2a','#4a5a3a','#3a4a6a','#7a3a2a','#5a4a5a','#8a7a5a','#3a5a5a','#6a6a5a','#7a5a3a','#4a3a2a'],TLTR=['#c8a060','#d8d0c0','#8a6a3a','#b03a2a','#4a7a9a','#e0c070'];
+function tlLook(role){const o={sk:tlP(TLSK),hr:tlP(TLHR),cl:tlP(TLCL),cl2:tlP(TLCL),tr:tlP(TLTR),ey:'#3a2a1a',hs:1};
+ if(role=='guard'){o.cl='#5a5e66';o.cl2='#3a3e46';o.tr='#c8a040';o.hd='helm';o.cape='#7a2a2a'}
+ else{const r=Math.random();if(r<.25)o.hd='hood';else if(r<.35)o.robe=1;if(Math.random()<.3&&role!='child')o.beard=1;if(Math.random()<.3)o.cape=tlP(TLCL)}
+ try{return typeof npcDress=='function'?npcDress(o):o}catch(e){return o}}
+function tlFree(x,y,r){try{if(x<60||y<60||x>W-60||y>H-60)return false;for(const o of CPO)if(Math.hypot(o.x-x,o.y-y)<o.r+(r||14))return false;const R_=window.TOWNR||[];for(const q of R_)if(x>q[0]-10&&x<q[2]+10&&y>q[1]-10&&y<q[3]+10)return false;return true}catch(e){return false}}
+function tlPOI(){const L=[];try{for(const n of (window.CNPALL||CNP)){if(n&&n.x)L.push({x:n.x,y:n.y+56})}}catch(e){}try{L.push({x:FP.x+60,y:FP.y+40},{x:FP.x-60,y:FP.y+40})}catch(e){}try{if(portal)L.push({x:portal.x,y:portal.y+90})}catch(e){}return L.filter(p=>tlFree(p.x,p.y,10))}
+function tlSpot(near,rad){for(let t=0;t<60;t++){const x=near?near.x+tlR(-rad,rad):tlR(80,W-80),y=near?near.y+tlR(-rad,rad):tlR(80,H-80);if(tlFree(x,y,16))return{x,y}}return null}
+function tlBuild(){TWL.folk=[];const P0=tlPOI(),mk=(role,sp,sc)=>{const s=tlSpot(P0.length?tlP(P0):null,140)||tlSpot(null);if(!s)return null;const f={role,x:s.x,y:s.y,r:10,sp,sc:sc||1,lk:tlLook(role),ph:Math.random()*6,yaw:Math.random()*6,mv:0,st:'idle',t:tlR(.5,3),tx:s.x,ty:s.y,said:-99,id:TWL.folk.length};TWL.folk.push(f);return f};
+ for(let i=0;i<4;i++)mk('walker',tlR(38,52));
+ const a=mk('chat',40),b=a&&mk('chat',40);if(a&&b){const s=tlSpot(P0.length?tlP(P0):null,120);if(s){a.home={x:s.x-18,y:s.y};b.home={x:s.x+18,y:s.y}}a.mate=b;b.mate=a}
+ const g=mk('guard',42);if(g){g.route=P0.slice().sort(()=>Math.random()-.5).slice(0,4);g.ri=0}
+ mk('child',85,.72);mk('child',80,.7);
+ const c=mk('crier',0);if(c){try{const s=tlSpot({x:FP.x,y:FP.y+70},30);if(s){c.x=s.x;c.y=s.y}}catch(e){}c.next=tlR(6,12)}}
+const TLGREET=[f=>`"Evening, ${f.nm}."`,f=>`"Back from below, ${f.nm}?"`,f=>f.fl>=3?`"That's the ${f.cls} who went to floor ${f.fl}!"`:`"A new face! Welcome, ${f.nm}."`,f=>`"Gods keep you, ${f.nm}."`,f=>`"Mind the canal, it's deeper than it looks."`,f=>`"Heard the forge ringing all night."`,f=>`"Watch your purse near Old Pell."`,f=>`"Ma says heroes don't wipe their boots."`],
+ TLCHAT=['"...and the stairs just kept going down."','"Two silver for a loaf? Robbery."','"Did you see the lights over the temple?"','"My cousin swears he heard singing from the well."','"Sera\'s got new stock in."','"They say the bear in the pen likes honey cakes."','"Another one came back from the deep. Barely."','"Brannoch threw a man out for touching the anvil."'],
+ TLCRY=[f=>f.fl>=3?`"Hear ye! ${f.nm} the ${f.cls} has walked to floor ${f.fl} and back!"`:`"Hear ye! A new ${f.cls} walks among us: ${f.nm}!"`,f=>`"News! Fresh stock at ${tlShop('arm')}! Fresh tonics at ${tlShop('sup')}!"`,f=>`"Hear ye! The deep floors stir. Travellers, go armed!"`,f=>`"Level ${f.lv}, they say! ${f.nm} grows stronger by the day!"`,f=>`"Lost: one goat. Answers to nothing. Reward from Old Pell."`];
+function tlFolkTick(dt){const key=(typeof townTh=='function'?JSON.stringify(townTh()).length:0)+':'+W+':'+H+':'+(window.TOWNR?TOWNR.length:0);
+ if(TWL.key!==key||!TWL.folk.length){TWL.key=key;tlBuild()}const P0=tlPOI(),F=tlFacts();
+ for(const f of TWL.folk){const pd=Math.hypot(P.x-f.x,P.y-f.y);
+  /* pick where to go */
+  if(f.role=='crier'){f.mv=0;f.yaw=Math.atan2(P.x-f.x,P.y-f.y)*(pd<500?1:0);f.next-=dt;if(f.next<=0){f.next=tlR(16,26);if(pd<700)tlSay(f,tlP(TLCRY)(F),5)}continue}
+  if(f.role=='chat'&&f.home){if(f.st!='go'&&Math.hypot(f.x-f.home.x,f.y-f.home.y)>6){f.tx=f.home.x;f.ty=f.home.y;f.st='go'}
+   if(f.st=='idle'&&f.mate){f.yaw=Math.atan2(f.mate.x-f.x,f.mate.y-f.y);f.t-=dt;if(f.t<=0){f.t=tlR(3,7);if(pd<600&&Math.random()<.6)tlSay(f,tlP(TLCHAT),3.6);f.gest=1.2}}}
+  else if(f.st=='idle'){f.t-=dt;f.mv=0;if(f.t<=0){let t_=null;if(f.role=='guard'&&f.route&&f.route.length){f.ri=(f.ri+1)%f.route.length;t_=f.route[f.ri]}else if(f.role=='child'){const o=tlP(TWL.folk);t_=tlSpot(o,80)}else t_=Math.random()<.65&&P0.length?tlSpot(tlP(P0),60):tlSpot(null);if(t_){f.tx=t_.x;f.ty=t_.y;f.st='go'}else f.t=1}}
+  if(f.st=='go'){let tx=f.tx,ty=f.ty;try{const a=steer(f,tx,ty,dt);tx=a[0];ty=a[1]}catch(e){}
+   /* step round the hero */
+   if(pd<36){const ax=f.x-P.x,ay=f.y-P.y,l=pd||1;tx=f.x+ax/l*30-ay/l*20;ty=f.y+ay/l*30+ax/l*20}
+   const dx=tx-f.x,dy=ty-f.y,L=Math.hypot(dx,dy);if(Math.hypot(f.tx-f.x,f.ty-f.y)<8||L<1){f.st='idle';f.t=f.role=='guard'?tlR(2,4):f.role=='child'?tlR(.3,1.5):tlR(2,7);f.mv=0}
+   else{const s=Math.min(L,f.sp*dt);f.x+=dx/L*s;f.y+=dy/L*s;try{push(f,f.r)}catch(e){}f.yaw=Math.atan2(dx,dy);f.mv=1;f.ph+=dt*f.sp*.09;f.stuck=(f.stuck||0)+(s<f.sp*dt*.3?dt:0);if(f.stuck>3){f.st='idle';f.t=.5;f.stuck=0}}}
+  /* greet the hero in passing */
+  if(pd<90&&performance.now()/1000-f.said>40&&f.role!='crier'){f.said=performance.now()/1000;if(f.role=='guard')tlSay(f,`"Keep the peace, ${F.nm}."`,3);else if(f.role=='child')tlSay(f,tlP(['"Are you a real hero?"','"Show us your sword!"','"Race you to the fountain!"']),3);else tlSay(f,tlP(TLGREET)(F),3.4);f.gest=1}
+  if(f.gest>0)f.gest-=dt}}
+{const _w=window.WORLDDRAW;WORLDDRAW=function(vis){if(_w)try{_w(vis)}catch(e){}if(!TWL.on||!camp||SHOPIN||!started)return;const t=Date.now();
+ for(const f of TWL.folk){if(!vis(f.x,f.y,30))continue;try{CHM.setF(f.x,0,f.y,54*f.sc,f.yaw,0,0,null,0);(window.HERO3D||CHM.human)(f.lk,{mv:f.mv,ph:f.ph,bob:Math.sin(t/520+f.id)*.012,id:20+f.id,t,ws:1,wt:f.role=='guard'?'spear':null,cast:f.gest>0&&Math.sin(t/260)>0?1:(f.role=='crier'&&Math.sin(t/700)>.6?1:0)})}catch(e){}}};window.WORLDDRAW=WORLDDRAW}
+/* ---------------- the clock ---------------- */
+{const _u=update;window.update=update=function(dt){const r=_u.apply(this,arguments);try{if(TWL.on&&started&&camp&&P){if(SHOPIN){const n=CNP.find(q=>q.shopKeeper);if(n)tlKeepTick(n,dt)}else{tlFolkTick(dt);TWL.lastIn=null}}}catch(e){console.warn('townlife',e)}return r}}
+/* ---------------- speech bubbles ---------------- */
+function tlBubDraw(){requestAnimationFrame(tlBubDraw);let c=document.getElementById('tlbub');const now=performance.now();TWL.bub=TWL.bub.filter(b=>now-b.t0<b.dur);
+ if(!TWL.bub.length||!camp){if(c&&c._on){c.getContext('2d').clearRect(0,0,c.width,c.height);c._on=0;c.style.display='none'}return}
+ const c3=document.getElementById('c3');if(!c3)return;if(!c){c=document.createElement('canvas');c.id='tlbub';c.style.cssText='position:fixed;pointer-events:none;z-index:28;left:0;top:0';document.body.appendChild(c)}
+ const r=c3.getBoundingClientRect();if(c.width!=Math.round(r.width)||c.height!=Math.round(r.height)){c.width=Math.round(r.width);c.height=Math.round(r.height)}Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',display:'block'});
+ const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);c._on=1;const sx=c.width/(typeof VW!='undefined'&&VW||c3.width),sy=c.height/(typeof VH!='undefined'&&VH||c3.height);g.font='italic 12px Georgia,serif';g.textAlign='center';g.textBaseline='middle';
+ for(const b of TWL.bub){const o=b.o;let x0,y0,h=80;if(o.shopKeeper){const k=TWL.kp[o.id];if(!k||k.x==null)continue;x0=k.x;y0=k.z;h=118}else{x0=o.x;y0=o.y;h=80*(o.sc||1)}
+  let s=null;try{s=scr3(x0,y0,h+(window.GHT?GHT(x0,y0):0))}catch(e){}if(!s)continue;const x=s.x*sx,y=s.y*sy,age=(now-b.t0)/b.dur,al=Math.min(1,age*8,(1-age)*6);
+  const words=b.txt.split(' '),lines=[];let ln='';for(const w of words){const tt=ln?ln+' '+w:w;if(g.measureText(tt).width>230&&ln){lines.push(ln);ln=w}else ln=tt}lines.push(ln);
+  const wd=Math.max(...lines.map(l=>g.measureText(l).width))+18,ht=lines.length*15+10,bx=x-wd/2,by=y-ht-10;g.globalAlpha=al;
+  g.fillStyle='rgba(24,18,14,.86)';g.strokeStyle='rgba(212,170,90,.8)';g.lineWidth=1;g.beginPath();g.roundRect?g.roundRect(bx,by,wd,ht,7):g.rect(bx,by,wd,ht);g.fill();g.stroke();
+  g.beginPath();g.moveTo(x-6,by+ht);g.lineTo(x,by+ht+8);g.lineTo(x+6,by+ht);g.fill();g.fillStyle='#f0e2c4';lines.forEach((l,i)=>g.fillText(l,x,by+12+i*15))}g.globalAlpha=1}
+requestAnimationFrame(tlBubDraw);
+{const st=document.createElement('style');st.textContent='#tlbub{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;filter:none!important;max-width:none!important;max-height:none!important}';document.head.appendChild(st)}
+
+
+/* ==== mod 91_boom.js ==== */
+/* ================= EXPLOSIONS ARE PARTICLES (3.5.1) =================
+   A generic blast impact (explosive arrows and shots, Boom bursts, blast skills without a signature look) used to build
+   element props on the ground at the impact: flame spires, ice spikes, rock spikes, a dark disc. Now it is a burst of
+   particles in the element's colours, thrown out from the point of impact and up, with a hot flash at its heart,
+   embers or shards that fall, and a little smoke. Nothing is built on the ground. Skills with their own look (VS.b) keep it. */
+var BOOMC={Fire:['#ff6a2a','#ffd23a','#3a2a22'],Boom:['#ff7a2a','#ffe08a','#3a2a22'],Primal:['#ff7a2a','#ffd23a','#3a2a22'],Ice:['#8fe3ff','#ffffff','#6a8a9a'],
+ Water:['#2f8cff','#a8ecff','#4a6a8a'],Lightning:['#ffee55','#ffffff','#4a4a5a'],Earth:['#b08a54','#e0c890','#5a4a38'],Wind:['#bfeee0','#ffffff','#8aa0a0'],
+ Arcane:['#6ab0ff','#c58cf0','#3a3a6a'],Shadow:['#6a3a9a','#9be39b','#1a1024'],Death:['#b06ae0','#7aff9a','#1a1024'],Holy:['#ffe9a0','#ffffff','#a89870'],
+ Nature:['#8bd17c','#d8f0a0','#3a4a2a'],Blade:['#e8e8e8','#99aabb','#5a5a60']};
+function IMPPX(f,q,T){try{if(f._px)return true;f._px=1;const ty=f.ty||'Boom',C=BOOMC[ty]||[f.c||'#ffb347','#ffffff','#3a3a3a'],x=f.x,y=f.y,k=f.sc||1,r=Math.max(20,f.r||40);
+ const R=(a,b)=>a+Math.random()*(b-a),sp=r*2.4*Math.min(1.6,k),n=Math.min(90,Math.round(26+r*.45)),heavy=ty=='Earth',cold=ty=='Ice'||ty=='Water';
+ /* the flash at the heart */for(let i=0;i<4;i++)pz(x,y,R(8,16),i%2?C[1]:'#ffffff',R(9,14)*Math.min(1.5,r/45),R(.12,.2),0,0,R(10,30),0,1);
+ /* the burst: thrown out and up, falling back */
+ for(let i=0;i<n;i++){const a=Math.random()*6.2832,v=R(.25,1)*sp,up=R(.2,1.1)*sp*(heavy?.9:.7);
+  pz(x+Math.cos(a)*R(0,r*.15),y+Math.sin(a)*R(0,r*.15),R(4,12),Math.random()<.35?C[1]:C[0],R(3.5,7)*(heavy||cold?1.15:1),R(.35,.75),Math.cos(a)*v,Math.sin(a)*v,up,-(heavy||cold?520:300),heavy?0:1)}
+ /* sparks or shards that fly further */for(let i=0;i<Math.round(n*.3);i++){const a=Math.random()*6.2832,v=R(.8,1.4)*sp;pz(x,y,R(6,14),C[1],R(2,3.4),R(.4,.8),Math.cos(a)*v,Math.sin(a)*v,R(.4,1)*sp,-420,1)}
+ /* smoke or dust rolling up and out */for(let i=0;i<Math.round(n*.25);i++){const a=Math.random()*6.2832,v=R(.1,.4)*sp;pz(x+Math.cos(a)*r*.2,y+Math.sin(a)*r*.2,R(6,18),C[2],R(6,10)*Math.min(1.4,r/45),R(.6,1.1),Math.cos(a)*v,Math.sin(a)*v,R(20,60),30,0)}
+ return true}catch(e){return false}}
 
 
 </script></body></html>
