@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.3.1
+
+The Abomination's hands are rebuilt as real fists. Its weapon sits in the right fist, gripped by the handle and fixed to the hand so it no longer slides or floats, and weapons are sized to fit the brute. It now carries what you give its off hand: your equipped shield strapped to its left forearm and turned to guard, or an off-hand weapon in its left fist. Bear-claw and golem-fist grafts are reshaped around the fists. Companion barding is now real armour, modelled for the wolf, lynx and war bear and fitted over their fur. Leather Barding: a stitched caparison, neck guard, breast collar and bridle. Studded Barding: the leather studded and iron-edged, with a leather face guard and shoulder guards. Iron Barding: padding under a back plate, side plates, rump plate, a five-plate neck guard, chest plate, ridged face plate and shoulder plates. Gilded Warplate: blackened plate with gilt trim and fluting, spines down the neck, a horned face plate with a gem, crests on chest and flanks, a dyed skirt and a scale fringe. Your collar's colours dye the barding's cloth.
+
 ## 3.3.0
 
 Enemy AI stage 3. The game now reads how you fight (kiting, area attacks, fighting from narrow spots, attacking from range, opening with big hits) and higher-rank monsters answer it. Rank D and up cut off a hero who runs. Rank C and up spread out against area attacks and wait outside corridors instead of queuing in (they commit after a while). Rank B and up weave as they close on a ranged hero. Elites brace as a fight opens against a hero who bursts. A line in the log tells you the first time each counter shows on a floor. Killing elites puts the rest of the floor on guard: counters come on sooner and idle monsters notice you from further off. F9 shows the habit read and the floor alert.
