@@ -19569,10 +19569,17 @@ function dgRng(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let 
  try{return _g.apply(this,arguments)}finally{Math.random=mr;window.DGLAST.layout=typeof LKN!='undefined'?LKN:''}}}
 /* the build stage is seeded too and runs the structure stage right after the old builder (hooked in R3.build) */
 /* ---------- the structure stage ---------- */
+/* 3.5 floor levels: everything the kit sets on the ground stands on the floor under it. Keys placed at an explicit
+   height (floor tiles, wall courses, stairs, the hanging ivy and the wall-top cornice) are left alone. */
+var DGKLVSKR=/^(dk_st_floor|dk_st_wall|dk_st_plinth|dk_cr_niche|dk_cr_bones|dk_vt_|dk_st_corn|dk_st_quoin|dk_ov_ivy)/;
+function DGKLVSK(key){return DGKLVSKR.test(key)}
+function DGKLVAT(x,z){if(!window.LVON||!LVON())return 0;const i=Math.floor(x/CSZ),j=Math.floor(z/CSZ);if(i<0||j<0||i>=DGW||j>=DGH)return 0;if(DGG[j*DGW+i]===0)return LVH(x,z);
+ /* a point on a wall cell (a face, a hanging prop): the floor it stands beside */const fx=x-i*CSZ,fz=z-j*CSZ;let h=0;
+ for(const[a,b,ok]of[[i-1,j,fx<22],[i+1,j,fx>18],[i,j-1,fz<22],[i,j+1,fz>18]])if(ok&&a>=0&&b>=0&&a<DGW&&b<DGH&&DGG[b*DGW+a]===0)h=Math.max(h,LVCH(a,b));return h}
 function DGK_build(){DGK.ck=[];DGK.pend=true;if(typeof DGG=='undefined'||!DGG||!window.WPKM||!WPKM.dk_st_wall_a)return;
  const gv=(i,j)=>i<0||j<0||i>=DGW||j>=DGH?1:DGG[j*DGW+i],CH=window.DGCH,ch=(i,j)=>(i<0||j<0||i>=DGW||j>=DGH||!CH)?0:CH[j*DGW+i],
   H=(i,j,k)=>((Math.imul(i+11,73856093)^Math.imul(j+5,19349663)^Math.imul(k+3,83492791))>>>0)/4294967296,
-  CS=320,chunks=new Map(),add=(key,x,y,z,a,sxz,sy,col,moss)=>{const ci=Math.floor(x/CS),cj=Math.floor(z/CS),ck=cj*4096+ci;let c=chunks.get(ck);
+  CS=320,chunks=new Map(),add=(key,x,y,z,a,sxz,sy,col,moss)=>add0(key,x,y+(DGKLVSK(key)?0:DGKLVAT(x,z)),z,a,sxz,sy,col,moss),add0=(key,x,y,z,a,sxz,sy,col,moss)=>{const ci=Math.floor(x/CS),cj=Math.floor(z/CS),ck=cj*4096+ci;let c=chunks.get(ck);
    if(!c){c={g:new Map(),mn:[1e9,1e9,1e9],mx:[-1e9,-1e9,-1e9]};chunks.set(ck,c)}let a_=c.g.get(key);if(!a_){a_=[];c.g.set(key,a_)}
    a_.push(x,y,z,Math.cos(a),Math.sin(a),sxz,sy,col[0],col[1],col[2],moss[0],moss[1],moss[2]);
    const r=40*sxz*.8,top=y+40*sy*1.15;c.mn[0]=Math.min(c.mn[0],x-r);c.mn[1]=Math.min(c.mn[1],y-4-(key.indexOf('tite')>0||key.indexOf('ivy')>0?40*sy*1.6:0));c.mn[2]=Math.min(c.mn[2],z-r);c.mx[0]=Math.max(c.mx[0],x+r);c.mx[1]=Math.max(c.mx[1],top);c.mx[2]=Math.max(c.mx[2],z+r)};
@@ -19584,12 +19591,13 @@ function DGK_build(){DGK.ck=[];DGK.pend=true;if(typeof DGG=='undefined'||!DGG||!
   if(v==0){/* a flagstone tile, turned a quarter at random (2.87: at the cell's floor level; stair cells get none) */if(window.LVRAMP&&LVRAMP(i,j))continue;const h=H(i,j,1),key=h<T.flx?'dk_st_floorx_a':F[Math.floor(H(i,j,2)*4)];add(key,x,window.LVCH?LVCH(i,j):0,z,Math.floor(H(i,j,3)*4)*1.5708,1,1,colOf(tb,i,j,0),T.moss);n++;continue}
   /* a wall cell: dress every face that looks onto a floor or a pit */
   for(const[di,dj]of[[0,-1],[0,1],[-1,0],[1,0]]){const nv=gv(i+di,j+dj);if(nv==1)continue;const cn=ch(i+di,j+dj)||180,fx=x+di*20,fz=z+dj*20,a=Math.atan2(di,dj),col=colOf(tb,i,j,di*3+dj);
-   add(H(i,j,di+5)<.5?'dk_st_plinth_a':'dk_st_plinth_b',fx,0,fz,a,1,1,col,T.moss);n++;
-   const top=cn-9,Hh=top-12,nc=Math.max(1,Math.round(Hh/40)),sy=Hh/(nc*40);let dmg=false;
+   /* 3.5: the face starts at the level of the floor it looks onto */const y0=nv==0&&window.LVCH?LVCH(i+di,j+dj):0;
+   add(H(i,j,di+5)<.5?'dk_st_plinth_a':'dk_st_plinth_b',fx,y0,fz,a,1,1,col,T.moss);n++;
+   const top=cn-9,Hh=top-12-y0,nc=Math.max(1,Math.round(Hh/40)),sy=Hh/(nc*40);let dmg=false;
    for(let k=0;k<nc;k++){const r=H(i*7+di,j*5+dj,k),bad=k<2&&r<T.dmg;if(bad)dmg=true;
-    if(!bad&&k==1&&T.niche&&nv==0&&H(i,j,di*5+dj+90)<T.niche&&WPKM.dk_cr_niche_a){const nb=H(i*3+di,j*7+dj,91)<.5;add(nb?'dk_cr_niche_b':'dk_cr_niche_a',fx,12+k*40*sy,fz,a,1,sy,col,T.moss);
-     if(H(i,j,92)<.85)add(nb?'dk_cr_bones_b':'dk_cr_bones_a',fx,12+k*40*sy,fz,a,1,sy,[.86,.82,.7],T.moss);n+=2;continue}
-    add(bad?WX[Math.floor(H(i,j,k+40)*2)]:W[Math.floor(H(i+di,j+dj,k+9)*5)],fx,12+k*40*sy,fz,a,1,sy,col,T.moss);n++}
+    if(!bad&&k==1&&T.niche&&nv==0&&H(i,j,di*5+dj+90)<T.niche&&WPKM.dk_cr_niche_a){const nb=H(i*3+di,j*7+dj,91)<.5;add(nb?'dk_cr_niche_b':'dk_cr_niche_a',fx,y0+12+k*40*sy,fz,a,1,sy,col,T.moss);
+     if(H(i,j,92)<.85)add(nb?'dk_cr_bones_b':'dk_cr_bones_a',fx,y0+12+k*40*sy,fz,a,1,sy,[.86,.82,.7],T.moss);n+=2;continue}
+    add(bad?WX[Math.floor(H(i,j,k+40)*2)]:W[Math.floor(H(i+di,j+dj,k+9)*5)],fx,y0+12+k*40*sy,fz,a,1,sy,col,T.moss);n++}
    if(T.ivy&&WPKM.dk_ov_ivy_a&&H(i,j,di*3+dj+70)<T.ivy){add(H(i,j,71)<.5?'dk_ov_ivy_a':'dk_ov_ivy_b',fx,top+4,fz,a,1,.7+H(i,j,72)*.8,col,T.moss);n++}
    if(T.root&&WPKM.dk_ov_root_a&&nv==0&&H(i,j,di*3+dj+75)<T.root){add('dk_ov_root_a',fx,0,fz,a,1,1,[.36,.27,.18],T.moss);n++}
    add('dk_st_corn_a',fx,top,fz,a,1,1,col,T.moss);n++;
@@ -20265,20 +20273,26 @@ window.DGVERT=function(add,gv,ch,H,colOf){if(window.DGSHOW)return 0;if(!window.W
 
 
 /* ==== mod 72_levels.js ==== */
-/* ================= FLOOR LEVELS (2.87): raised platforms and sunken courts =================
-   Some larger rooms in the built-stone themes (crypt, stone halls, water halls, overgrown ruins) get a raised platform
-   or a sunken court in the middle, 32 units up or down, with a ring of normal floor left around it so every doorway
-   stays at floor level. Stairs (one cell, on two opposite sides) are the only way between levels: the edges are
-   walls you cannot walk over. Movement, enemy pathing and the player's click-to-move all respect this:
+/* ================= FLOOR LEVELS =================
+   3.5: a dungeon floor is one continuous floor plan with whole sections at two heights, the ground level and a raised
+   level 32 units up. Rooms take a level (rooms next to each other usually share it, so most walking is across broad
+   level floors); every corridor section takes the level of most of the rooms it joins; wherever a corridor meets a
+   room at the other level, a two-cell stairway is set in a clean straight stretch of that corridor (walls both sides,
+   no side openings, nothing standing on it) with a landing at each end. If there is no such stretch the room keeps
+   the corridor's level; if the result would cut anything off, the floor is generated flat.
+   (2.87 put small raised or sunken platforms in the middle of rooms instead; those are gone.)
+   Movement, enemy pathing and click-to-move respect levels:
    - gpush keeps every walker on its own level (a walker that steps into a cell it cannot reach from where it was is
      pushed back); flyers ignore levels
    - the breadth-first flow fields (bfs / stepTo) only link cells that connect, so foes walk round to the stairs
    - click-to-move and the newer nav check a straight line for level edges before walking it
-   Drawing: every figure drawn through CHM.setF stands on the floor under it (patches.py); GHT, used by ground
-   effects, the camera target and ground picking, returns the floor height in dungeons too; screen labels (scr3)
-   follow. The structure stage builds the stairs (dk_vt_flight_a), retaining walls with a coping, and corner quoins;
-   floor tiles sit at each cell's level.
-   Levels are worked out from the dungeon's seed just before it is built (DGLV_gen), so every player gets the same. */
+   - stair cells side by side connect, so a wide stair can be crossed at a slant
+   Drawing: every figure drawn through CHM.setF stands on the floor under it (patches.py); GHT (ground effects, the
+   camera target, ground picking) returns the floor height; screen labels (scr3) follow. The stone kit (62_dgkit) sets
+   floor tiles, wall faces, props and pillars on the level of the floor beside them; this file builds the stairs.
+   Levels are worked out from the dungeon's seed just before it is built (DGLV_gen), so every player gets the same.
+   Debugging: DGLV.rep (also window.DGLVREP) is the floor's report: levels, stairs, fallbacks, reachability.
+   DGLVMAP() draws the floor plan by level; F8 shows it in game. */
 var DGLV=null,LVHT=32;
 function LVON(){return!!(DGLV&&typeof DGG!='undefined'&&DGG&&DGLV.g===DGG)}
 function LVCH(i,j){if(!LVON()||i<0||j<0||i>=DGW||j>=DGH)return 0;const k=j*DGW+i;return DGLV.r[k]?DGLV.lo[k]:DGLV.h[k]}
@@ -20288,7 +20302,7 @@ function LVH(x,y){if(!LVON())return 0;const i=Math.floor(x/CSZ),j=Math.floor(y/C
  const fx=(x-i*CSZ)/CSZ,fy=(y-j*CSZ)/CSZ,t=Math.max(0,Math.min(1,r==1?fx:r==2?1-fx:r==3?fy:1-fy));return DGLV.lo[k]+(DGLV.hi[k]-DGLV.lo[k])*t}
 /* a cell on or next to a level change (no props there) */
 function LVEDGE(i,j){if(!LVON())return false;const k0=j*DGW+i;if(DGLV.r[k0])return true;const h0=DGLV.h[k0];
- for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const a=i+di,b=j+dj;if(a<0||b<0||a>=DGW||b>=DGH)continue;const k=b*DGW+a;if(DGLV.r[k]||Math.abs(DGLV.h[k]-h0)>.5)return true}return false}
+ for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const a=i+di,b=j+dj;if(a<0||b<0||a>=DGW||b>=DGH)continue;const k=b*DGW+a;if(DGG[k]!==0)continue;if(DGLV.r[k]||Math.abs(DGLV.h[k]-h0)>.5)return true}return false}
 /* can a walker pass between neighbouring cells c and k? */
 const LVDIR=[[0,0],[1,0],[-1,0],[0,1],[0,-1]];
 function LVOK(c,k){if(c===k||!LVON())return true;const R=DGLV.r,Hh=DGLV.h,ci=c%DGW,cj=(c-ci)/DGW,ki=k%DGW,kj=(k-ki)/DGW,di=ki-ci,dj=kj-cj;
@@ -20297,7 +20311,8 @@ function LVOK(c,k){if(c===k||!LVON())return true;const R=DGLV.r,Hh=DGLV.h,ci=c%D
  if(!rc&&!rk){if(Math.abs(Hh[c]-Hh[k])>.5)return false;if(di&&dj)return LVOK(c,cj*DGW+ki)&&LVOK(c,kj*DGW+ci);return true}
  if(di&&dj)return false;
  const end=(r,ri,rj,ni,nj,rr)=>{const d=LVDIR[r],up=ni-ri==d[0]&&nj-rj==d[1],dn=ni-ri==-d[0]&&nj-rj==-d[1],rk_=rj*DGW+ri,nk=nj*DGW+ni;
-  if(rr)return(up||dn)&&DGLV.r[nk]==r;/* two stair cells in a row */
+  if(rr){if(DGLV.r[nk]!=r)return false;if(up)return Math.abs(DGLV.lo[nk]-DGLV.hi[rk_])<.5;if(dn)return Math.abs(DGLV.hi[nk]-DGLV.lo[rk_])<.5;
+   /* side by side: the same step */return Math.abs(DGLV.lo[nk]-DGLV.lo[rk_])<.5&&Math.abs(DGLV.hi[nk]-DGLV.hi[rk_])<.5}
   if(up)return Math.abs(Hh[nk]-DGLV.hi[rk_])<.5;if(dn)return Math.abs(Hh[nk]-DGLV.lo[rk_])<.5;return false};
  if(rc&&rk)return end(rc,ci,cj,ki,kj,1);
  return rc?end(rc,ci,cj,ki,kj,0):end(rk,ki,kj,ci,cj,0)}
@@ -20306,33 +20321,121 @@ function LVSEG(a,b){if(!LVON())return true;const dx=b.x-a.x,dy=b.y-a.y,n=Math.ce
  for(let s=1;s<=n;s++){const x=a.x+dx*s/n,y=a.y+dy*s/n,k=Math.floor(y/CSZ)*DGW+Math.floor(x/CSZ);if(k!==c){if(!LVOK(c,k))return false;c=k}}return true}
 
 /* ---------- generation ---------- */
+const LVSTEP=2;/* cells per stairway: 32 up over 80 units */
 function DGLV_gen(bk){DGLV=null;try{if(window.DGSHOW||typeof DGG=='undefined'||!DGG||!window.WPKM||!WPKM.dk_vt_flight_a||typeof DGR=='undefined'||!DGR||!DGR.length)return;
- const N=DGW*DGH,L={g:DGG,h:new Float32Array(N),r:new Int8Array(N),lo:new Float32Array(N),hi:new Float32Array(N),rects:[]};
- const seed=((window.DGLAST&&DGLAST.seed)||1)>>>0,Hs=(a,b)=>{let h=(seed^Math.imul(a+1,0x9E3779B1)^Math.imul(b+7,0x85EBCA77))>>>0;h^=h>>>16;h=Math.imul(h,0x7feb352d);h^=h>>>15;h=Math.imul(h,0x846ca68b);h^=h>>>16;return(h>>>0)/4294967296};
- const gv=(i,j)=>i<0||j<0||i>=DGW||j>=DGH?1:DGG[j*DGW+i],tok=(i,j)=>{const tb=thN(i,j);return!!(window.DGTH&&DGTH[tb])};
- const keep=[];try{if(DGX&&DGX.start)keep.push(DGX.start);if(DGX&&DGX.exit)keep.push(DGX.exit);if(typeof portal!='undefined'&&portal)keep.push(portal);for(const c of(typeof CH!='undefined'?CH:[]))keep.push(c);for(const q of(typeof QN!='undefined'?QN:[]))if(q.fl===fl)keep.push(q)}catch(e){}
- const pil=(typeof OB!='undefined'?OB:[]).filter(o=>!o.sm);
- const PROB={crypt:.6,grass:.55,water:.5,forest:.45};let made=0;
- for(let ri=1;ri<DGR.length&&made<3;ri++){const r=DGR[ri];if(r.x0==null||r.w<8||r.h<8)continue;if(DGX&&DGX.boss&&ri==2)continue;
-  const tb=thN(r.cx,r.cy);if(!PROB[tb]||(!window.BENCHFULL&&Hs(ri,1)>PROB[tb]))continue;
-  /* the biggest clear rectangle (3x3 to 7x7) with a ring of open floor round it, nearest the room's middle */
-  const X0=(x0_,y0_,x1_,y1_)=>{for(let j=y0_-1;j<=y1_+1;j++)for(let i=x0_-1;i<=x1_+1;i++){if(gv(i,j)!==0||!tok(i,j)||L.h[j*DGW+i]||L.r[j*DGW+i])return false}
-   const A=(x0_-1)*CSZ,B=(y0_-1)*CSZ,C=(x1_+2)*CSZ,D=(y1_+2)*CSZ,inb=(o,m)=>o.x>A-m&&o.x<C+m&&o.y>B-m&&o.y<D+m;return!(keep.some(o=>inb(o,20))||pil.some(o=>inb(o,o.r||20)))};
-  let best=null;
-  for(let w=Math.min(7,r.w-4);w>=3&&!best;w--)for(let h=Math.min(7,r.h-4);h>=3;h--){if(best&&best.w*best.h>=w*h)continue;let bd=1e9,bb=null;
-   for(let y0_=r.y0+2;y0_+h-1<=r.y1-2;y0_++)for(let x0_=r.x0+2;x0_+w-1<=r.x1-2;x0_++){const d=Math.abs(x0_+w/2-r.x0-r.w/2)+Math.abs(y0_+h/2-r.y0-r.h/2);if(d>=bd)continue;if(X0(x0_,y0_,x0_+w-1,y0_+h-1)){bd=d;bb={x0:x0_,y0:y0_,w,h}}}
-   if(bb&&(!best||bb.w*bb.h>best.w*best.h))best=bb}
-  if(!best)continue;
-  const w=best.w,h=best.h,x0=best.x0,y0=best.y0,x1=x0+w-1,y1=y0+h-1;
-  const up=Hs(ri,4)<.5,H=up?LVHT:-LVHT;
-  for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++)L.h[j*DGW+i]=H;
-  /* stairs: the middle of two opposite sides */
-  const ax=Hs(ri,5)<.5,st=[];
-  if(ax){const j=y0+Math.floor(h/2);st.push([x0,j,1],[x1,j,2])}else{const i=x0+Math.floor(w/2);st.push([i,y0,3],[i,y1,4])}
-  for(const[i,j,d]of st){const k=j*DGW+i;/* d = the way into the room's middle; a raised stair climbs that way, a sunken one climbs out */
-   const rd=up?d:(d==1?2:d==2?1:d==3?4:3);L.r[k]=rd;L.lo[k]=up?0:H;L.hi[k]=up?H:0;L.h[k]=(L.lo[k]+L.hi[k])/2}
-  L.rects.push({x0,y0,x1,y1,H,up,tb,st});made++}
- if(L.rects.length)DGLV=L}catch(e){console.warn('levels',e);DGLV=null}}
+ const rep={seed:((window.DGLAST&&DGLAST.seed)||1)>>>0,layout:(window.DGLAST&&DGLAST.layout)||'',fl:typeof fl!='undefined'?fl:0,ok:false,why:'',groups:0,raised:[],stairs:[],fallback:[],unreach:0,cliffs:0};
+ DGLV={g:null,rep};/* a report with no levels, until levels are made */
+ if(DGX&&DGX.boss){rep.why='boss floor';return}
+ const N=DGW*DGH,seed=rep.seed,Hs=(a,b)=>{let h=(seed^Math.imul(a+1,0x9E3779B1)^Math.imul(b+7,0x85EBCA77))>>>0;h^=h>>>16;h=Math.imul(h,0x7feb352d);h^=h>>>15;h=Math.imul(h,0x846ca68b);h^=h>>>16;return(h>>>0)/4294967296};
+ const G=DGG,W_=DGW,H_=DGH,isF=k=>G[k]===0,tok=k=>{const i=k%W_,j=(k-i)/W_;return!!(window.DGTH&&DGTH[thN(i,j)])};
+ const NB=[[1,0],[-1,0],[0,1],[0,-1]],nb=(k,d)=>{const i=k%W_+d[0],j=(k-k%W_)/W_+d[1];return i<0||j<0||i>=W_||j>=H_?-1:j*W_+i};
+ /* objects nothing may be built under */
+ const keep=[];try{if(DGX&&DGX.start)keep.push(DGX.start);if(DGX&&DGX.exit)keep.push(DGX.exit);if(typeof portal!='undefined'&&portal)keep.push(portal);for(const c of(typeof CH!='undefined'?CH:[]))keep.push(c);for(const q of(typeof QN!='undefined'?QN:[]))if(q.fl===fl)keep.push(q);for(const o of(typeof OB!='undefined'?OB:[]))keep.push(o)}catch(e){}
+ const occ=new Uint8Array(N);for(const o of keep){const r=(o.r||14)+10;for(let j=Math.floor((o.y-r)/CSZ);j<=Math.floor((o.y+r)/CSZ);j++)for(let i=Math.floor((o.x-r)/CSZ);i<=Math.floor((o.x+r)/CSZ);i++)if(i>=0&&j>=0&&i<W_&&j<H_)occ[j*W_+i]=1}
+ /* 1. rooms: floor cells inside each room's rectangle; rooms that overlap or touch become one group */
+ const nR=DGR.length,par=[...Array(nR).keys()],fnd=a=>{while(par[a]!==a)a=par[a]=par[par[a]];return a},uni=(a,b)=>{a=fnd(a);b=fnd(b);if(a!==b)par[Math.max(a,b)]=Math.min(a,b)};
+ const rid=new Int16Array(N).fill(-1),pitR=new Uint8Array(nR);
+ for(let ri=0;ri<nR;ri++){const r=DGR[ri];if(r.x0==null)continue;for(let j=Math.max(0,r.y0);j<=Math.min(H_-1,r.y1);j++)for(let i=Math.max(0,r.x0);i<=Math.min(W_-1,r.x1);i++){const k=j*W_+i;if(G[k]===2)pitR[ri]=1;if(!isF(k))continue;if(rid[k]>=0)uni(rid[k],ri);else rid[k]=ri}}
+ for(let k=0;k<N;k++)if(rid[k]>=0)for(const d of NB){const q=nb(k,d);if(q>=0&&rid[q]>=0)uni(rid[k],rid[q])}
+ const grp=new Int16Array(N).fill(-1);for(let k=0;k<N;k++)if(rid[k]>=0)grp[k]=fnd(rid[k]);
+ /* a group may rise only if it is all built stone and has no pit */
+ const gOK={},gCells={};for(let k=0;k<N;k++){const g=grp[k];if(g<0)continue;(gCells[g]=gCells[g]||[]).push(k);if(gOK[g]===undefined)gOK[g]=true;if(!tok(k))gOK[g]=false}
+ for(let ri=0;ri<nR;ri++)if(pitR[ri])gOK[fnd(ri)]=false;
+ const groups=Object.keys(gCells).map(Number);rep.groups=groups.length;
+ /* 2. corridor sections: the connected floor outside every room */
+ const cid=new Int16Array(N).fill(-1),cOK=[],cG=[];let nC=0;
+ for(let k0=0;k0<N;k0++){if(!isF(k0)||grp[k0]>=0||cid[k0]>=0)continue;const c=nC++,st=[k0],tg=new Set();cid[k0]=c;let ok=true;
+  while(st.length){const k=st.pop();if(!tok(k))ok=false;for(const d of NB){const q=nb(k,d);if(q<0||!isF(q))continue;if(grp[q]>=0){tg.add(grp[q]);continue}if(cid[q]<0){cid[q]=c;st.push(q)}}}
+  cOK[c]=ok;cG[c]=[...tg].sort((a,b)=>a-b)}
+ /* 3. levels: out from the start room over the room graph; a neighbour usually shares its level */
+ const g0=grp[(()=>{const s=DGX&&DGX.start;if(!s)return-1;return Math.floor(s.y/CSZ)*W_+Math.floor(s.x/CSZ)})()]??-1;
+ const lev={},lock={};for(const g of groups){if(!gOK[g]){lev[g]=0;lock[g]=1}}
+ const gAdj={};for(let c=0;c<nC;c++)for(const g of cG[c])(gAdj[g]=gAdj[g]||[]).push(c);
+ const start=g0>=0?g0:groups[0];if(start==null){rep.why='no rooms';return}
+ if(!lock[start])lev[start]=Hs(1,1)<.35?1:0;const q=[start],seen=new Set([start]);let flips=0;
+ while(q.length){const g=q.shift();for(const c of gAdj[g]||[])for(const h of cG[c]){if(seen.has(h))continue;seen.add(h);q.push(h);if(lock[h])continue;
+   const fl_=flips<3&&cOK[c]&&Hs(h,2)<.42;lev[h]=fl_?1-lev[g]:lev[g];if(fl_)flips++}}
+ for(const g of groups)if(lev[g]==null)lev[g]=0;
+ /* 4. resolve: each corridor section takes its rooms' usual level; a room at the other level gets a stairway */
+ const cLev=[],cForce={};let plan=null;
+ const why=w=>{rep.whyRun=rep.whyRun||{};rep.whyRun[w]=(rep.whyRun[w]||0)+1;return null},runFor=(c,g,used)=>{/* every place the section touches the room needs a clean straight stretch */
+  const touch=[];for(const k of gCells[g])for(const d of NB){const q_=nb(k,d);if(q_>=0&&cid[q_]===c)touch.push([q_,d])}
+  const byK=new Map();for(const[k,d]of touch){const a=byK.get(k);if(a&&(a[0]!==d[0]||a[1]!==d[1]))byK.set(k,'x');else if(!a)byK.set(k,d)}
+  const runs=[],done=new Set();
+  for(const[k0,d0]of byK){if(done.has(k0))continue;if(d0==='x')return why('corner');
+   /* the doorway: the straight line of touching cells across the corridor */
+   const px=d0[1]!==0?1:0,py=d0[0]!==0?1:0,line=[k0];done.add(k0);
+   for(const sg of[1,-1]){let k=k0;for(;;){const n_=nb(k,[px*sg,py*sg]);if(n_<0||!byK.has(n_)||done.has(n_))break;const dd=byK.get(n_);if(dd==='x'||dd[0]!==d0[0]||dd[1]!==d0[1])return why('bent doorway');done.add(n_);line.push(n_);k=n_}}
+   if(line.length>6)return why('wide doorway');
+   line.sort((a,b)=>a-b);const ends=[nb(line[0],[-px,-py]),nb(line[line.length-1],[px,py])];
+   let S=0;const occL=[];for(let s_=0;s_<12;s_++){const L=line.map(k=>{let q_=k;for(let t=0;t<s_;t++){q_=nb(q_,d0);if(q_<0)return-1}return q_});
+    if(L.some(k=>k<0||cid[k]!==c||!tok(k)||used.has(k))){if(!s_)why(L.some(k=>k<0||cid[k]!==c)?'s0 not corridor':L.some(k=>used.has(k))?'s0 used':'s0 theme');break}occL[s_]=L.some(k=>occ[k]);
+    const E2=ends.map(e=>{let q_=e;for(let t=0;t<s_&&q_>=0;t++)q_=nb(q_,d0);return q_});if(E2.some(e=>e<0||G[e]!==1)){if(!s_)why('s0 side open');break}
+    /* nothing opens off the side; the far end may open straight into a room already at the corridor's level */
+    let far=false;if(s_>0&&L.some(k=>NB.some(d=>{const z=nb(k,d);if(z<0||grp[z]<0)return false;if(d[0]===d0[0]&&d[1]===d0[1]&&lev[grp[z]]===cLev[c]){far=true;return false}return true})))break;
+    S=s_+1;if(far)break}
+   if(S<LVSTEP+2)return why('short:'+S);
+   /* the stair in the middle of the stretch, clear of anything standing there (a landing may hold things) */
+   const pref=Math.max(1,Math.min(S-LVSTEP-1,Math.floor((S-LVSTEP)/2)));let t0=-1;
+   for(let o=0;o<S&&t0<0;o++)for(const t of[pref-o,pref+o]){if(t<1||t>S-LVSTEP-1)continue;let fr=true;for(let u=0;u<LVSTEP;u++)if(occL[t+u])fr=false;if(fr){t0=t;break}}
+   if(t0<0)return why('blocked');
+   runs.push({line,d:d0,S,t0})}
+  return runs};
+ for(let it=0;it<2*(nR+nC)+4;it++){
+  for(let c=0;c<nC;c++){if(cForce[c]!=null){cLev[c]=cForce[c];continue}if(!cOK[c]){cLev[c]=0;continue}const gs=cG[c];if(!gs.length){cLev[c]=0;continue}
+   let n1=0;for(const g of gs)n1+=lev[g];cLev[c]=n1*2>gs.length?1:n1*2<gs.length?0:lev[gs[0]]}
+  let changed=false;const used=new Set(),P_=[];
+  for(let c=0;c<nC&&!changed;c++)for(const g of cG[c]){if(lev[g]===cLev[c])continue;
+   const runs=cOK[c]?runFor(c,g,used):null;
+   if(!runs){/* no clean stretch: the room keeps the corridor's level */
+    if(!lock[g]){rep.fallback.push({room:g,corridor:c,from:lev[g],to:cLev[c]});lev[g]=cLev[c];lock[g]=1;changed=true;break}
+    if(cForce[c]==null){rep.fallback.push({corridor:c,room:g,to:lev[g]});cForce[c]=lev[g];changed=true;break}
+    rep.why='unresolvable';return}
+   for(const r of runs){for(let s_=0;s_<Math.min(r.S,r.t0+LVSTEP+2);s_++)for(const k of r.line){let q_=k;for(let t=0;t<s_;t++)q_=nb(q_,r.d);used.add(q_)}P_.push({c,g,a:lev[g],b:cLev[c],...r})}}
+  if(!changed){plan=P_;break}}
+ if(!plan){rep.why='did not settle';return}
+ /* 5. heights */
+ const L={g:DGG,h:new Float32Array(N),r:new Int8Array(N),lo:new Float32Array(N),hi:new Float32Array(N),rects:[],st:[],rep};
+ for(let k=0;k<N;k++){if(!isF(k))continue;L.h[k]=(grp[k]>=0?lev[grp[k]]:cid[k]>=0?cLev[cid[k]]:0)*LVHT}
+ const dirOf=d=>d[0]==1?1:d[0]==-1?2:d[1]==1?3:4;
+ for(const p of plan){const a=p.a*LVHT,b=p.b*LVHT,cells=[];
+  for(let s_=0;s_<p.t0+LVSTEP;s_++)for(const k0 of p.line){let k=k0;for(let t=0;t<s_;t++)k=nb(k,p.d);
+   if(s_<p.t0){L.h[k]=a;continue}/* the landing on the room side */
+   const u0=(s_-p.t0)/LVSTEP,u1=(s_-p.t0+1)/LVSTEP,y0=a+(b-a)*u0,y1=a+(b-a)*u1;L.r[k]=dirOf(b>a?p.d:[-p.d[0],-p.d[1]]);L.lo[k]=Math.min(y0,y1);L.hi[k]=Math.max(y0,y1);L.h[k]=(L.lo[k]+L.hi[k])/2;cells.push(k)}
+  const k0=p.line[0];L.st.push({room:p.g,corridor:p.c,from:p.a,to:p.b,i:k0%W_,j:(k0-k0%W_)/W_,d:p.d,w:p.line.length,cells})}
+ /* everything at one level is no level at all: keep the floor flat */
+ let mn=1e9,mx=-1e9;for(let k=0;k<N;k++)if(isF(k)){mn=Math.min(mn,L.h[k]);mx=Math.max(mx,L.h[k])}
+ if(mx-mn<.5){rep.why=rep.fallback.length?'all one level after fallbacks':'all one level';return}
+ if(mn>.5){for(let k=0;k<N;k++){if(isF(k))L.h[k]-=mn;if(L.r[k]){L.lo[k]-=mn;L.hi[k]-=mn}}}
+ for(const g of groups)if(L.h[gCells[g][0]]>.5)rep.raised.push(g);
+ rep.stairs=L.st.map(s=>({room:s.room,at:[s.i,s.j],w:s.w,dir:s.d.join(','),up:s.to>s.from}));
+ /* 6. validate: everything reachable on the flat floor must still be reachable, and no drop without a stair */
+ const chk=DGLV_check(L);rep.unreach=chk.unreach;rep.cliffs=chk.cliffs;rep.unreachCells=chk.cells;
+ if(chk.unreach||chk.cliffs){rep.why='validation failed';console.warn('[levels] seed '+seed+': '+chk.unreach+' unreachable cells, '+chk.cliffs+' drops without a stair; floor kept flat');DGLV={g:null,rep};return}
+ rep.ok=true;DGLV=L;
+ console.info('[levels] seed '+seed+' '+rep.layout+': '+rep.raised.length+'/'+rep.groups+' room groups raised, '+L.st.length+' stairways, '+rep.fallback.length+' fallbacks, all reachable')}
+ catch(e){console.warn('levels',e);DGLV=null}finally{try{window.DGLVREP=DGLV&&DGLV.rep}catch(e){}}}
+/* reachability with and without levels, from the start; drops between neighbouring floor cells with no stair */
+function DGLV_check(L){const N=DGW*DGH,G=DGG,W_=DGW;let s0=-1;try{const s=DGX.start;s0=Math.floor(s.y/CSZ)*W_+Math.floor(s.x/CSZ)}catch(e){}
+ if(s0<0||G[s0]!==0){for(let k=0;k<N;k++)if(G[k]===0){s0=k;break}}
+ const flood=lv=>{const old=DGLV;DGLV=lv;const f=new Uint8Array(N);if(s0<0){DGLV=old;return f}f[s0]=1;const q=[s0];
+  try{for(let h=0;h<q.length;h++){const c=q[h],i=c%W_,j=(c-i)/W_;for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1]]){const a=i+di,b=j+dj;if(a<0||b<0||a>=W_||b>=DGH)continue;const k=b*W_+a;if(f[k]||G[k]!==0)continue;if(lv&&!LVOK(c,k))continue;f[k]=1;q.push(k)}}}finally{DGLV=old}return f};
+ const A=flood(null),B=flood(L),cells=[];let unreach=0,cliffs=0;for(let k=0;k<N;k++)if(A[k]&&!B[k]){unreach++;if(cells.length<200)cells.push(k)}
+ for(let k=0;k<N;k++){if(G[k]!==0||L.r[k])continue;const i=k%W_;for(const k2 of[i+1<W_?k+1:-1,k+W_<N?k+W_:-1]){if(k2<0||G[k2]!==0||L.r[k2])continue;if(Math.abs(L.h[k]-L.h[k2])>.5)cliffs++}}
+ return{unreach,cliffs,cells}}
+/* the floor plan by level: grey ground, gold raised, blue stairs (the arrow points up), red cut off, green start, violet exit */
+function DGLVMAP(px){px=px||6;if(typeof DGG=='undefined'||!DGG)return null;const c=document.createElement('canvas');c.width=DGW*px;c.height=DGH*px;const g=c.getContext('2d'),on=LVON(),L=DGLV;
+ const bad=new Set((L&&L.rep&&L.rep.unreachCells)||[]);
+ for(let j=0;j<DGH;j++)for(let i=0;i<DGW;i++){const k=j*DGW+i,v=DGG[k];let col=v===1?'#141210':v===2?'#2a0e0e':'#6b6760';
+  if(v===0&&on){if(L.r[k])col='#3aa0e0';else if(L.h[k]>.5)col='#c99a3a'}if(bad.has(k))col='#e03030';g.fillStyle=col;g.fillRect(i*px,j*px,px,px);
+  if(v===0&&on&&L.r[k]){const d=LVDIR[L.r[k]],cx=i*px+px/2,cy=j*px+px/2;g.strokeStyle='#fff';g.lineWidth=1;g.beginPath();g.moveTo(cx-d[0]*px*.35,cy-d[1]*px*.35);g.lineTo(cx+d[0]*px*.35,cy+d[1]*px*.35);g.stroke()}}
+ const dot=(o,col)=>{if(!o)return;g.fillStyle=col;g.beginPath();g.arc(o.x/CSZ*px,o.y/CSZ*px,px*.8,0,7);g.fill()};try{dot(DGX.start,'#3ad06a');dot(DGX.exit,'#a05ae0')}catch(e){}
+ return c}
+/* F8: the floor plan in a corner of the screen, with you on it */
+(function(){let on=false,cv=null,tm=0;const draw=()=>{if(!on)return;try{if(!DGG||camp){if(cv)cv.style.display='none';return}const m=DGLVMAP(5);if(!m)return;if(!cv){cv=document.createElement('canvas');cv.id='lvmap';cv.style.cssText='position:fixed;right:12px;top:90px;z-index:60;pointer-events:none;background:transparent!important;border:1px solid #b08a4a!important;max-height:70vh;width:auto;image-rendering:pixelated';document.body.appendChild(cv)}
+  cv.width=m.width;cv.height=m.height+14;const g=cv.getContext('2d');g.fillStyle='#0c0a08';g.fillRect(0,0,cv.width,cv.height);g.drawImage(m,0,14);g.fillStyle='#fff';g.beginPath();g.arc(P.x/CSZ*5,14+P.y/CSZ*5,4,0,7);g.fill();
+  const r=DGLV&&DGLV.rep;g.fillStyle='#e8d8b0';g.font='10px monospace';g.fillText(r?(r.ok?r.raised.length+' raised · '+r.stairs.length+' stairs · '+r.fallback.length+' fb':'flat: '+(r.why||'')):'flat',3,10);cv.style.display='block'}catch(e){}};
+ addEventListener('keydown',e=>{if(e.key==='F8'){e.preventDefault();on=!on;if(!on&&cv)cv.style.display='none';else draw()}});setInterval(draw,600)})();
 
 /* ---------- walking ---------- */
 function gpush(e,rad,fy){if(!DGG)return;const Lv=!fy&&LVON();let ref=-1;
@@ -20354,24 +20457,15 @@ if(typeof navClear=='function'){const _nc=navClear;navClear=function(e,tx,ty,fy)
 
 /* ---------- building ---------- */
 window.DGLVBUILD=function(add,gv,ch,H,colOf){if(!LVON()||!WPKM.dk_vt_flight_a)return 0;let n=0;const R=DGLV.r,Hh=DGLV.h,W=['dk_st_wall_a','dk_st_wall_b','dk_st_wall_c','dk_st_wall_d','dk_st_wall_e'];
- const st=k=>R[k]?{r:R[k],lo:DGLV.lo[k],hi:DGLV.hi[k]}:{r:0,h:Hh[k]};
- /* a retaining wall on the edge between cells a (high side) and b (low side), facing b, from yb up to ya */
+ /* a retaining wall on the edge between cells a (high side) and b (low side), facing b, from yb up to ya.
+    3.5: the generator never leaves a drop without a stair (DGLV_check refuses such a floor), so this is a safety net */
  const wall=(ai,aj,bi,bj,ya,yb,tb,T)=>{const di=ai-bi,dj=aj-bj,x=bi*CSZ+20+di*20,z=bj*CSZ+20+dj*20,a=Math.atan2(-di,-dj),hgt=ya-yb,col=colOf(tb,ai,aj,240+di*3+dj);if(hgt<2)return;
   const cap=Math.min(8.8,hgt*.4),sy=(hgt-cap)/40;add(W[Math.floor(H(ai*3+bi,aj*5+bj,241)*5)],x,yb,z,a,1,sy,col,T.moss);add('dk_st_corn_a',x,ya-cap,z,a,1,cap/8.8,col,T.moss);n+=2};
- for(const rc of DGLV.rects){const tb=rc.tb,T=DGTH[tb];if(!T)continue;
-  for(let j=rc.y0-1;j<=rc.y1+1;j++)for(let i=rc.x0-1;i<=rc.x1+1;i++){const k=j*DGW+i;
-   for(const[di,dj]of[[1,0],[0,1]]){const i2=i+di,j2=j+dj;if(i2>rc.x1+1||j2>rc.y1+1)continue;if(gv(i,j)!==0||gv(i2,j2)!==0)continue;const k2=j2*DGW+i2,A=st(k),B=st(k2);
-    if(!A.r&&!B.r){if(Math.abs(A.h-B.h)<.5)continue;if(A.h>B.h)wall(i,j,i2,j2,A.h,B.h,tb,T);else wall(i2,j2,i,j,B.h,A.h,tb,T);continue}
-    if(A.r&&B.r)continue;
-    /* a stair beside a raised cell: the platform's side wall runs down beside the steps */
-    const [Ri,Rj,Rs,Ni,Nj,Ns]=A.r?[i,j,A,i2,j2,B]:[i2,j2,B,i,j,A];const d=LVDIR[Rs.r],along=(Ni-Ri)==d[0]&&(Nj-Rj)==d[1]||(Ni-Ri)==-d[0]&&(Nj-Rj)==-d[1];if(along)continue;
-    if(Ns.h>Rs.lo+.5)wall(Ni,Nj,Ri,Rj,Ns.h,Rs.lo,tb,T)}}
-  /* stairs */
-  for(const[i,j]of rc.st){const k=j*DGW+i,d=LVDIR[R[k]],x=i*CSZ+20,z=j*CSZ+20;add('dk_vt_flight_a',x,DGLV.lo[k],z,Math.atan2(d[0],d[1]),1,(DGLV.hi[k]-DGLV.lo[k])/LVHT,colOf(tb,i,j,250),T.moss);n++}
-  /* corner stones where a raised platform's two retaining walls meet */
-  if(rc.up)for(let j=rc.y0;j<=rc.y1;j++)for(let i=rc.x0;i<=rc.x1;i++){const k=j*DGW+i;if(R[k])continue;
-   for(const[di,dj]of[[1,1],[1,-1],[-1,1],[-1,-1]]){const lo=(a,b)=>{const q=b*DGW+a;return R[q]?DGLV.lo[q]<rc.H-.5:Hh[q]<rc.H-.5};if(!lo(i+di,j)||!lo(i,j+dj)||!lo(i+di,j+dj))continue;
-    const a=di==dj?(di>0?0:Math.PI):Math.atan2(-dj,0),cx=i*CSZ+20+di*20,cz=j*CSZ+20+dj*20;add('dk_st_quoin_a',cx,0,cz,a,1,(rc.H-Math.min(8.8,rc.H*.4))/40,colOf(tb,i,j,260),T.moss);n++}}}
+ for(let j=0;j<DGH;j++)for(let i=0;i<DGW;i++){const k=j*DGW+i;if(gv(i,j)!==0)continue;const tb=thN(i,j),T=DGTH[tb];if(!T)continue;
+  /* a stair cell: one flight, half the climb (a stairway is two cells) */
+  if(R[k]){const d=LVDIR[R[k]];add('dk_vt_flight_a',i*CSZ+20,DGLV.lo[k],j*CSZ+20,Math.atan2(d[0],d[1]),1,(DGLV.hi[k]-DGLV.lo[k])/LVHT,colOf(tb,i,j,250),T.moss);n++;continue}
+  for(const[di,dj]of[[1,0],[0,1]]){const i2=i+di,j2=j+dj;if(gv(i2,j2)!==0)continue;const k2=j2*DGW+i2;if(R[k2])continue;const a=Hh[k],b=Hh[k2];if(Math.abs(a-b)<.5)continue;
+   if(a>b)wall(i,j,i2,j2,a,b,tb,T);else wall(i2,j2,i,j,b,a,tb,T)}}
  return n};
 
 
