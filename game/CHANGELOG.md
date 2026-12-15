@@ -2,6 +2,16 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.5.2
+
+The Abomination is rebuilt as one solid body. Every part of it is fused into a single surface, so nothing floats and nothing has a gap.
+- The iron staples over every seam are gone; the seams are now dark stitching sewn into the skin.
+- The skull chain over its shoulders, the hanging chain at its throat, the skull belt buckle and the broken chains off its shackles are gone.
+- Its fists, collar, belt, spine, shackles and shoulder mouth are part of the same body.
+- Each head, and the claw, blade, spike, leg and mantle grafts, is one solid piece.
+- Hide grafts lie on the skin itself: Ooze Skin is glowing slime that swells over its body, Ectoplasm Veins and Sigil Brands are marked into the flesh, instead of orbs, dashes and crosses floating on top.
+- Golem Fists: the stone box round each forearm is now a stone sleeve that follows the arm, with the rune glow carved into it.
+
 ## 3.5.1
 
 - Town life: shopkeepers no longer stand frozen. Between customers they go about their work (Brannoch walks to the anvil and hammers, sparks flying; Sera Vane, Mother Ashbloom and Old Pell tend their shelves), come back to the counter as you approach and turn to face you. They greet you when you walk in and speak up now and then about what is true of you: gear near breaking, broken gear, your wounds, a heavy or empty purse, how deep you have been.
