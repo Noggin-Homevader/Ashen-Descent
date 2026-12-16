@@ -2,6 +2,19 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.5.8
+
+- Lingering zones no longer draw a circle, ring or crystal spikes on the ground. Each is made only of particles in its element, thickest at its edge so its reach still reads:
+  - Fire: little flames wandering and dancing over the ground, embers, heat haze and smoke (Cinder Rain and Ashfall also rain fire).
+  - Ice: frost mist hugging the ground, rime crystals forming, snowflakes and glints; Blizzard and hail drop ice shards from the sky.
+  - Lightning: forked arcs crawling over the ground, a bolt from above now and then, sparks and flickers.
+  - Holy: shafts of light rising, golden motes and glints, white feathers drifting down.
+  - Death: ghostly skulls rising and fading, green soul-wisps, a low sickly fog, bone chips.
+  - Nature: vines sprouting and curling out of the ground with leaves, petals and floating spores.
+  - Shadow: dark smoke rolling low with violet wisps (Smoke Bomb: a thick grey cloud). Water: rain, swirling droplets, mist. Earth: dust and jumping pebbles (molten ground adds lava). Wind: spiralling streaks and leaves. Arcane: rune motes and sparkles. Blade: steel glints.
+- Novas, fears and the moment a zone is placed: a ring of the element's particles runs out over the ground instead of a drawn pattern.
+- New particle shapes: ghostly skull, growing vine sprout.
+
 ## 3.5.7
 
 - Floor bosses: 3 ranks above the floor's home rank (was 2; hidden bosses 4). Their health is set from your own pace: every monster one rank or more above home that you kill is timed, and a boss gets enough health for about 80 seconds at that pace (never less than its rank formula, at most 15x). After 150 seconds a boss enrages once: +50% damage, +20% speed, skills ready sooner.
