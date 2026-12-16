@@ -2,6 +2,14 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.5.7
+
+- Floor bosses: 3 ranks above the floor's home rank (was 2; hidden bosses 4). Their health is set from your own pace: every monster one rank or more above home that you kill is timed, and a boss gets enough health for about 80 seconds at that pace (never less than its rank formula, at most 15x). After 150 seconds a boss enrages once: +50% damage, +20% speed, skills ready sooner.
+- Blizzard (and hail zones): ice falls from the sky across the circle for its whole duration, bursting into frost where it lands; no lingering patch on the ground.
+- Only sky spells fall from the sky (Meteor, Starfall, Sunfall, every '... Fall', lightning strikes, Stormcall, Rockfall, boulders, Smite, Judgment, Solar Wrath, Rain of Arrows, Doomsday, Cataclysm, Sky Cleaver). Other blasts burst where they land.
+- Mark skills write a rune circle on the ground (on your target or ahead of you) for the mark's duration + 2 s: enemies standing in it are Marked (+30% damage taken), Death Mark's circle also weakens.
+- Fixes: stash sort no longer throws on an unknown skill book; the options menu refresh no longer throws; the playtest log records lowest health correctly and the boss's health sizing.
+
 ## 3.5.6
 
 - The projectile upgrade path no longer adds extra projectiles, except on volley skills (Multishot, Arrow Volley, barrages, salvos), which still gain arrows. Instead:

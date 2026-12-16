@@ -1777,7 +1777,7 @@ else if(s.k=='storm'){for(let i=0;i<s.sn;i++)SCH.push({t:i*(s.dur||1.6)/s.sn,fn:
 else if(s.k=='zone'){const x=s.self?P.x:s.fw?P.x+f.x*s.fw:n?n.x:P.x+f.x*120,y=s.self?P.y:s.fw?P.y+f.y*s.fw:n?n.y:P.y+f.y*120;ZD.push({id,d0:s.dur,x,y,r:s.r,t:s.dur,tk:0,tick:.5,dm:s.d*m*.5/s.dur,ty:s.t,slow:s.slow,weak:s.weak,stn:s.ztn,heal:s.heal});fx(x,y,s.r,col)}
 else if(s.k=='wall'){const wd=s.cat=='range'?55:80,cx=P.x+f.x*wd,cy=P.y+f.y*wd;mkWall('p',Math.max(30,Math.min(W-30,cx)),Math.max(70,Math.min(H-30,cy)),f.x,f.y,{w:s.w,dur:s.dur,t:s.t,id,th:s.th,slow:s.slow,hp:(40+HREF()*.25)*(1+.04*ml(P.uses[id]||0))})}
 else if(s.k=='bar'){mkBar('p',P.x,P.y,{r:s.r,dur:s.dur,t:s.t,id,red:Math.min(.75,s.red+.01*ml(P.uses[id]||0)),pr:s.pr,hl:s.hl,hp:(90+HREF()*1.2)*(1+.04*ml(P.uses[id]||0))})}
-else if(s.k=='buff'&&s.bx){for(const k in s.bx){P.bf[k]=Math.max(P.bf[k]||0,s.bx[k]);try{BFSET(k,sl(id),s.bx[k])}catch(_){}}toast(s.n+'!')}else if(s.k=='buff'){{let bm_=s.bm||1.2;const up_=Math.random()<.22;if(up_)bm_=1+(bm_-1)*1.5;P.buff=s.dur||8;P.bm=bm_;toast(up_?'Surge! Empowered: +'+Math.round((bm_-1)*100)+'% damage':'Empowered: +'+Math.round((bm_-1)*100)+'% damage');if(up_)try{FT.push({x:P.x,y:P.y-40,t:.9,s:'SURGE',c:'#ffd23a'})}catch(e){}}}else if(s.k=='ward'){shAdd(id,(20+HREF()*.3)*(s.wm||1),s.dur||10);toast('Ward raised ('+(s.dur||10)+'s)');if(s.sh)try{mpBuffOut(id)}catch(e){}}else if(s.k=='haste'){P.bf.spd=10}else if(s.k=='regen'){try{P.regEl=s.t}catch(_){}const ht=mpHealTgt(300);if(ht){if(ht._m){ht._m.rgT=performance.now()+1e4;FT.push({x:ht.x,y:ht.y-24,t:.8,s:'Renew',c:'#9be39b'})}else mpEmit('evt',{k:'hl',to:ht.ghost,a:0,rg:10});FX.push({k:'bolt',a:{x:P.x,y:P.y},b:{x:ht.x,y:ht.y},t:.35,T:.35,c:'#9be39b'});FT.push({x:ht.x,y:ht.y-24,t:.8,s:'Renew',c:'#9be39b'})}else{P.bf.reg=s.dur||10;try{BFSET('reg',sl(id),s.dur||10)}catch(_){}}}else if(s.k=='mana'){P.mp=Math.min(mxm(),P.mp+mxm()*(s.mf||.4))}else if(s.k=='mark'){E.forEach(e=>{if(dist(e,n||P)<(s.mr||150))e.mk=Math.max(e.mk||0,s.md||8)});toast('Targets marked: +30% damage taken')}else if(s.k=='fear'){E.forEach(e=>{if(dist(e,P)<130)e.st=2.5});fx(P.x,P.y,130,c)}else if(s.k=='revive'){mpRevive(id)}else if(s.k=='heal'){const ht=s.f>=1||s.ar?null:mpHealTgt(300);if(ht){mpHealSend(ht,s.f||.3);FX.push({k:'bolt',a:{x:P.x,y:P.y},b:{x:ht.x,y:ht.y},t:.35,T:.35,c:'#9be39b'})}else{P.hp=Math.min(mxh(),P.hp+HREF()*(s.f||.3));FT.push({x:P.x,y:P.y-20,t:.8,s:'Heal',c:'#9be39b'});if(s.f>=1||s.ar)mpHealA(s.f||.3,s.ar||380,P.x,P.y)}}
+else if(s.k=='buff'&&s.bx){for(const k in s.bx){P.bf[k]=Math.max(P.bf[k]||0,s.bx[k]);try{BFSET(k,sl(id),s.bx[k])}catch(_){}}toast(s.n+'!')}else if(s.k=='buff'){{let bm_=s.bm||1.2;const up_=Math.random()<.22;if(up_)bm_=1+(bm_-1)*1.5;P.buff=s.dur||8;P.bm=bm_;toast(up_?'Surge! Empowered: +'+Math.round((bm_-1)*100)+'% damage':'Empowered: +'+Math.round((bm_-1)*100)+'% damage');if(up_)try{FT.push({x:P.x,y:P.y-40,t:.9,s:'SURGE',c:'#ffd23a'})}catch(e){}}}else if(s.k=='ward'){shAdd(id,(20+HREF()*.3)*(s.wm||1),s.dur||10);toast('Ward raised ('+(s.dur||10)+'s)');if(s.sh)try{mpBuffOut(id)}catch(e){}}else if(s.k=='haste'){P.bf.spd=10}else if(s.k=='regen'){try{P.regEl=s.t}catch(_){}const ht=mpHealTgt(300);if(ht){if(ht._m){ht._m.rgT=performance.now()+1e4;FT.push({x:ht.x,y:ht.y-24,t:.8,s:'Renew',c:'#9be39b'})}else mpEmit('evt',{k:'hl',to:ht.ghost,a:0,rg:10});FX.push({k:'bolt',a:{x:P.x,y:P.y},b:{x:ht.x,y:ht.y},t:.35,T:.35,c:'#9be39b'});FT.push({x:ht.x,y:ht.y-24,t:.8,s:'Renew',c:'#9be39b'})}else{P.bf.reg=s.dur||10;try{BFSET('reg',sl(id),s.dur||10)}catch(_){}}}else if(s.k=='mana'){P.mp=Math.min(mxm(),P.mp+mxm()*(s.mf||.4))}else if(s.k=='mark'){if(window.MKRUNE)MKRUNE(s,id,n,f);else{E.forEach(e=>{if(dist(e,n||P)<(s.mr||150))e.mk=Math.max(e.mk||0,s.md||8)});toast('Targets marked: +30% damage taken')}}else if(s.k=='fear'){E.forEach(e=>{if(dist(e,P)<130)e.st=2.5});fx(P.x,P.y,130,c)}else if(s.k=='revive'){mpRevive(id)}else if(s.k=='heal'){const ht=s.f>=1||s.ar?null:mpHealTgt(300);if(ht){mpHealSend(ht,s.f||.3);FX.push({k:'bolt',a:{x:P.x,y:P.y},b:{x:ht.x,y:ht.y},t:.35,T:.35,c:'#9be39b'})}else{P.hp=Math.min(mxh(),P.hp+HREF()*(s.f||.3));FT.push({x:P.x,y:P.y-20,t:.8,s:'Heal',c:'#9be39b'});if(s.f>=1||s.ar)mpHealA(s.f||.3,s.ar||380,P.x,P.y)}}
 else if(s.k=='summon'){SUM(s,id)}else if(s.k=='lust'){P.bf.lust=s.dur||10;toast('Bloodlust: heal when you hit')}
 else if(s.k=='dash'){if(s.tp&&n&&!n.ps){P.x=Math.max(14,Math.min(W-14,n.x-f.x*(n.r+14)));P.y=Math.max(50,Math.min(H-14,n.y-f.y*(n.r+14)))}else{const ds=s.ch?170:110,sx0=P.x,sy0=P.y;P.x=Math.max(14,Math.min(W-14,P.x+f.x*ds));P.y=Math.max(50,Math.min(H-14,P.y+f.y*ds));if(s.ch)SEG(sx0,sy0,P.x,P.y,s,id,m)}P.iv=.4;at(P.x,P.y,s.tp?70:55);fx(P.x,P.y,55,c)}
 if(s.sh)try{mpBuffOut(id)}catch(e){}
@@ -1934,7 +1934,7 @@ return`<b style="color:${x.r?RC[x.r]:'#6a6458'}">${x.n}</b><br><small>${x.slot==
 /*tiles*/
 const mkTile=(x,o)=>{const n=tpAdd(o.tip||itemTip(x)),c=x.k=='gear'?RC[x.r]:x.k=='book'?'#c58cf0':'var(--bd)';return`<button class="bt${o.sel?' sel':''}${o.no?' no':''}" style="border-color:${c}" onclick="${o.on}" onmouseenter="hovr(${n})" onmouseleave="hovr(-1)"><small class="bs">${o.lab||''}</small><img class="ic" src="${ico(x)}" alt=""><span class="bn">${o.nm}</span><span class="bf">${o.ft||''}</span></button>`};
 const gname=x=>x.n;
-const NAMEOF=x=>x.k=='gear'?x.n:x.k=='book'?S[x.s].n:x.k=='pot'?potNm(x):x.k=='feather'?'Phoenix Feather':x.k=='mat'?MN[x.t]:(CN[x.t]||{n:'Item'}).n;
+const NAMEOF=x=>x.k=='gear'?x.n:x.k=='book'?(S[x.s]||{n:'Skill Book'}).n:x.k=='pot'?potNm(x):x.k=='feather'?'Phoenix Feather':x.k=='mat'?MN[x.t]:(CN[x.t]||{n:'Item'}).n;
 const DESC={hp0:{k:'pot',t:'hp',q:0},mp0:{k:'pot',t:'mp',q:0},hp:{k:'pot',t:'hp',q:1},mp:{k:'pot',t:'mp',q:1},hp2:{k:'pot',t:'hp',q:2},mp2:{k:'pot',t:'mp',q:2},hp3:{k:'pot',t:'hp',q:3},mp3:{k:'pot',t:'mp',q:3},fe:{k:'feather'},rs:{k:'cons',t:'ret'},sp:{k:'cons',t:'spd'},ar:{k:'cons',t:'arm'},fu:{k:'cons',t:'dmg'},rg:{k:'cons',t:'reg'}};
 /*smith*/
 const CFM={Warrior:['tusk','bone'],Paladin:['bone','rune'],Rogue:['hide','wing'],Ranger:['pelt','silk'],Mage:['silk','sigil'],Necromancer:['ecto','bone'],Shaman:['pelt','sigil']},
@@ -5501,7 +5501,7 @@ function giftClean(o){if(!o||typeof o!='object')return null;const k=o.k;if(!['ge
 const GF={pend:{},seen:{}};
 function giftOpen(i){const x=P.inv[i];if(!x)return;const pl=mpPlayers();if(!MP.party||!pl.length){toast('Gifting needs a party member in your party');return}
  let m=document.getElementById('giftm');if(!m){m=document.createElement('div');m.id='giftm';m.style.cssText='position:fixed;inset:0;z-index:9100;display:flex;align-items:center;justify-content:center;background:#000b';document.body.appendChild(m);m.addEventListener('pointerdown',e=>{if(e.target===m)m.hidden=true})}
- m.hidden=false;const nm=x.k=='gear'?x.n:x.k=='book'?S[x.s].n:x.k=='pot'?potNm(x):x.k=='cons'?CN[x.t].n:'Phoenix Feather';
+ m.hidden=false;const nm=x.k=='gear'?x.n:x.k=='book'?(S[x.s]||{n:'Skill Book'}).n:x.k=='pot'?potNm(x):x.k=='cons'?CN[x.t].n:'Phoenix Feather';
  m.innerHTML=`<div class="op"><h1>GIFT</h1><div class="sub">◆ ${String(nm).replace(/</g,'&lt;')} ◆</div><div id="gfl"></div></div>`;
  const L=m.querySelector('#gfl');pl.forEach(p=>{const b=document.createElement('button');b.className='ob';const d=p.presence||{};b.textContent=(String(d.n||'Wanderer').slice(0,20))+'  ('+(d.cls||'?')+' Lv '+(d.lv|0)+')';b.onclick=()=>{m.hidden=true;giftSend(i,p.peer)};L.appendChild(b)});
  const c=document.createElement('button');c.className='ob pri';c.textContent='Cancel';c.onclick=()=>{m.hidden=true};L.appendChild(c)}
@@ -8835,7 +8835,7 @@ const MMI=[['gear','Character','C','⚔'],['bag','Bag','B','\u{1F392}'],['skills
 function rowBtn(rx){return[...document.querySelectorAll('#row button')].find(b=>rx.test(b.textContent)&&!b.hidden)}
 function mmBuild(){let m=$('mmenu');if(m)return;m=document.createElement('div');m.id='mmenu';m.className='mm2';($('wrap')||document.body).appendChild(m);
  m.innerHTML=`<button class="mmbook" title="Open your Folio: Character (C), Satchel (B), Skills (K), Contracts (L), Fellowship (O)" onclick="this.blur();(!$('ov').hidden&&$('ov').classList.contains('win'))?($('ov').hidden=true):bookOpen(window.FOLLAST||'gear')"><span class="mbk"><i></i><i></i></span><b>Folio</b><i class="bd"></i></button><button class="mmset" title="Settings: options, view, sound, auto-attack, aim, HUD layout" onclick="this.blur();mmMore(this)"><span>⚙</span></button>`}
-function mmMore(btn){let p=$('mmore');if(p&&!p.hidden){p.hidden=true;return}if(!p){p=document.createElement('div');p.id='mmore';document.body.appendChild(p)}
+function mmMore(btn){btn=btn||mmMore._b;if(!btn)return;mmMore._b=btn;let p=$('mmore');if(p&&!p.hidden){p.hidden=true;return}if(!p){p=document.createElement('div');p.id='mmore';document.body.appendChild(p)}
  const MMD={b3:'3D or the classic top-down view',bq:'Lower it if the game stutters',bmu:'Background music',bsx:'Sound effects',bfs:'Fill the whole screen',ba:'Swing at foes in reach without pressing Space',bm:'Mouse: skills fly toward the cursor. Auto: at the nearest foe'};
  const ids=['b3','bq','bmu','bsx','bfs','ba','bm'].filter(id=>!(id=='bfs'&&window.ASHEN_DESKTOP));p.innerHTML=`<div class="mmh">Quick settings</div>`+ids.map(id=>{const b=$(id);return b&&b.style.display!='none'?`<button title="${MMD[id]||''}" onclick="$('${id}').click();setTimeout(()=>mmMore(),0);setTimeout(()=>mmMore(),10)"><b>${b.textContent}</b><small>${MMD[id]||''}</small></button>`:''}).join('')+`<div class="mmh">Layout</div><button onclick="hudEdit(true);$('mmore').hidden=true"><b>✥ Move HUD</b><small>Drag bars and panels where you like</small></button><button onclick="LAY={};laySave();$('mmore').hidden=true;toast('HUD layout reset')"><b>Reset HUD layout</b><small>Put everything back where it started</small></button><button class="mmopt" onclick="$('mmore').hidden=true;$('bopt').click()"><b>⚙ All options…</b><small>Keys, graphics, accessibility and more</small></button>`;
  p.hidden=false;const r=btn.getBoundingClientRect();p.style.right=(innerWidth-r.right)+'px';p.style.bottom=(innerHeight-r.top+6)+'px'}
@@ -21562,11 +21562,11 @@ function ptlFloorStart(){const r=window.DGLV&&DGLV.rep;const f={fl,th:typeof BK!
   if(now-F.t>=1000){const fps=F.n*1000/(now-F.t);F.n=0;F.t=now;if(PTLG.cur&&!camp){F.sum+=fps;F.k++;PTLG.cur.fpsAvg=Math.round(F.sum/F.k);PTLG.cur.fpsMin=Math.round(PTLG.cur.fpsMin?Math.min(PTLG.cur.fpsMin,fps):fps)}}
   if(camp){if(PTLG.cur){PTLG.cur.t=Math.round((Date.now()-PTLG.cur.t0)/1000);PTLG.cur=null;PTLG.boss=null;PTLG.S.town.push({t:Date.now(),lv:P.lv});ptlSave()}return r}
   if(!PTLG.cur||PTLG.cur.fl!==fl||PTLG.cur.seed!==((window.DGLAST&&DGLAST.seed)||0)){if(PTLG.cur){PTLG.cur.t=Math.round((Date.now()-PTLG.cur.t0)/1000)}ptlFloorStart();F.sum=0;F.k=0;ptlSave()}
-  const f=PTLG.cur;f.minHp=Math.min(f.minHp,Math.max(0,P.hp/mxh()));
+  const f=PTLG.cur;{const v=P.hp/mxh();if(isFinite(v))f.minHp=Math.min(f.minHp,Math.max(0,v))}
   /* the boss */const be=E.find(e=>e.bv&&!e.dead&&e.hp>0);
-  if(be&&(!PTLG.boss||PTLG.boss.e!==be)&&(be.ag||Math.hypot(be.x-P.x,be.y-P.y)<500)){f.boss=true;const B={e:be,nm:be.nm||be.race,race:be.race,rank:ptlRank(be),mh:Math.round(be.mh),dm:Math.round(be.dm),fl,t0:Date.now(),t:0,ph:[],adds:0,fromBoss:0,fromAdds:0,fromOther:0,dealt:0,minHp:1,deaths:0,won:false,hero:PTLG.S.hero,n0:E.length};
+  if(be&&(!PTLG.boss||PTLG.boss.e!==be)&&(be.ag||Math.hypot(be.x-P.x,be.y-P.y)<500)){f.boss=true;const B={e:be,nm:be.nm||be.race,race:be.race,rank:ptlRank(be),mh:Math.round(be.mh),dm:Math.round(be.dm),fl,t0:Date.now(),t:0,ph:[],adds:0,fromBoss:0,fromAdds:0,fromOther:0,dealt:0,minHp:1,deaths:0,won:false,hero:PTLG.S.hero,n0:E.length,bx:(typeof BXS!='undefined'&&BXS.last)?Object.assign({},BXS.last):null};
    PTLG.boss=B;PTLG.S.bosses.push({...B,e:undefined})}
-  if(PTLG.boss){const B=PTLG.boss,rec=PTLG.S.bosses[PTLG.S.bosses.length-1];B.minHp=Math.min(B.minHp,Math.max(0,P.hp/mxh()));const ph=B.e.ph|0;if(B.ph.length===0||B.ph[B.ph.length-1][0]!==ph)B.ph.push([ph,Math.round((Date.now()-B.t0)/1000)]);
+  if(PTLG.boss){const B=PTLG.boss,rec=PTLG.S.bosses[PTLG.S.bosses.length-1];{const v=P.hp/mxh();if(isFinite(v))B.minHp=Math.min(B.minHp,Math.max(0,v))}const ph=B.e.ph|0;if(B.ph.length===0||B.ph[B.ph.length-1][0]!==ph)B.ph.push([ph,Math.round((Date.now()-B.t0)/1000)]);
    B.adds=Math.max(B.adds,E.filter(e=>!e.dead&&e!==B.e&&e.ag).length);B.t=Math.round((Date.now()-B.t0)/1000);if(B.e.hp<=0||B.e.dead||!E.includes(B.e)){B.won=B.e.hp<=0||B.e.dead}
    Object.assign(rec,{...B,e:undefined,rank:ptlRank(B.e),mh:Math.round(B.e.mh),dm:Math.round(B.e.dm),hpLeft:Math.round(Math.max(0,B.e.hp)/B.e.mh*100)});if(B.won){PTLG.boss=null;ptlSave()}}
   if(Date.now()-PTLG.last>15000){PTLG.last=Date.now();f.t=Math.round((Date.now()-f.t0)/1000);try{const er=(window.ERRS||[]);if(er.length>PTLG.S.errs.length)PTLG.S.errs=er.slice(-40).map(x=>String(x.m||x.msg||x).slice(0,300))}catch(e){}ptlSave()}}catch(e){}return r}}
@@ -21595,6 +21595,102 @@ function dpaName(m){try{const T=MT[m.t]||{};let n=m.nm||(m.comp&&(P.compNm||P.cn
  const paint=()=>b.classList.toggle('on',DPA.on);paint();
  b.onclick=e=>{e.stopPropagation();DPA.on=!DPA.on;try{localStorage.setItem('ad_dpsally',DPA.on?'1':'0')}catch(_){}paint();DPSreset();DP.txt='';DPSui()};
  if(sw)sw.appendChild(b);else{const h=el.querySelector('.dh');if(h)h.appendChild(b)}})();
+
+
+/* ==== mod 96_bossx.js ==== */
+/* ================= 3.5.7 FLOOR BOSSES: WORLDS APART =================
+   Play test (floor 40, lv 116 Lich): the Grave High Priest (rank S, 109k health) died in 22 s and dealt 309 damage, while
+   the floor before had two SS monsters with more health than it. Bosses were one rank above the floor's elites at best.
+   1. RANK: a floor boss is the floor's home rank +3 (was +2), a hidden boss +4 (was +3): above anything the floor rolls
+      except the rarest +4.
+   2. HEALTH FROM YOUR KILL PACE: every monster one rank or more above home that you kill is timed from its first wound
+      to its death (damage from you, your summons and companion). Its health over that time is your pace against tough
+      monsters. The 75th percentile of the last 40 kills (kept between sessions) sets the boss's health for a fight of
+      BX.sec seconds at that pace, never less than its rank formula and never more than 15x it. Until 5 kills are timed,
+      a boss has twice its rank formula.
+   3. ENRAGE: after BX.enr seconds of fighting, the boss enrages once (+50% damage, +20% speed, skills ready 35% sooner).
+   Debug: window.BXS (samples, last pace and the health it set). */
+var BX={sec:80,enr:150,cap:15,min:5,on:1};
+var BXS={s:[],last:null};try{const o=JSON.parse(localStorage.getItem('ad_bxdps')||'null');if(o&&Array.isArray(o.s))BXS.s=o.s.slice(-40)}catch(_){}
+function bxSave(){try{localStorage.setItem('ad_bxdps',JSON.stringify({s:BXS.s.slice(-40)}))}catch(_){}}
+function bxPace(){const a=BXS.s.slice(-40).map(x=>x[0]).filter(v=>v>0&&isFinite(v)).sort((p,q)=>p-q);if(a.length<BX.min)return 0;return a[Math.min(a.length-1,Math.floor(a.length*.75))]}
+/* ranks */
+{const _r=rkRoll;rkRoll=window.rkRoll=function(e){if(e&&e.trk==null&&(e.boss||e.hb)&&BX.on){const home=rkHome(fl),k=e.hb?4:3;e.trk=Math.min(8,home+k);e.rkk=Math.max(-3,Math.min(4,e.trk-home));return e.trk}return _r.apply(this,arguments)}}
+/* time tough kills */
+{const _h=hurt;hurt=window.hurt=function(e,k){const alive=e&&!e.dead&&e.hp>0;if(alive&&!e.ally&&!e._bxf&&(k||0)>0)e._bxf=Date.now();const r=_h.apply(this,arguments);
+ try{if(alive&&e&&!e.ally&&!e.boss&&!e.hb&&(e.dead||e.hp<=0)&&!e._bxd&&e._bxf&&e.rkk>=1&&!camp){e._bxd=1;const t=(Date.now()-e._bxf)/1000;if(t>=1&&e.mh>0){BXS.s.push([Math.round(e.mh/t),fl,e.rkk]);if(BXS.s.length>60)BXS.s.splice(0,BXS.s.length-60);bxSave()}}}catch(_){}return r}}
+/* size bosses once their rank sizing has run; enrage */
+{const _u=update;update=window.update=function(dt){const r=_u.apply(this,arguments);try{if(!BX.on||!P||camp||!E)return r;let guest=false;try{guest=mpG()}catch(_){}
+ for(const e of E){if(!(e.boss||e.hb)||e.ally||e.dead)continue;
+  if(!e._bx&&e._lvs&&!guest){e._bx=1;const base=e.mh,pace=bxPace();let H=pace?pace*BX.sec*((typeof MP!='undefined'&&MP.hs)||1):base*2;H=Math.max(base,Math.min(base*BX.cap,H));const fr=e.hp/e.mh;e.mh=H;e.hp=H*fr;e._bxb=Math.round(base);BXS.last={nm:e.nm,base:Math.round(base),pace:Math.round(pace),hp:Math.round(H),fl}}
+  if(e.ag&&e._bx){e._bxt=(e._bxt||0)+dt;if(!e._bxe&&e._bxt>=BX.enr){e._bxe=1;e.dm*=1.5;e.sp*=1.2;if(e.bq)e.bq=e.bq.map(v=>v*.65);if(e.bv)e.bv.enr=1;try{toast(e.nm+' is ENRAGED: it hits far harder now.');FT.push({x:e.x,y:e.y-e.r-30,t:1.6,s:'ENRAGED',c:'#ff3a2a',z:24});shake(10);burst(e.x,e.y,50,'#ff3a2a',240,.9,3)}catch(_){}}
+   if(e._bxe&&e.bq)for(let i=0;i<e.bq.length;i++)if(e.bq[i]>0)e.bq[i]-=dt*.35}}}catch(_){}return r}}
+
+
+/* ==== mod 97_skillfx.js ==== */
+/* ================= 3.5.7 SKILL LOOKS: WHAT FALLS FROM THE SKY =================
+   1. Blizzard (and any hail / ice-storm zone): no lingering patch on the ground. For as long as it lasts, ice shards
+      fall out of the sky all over its circle, each bursting into frost where it lands, with a light snow drift.
+      Damage and slow are unchanged (the zone still ticks).
+   2. Only spells that come from the sky fall from the sky: Meteor, Starfall, Sunfall, every "... Fall", lightning
+      strikes and storms called down, Rockfall and boulders, Smite and Judgment, Solar Wrath, Rain of Arrows,
+      Doomsday, Cataclysm, Sky Cleaver. Every other blast (bursts, eruptions, staggers, grasps, prisons, spikes,
+      waves...) no longer drops in as a meteor: its circle is drawn as before, and it bursts in place when it lands. */
+var SKYFALL=/meteor|starfall|sunfall|fall\b|lightning strike|thunderstrike|skybreaker|stormcall|wrath of storms|rockfall|boulder|smit|judg|verdict|solar wrath|rain of|doomsday|cataclysm|sky cleaver/i;
+var SKYZONE=/blizzard|hail|ice storm|frozen rain/i;
+function skyName(id){try{return(S[id]&&S[id].n)||''}catch(_){return''}}
+/* 2. blasts that do not come from the sky draw no faller */
+{const _f=window.SPFALL;window.SPFALL=function(f){try{if(f&&f.sid&&!SKYFALL.test(skyName(f.sid)))return true}catch(_){}return _f?_f.apply(this,arguments):false}}
+/* 1. ice from the sky */
+var SKYF={due:[],t0:performance.now()};
+window.ZONEFX=function(z,T){try{if(!z||!SKYZONE.test(skyName(z.id))||!window.SPFX||!SPFX.add)return false;
+ const now=performance.now(),dt=Math.min(.05,Math.max(0,(now-(z._skt||now))/1000));z._skt=now;const A=SPFX.add,ZR=z.r||100,fade=Math.min(1,z.t/.6,(z.d0-z.t+.3)/.5||1);
+ const n=dt*ZR*ZR/220*fade;let k=Math.floor(n)+(Math.random()<n%1?1:0);
+ while(k-->0){const a=Math.random()*6.2832,rr=ZR*Math.sqrt(Math.random()),x=z.x+Math.cos(a)*rr,y=z.y+Math.sin(a)*rr,h=R(180,260),v=R(380,460),life=h/v,dx=R(-30,-10);
+  A({t:7,x:x-dx*life,y:h,z:y,vx:dx,vy:-v,vz:0,life,s0:R(3.5,6),s1:R(3,5),c:Math.random()<.5?[.62,.86,1]:[.9,.98,1],rot:1.57+R(-.15,.15),rv:0,dr:0,g:0,nolv:1});
+  A({t:0,x:x-dx*life,y:h,z:y,vx:dx,vy:-v,vz:0,life,s0:4,s1:3,c:[.6,.85,1],a:.35,dr:0,nolv:1});
+  SKYF.due.push({at:now+life*1000,x,y})}
+ /* light snow over the circle */
+ if(Math.random()<dt*ZR/6){const a=Math.random()*6.2832,rr=ZR*Math.sqrt(Math.random());A({t:9,x:z.x+Math.cos(a)*rr,y:R(40,140),z:z.y+Math.sin(a)*rr,vx:R(-12,4),vy:R(-40,-25),vz:R(-6,6),life:R(1.5,2.5),s0:R(1.5,2.5),s1:1,c:[.95,.98,1],rot:R(0,6),a:.8})}
+ return true}catch(e){window.ZFXERR=String(e);return false}};
+/* shards land */
+{const _u=update;update=window.update=function(dt){const r=_u.apply(this,arguments);try{if(SKYF.due.length&&window.SPFX&&SPFX.add){const now=performance.now(),A=SPFX.add;
+ for(let i=SKYF.due.length-1;i>=0;i--){const d=SKYF.due[i];if(d.at>now)continue;SKYF.due.splice(i,1);
+  for(let j=0;j<4;j++)A({t:7,x:d.x,y:3,z:d.y,vx:R(-50,50),vy:R(30,80),vz:R(-50,50),life:R(.25,.4),s0:R(1.5,2.5),s1:.6,c:[.8,.94,1],rot:R(0,6),rv:R(-10,10),g:260});
+  A({t:3,x:d.x,y:4,z:d.y,vx:0,vy:8,vz:0,life:.6,s0:5,s1:12,c:[.85,.94,1],a:.35});A({t:0,x:d.x,y:4,z:d.y,vx:0,vy:0,vz:0,life:.12,s0:9,s1:3,c:[.7,.9,1],a:.5})}
+ if(SKYF.due.length>600)SKYF.due.splice(0,SKYF.due.length-600)}}catch(_){}return r}}
+
+
+/* ==== mod 98_markrune.js ==== */
+/* ================= 3.5.7 MARK SKILLS: THE HUNTER'S RUNE =================
+   Mark skills (Hunter's Mark, Death Mark, Death Brand, Marked for Steel, ...) no longer mark everything near the target
+   at once. They write a rune circle on the ground (on the target, or ahead of you) that lasts the mark's duration + 2 s.
+   Any enemy standing in it is Marked (takes +30% damage) and stays marked 1.5 s after leaving; Death Mark's circle also
+   weakens. Circle size follows the skill's old reach (90 to 150). The circle: a slow outer ring, eight runes turning,
+   inward ticks like a hunter's sight and an open eye at its heart that flares while something stands in it. */
+var MKR=[];
+function MKRUNE(s,id,n,f){const r=Math.max(90,Math.min(150,(s.mr||150)*.6)),dx=f&&f.x||P.face&&P.face.x||1,dy=f&&f.y||P.face&&P.face.y||0;
+ const x=n?n.x:P.x+dx*130,y=n?n.y:P.y+dy*130,d=(s.md||8)+2;MKR.push({x,y,r,t:d,T:d,weak:!!s.weak,id,on:0});if(MKR.length>6)MKR.shift();
+ try{burst(x,y,16,'#ff8a3a',120,.5,2.5)}catch(_){}toast((s.n||'Mark')+': foes in the rune are Marked (+30% damage taken)'+(s.weak?' and weakened':''))}
+{const _u=update;update=window.update=function(dt){const r=_u.apply(this,arguments);try{if(!MKR.length)return r;if(camp){MKR.length=0;return r}
+ for(const m of MKR){m.t-=dt;m.on=Math.max(0,m.on-dt*3);if(m.t<=0)continue;for(const e of E){if(e.dead||e.ally||e.hp<=0)continue;if(Math.hypot(e.x-m.x,e.y-m.y)<m.r+e.r*.5){e.mk=Math.max(e.mk||0,1.5);if(m.weak)e.wk=Math.max(e.wk||0,1.5);m.on=1}}}
+ for(let i=MKR.length-1;i>=0;i--)if(MKR[i].t<=0)MKR.splice(i,1)}catch(_){}return r}}
+{const C=h=>CHM.K(h);
+ function drawMark(m,T){const x=m.x,z=m.y,R=m.r,age=m.T-m.t,w=Math.min(1,age/.45),fo=Math.min(1,m.t/1),a=w*fo,hot=1+m.on*.8,cO=C('#ff8a3a'),cY=C('#ffd08a'),cD=C('#6a2a10');
+  if(a<=.02)return;
+  /* outer rings: a dim track and a bright ring written round as it appears */
+  polyFlat(x,z,R-2,64,0,.5,cD,.5*a);
+  const n=Math.max(2,Math.ceil(64*w));for(let i=0;i<n;i++){const b0=-1.5708+i/64*6.2832,b1=b0+6.2832/64;lineFlat(x+Math.cos(b0)*R,z+Math.sin(b0)*R,x+Math.cos(b1)*R,z+Math.sin(b1)*R,1.3,cO,1.4*a*hot)}
+  polyFlat(x,z,R*.82,48,T*.18,.6,cO,.9*a*hot);
+  /* eight runes turning between the rings */
+  for(let i=0;i<8;i++){if(w<i/8)continue;const ang=-T*.25+i/8*6.2832;runeFlat(x+Math.cos(ang)*R*.91,z+Math.sin(ang)*R*.91,.85,(i*3+7)%16,-ang+1.57,cO,1.3*a*hot)}
+  /* hunter's sight: four ticks pointing in, closing slightly while something stands inside */
+  const tin=R*(.62-.08*m.on);for(let i=0;i<4;i++){const ang=i*1.5708+T*.05;lineFlat(x+Math.cos(ang)*R*.78,z+Math.sin(ang)*R*.78,x+Math.cos(ang)*tin,z+Math.sin(ang)*tin,1.4,cY,1.5*a*hot)}
+  /* the eye: two arcs forming a lens, an iris ring and a pupil */
+  const E_=R*.42,h=R*.2;for(const sg of[-1,1]){let px=x-E_,pz=z;for(let i=1;i<=16;i++){const u=i/16,qx=x-E_+u*2*E_,qz=z+sg*h*Math.sin(u*3.1416);lineFlat(px,pz,qx,qz,1.1,cO,1.4*a*hot);px=qx;pz=qz}}
+  polyFlat(x,z,h*.85,28,-T*.4,.7,cY,1.6*a*hot);polyFlat(x,z,h*.32,16,0,h*.3,cY,2.2*a*hot)}
+ MKR.draw=drawMark;
+ if(typeof SPG!="undefined"&&SPG.draw){const _d=SPG.draw;SPG.draw=function(vis){const r=_d.apply(this,arguments);try{if(!MKR.length||camp)return r;const T=performance.now()/1000;try{CHM.lg(null)}catch(_){}for(const m of MKR)if(!vis||vis(m.x,m.y,m.r))drawMark(m,T)}catch(e){console.warn('mark rune',e)}return r}}}
 
 
 </script></body></html>
