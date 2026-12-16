@@ -2255,7 +2255,7 @@ function slUp(id){if(!P||!P.sk.includes(id))return;const l=sl(id);if(l>=SLMAX)re
 function skLvl(id){const l=sl(id),c=slCost(id),mx_=l>=SLMAX;return`<div class="upg slv"><small><b>Skill level ${l} / ${SLMAX}</b> <span style="opacity:.7">${S[id]&&S[id].k=='summon'?`minions +${10*(l-1)}% health, +${7*(l-1)}% damage, +${2*(l-1)}% armor`:`+${5*(l-1)}% power, -${l-1}% cooldown`}</span></small><div class="bw"><i style="width:${(l-1)/(SLMAX-1)*100}%"></i></div>${mx_?'<small>Max level reached.</small>':`<div class="ac"><button class="pri" onclick="slUp('${id}')" ${P.sp<c?'disabled':''}>Level up (${c} skill point${c>1?'s':''})</button><small>Next: ${S[id]&&S[id].k=='summon'?'minions +10% health, +7% damage, +2% armor':'+5% power, -1% cooldown'}. You have ${P.sp} point${P.sp==1?'':'s'}.</small></div>`}</div>`}
 function upPatch(o,sd,t){const A=sd=='A',m=(k,f)=>{if(o[k])o[k]=+(o[k]*f).toFixed(3)},add=(k,v)=>{o[k]=(o[k]||0)+v};
 switch(o.k){
-case 'proj':if(A){add('cnt',t==2?2:1);m('d',.92);if(t==3&&!o.boom){o.boom=1;o.r=o.r||55}}else{m('d',1.28);m('cd',.94);if(t==3&&!o.pierce)o.pierce=1}break;
+case 'proj':if(A){if((o.cnt||1)>1&&/multi|volley|barrage|salvo|fan of|spread|rain of/i.test(o.n||'')){add('cnt',t==2?2:1);m('d',.92);if(t==3&&!o.boom){o.boom=1;o.r=o.r||55}}else if(o.boom&&!o.sbm){o.r=Math.round((o.r||55)*(t==2?1.4:1.22));m('d',1.06)}else{o.boom=1;o.sbm=1;o.r=Math.round(Math.max(o.r||0,22)+(t==2?12:8));m('d',1.12)}}else{m('d',1.28);m('cd',.94);if(t==3&&!o.pierce)o.pierce=1}break;
 case 'arc':if(A){m('r',1.18);o.cone=Math.max(-.9,(o.cone||0)-.25);if(o.tg)o.tg+=1;m('d',.96)}else{m('d',1.3);m('cd',.94)}break;
 case 'nova':if(A){m('r',1.22);m('d',1.04)}else{m('d',1.3);m('cd',.95)}break;
 case 'blast':if(A){m('r',1.25);m('d',1.05)}else{m('d',1.3);m('cd',.95)}break;
@@ -21574,6 +21574,27 @@ function ptlFloorStart(){const r=window.DGLV&&DGLV.rep;const f={fl,th:typeof BK!
 {const tryWrap=()=>{for(const k of['hpPot']){if(typeof window[k]=='function'&&!window[k]._pt){const _f=window[k];window[k]=function(){const r=_f.apply(this,arguments);try{if(r!==false&&PTLG.cur)PTLG.cur.pots++}catch(e){}return r};window[k]._pt=1}}};setTimeout(tryWrap,3000)}
 addEventListener('keydown',e=>{if(e.key==='F10'&&e.shiftKey){e.preventDefault();try{ptlSave();const b=new Blob([JSON.stringify(PTLG.all,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ashen_playtest.json';document.body.appendChild(a);a.click();a.remove();FT&&P&&FT.push({x:P.x,y:P.y-40,t:1.5,s:'Playtest log saved',c:'#ffd23a'})}catch(_){}}});
 addEventListener('beforeunload',()=>{try{if(PTLG.cur)PTLG.cur.t=Math.round((Date.now()-PTLG.cur.t0)/1000);ptlSave()}catch(e){}});
+
+
+/* ==== mod 95_dpsallies.js ==== */
+/* ================= ALLIES IN THE DPS METER (3.5.6) =================
+   The DPS panel has an "Allies" switch next to Solo / Party. Off (the default): the meter counts only your own damage
+   (before, the damage of your summons and companion was mixed into your skills' bars). On: your companion,
+   Abomination, summons and other followers are counted too, each kind with its own bar ("Wolf (ally)", "Skeleton x3
+   (ally)"), and in the totals. Damage is credited to the follower whose attack or projectile dealt it. */
+var DPA={on:false,cur:null};try{DPA.on=localStorage.getItem('ad_dpsally')=='1'}catch(e){}
+function dpaName(m){try{const T=MT[m.t]||{};let n=m.nm||(m.comp&&(P.compNm||P.cnm))||T.nm||m.t;n=String(n).replace(/<[^>]+>/g,'');return n}catch(e){return'Ally'}}
+{const _a=DPSadd;DPSadd=window.DPSadd=function(d,c){const m=DPA.cur;if(!m)return _a.apply(this,arguments);if(!DPA.on||!(d>0))return;
+  const n=dpaName(m),cnt=MIN.filter(q=>q.t===m.t&&q.hp>0).length,key=n+(cnt>1&&!m.comp?' x'+cnt:'')+' (ally)';const sv=DPSS;DPSS=key;try{return _a.apply(this,arguments)}finally{DPSS=sv}}}
+{const _m=MNU;MNU=window.MNU=function(dt){const pr=PR;let tagged=false;try{if(pr&&!pr.hasOwnProperty('push')){pr.push=function(...a){for(const p of a)if(p&&typeof p=='object')p.own=window.MNUM||null;return Array.prototype.push.apply(this,a)};tagged=true}}catch(e){}
+  const _h=hurt;let r;
+  try{hurt=function(){DPA.cur=window.MNUM||null;try{return _h.apply(this,arguments)}finally{DPA.cur=null}};r=_m.apply(this,arguments)}finally{hurt=_h;if(tagged)try{delete pr.push}catch(e){}window.MNUM=null;DPA.cur=null}return r}}
+{const _p=PH;PH=window.PH=function(p,e){DPA.cur=p&&p.own||null;try{return _p.apply(this,arguments)}finally{DPA.cur=null}}}
+{const _b=BOOM;BOOM=window.BOOM=function(p,e){DPA.cur=p&&p.own||null;try{return _b.apply(this,arguments)}finally{DPA.cur=null}}}
+(function(){const el=$('dps');if(!el)return;const sw=el.querySelector('.dmd');const b=document.createElement('button');b.dataset.al='1';b.textContent='Allies';b.title='Count your companion, summons and followers in the meter';
+ const paint=()=>b.classList.toggle('on',DPA.on);paint();
+ b.onclick=e=>{e.stopPropagation();DPA.on=!DPA.on;try{localStorage.setItem('ad_dpsally',DPA.on?'1':'0')}catch(_){}paint();DPSreset();DP.txt='';DPSui()};
+ if(sw)sw.appendChild(b);else{const h=el.querySelector('.dh');if(h)h.appendChild(b)}})();
 
 
 </script></body></html>

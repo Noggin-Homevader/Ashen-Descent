@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.5.6
+
+- The projectile upgrade path no longer adds extra projectiles, except on volley skills (Multishot, Arrow Volley, barrages, salvos), which still gain arrows. Instead:
+  - a skill that already explodes gets a bigger explosion (about 22% wider, then 40% more) and a little more damage
+  - a single-target skill now explodes on impact with a small blast (30, then 42, then 50 wide) and hits harder (+12% each step)
+- DPS meter: a new Allies switch next to Solo / Party. Off (default), the meter counts only your own damage (your summons' and companion's damage no longer mixes into your skill bars). On, your companion, Abomination, summons and followers each get their own bar and count in the totals.
+
 ## 3.5.5
 
 - The game now keeps a playtest log on your computer: every floor (time, kills by rank, damage taken and dealt, lowest health, deaths, potions, frame rate, its levels and stairways) and every boss fight (its rank and health, its phases with times, adds, damage taken from the boss, adds and hazards, how long it took).
