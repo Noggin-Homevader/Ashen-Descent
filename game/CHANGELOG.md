@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.5.9
+
+- Hellfire, Hellstorm and every other storm skill (Arrow Storm, Rain of Arrows, Bladestorm, Runic Storm, Wildgrowth Storm, Storm Fortress) rain their strikes down from the sky again: each strike falls onto its marked spot before it bursts. 3.5.7's 'only sky spells fall' rule had left them out because their names don't say 'fall' or 'rain'.
+
 ## 3.5.8
 
 - Lingering zones no longer draw a circle, ring or crystal spikes on the ground. Each is made only of particles in its element, thickest at its edge so its reach still reads:

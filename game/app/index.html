@@ -21636,13 +21636,13 @@ function bxPace(){const a=BXS.s.slice(-40).map(x=>x[0]).filter(v=>v>0&&isFinite(
       particles, in its element, thickest at its edge so its reach still reads (see ZFX below).
    2. Only spells that come from the sky fall from the sky: Meteor, Starfall, Sunfall, every "... Fall", lightning
       strikes and storms called down, Rockfall and boulders, Smite and Judgment, Solar Wrath, Rain of Arrows,
-      Doomsday, Cataclysm, Sky Cleaver. Every other blast (bursts, eruptions, staggers, grasps, prisons, spikes,
+      Doomsday, Cataclysm, Sky Cleaver, and every storm skill (Hellfire, Hellstorm, Arrow Storm, Rain of Arrows, Bladestorm, Runic Storm, Wildgrowth Storm, Storm Fortress: 3.5.9). Every other blast (bursts, eruptions, staggers, grasps, prisons, spikes,
       waves...) no longer drops in as a meteor: its circle is drawn as before, and it bursts in place when it lands. */
 var SKYFALL=/meteor|starfall|sunfall|fall\b|lightning strike|thunderstrike|skybreaker|stormcall|wrath of storms|rockfall|boulder|smit|judg|verdict|solar wrath|rain of|doomsday|cataclysm|sky cleaver/i;
 var SKYZONE=/blizzard|hail|ice storm|frozen rain/i;
 function skyName(id){try{return(S[id]&&S[id].n)||''}catch(_){return''}}
 /* 2. blasts that do not come from the sky draw no faller */
-{const _f=window.SPFALL;window.SPFALL=function(f){try{if(f&&f.sid&&!SKYFALL.test(skyName(f.sid)))return true}catch(_){}return _f?_f.apply(this,arguments):false}}
+{const _f=window.SPFALL;window.SPFALL=function(f){try{if(f&&f.sid&&!(S[f.sid]&&S[f.sid].k=='storm')&&!SKYFALL.test(skyName(f.sid)))return true}catch(_){}return _f?_f.apply(this,arguments):false}}
 /* ---------- 3.5.8 lingering zones as particles only ----------
    Fire: flames that wander over the ground in little dancing tongues, embers, heat and a curl of smoke.
    Ice: frost mist hugging the ground, rime crystals growing out of it and breaking off, snowflakes and glints;
