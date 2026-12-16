@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.5.5
+
+- The game now keeps a playtest log on your computer: every floor (time, kills by rank, damage taken and dealt, lowest health, deaths, potions, frame rate, its levels and stairways) and every boss fight (its rank and health, its phases with times, adds, damage taken from the boss, adds and hazards, how long it took).
+- Shift+F10 saves the log as a file (ashen_playtest.json).
+
 ## 3.5.4
 
 Goblins and orcs have new heads modelled in Blender (they were a handful of rounded blobs):
