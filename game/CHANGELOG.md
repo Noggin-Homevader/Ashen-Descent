@@ -2,6 +2,15 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.1
+
+- The Abomination is rebuilt from scratch in Blender on the hero's own body and bones. It is a hulking man-shaped monstrosity sewn from many bodies: patchwork skins in three tones with grooved, stitched seams and iron staples, a Y-cut down the chest, a torn window in the flank showing ribs, a ridge of bolted vertebrae, glowing tubes from its hump into its neck, an ogre's arm on one side and a braced thief's arm on the other, a heavy belt and rags, a shackle and broken chain, bare clawed feet, and a head with one burning eye, one dead one, a sewn nose cavity, a torn cheek and an iron jaw brace.
+- It is drawn by the hero renderer, so it gets the player's own walk, weapon swings and grips, casting pose, flinches, hit flash, buff glow, enchant light and weapon trails.
+- Every graft is remodelled in detail and fused into the body as one solid model: Bull Head (horns, one broken, nose ring), Wolf Head (open jaws, ruff), Bone Skull (riveted plates, wired jaw, cracks), Spider Mandibles (eye cluster, chelicerae, chitin brow); Bear Claws (furred forearms, huge claws), Golem Fists (stone gauntlets with rune bands), Bone Blades (scythe blades bound with sinew); Bat Wings, Spider Legs, Bone Spikes; Ooze Skin, Ectoplasm Veins, Sigil Brands, Pelt Mantle (with a wolf skull on the shoulder). The Charnel House blueprint shows the new model.
+- Combos: its basic blows chain 100%, 115%, then a finisher for 190% that cleaves everything in front of it and staggers it, each blow a different swing.
+- New moves: Ground Slam, Hook and Drag, Bellow (taunt) and Stitch Mend.
+- Element skills: the element you choose now gives it its own skill and a passive: Pyre Slam (Fire), Frost Shatter (Ice), Galvanic Surge (Lightning), Consecrated Flesh (Holy), Grave Grasp (Death), Umbral Step (Shadow), Thorn Hide (Nature), Tidal Crash (Water), Fault Line (Earth), Gale Whirl (Wind), Arcane Rupture (Arcane), Flay (Blade), Frenzy (Primal). The Grafts tab lists how it fights.
+
 ## 3.6.0
 
 - Bigger spells now take time to cast. A cast bar over the action bar shows the spell, its element colour and the time left; your casting circle shows on the ground.
