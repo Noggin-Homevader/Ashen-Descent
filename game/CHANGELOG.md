@@ -2,6 +2,18 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.0
+
+- Bigger spells now take time to cast. A cast bar over the action bar shows the spell, its element colour and the time left; your casting circle shows on the ground.
+  - Instant: basic attack, melee skills, dashes, cleaves and cones, buffs, wards, barriers, haste, marks, fears, spell fillers (1 s cooldown or less) and most bow shots.
+  - Spells: 0.5 s + 0.08 s per second of cooldown (0.6 to 2.0 s; Tier III +0.3 s). Summons 1.2 s, Revive 2 s. Bow storms 0.8 s, long-cooldown bow shots 0.5 s.
+  - Mana and cooldown are spent when the cast completes. Moving (keys, a click to move, a dodge) cancels it, and so does Esc. Other skills wait while you cast, except a dash, which cancels the cast.
+  - Tooltips show the cast time, or Instant cast.
+- Speed is split into Attack Speed and Casting Speed, both soft-capped at 30%. Your old Speed total (Dexterity 0.35% per point plus Speed on gear) goes to Casting Speed for Mages, Necromancers and Shamans and to Attack Speed for everyone else; the other gets a third.
+  - Attack Speed shortens the swing and cooldown of the basic attack and instant non-magic skills.
+  - Casting Speed shortens cast times and the cooldown of instant spell fillers.
+  - Move Speed is unchanged and still shown in your stats.
+
 ## 3.5.9
 
 - Hellfire, Hellstorm and every other storm skill (Arrow Storm, Rain of Arrows, Bladestorm, Runic Storm, Wildgrowth Storm, Storm Fortress) rain their strikes down from the sky again: each strike falls onto its marked spot before it bursts. 3.5.7's 'only sky spells fall' rule had left them out because their names don't say 'fall' or 'rain'.
