@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.2
+
+Support subclasses get a new Control lane (20 skills): roots, ensnares, silence, blind, enfeeble, vulnerability, draining DoTs and slowing mires. All wall skills rebuilt as tall Blender-modelled elemental walls (basalt, granite, tower shields, ice, stakes, thorns, bone, coral, tidewall, wind, arcane) that rise from the ground, crumble as they take damage and sink away, with elemental particles. Fixed oversized ward walls.
+
 ## 3.6.1
 
 - The Abomination is rebuilt from scratch in Blender on the hero's own body and bones. It is a hulking man-shaped monstrosity sewn from many bodies: patchwork skins in three tones with grooved, stitched seams and iron staples, a Y-cut down the chest, a torn window in the flank showing ribs, a ridge of bolted vertebrae, glowing tubes from its hump into its neck, an ogre's arm on one side and a braced thief's arm on the other, a heavy belt and rags, a shackle and broken chain, bare clawed feet, and a head with one burning eye, one dead one, a sewn nose cavity, a torn cheek and an iron jaw brace.
