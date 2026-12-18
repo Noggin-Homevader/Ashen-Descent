@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.5
+
+Frame-rate work from the play test: the Abomination companion took over half of each frame's CPU time (58k-vertex model skinned every frame). It is rebuilt at about 40% of the vertices with the same look, and the skinned-model writer is faster (settings hoisted, colour worked out once per vertex instead of per triangle corner). In a test scene the frame's script time fell from about 38 ms to about 8-16 ms. Fixed: every falling blast skill threw an 'IMP is not a function' error on impact (a name clash with the ground-scorch marks). The play-test log now records frame spikes (over 45 ms) per floor with update/draw time and what was on screen.
+
 ## 3.6.4
 
 All 33 sword styles (longswords, short swords, holy blades, greatswords) rebuilt in Blender from reference photographs: real blade cross-sections with fullers that run out before the point, unsharpened ricassos, edge bevels and maker's marks; faceted quillons with knob, flared, scrolled, fleur and quatrefoil terminals; langets, parrying hooks and leather-wrapped ricassos on two-handers; leather grips with risers and a spiral seam, twisted wire wraps, ferrules; recessed wheel, scent-stopper, fishtail, five-lobed Viking, faceted and Japanese pommels; knuckle bows, side rings, swept rapier hilts, a basket hilt, tsuba and habaki with an ito-wrapped grip.
