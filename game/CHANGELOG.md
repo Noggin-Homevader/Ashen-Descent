@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.3
+
+Crafting materials now have an identity (Might, Guard, Swiftness, Arcana, Keenness, Vitality, Fortune) instead of fixed stats. What they give depends on the wearer's class (martial, agile or caster, using your main attribute) and the item: weapons lean offensive, armour defensive, and an armour's outer layer adds its own nature (metal Guard, leather Swiftness, cloth Arcana). On-hit effects stay with the material. Existing crafted gear converts automatically. Material tooltips show what each gives you on weapons and on armour.
+
 ## 3.6.2
 
 Support subclasses get a new Control lane (20 skills): roots, ensnares, silence, blind, enfeeble, vulnerability, draining DoTs and slowing mires. All wall skills rebuilt as tall Blender-modelled elemental walls (basalt, granite, tower shields, ice, stakes, thorns, bone, coral, tidewall, wind, arcane) that rise from the ground, crumble as they take damage and sink away, with elemental particles. Fixed oversized ward walls.

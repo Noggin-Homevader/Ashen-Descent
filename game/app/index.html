@@ -22168,4 +22168,119 @@ function wlFx(w,g,T,a){const A=window.SPFX&&SPFX.add;if(!A||a<.3)return;const no
 {const _m=mkWall;mkWall=window.mkWall=function(own,cx,cy,fx,fy,o){if(o&&o.w>12)o=Object.assign({},o,{w:4});return _m.call(this,own,cx,cy,fx,fy,o)}}
 
 
+/* ==== mod 99g_classcraft.js ==== */
+/* ================= MATERIALS SHAPED BY THE WEARER (3.6.3) =================
+   Every crafting material has an identity (its aspects: might, guard, swift, arcane, keen, vital, fortune) instead of
+   fixed stats. What an aspect gives depends on the wearer's class family and on the item's nature:
+     families  martial (Warrior, Paladin), agile (Rogue, Ranger), caster (Mage, Necromancer, Shaman); 'M' = main attribute
+     nature    weapons and off-hands use the 'w' row; armour, capes and jewellery the 'a' row
+     shell     the main material of an armour piece also lends the shell's own aspect: metal guard, leather swift, cloth arcane
+   On-hit effects (fx) stay with the material (Topaz still shocks, Ruby still burns).
+   Crafted items remember the material stats they carry (cf.mb) and the class they were shaped for (cf.mc); when the
+   wearer's class differs (old saves, trades) the material part is swapped, enhancement and broken-state included.
+   Replaces the 2.x "half off-class attribute" shift (clsShift). */
+var CCFAM={Warrior:'m',Paladin:'m',Rogue:'g',Ranger:'g',Mage:'c',Necromancer:'c',Shaman:'c'};
+var CCFAMN={m:'martial',g:'agile',c:'caster'};
+var CCASP={
+ might:  {m:{w:{dmg:.085,M:.055},a:{M:.065,hp:.3}},   g:{w:{dmg:.075,M:.06},a:{M:.065,crit:.025}}, c:{w:{dmg:.06,M:.075},a:{M:.075,mp:.28}}},
+ guard:  {m:{w:{arm:.09,blk:.05},a:{arm:.13,blk:.04}}, g:{w:{arm:.07,hp:.32},a:{arm:.09,hp:.35}},  c:{w:{hp:.38,arm:.06},a:{arm:.09,hp:.38,mp:.15}}},
+ swift:  {m:{w:{spd:.065,M:.045},a:{spd:.045,M:.045}}, g:{w:{spd:.065,M:.065},a:{spd:.055,M:.055}}, c:{w:{spd:.065,cdr:.035},a:{spd:.045,cdr:.035}}},
+ arcane: {m:{w:{cdr:.055,hp:.22},a:{cdr:.045,mp:.25}}, g:{w:{cdr:.055,mp:.25},a:{cdr:.045,mp:.3}}, c:{w:{M:.085,cdr:.045},a:{mp:.55,M:.065}}},
+ keen:   {m:{w:{crit:.055,dmg:.055},a:{crit:.045,M:.035}}, g:{w:{crit:.075,M:.035},a:{crit:.055,M:.035}}, c:{w:{crit:.055,M:.045},a:{crit:.045,mp:.22}}},
+ vital:  {m:{w:{hp:.45,vit:.045},a:{hp:.55,vit:.065}}, g:{w:{hp:.35,vit:.055},a:{hp:.45,vit:.055}}, c:{w:{hp:.32,mp:.32},a:{hp:.45,vit:.055}}},
+ fortune:{m:{w:{lck:.11,hp:.2},a:{lck:.11,hp:.25}},   g:{w:{lck:.11,crit:.025},a:{lck:.11,crit:.02}}, c:{w:{lck:.11,mp:.28},a:{lck:.11,mp:.3}}}};
+var CCASPN={might:'Might',guard:'Guard',swift:'Swiftness',arcane:'Arcana',keen:'Keenness',vital:'Vitality',fortune:'Fortune'};
+var CCASPC={might:'#e0704a',guard:'#a8b4c4',swift:'#8be0c8',arcane:'#a890ff',keen:'#f0d060',vital:'#e07a8a',fortune:'#e8c050'};
+/* [aspects {name:weight}, budget multiplier, identity text] */
+var CCMAT={
+ copper:[{arcane:.6,swift:.4},1,'Soft and quick to work; copper conducts magic.'],
+ bronze:[{guard:1},1,'Sturdy and forgiving, made to turn blows aside.'],
+ iron:[{might:.7,vital:.3},1,'Honest iron: weight behind every blow.'],
+ steel:[{might:.5,keen:.5},1.05,'Folded steel holds a keen edge.'],
+ silver:[{arcane:.7,vital:.3},1,'Bane of the dead; it carries power cleanly.'],
+ gold:[{fortune:.6,arcane:.4},1,'Gilded fittings court fortune.'],
+ mithril:[{swift:.6,keen:.4},1.05,'Light as silk and hard as dragonbone.'],
+ obsidian:[{keen:.6,might:.4},1.05,'Volcanic glass: wounds that will not close.'],
+ starmetal:[{might:.22,guard:.2,vital:.2,swift:.18,keen:.2},1.2,'Fallen from the sky: a little of everything and a crackle of lightning.'],
+ ash:[{swift:.7,keen:.3},1,'Light ashwood, quick in the hand.'],
+ oak:[{vital:.7,guard:.3},1,'Stout oak that endures.'],
+ yew:[{keen:.6,swift:.4},1,"The bowyer's favourite, springy and true."],
+ ironwood:[{guard:.6,might:.4},1.05,'Dense as metal.'],
+ emberwood:[{might:.8,keen:.2},1.1,'It still smoulders and sets foes alight.'],
+ rawhide:[{vital:.6,swift:.4},.95,'Crude but tough and flexible.'],
+ leather:[{swift:.8,vital:.2},1,'Supple tanned leather.'],
+ hardleather:[{guard:.6,swift:.4},1,'Boiled and waxed hard.'],
+ shadowhide:[{keen:.6,swift:.4},1,'Tanned in spider silk and soot; it moves without a whisper.'],
+ drakehide:[{vital:.5,guard:.3,swift:.2},1.05,'Scaled, light and fireproof.'],
+ nightleather:[{keen:.5,swift:.5},1.1,'Hide of things that hunt in the dark.'],
+ linen:[{arcane:1},.9,'Plain linen that takes enchantment well.'],
+ wool:[{vital:1},1,'Warm wool that keeps the life in you.'],
+ silk:[{arcane:.6,swift:.4},1,'Spider-spun silk.'],
+ spellweave:[{arcane:1},1.15,'Thread woven with runes.'],
+ starsilk:[{arcane:.5,swift:.3,keen:.2},1.2,'Spun from falling light.'],
+ quartz:[{arcane:.6,fortune:.4},.8,'Clear quartz.'],
+ amethyst:[{arcane:.6,swift:.4},.85,'Amethyst hums with quiet power.'],
+ ruby:[{might:1},.6,'Fire in a stone: it sets foes alight on hit.'],
+ sapphire:[{arcane:.5,guard:.5},.6,'Cold in the hand: it chills foes on hit.'],
+ emerald:[{vital:1},.6,'Living green: it poisons foes on hit.'],
+ topaz:[{swift:.6,keen:.4},.6,'Storm-yellow: lightning and swiftness, and it shocks foes on hit.'],
+ onyx:[{keen:.6,vital:.4},.55,'Black onyx drinks life: it heals you for part of the damage you deal.'],
+ diamond:[{keen:.5,fortune:.5},1.1,'Flawless: keen, lucky and full of holy light.']};
+const CCPCT=['crit','spd','cdr','blk'];
+const ccFam=c=>CCFAM[c||(typeof P!='undefined'&&P&&P.cls)]||'m';
+const ccMain=c=>(typeof MAINA!='undefined'&&MAINA[c])||'str';
+const ccNat=sl=>(sl=='Weapon'||sl=='Offhand')?'w':'a';
+const SHELLASP={metal:'guard',leather:'swift',cloth:'arcane'};
+/* per-unit stat vector one material gives to one class in one slot (before item level/tier) */
+function ccVec(mk,sl,cls,isShell){const C=CCMAT[mk];if(!C)return{};const f=ccFam(cls),n=ccNat(sl),M=ccMain(cls),o={};
+ let asp=C[0];if(isShell&&n=='a'){const sh=SHELLASP[CMAT[mk].ty];if(sh){asp={};for(const a in C[0])asp[a]=C[0][a]*.75;asp[sh]=(asp[sh]||0)+.25}}
+ for(const a in asp){const row=CCASP[a][f][n];for(const k in row){const kk=k=='M'?M:k;o[kk]=(o[kk]||0)+row[k]*asp[a]*C[1]}}return o}
+/* the material-only stats a crafted item gets for a class */
+function ccMat(sl,pat,parts,il,hq,cls){const st={},ps=partsOf(sl,pat);
+ for(const p of ps){const m=parts[p[0]];if(!m||!CMAT[m])continue;const M=CMAT[m],w=p[4]?1.5:p[5]?.8:1,v=ccVec(m,sl,cls,!!p[4]&&p[0]=='shell');
+  for(const k in v)st[k]=(st[k]||0)+Math.max(1,Math.round(il*v[k]*w*mBon(M.t)+(CCPCT.includes(k)?.4:0)))}
+ return st}
+/* the old rule (fixed stats + half-shift), only used to take it back out of old items */
+function ccLegacy(sl,pat,parts,il,cls){const st={},ps=partsOf(sl,pat);
+ for(const p of ps){const m=parts[p[0]];if(!m)continue;const M=CMAT[m],b=M.b0||M.b,w=p[4]?1.5:p[5]?.8:1;if(!b)continue;
+  for(const k in b)st[k]=(st[k]||0)+Math.max(1,Math.round(il*b[k]*w*mBon(M.t)+(CCPCT.includes(k)?.4:0)))}
+ const m=(typeof CLSMAIN!='undefined'&&CLSMAIN[cls])||null;if(m){let mv=0;for(const k of['str','dex','ene']){if(k==m||!st[k])continue;const h=Math.floor(st[k]/2);if(h<=0)continue;st[k]-=h;mv+=h;if(!st[k])delete st[k]}if(mv)st[m]=(st[m]||0)+mv}
+ return st}
+for(const k in CMAT){const M=CMAT[k];if(M.b&&!M.b0)M.b0=M.b;if(CCMAT[k])M.d=CCMAT[k][2]}
+/* the forge's bonus: class-shaped materials + infusion + discoveries (fx unchanged) */
+fgBonus=function(sl,pat,parts,il,hq,inf){const st={},fx={},ps=partsOf(sl,pat),add=(k,v)=>{st[k]=(st[k]||0)+v},afx=(k,v)=>{fx[k]=(fx[k]||0)+v};
+ const mb=ccMat(sl,pat,parts,il,hq,P.cls);for(const k in mb)add(k,mb[k]);
+ for(const p of ps){const m=parts[p[0]];if(!m)continue;const M=CMAT[m];if(M.fx)for(const k in M.fx)afx(k,M.fx[k]*(p[4]?1.2:1)*mFx(M.t))}
+ if(inf&&INFS(inf)){const I=INFS(inf);for(const k in I){if(k=='fx'){for(const q in I.fx)afx(q,I.fx[q])}else add(k,Math.max(1,Math.round(il*I[k]+(CCPCT.includes(k)?.5:0))))}}
+ for(const D of discOf(sl,pat,parts)){if(D.b)for(const k in D.b)add(k,Math.max(1,Math.round(il*D.b[k]+(CCPCT.includes(k)?.5:0))));if(D.fx)for(const k in D.fx)afx(k,D.fx[k])}
+ for(const k in fx)fx[k]=Math.min(FXCAP[k]||30,Math.round(fx[k]*(hq?1.25:1)*10)/10);return{st,fx}};
+/* remember what the materials gave, so the item can be reshaped later */
+{const _f=fgForge;fgForge=function(){const n0=P.inv.length;const r=_f.apply(this,arguments);try{const it=FG.res&&FG.res.it;if(it&&it.cf&&P.inv.length>n0){const pat=patOfItem(it);it.cf.mc=P.cls;it.cf.mb=ccMat(it.slot,pat,it.cf.p,it.il,it.cf.hq,P.cls);it.cf.v=2}}catch(e){console.warn('cc',e)}return r}}
+/* swap an item's material stats to fit a class */
+function ccRebase(x,cls){if(!x||x.k!='gear'||!x.cf||!x.cf.p)return false;if(x.cf.mc==cls&&x.cf.v==2)return false;
+ const pat=patOfItem(x);if(pat==null)return false;let old;
+ try{old=x.cf.v==2&&x.cf.mb?x.cf.mb:ccLegacy(x.slot,pat,x.cf.p,x.il||1,x.cl||cls)}catch(e){return false}
+ const nw=ccMat(x.slot,pat,x.cf.p,x.il||1,x.cf.hq,cls);
+ const sw=o=>{if(!o)return;for(const k in old){o[k]=(o[k]||0)-old[k];if(o[k]<=0)delete o[k]}for(const k in nw)o[k]=(o[k]||0)+nw[k]};
+ if(x.st0){sw(x.st0);const L=x.ug||0,e={};for(const k in x.st0)e[k]=Math.ceil(x.st0[k]*(1+UGF*L));if(x._st0)x._st0=e;else x.st=e}
+ else if(x._st0)sw(x._st0);else sw(x.st);
+ x.cf.mc=cls;x.cf.mb=nw;x.cf.v=2;return true}
+function ccScan(){if(window.CCOFF||typeof P=='undefined'||!P||!P.cls)return 0;let n=0;const all=[];if(P.eq)for(const k in P.eq)all.push(P.eq[k]);if(Array.isArray(P.inv))all.push(...P.inv);
+ for(const k of['stash','st2','bank','chest'])if(Array.isArray(P[k]))all.push(...P[k]);
+ for(const x of all)if(x&&x.cf&&(x.cf.mc!=P.cls||x.cf.v!=2))if(ccRebase(x,P.cls))n++;
+ if(n){try{const h=mxh(),m=mxm();P.hp=Math.min(P.hp,h);P.mp=Math.min(P.mp,m)}catch(e){}}return n}
+var CCT={t:0,told:0};
+{const _u=update;update=function(dt){const r=_u.apply(this,arguments);try{const n=performance.now();if(n-CCT.t>1000){CCT.t=n;const c=ccScan();if(c&&!CCT.told){CCT.told=1;try{toast('Crafted gear reshaped for your class ('+c+' item'+(c>1?'s':'')+')')}catch(e){}}}}catch(e){}return r}}
+/* material tooltip: identity, then what it gives YOU on weapons and on armour */
+const ccLine=v=>Object.keys(v).sort((a,b)=>v[b]-v[a]).map(k=>LB[k].trim()).join(', ');
+cmTip=function(k){const m=CMAT[k],ir=m.ty=='elem'||m.ty=='ess'?null:TIL[m.t],C=CCMAT[k];
+ let h=`<b style="color:${m.c}">${m.n}</b> <small>${CTYN[m.ty]} · tier ${CTRN[m.t]}${ir?' · item level '+ir[0]+(ir[1]?'–'+ir[1]:'+'):''}</small><br><small>${m.d}</small>`;
+ if(C){h+='<br><small>'+Object.keys(C[0]).map(a=>`<span style="color:${CCASPC[a]}">${CCASPN[a]}</span>`).join(' · ')+'</small>';
+  const cl=P&&P.cls||'Warrior';h+=`<br><small style="color:#8bd17c">For you (${cl}): weapons ${ccLine(ccVec(k,'Weapon',cl))}; armour ${ccLine(ccVec(k,'Armor',cl))}</small>`;
+  if(SHELLASP[m.ty])h+=`<br><small style="opacity:.75">As an armour shell it also adds ${CCASPN[SHELLASP[m.ty]]}. Stats scale with item level and follow whoever wears the item.</small>`}
+ if(m.fx)h+='<br><small>'+Object.entries(m.fx).map(([s,v])=>`<span style="color:${FXN[s][1]}">${v}${FXN[s][0]}</span>`).join(', ')+'</small>';return h};
+/* crafted item tooltip: say who the materials are shaped for */
+{const _it=itemTip;itemTip=function(x,nc){let h=_it.apply(this,arguments);try{if(x&&x.cf&&x.cf.mb&&x.cf.mc){const v=x.cf.mb;h+=`<br><small style="color:#8bd17c">Materials shaped for ${x.cf.mc} (${CCFAMN[ccFam(x.cf.mc)]}): ${Object.entries(v).map(([k,q])=>'+'+q+LB[k]).join(', ')}</small>`}}catch(e){}return h}}
+
+
 </script></body></html>
