@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.8
+
+Abomination reworked from play-test feedback: back to dead grey-blue skin (no warm skin glow, cold tones under warm lights); built as a hulking brute instead of a hunchback (no hump, upright stance, much heavier legs, arms, chest, traps, lats and neck, both arms muscled); the spine's vertebrae and the bone-spike graft are traced onto the actual surface of the back so they sit on it; detail raised from 38% to 65% of the full model (grafts included), affordable now that skinned models draw about twice as fast.
+
 ## 3.6.7
 
 Armour and clothing detail, part one: robe and coat skirts were drawn with 16 segments round, too few for their folds, so they read as smooth cones. They now hang in deep folds of uneven depth that widen toward the hem, with a longer under-skirt in the second cloth showing beneath, a double hem band and an embroidered repeat along the hem (all robe classes: Mage, Shaman, Necromancer, robed NPCs and foes; coats get the folds too).
