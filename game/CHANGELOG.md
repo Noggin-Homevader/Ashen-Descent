@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.10
+
+Armour pass, cloth: capes and cloaks are cut from 9 overlapping panels pleated into alternating folds that deepen toward the hem (they were 5 flat slats side by side), so they hang and sway like heavy cloth.
+
 ## 3.6.9
 
 Abomination follow-up: all five heads 22% larger to suit the bigger body (blended into the neck). Graft detail: golem fists fitted to the thicker forearms with knuckle stones and studs, riveted rune bands, glowing carved runes and cracks; bear claws with a ridge of horny scutes and tendons standing out; bone blades as one solid jagged scythe per arm (they had broken into pieces) with a blood groove; bat wings with knuckle joints, a hooked thumb claw, muscle cords where they are sewn on and veins across the membranes; spider legs with chitin joint rims and more bristles. Arm grafts remeshed finer.
