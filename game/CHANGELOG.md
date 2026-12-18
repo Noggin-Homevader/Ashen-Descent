@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.6
+
+Skill visuals: every skill's name and description are read for what it is made of (feathers, chains, ravens, thorns, skulls, bones, blades, spears, snow, bubbles, petals, leaves, notes of a song, eyes, runes, suns and moons, crosses of light...) and how it behaves (rain, pillar, ring, wave, vortex, burst, orbit). With its element and kind that makes a recipe of up to three motifs, element colours with a per-skill shift and a seeded pattern, so all 1,848 skills look different and match what they say. Drawn on everything a skill makes: a cast flourish shaped by its kind (helix for buffs, light falling for heals, a shell for wards, a sigil at the target for marks, fears and snares, a slash fan for arcs, a trail for dashes), motif trails on projectiles, birth and end bursts on blasts and novas, motifs moving inside zones, summons rising from a ring. 17 new particle shapes (feather, slash, chain, snowflake, bubble, hex cell, spear, bird, sunburst, crescent moon, bone, claw marks, flower, cross, eye, vortex, music note). Domes are built from their element instead of a recoloured bubble: flame curtain, ice lattice, flowing water, crawling lightning, standing stones, wind bands, light and drifting feathers, smoke and crescents, circling skulls, rune cells, growing vines and flowers, beast fire, turning blades.
+
 ## 3.6.5
 
 Frame-rate work from the play test: the Abomination companion took over half of each frame's CPU time (58k-vertex model skinned every frame). It is rebuilt at about 40% of the vertices with the same look, and the skinned-model writer is faster (settings hoisted, colour worked out once per vertex instead of per triangle corner). In a test scene the frame's script time fell from about 38 ms to about 8-16 ms. Fixed: every falling blast skill threw an 'IMP is not a function' error on impact (a name clash with the ground-scorch marks). The play-test log now records frame spikes (over 45 ms) per floor with update/draw time and what was on screen.
