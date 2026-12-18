@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.4
+
+All 33 sword styles (longswords, short swords, holy blades, greatswords) rebuilt in Blender from reference photographs: real blade cross-sections with fullers that run out before the point, unsharpened ricassos, edge bevels and maker's marks; faceted quillons with knob, flared, scrolled, fleur and quatrefoil terminals; langets, parrying hooks and leather-wrapped ricassos on two-handers; leather grips with risers and a spiral seam, twisted wire wraps, ferrules; recessed wheel, scent-stopper, fishtail, five-lobed Viking, faceted and Japanese pommels; knuckle bows, side rings, swept rapier hilts, a basket hilt, tsuba and habaki with an ito-wrapped grip.
+
 ## 3.6.3
 
 Crafting materials now have an identity (Might, Guard, Swiftness, Arcana, Keenness, Vitality, Fortune) instead of fixed stats. What they give depends on the wearer's class (martial, agile or caster, using your main attribute) and the item: weapons lean offensive, armour defensive, and an armour's outer layer adds its own nature (metal Guard, leather Swiftness, cloth Arcana). On-hit effects stay with the material. Existing crafted gear converts automatically. Material tooltips show what each gives you on weapons and on armour.
