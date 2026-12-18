@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.9
+
+Abomination follow-up: all five heads 22% larger to suit the bigger body (blended into the neck). Graft detail: golem fists fitted to the thicker forearms with knuckle stones and studs, riveted rune bands, glowing carved runes and cracks; bear claws with a ridge of horny scutes and tendons standing out; bone blades as one solid jagged scythe per arm (they had broken into pieces) with a blood groove; bat wings with knuckle joints, a hooked thumb claw, muscle cords where they are sewn on and veins across the membranes; spider legs with chitin joint rims and more bristles. Arm grafts remeshed finer.
+
 ## 3.6.8
 
 Abomination reworked from play-test feedback: back to dead grey-blue skin (no warm skin glow, cold tones under warm lights); built as a hulking brute instead of a hunchback (no hump, upright stance, much heavier legs, arms, chest, traps, lats and neck, both arms muscled); the spine's vertebrae and the bone-spike graft are traced onto the actual surface of the back so they sit on it; detail raised from 38% to 65% of the full model (grafts included), affordable now that skinned models draw about twice as fast.
