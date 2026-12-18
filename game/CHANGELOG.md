@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.11
+
+Armour pass, legs: thigh bands, garters, boot straps, cuffs and leg rings were sized for the old procedural legs and floated around the hero's thinner modelled legs; they now sit on the leg. Boot shafts and Blender-modelled boots and greaves are a little wider so the leg no longer shows through them, and the knee plate sits closer to the knee.
+
 ## 3.6.10
 
 Armour pass, cloth: capes and cloaks are cut from 9 overlapping panels pleated into alternating folds that deepen toward the hem (they were 5 flat slats side by side), so they hang and sway like heavy cloth.

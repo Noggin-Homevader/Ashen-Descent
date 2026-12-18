@@ -5832,7 +5832,7 @@ var HERO3D=(()=>{
  const dk=(c,k)=>{const r=[c[0]*k,c[1]*k,c[2]*k];if(MTS.has(c)){MTS.add(r);MTV.set(r,MTV.get(c)*(k<.5?.6:1))}return r},mixc=(a,b,t)=>{const r=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];if(MTS.has(a)&&t<.6){MTS.add(r);MTV.set(r,MTV.get(a)*(1-t))}return r};
  const col=v=>typeof v=='string'&&v[0]=='#'?kc(v):null;
  /* limb loft between two joints with a radius profile [[t,rx,rz],...] */
- let LB=1;const limb=(A,B,prof,c,sc,op)=>{const R=[];for(const q of prof){R.push({c:lerp(A,B,q[0]),rx:q[1]*(sc||1)*LB+(op&&op.pad||0),rz:(q[2]??q[1])*(sc||1)*LB+(op&&op.pad||0),fz:q[3]||0,bz:q[4]||0,fd:op&&op.fd||0,fq:op&&op.fq||6,fp:op&&op.fp||0})}LF(R,c,op)};
+ let LB=1;const limb=(A,B,prof,c,sc,op)=>{const R=[];for(const q of prof){const lb_=LB==1?1:(op&&op.open?LB:1.06);R.push({c:lerp(A,B,q[0]),rx:q[1]*(sc||1)*lb_+(op&&op.pad||0),rz:(q[2]??q[1])*(sc||1)*lb_+(op&&op.pad||0),fz:q[3]||0,bz:q[4]||0,fd:op&&op.fd||0,fq:op&&op.fq||6,fp:op&&op.fp||0})}LF(R,c,op)};
   /* a real hand: palm, four jointed fingers and an opposed thumb. grip curls them round a haft; gauntlets get plated knuckles */
   /* a hand closed round a haft: the shaft crosses the palm, fingers wrap over it, the thumb locks round from the other side */
   const HAND5G=(Wr,Hd,sd,c,met,C,a,rh)=>{const nz=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]},cr=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],dt_=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2];
@@ -5921,18 +5921,18 @@ var HERO3D=(()=>{
   const TGL=k=>typeof wmxT=='function'&&window.TGX&&TGX.ok&&TGX.ready&&window.TGKD&&TGKD[k],q4=(c,e)=>[c[0],c[1],c[2],e||0];
   const LIMBT=(k,A,Bt,L0,sd,pal,yk)=>{if(!TGL(k))return false;if(sd<0&&TGL(k+'_m'))k=k+'_m';const xs=(yk||1)<0?-1:1;const d=sub(A,Bt),l=Math.hypot(d[0],d[1],d[2])||1e-4,yd=[d[0]/l,d[1]/l,d[2]/l],f0=Math.abs(yd[2])<.9?[0,0,1]:[1,0,0],dt=f0[0]*yd[0]+f0[1]*yd[1]+f0[2]*yd[2];
    let z=[f0[0]-yd[0]*dt,f0[1]-yd[1]*dt,f0[2]-yd[2]*dt];const zl=Math.hypot(z[0],z[1],z[2])||1;z=[z[0]/zl,z[1]/zl,z[2]/zl];const x=[yd[1]*z[2]-yd[2]*z[1],yd[2]*z[0]-yd[0]*z[2],yd[0]*z[1]-yd[1]*z[0]],ys=(yk||1)*l/L0;
-   wmxT(k,A,[x[0]*xs,x[1]*xs,x[2]*xs],[yd[0]*ys,yd[1]*ys,yd[2]*ys],z,pal,0,null);return true};
+   const wf=LB==1?1:1.07;wmxT(k,A,[x[0]*xs*wf,x[1]*xs*wf,x[2]*xs*wf],[yd[0]*ys,yd[1]*ys,yd[2]*ys],[z[0]*wf,z[1]*wf,z[2]*wf],pal,0,null);return true};
   /* ---- legs: pants, boots, plate ---- */
   const longRobe=robe&&!(o.rl&&o.rl<.8);
   const GL=G.Legs,GF=G.Feet,lgM=GL?gc(GL,'m'):pm,lgA=GL?gc(GL,'a'):tr,ftM=GF?gc(GF,'m'):pm,ftA=GF?gc(GF,'a'):tr,ftL=GF?gc(GF,'l'):bt;
-  if(!o.float)for(const L of legs){let TGRV_=false;const sd=L.sd,H=sh(L.H),Kn=sh(L.Kn),An=sh(L.An),toe=add(add(An,[sd*.004,-.034,0]),mul([0,0,1],.088)),heel=add(An,[0,-.038,-.018]);
+  if(!o.float)for(const L of legs){LB=HSK?(window.LEGB||.88):1;let TGRV_=false;const sd=L.sd,H=sh(L.H),Kn=sh(L.Kn),An=sh(L.An),toe=add(add(An,[sd*.004,-.034,0]),mul([0,0,1],.088)),heel=add(An,[0,-.038,-.018]);
    const ls=GL&&GL.sh,fs=GF&&GF.sh;
    if(ls=='breech'){limb(H,Kn,[[-.08,.074,.078],[.25,.084,.088],[.6,.08,.082],[.9,.056,.058],[1.02,.046,.047]],lgC);limb(Kn,An,SHIN,dk(lgC,.85));
     for(let k=0;k<3;k++){const a_=(k-1)*.9;const p=lerp(H,Kn,.45);PP(p[0]+Math.sin(a_)*.07,p[1],p[2]+Math.cos(a_)*.07,.008,.07,.004,lgA,{lo:1,az:Math.sin(a_)*.2})}
     for(let k=0;k<5;k++){const y=.15+k*.15;limb(lerp(Kn,An,y),lerp(Kn,An,y+.06),[[0,.05],[1,.047]],k%2?gc(GL,'l'):dk(lgC,.7),1.04,{open:1})}}
    else if(HSK){}else if(!longRobe){limb(H,Kn,THIGH,lgC,1,{fd:.03,fq:6,fp:.4});limb(Kn,An,SHIN,lgC,1,{fd:.026,fq:6,fp:.4})}
    else{limb(lerp(H,Kn,.6),Kn,THIGH.slice(2),lgC,1,{fd:.03,fq:6,fp:.4});limb(Kn,An,SHIN,lgC,1,{fd:.026,fq:6,fp:.4})}
-   const kf=add(Kn,[0,0,.036]);
+   const kf=add(Kn,[0,0,.036*(LB==1?1:.82)]);
    if(ls=='greave'||ls=='legplate'||(!GL&&(o.gv||plate>=2))){const M=lgM,M2=dk(M,.7);
     const PLG=[q4(M),q4(dk(M,.82)),q4(dk(M,.4)),q4(mixc(M,kc('#ffffff'),.22)),q4(lgA),q4(kc('#4a3020'))];
     if(ls!='greave'&&!LIMBT('tg_cuisse',H,Kn,.235,sd,PLG)){/* cuisse: three overlapping lames down the thigh, each ending in a rolled edge over a dark gap */const ML=mixc(M,kc('#ffffff'),.1);for(let k=0;k<3;k++){const a0=.16+k*.24,a1=a0+.27,r0=.068-k*.007,r1=.066-k*.007;limb(lerp(H,Kn,a0),lerp(H,Kn,a1),[[0,r0,r0+.004],[1,r1,r1+.004]],k%2?M:ML,1.12,{pad:.004});limb(lerp(H,Kn,a1-.03),lerp(H,Kn,a1),[[0,r1+.003],[1,r1+.003]],mixc(M,kc('#ffffff'),.2),1.13,{open:1,pad:.004});limb(lerp(H,Kn,a1),lerp(H,Kn,a1+.015),[[0,r1-.004],[1,r1-.004]],M2,1.12,{open:1})}
@@ -5972,7 +5972,7 @@ var HERO3D=(()=>{
     else if(GF&&GF.th.fur&&fs!='slipper'){const fp=lerp(Kn,An,top);limb(add(fp,[0,-.01,0]),add(fp,[0,.02,0]),[[0,.06],[.5,.066],[1,.055]],kc(GF.th.fur),1.05,{seg:9})}
     if(GF&&GF.th.spk&&(fs=='sabaton'||fs=='boot'))PP(heel[0],heel[1]+.01,heel[2]-.024,.006,.006,.024,ftA,{lo:1,n:1.8})}}
   /* hip joints blend */
-  if(!o.float&&!HSK)for(const L of legs){const H=sh(L.H);PP(H[0],H[1]+.01,H[2],.068,.06,.07,longRobe?cl:lgC,{lo:1})}
+  LB=1;if(!o.float&&!HSK)for(const L of legs){const H=sh(L.H);PP(H[0],H[1]+.01,H[2],.068,.06,.07,longRobe?cl:lgC,{lo:1})}
   /* ---- torso ---- */
   /* everything worn on the chest is recorded so shoulder pieces and hoods can be fitted over it */
   const SGM0=GEAR&&!o.race&&!!((G.Shoulder&&['mantle','shawl','smantle','sguard','leaf'].includes(G.Shoulder.sh))||(o.mant&&!(G.Shoulder&&G.Shoulder.sh)));FITR=GEAR?{l:[],b:[]}:null;
