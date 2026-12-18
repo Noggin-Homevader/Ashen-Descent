@@ -6168,7 +6168,7 @@ var HERO3D=(()=>{
      Depth comes from the measured outline of whatever is worn on the chest (FITP), so it always sits outside the armour,
      with extra room under shoulder gear; below the shoulder blades it falls free. It ripples with a travelling wave and
      sweeps back while running. */
-  const capeSheet=(cc,ct,cloak)=>{const NP=5,rows=cloak?7:9,yT=cloak?.83:.818,yB=cloak?.41:.27,shG=!!G.Shoulder,tw_=Math.sin(t*1.7+id*1.3)*.5+.5;
+  const capeSheet=(cc,ct,cloak)=>{const NP=9,rows=cloak?7:9,yT=cloak?.83:.818,yB=cloak?.41:.27,shG=!!G.Shoulder,tw_=Math.sin(t*1.7+id*1.3)*.5+.5;
    /* a modelled mantle or shawl is worn over the cape: the cape's top tucks under it, staying inside the measured back
       of that mesh (SGBK: its outer depth by height and distance from the spine), and falls free below its hem */
    const sgG=GEAR&&!o.race?(G.Shoulder&&G.Shoulder.sh?{mantle:7,shawl:8,smantle:9}[G.Shoulder.sh]:(o.mant?(o.robe?8:7):0)):0,SGT=sgG&&SGBK[sgG];
@@ -6184,9 +6184,9 @@ var HERO3D=(()=>{
      const room=.017+(shG&&y>.7?.024*(y-.7)/.12:0);
      let z=-(body+room)*(1-.3*s*s*(1-.5*fall)),x=s*hw*.8-SHS*(.012+.03*u);
      const wave=Math.sin(t*2.4-u*5.2+s*1.7+id)*(.005+.017*u*u)*(1+mv*1.4)*(.6+.4*tw_);
-     z+=wave-u*u*(.025+mv*.15);y+=u*u*mv*.045;x+=Math.sin(t*1.9-u*4+p*1.1)*.004*u;
+     z+=wave-u*u*(.025+mv*.15);y+=u*u*mv*.045;z-=(p%2?.011:-.002)*(.25+u*.9)*(1-.4*Math.abs(s));x+=Math.sin(t*1.9-u*4+p*1.1)*.004*u;
      {const sb=sgAt(x,y);if(sb)z=-Math.min(-z,Math.max(.04,sb-.016))}
-     const a=s*.5;R.push({c:U([x,y,cz(y,z)]),rx:hw/(NP-1)*1.22,rz:.0062,t:[0,1,0],x:[Math.cos(a),0,Math.sin(a)]})}
+     const a=s*.5+(p%2?.35:-.35)*(.3+.7*u);R.push({c:U([x,y,cz(y,z)]),rx:hw/(NP-1)*1.42,rz:.0058,t:[0,1,0],x:[Math.cos(a),0,Math.sin(a)]})}
     Pn.push(R);LF(R,p%2?dk(cc,.93):cc,{seg:6})}
    if(!cloak){/* trimmed hem on every panel */
     for(let p=0;p<NP;p++){const Lb=Pn[p][rows-1];LF([{c:Lb.c,rx:Lb.rx+.0015,rz:.0085,t:[0,1,0],x:Lb.x},{c:add(Lb.c,[0,-.014,0]),rx:Lb.rx+.0015,rz:.0085,t:[0,1,0],x:Lb.x}],ct,{seg:6,em:.1})}
