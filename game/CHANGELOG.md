@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.7
+
+Armour and clothing detail, part one: robe and coat skirts were drawn with 16 segments round, too few for their folds, so they read as smooth cones. They now hang in deep folds of uneven depth that widen toward the hem, with a longer under-skirt in the second cloth showing beneath, a double hem band and an embroidered repeat along the hem (all robe classes: Mage, Shaman, Necromancer, robed NPCs and foes; coats get the folds too).
+
 ## 3.6.6
 
 Skill visuals: every skill's name and description are read for what it is made of (feathers, chains, ravens, thorns, skulls, bones, blades, spears, snow, bubbles, petals, leaves, notes of a song, eyes, runes, suns and moons, crosses of light...) and how it behaves (rain, pillar, ring, wave, vortex, burst, orbit). With its element and kind that makes a recipe of up to three motifs, element colours with a per-skill shift and a seeded pattern, so all 1,848 skills look different and match what they say. Drawn on everything a skill makes: a cast flourish shaped by its kind (helix for buffs, light falling for heals, a shell for wards, a sigil at the target for marks, fears and snares, a slash fan for arcs, a trail for dashes), motif trails on projectiles, birth and end bursts on blasts and novas, motifs moving inside zones, summons rising from a ring. 17 new particle shapes (feather, slash, chain, snowflake, bubble, hex cell, spear, bird, sunburst, crescent moon, bone, claw marks, flower, cross, eye, vortex, music note). Domes are built from their element instead of a recoloured bubble: flame curtain, ice lattice, flowing water, crawling lightning, standing stones, wind bands, light and drifting feathers, smoke and crescents, circling skulls, rune cells, growing vines and flowers, beast fire, turning blades.
