@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.12
+
+Weapon detail pass, hafted weapons: all 25 axes, greataxes, maces, warhammers and great mauls rebuilt in Blender (bl/hafted3_bl.py). Hafts: hand-shaped wood, a spiral leather wrap over risers with ferrules, iron langets riveted down from the head, iron bands, butt caps, knobs or spikes and a lanyard ring. Axes: a forged eye with raised rings and a wedge, a cheek ridge and a chased line along the edge, polls, crowned hammer backs, spikes, runes and set gems. Maces: gothic flanges, morningstar spikes in sockets, ribs with rivets, a gilded sceptre cage, a studded hardwood club; the three unnamed maces become a spiked holy-water sprinkler, a gilded bishop's mace with a cross and a skull mace. Hammers and mauls: crowned faces with pyramid teeth, riveted bands and end plates, a war pick with a chased spine, a knapped stone maul bound in leather.
+
 ## 3.6.11
 
 Armour pass, legs: thigh bands, garters, boot straps, cuffs and leg rings were sized for the old procedural legs and floated around the hero's thinner modelled legs; they now sit on the leg. Boot shafts and Blender-modelled boots and greaves are a little wider so the leg no longer shows through them, and the knee plate sits closer to the knee.
