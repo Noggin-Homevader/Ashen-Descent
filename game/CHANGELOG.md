@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.16
+
+Weapon detail pass, batch 6 (last): all 12 bows and 3 crossbows rebuilt in Blender (bl/bows3_bl.py). Bows: laminated limbs (wood back, horn, bone or lacquer belly) curving to recurved tips, a riser with an arrow shelf and a ridged leather grip between gilt bands, horn nocks, a string with a served centre, nocking point and loops; Recurve, a Horn composite with stiff ears, Bone, Yew, a runed Elven bow, a banded Lacquered bow, an Ironshod warbow with iron tips, a scaled Dragonhorn, plus new designs for the four unnamed ones (Sylvan short bow twined with leaves, Warden longbow with iron caps, Sunstrung with a sun disc, a banded Siege warbow). Crossbows: a carved stock with butt plate, trigger lever, groove and bone nut, the prod lashed with cord, an iron stirrup; Classic, a steel-prod Arbalest with a windlass, a Repeater with a magazine and cocking lever.
+
 ## 3.6.15
 
 Weapon detail pass, batch 5: all 14 staves, 3 skull staves and 4 wands rebuilt in Blender (bl/staves3_bl.py), each with its focus gem glowing in the item's element. Staves: roots cradling the gem, a shepherd's crook with charms, a gilded crescent, an iron rune cage, a carved totem with feathers and horns, a flame brazier, frost shards, a rayed sunburst, a clockwork of turning gears (the old one was oversized), plus new designs for the five unnamed staves (a coiled serpent with gem eyes, a rune obelisk, a storm fork with a copper coil, dragon wings over a claw, a moon ring). Skull staves: a staff of stacked vertebrae, a horned ram skull, a hanging lantern with a skull inside. Wands: tapered with a set gem, bone, spiral and thorn.
