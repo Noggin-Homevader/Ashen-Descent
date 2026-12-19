@@ -4434,7 +4434,7 @@ if(f.k=='blast'){const pf=(f.fd||0)/T0;if(p<pf){const u=p/pf;glyph(f.x,f.y,f.r*(
 else if(f.k=='nova'||f.k=='fear'||f.k=='zone'){if(!(window.NOVAFX&&NOVAFX(f,p,T)))nova(f,p,T)}
 else if(f.k=='hit'){if(!(window.SPHIT&&SPHIT(f,p,T)))hit(f,p,T)}
 else if(f.k=='ray')ray(f,p,T);
-else if(f.k=='arc'||f.fa!==undefined)crescent(f,p);if(f.us||f.ua)upFx(f,p,T)}window.RIBF=0}catch(e){window.RIBF=0;window.SPE=e}}
+else if(f.k=='arc'||f.fa!==undefined){if(!(window.ARCFX&&ARCFX(f,p,T)))crescent(f,p)}if(f.us||f.ua)upFx(f,p,T)}window.RIBF=0}catch(e){window.RIBF=0;window.SPE=e}}
 function upFx(f,p,T){const[c1,c2]=E2(f.ty),C1=K(c1),C2=K(c2),W=K('#ffffff'),x=f.x,z=f.y,r=f.r,us=f.us||0,ua=f.ua||0,a=1-p,e=eo(Math.min(1,p*2));if(us){const h=(46+34*us)*Math.min(1,p*6)*(1-Math.max(0,(p-.5)/.5));beam([x,0,z],[x,h,z],(2+us)*a+.6,C1,1);beam([x,0,z],[x,h*1.1,z],(1+.5*us)*a+.3,W,1);for(let i=0;i<us*3;i++){const th=i/(us*3)*6.283+T*2;beam([x,6,z],[x+Math.cos(th)*r*.5*e,6,z+Math.sin(th)*r*.5*e],1.2*a+.3,W,1)}}if(ua){for(let k=0;k<ua;k++){const q=Math.min(1,Math.max(0,p*1.3-k*.18));if(q<=0)continue;ring(x,z,r*(.3+.85*eo(q)),2+k,2*(1-q)+.5,3*(1-q)+.5,k%2?C1:C2,1,32+8*k,0)}}}
 return{draw,ring}})();
 
@@ -6772,7 +6772,7 @@ var WEAP3D=(()=>{
   const grip=(y0,y1,r)=>{L([[y0,r],[y1,r]],wrap,{seg:8});const n=Math.round((y1-y0)/.018);for(let k=0;k<=n;k++)L([[y0+k*(y1-y0)/n-.002,r*1.12],[y0+k*(y1-y0)/n+.002,r*1.12]],dk(wrap,.7),{seg:8,open:1})};
   const blade=(y0,len,w,th,tip,curve)=>{const R=[];for(const u of[0,.12,.5,.82,.93,1]){const ww=u<.82?w*(1-u*.15):w*(1-u*.15)*(1-(u-.82)/.18*(1-tip));R.push([y0+u*len,Math.max(.0015,ww),th*(1-u*.45),(curve||0)*u*u])}L(R,steel,{seg:4});
    /* fuller and bright edges */L([[y0+.02,w*.25,th*1.08],[y0+len*.72,w*.18,th*.9]],dk(steel,.75),{seg:4});rune(y0+.04,y0+len*.66)};
-  const trail=(Lt)=>{if(window.WTRL&&WTRL.k&&wa&&wa[7]){const p=CHM.wpt(W([0,Lt,0]));WTRL.pts.push({x:p.x,y:p.y,z:p.z,t:performance.now(),c:WTRL.k})}if(ENC&&window.ENCHFX)ENCHFX(EN,Lt,u=>CHM.wpt(W([0,u,0])),t)};
+  const trail=(Lt)=>{if(window.WTRL&&WTRL.k&&wa&&wa[7]){const p=CHM.wpt(W([0,Lt,0]));WTRL.pts.push({x:p.x,y:p.y,z:p.z,t:performance.now(),c:WTRL.k})}{const _ie=window.SKIMB&&SKIMB();if((ENC||_ie)&&window.ENCHFX)ENCHFX(_ie||EN,Lt,u=>CHM.wpt(W([0,u,0])),t)}};
 
   const SPAN={sword:[.05,.52,.04],greatsword:[.11,.78,.03],dagger:[.03,.2,.02],axe:[.26,.4,.25],mace:[.28,.39,.27],spear:[.76,.95,.72],scythe:[.56,.66,.6],staff:[.5,.64,.52],wand:[.1,.2,.02],shortbow:[-.3,.3,0],longbow:[-.45,.45,0],crossbow:[0,.3,.27]};
   const deco=()=>{if(!MP_)return;const sp=SPAN[wt]||[0,.3,0],y0=sp[0],y1=sp[1],gy=sp[2],gl=kc(MP_.glow),M=MM,fl=k=>.7+.3*Math.sin(t*12+k*1.9),bl=['sword','greatsword','dagger'].includes(wt),len=y1-y0;
@@ -21870,12 +21870,12 @@ function SVR(id){if(SV.cache[id])return SV.cache[id];const s=(typeof S!='undefin
  return SV.cache[id]=o}
 /* one motif particle */
 const SVADD={0:1,1:1,2:1,8:1,9:1,10:1,11:1,13:1,16:1,18:1,19:1,20:1,21:1,23:1,24:1,26:1,28:1,29:1,30:1,31:1};
-function svP(R,mi,x,y,z,vx,vy,vz,life,sz,o){const m=R.mot[mi%R.mot.length],M=SVMP[m]||{t:0,sz:1};let c=M.tint||R.pal[mi%3];if(M.t==3){c=[c[0]*.35,c[1]*.32,c[2]*.4];o=Object.assign({a:.6},o||{})}else if(SVADD[M.t])o=Object.assign({a:.72},o||{});
+function svP(R,mi,x,y,z,vx,vy,vz,life,sz,o){if(window.SK2MINE&&R&&SK2MINE(R.id))return;const m=R.mot[mi%R.mot.length],M=SVMP[m]||{t:0,sz:1};let c=M.tint||R.pal[mi%3];if(M.t==3){c=[c[0]*.35,c[1]*.32,c[2]*.4];o=Object.assign({a:.6},o||{})}else if(SVADD[M.t])o=Object.assign({a:.72},o||{});
  sz*=.72;SPFX.add(Object.assign({t:M.t,x,y,z,vx,vy,vz,life,s0:sz*M.sz,s1:sz*M.sz*(M.t==1||M.t==3?.4:.75),c,c2:R.pal[(mi+1)%3],st:M.st||0,rv:(M.rv||0)*(Math.random()<.5?-1:1),g:M.g||0,dr:M.dr==null?1:M.dr,rot:Math.random()*6.283},o||{}))}
 const svY=(x,z)=>{try{return window.GHT&&!(typeof DGG!='undefined'&&DGG)?GHT(x,z):0}catch(e){return 0}};
 const svOK=()=>window.SV&&SV.on&&window.FXON&&window.SPFX&&typeof R3!='undefined'&&R3.ready;
 /* ---- the cast flourish at the caster, by kind ---- */
-function svCast(id){if(!svOK())return;const R=SVR(id),k=R.k,x=P.x,z=P.y,y0=svY(x,z),n=Math.round((10+R.tier*6)*R.dens);let tg=null;try{tg=aim&&aim()}catch(e){}
+function svCast(id){if(!svOK())return;if(window.SK2MINE&&SK2MINE(id))return;const R=SVR(id),k=R.k,x=P.x,z=P.y,y0=svY(x,z),n=Math.round((10+R.tier*6)*R.dens);let tg=null;try{tg=aim&&aim()}catch(e){}
  const fx=P.fx||1,fa=(P.fa!=null?P.fa:(typeof P.face=='number'?P.face:null));
  if(/buff|lust|haste|mana|regen/.test(k)){for(let i=0;i<n;i++){const a=R.ph+i/n*6.283*R.arms*.5,rr=20*R.spr;svP(R,i,x+Math.cos(a)*rr,y0+4+i*1.6,z+Math.sin(a)*rr,-Math.sin(a)*40*R.spin,55+Math.random()*25,Math.cos(a)*40*R.spin,.9+Math.random()*.4,7+R.tier,{dl:i*.025})}
   for(let i=0;i<R.arms*3;i++){const a=i/(R.arms*3)*6.283;svP(R,0,x+Math.cos(a)*16,y0+60,z+Math.sin(a)*16,-Math.sin(a)*30*R.spin,6,Math.cos(a)*30*R.spin,.8,6,{dl:.3})}}
@@ -21887,7 +21887,7 @@ function svCast(id){if(!svOK())return;const R=SVR(id),k=R.k,x=P.x,z=P.y,y0=svY(x
  else if(k=='dash'){SV.dash={id,t:.4,lx:x,lz:z}}
  else{/* hands: a small sigil and motes rising off the casting hand */for(let i=0;i<Math.round(n*.5);i++){const a=Math.random()*6.283;svP(R,i,x+fx*10+Math.cos(a)*6,y0+30,z+Math.sin(a)*6,Math.cos(a)*30,40+Math.random()*30,Math.sin(a)*30,.6,6)}}}
 /* ---- births and deaths of what the skill made ---- */
-function svBirth(R,kind,o){if(!svOK())return;const n=Math.round((12+R.tier*6)*R.dens);
+function svBirth(R,kind,o){if(!svOK())return;if(window.SK2MINE&&R&&SK2MINE(R.id))return;const n=Math.round((12+R.tier*6)*R.dens);
  if(kind=='fx'){const x=o.x,z=o.y,y0=svY(x,z),r=o.r||60;if(x==null||z==null)return;
   if(o.k=='nova'||R.beh=='wave'||R.beh=='ring'){for(let i=0;i<Math.round(n*1.2);i++){const a=i/Math.round(n*1.2)*6.283+R.ph,sp=r*2.2*(.8+Math.random()*.4);svP(R,i,x+Math.cos(a)*10,y0+6+Math.random()*10,z+Math.sin(a)*10,Math.cos(a)*sp+(-Math.sin(a))*40*R.spin,20+Math.random()*30,Math.sin(a)*sp+Math.cos(a)*40*R.spin,.55,7,{dr:2.2})}}
   else if(R.beh=='rain'||o.k=='blast'||o.k=='storm'){for(let i=0;i<n;i++){const a=Math.random()*6.283,rr=Math.sqrt(Math.random())*r*.9;svP(R,i,x+Math.cos(a)*rr+40,y0+150+Math.random()*80,z+Math.sin(a)*rr,-40,-260-Math.random()*80,0,.6,9,{dl:Math.random()*.4,g:0,st:SVMP[R.mot[i%R.mot.length]].st||0})}}
@@ -22645,6 +22645,182 @@ var PFM={u:0,d:0,un:0,dn:0,spk:[],cnt:0,ut:0,last:0};
 #splash .am-tf{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:space-between;padding:0 18px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a52;pointer-events:none}
 #splash.naming .am-tf{display:none}
 `;document.head.appendChild(css)})();
+
+
+/* ==== mod 99j_skfx2.js ==== */
+/* ================= SKILL EFFECTS, REDESIGNED: MELEE STRIKES (3.6.19) =================
+   Melee skills used to throw the same white crescent plus a spray of motif sprites picked from words in the
+   description (skulls for anything "rotting", claws, bubbles), so a poison touch looked like a pop of skulls.
+   Melee is now drawn the way action games and anime draw elemental sword work:
+   - imbue:   while the skill's swing runs, the weapon itself carries the element (flames licking the edge, rime,
+              crackling arcs, dripping venom, light, smoke) instead of the effect appearing out of the air;
+   - trail:   the swing leaves a ribbon that follows the real path of the blade tip, layered white-hot edge over
+              the element's colours, shedding the element as it goes (fire tongues, frost mist and shards, spray,
+              sparks and forks, grit, wind streaks, light motes, smoke, ooze);
+   - release: what the description says leaves the swing: a wide sweep throws a crescent of the element out to its
+              reach, a thrust drives a narrow lance forward, a spin opens a full ring, a smash or slam cracks the
+              ground in front, a punch bursts in a short cone, claws rake three parallel streaks;
+   - impact:  every enemy caught gets the element's hit (burst of flame, shatter, splash, fork, chips, gust, flare,
+              cut) and a short sign of what the skill does to it: bleed drops, rising poison bubbles, a ring of
+              stars for a stun, frost at the feet for a slow, a dark sink for weaken, a red ring for taunt, light
+              drawn back to you for a drain, dust thrown back for a knock-back.
+   Each skill's recipe comes from its kind, element and its own description; the old motif spray is switched off
+   for every skill drawn here. */
+(function(){
+ const ON=()=>window.FXON&&window.SPFX&&typeof R3!='undefined'&&R3.ready&&typeof FXQ!='undefined';
+ const hx=h=>{const n=parseInt(h.slice(1),16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]};
+ const R_=(a,b)=>a+Math.random()*(b-a);
+ const gy=(x,z)=>{try{return window.GHT&&!(typeof DGG!='undefined'&&DGG)?GHT(x,z):0}catch(e){return 0}};
+ /* colours per element: white-hot edge, bright, body, deep */
+ const PAL={Fire:['#fff6c8','#ffc247','#ff5a1a','#8a1a06'],Ice:['#ffffff','#dff8ff','#8fe3ff','#2a78c0'],Water:['#f2fbff','#9adcff','#2f9bff','#0a3a8a'],
+  Lightning:['#ffffff','#fff07a','#ffc81a','#6a4aff'],Earth:['#fff0c8','#e0b070','#a07038','#3a2614'],Wind:['#ffffff','#e6fff6','#a8ead6','#4a9a86'],
+  Holy:['#ffffff','#fff0a8','#ffc840','#b87010'],Shadow:['#e6d6ff','#a070e0','#43207a','#0a0614'],Death:['#f2e8ff','#c890ff','#7a3ab0','#1a0a24'],
+  Nature:['#f6ffe6','#c0f090','#5aa83a','#163a14'],Blade:['#ffffff','#e8f0ff','#9ab4dc','#3a4a6a'],Primal:['#fff2d8','#ffb878','#e0561a','#5a1606'],
+  Arcane:['#ffffff','#d8ccff','#8a6aff','#24145e']};
+ const POISON=['#f0ffd0','#b8ff40','#48c020','#1a4a08'],BLOOD=['#ffd8d0','#ff5a4a','#b01818','#4a0606'];
+ /* the element's particles, thrown from a point (dx,dz: direction of travel, k: strength) */
+ const P_=o=>{try{SPFX.add(o)}catch(e){}};
+ function shed(part,x,y,z,dx,dz,k,pal){const c=pal.map(hx);k=k||1;
+  switch(part){
+   case'fire':if(typeof FIRE!='undefined'&&Math.random()<.8*k)FIRE.add(x,y,z,R_(2,3.4)*k,R_(6,10)*k,FIRE.std,Math.random()*9);
+    if(Math.random()<.6*k)P_({t:2,x,y,z,vx:dx*40+R_(-20,20),vy:R_(20,60),vz:dz*40+R_(-20,20),life:R_(.4,.8),s0:1.4,s1:.4,c:c[1],c2:c[2],st:2.5,g:-20,dr:1.2});break;
+   case'ice':P_({t:3,x,y,z,vx:R_(-6,6),vy:R_(2,8),vz:R_(-6,6),life:R_(.5,.9),s0:3,s1:8,c:[.8,.92,1],a:.35,dr:2});
+    if(Math.random()<.7*k)P_({t:7,x,y,z,vx:dx*30+R_(-14,14),vy:R_(0,20),vz:dz*30+R_(-14,14),life:R_(.35,.6),s0:2.6,s1:1,c:c[1],c2:c[2],rot:R_(0,6),rv:R_(-8,8),g:60});
+    if(Math.random()<.5)P_({t:18,x,y,z,vx:R_(-8,8),vy:R_(-4,6),vz:R_(-8,8),life:R_(.6,1),s0:1.6,s1:.6,c:c[0],g:8,dr:1.5});break;
+   case'water':for(let i=0;i<2;i++)P_({t:6,x,y,z,vx:dx*55+R_(-25,25),vy:R_(15,45),vz:dz*55+R_(-25,25),life:R_(.4,.7),s0:1.6,s1:.8,c:c[1],c2:c[2],g:140,st:1.4,dr:.6});
+    if(Math.random()<.5)P_({t:0,x,y,z,vx:dx*10,vy:R_(2,8),vz:dz*10,life:.35,s0:3.5,s1:5,c:c[0],a:.5});break;
+   case'bolt':for(let i=0;i<2;i++)P_({t:2,x,y,z,vx:R_(-90,90),vy:R_(-20,70),vz:R_(-90,90),life:R_(.12,.3),s0:1.2,s1:.3,c:c[0],c2:c[2],st:3,dr:3});
+    if(Math.random()<.35*k)fork(x,y,z,R_(8,16),c[1],2);break;
+   case'earth':if(Math.random()<.7*k)P_({t:12,x,y,z,vx:dx*30+R_(-18,18),vy:R_(10,40),vz:dz*30+R_(-18,18),life:R_(.5,.9),s0:R_(1.6,2.8),s1:1.4,c:c[2],c2:c[3],rot:R_(0,6),rv:R_(-6,6),g:160,dr:.5});
+    if(Math.random()<.5)P_({t:3,x,y:y-4,z,vx:R_(-8,8),vy:R_(4,12),vz:R_(-8,8),life:R_(.7,1.2),s0:4,s1:11,c:[.42,.34,.24],a:.4,dr:1.6});break;
+   case'wind':P_({t:8,x,y,z,vx:dx*90+R_(-10,10),vy:R_(-4,8),vz:dz*90+R_(-10,10),life:R_(.25,.45),s0:1.8,s1:.6,c:c[1],c2:c[2],st:5,a:.7,dr:2});
+    if(Math.random()<.15)P_({t:4,x,y,z,vx:dx*60+R_(-20,20),vy:R_(0,20),vz:dz*60+R_(-20,20),life:R_(.6,1),s0:2.2,s1:1.6,c:[.55,.75,.4],rot:R_(0,6),rv:R_(-6,6),g:20,dr:1});break;
+   case'holy':P_({t:9,x,y,z,vx:R_(-10,10),vy:R_(6,22),vz:R_(-10,10),life:R_(.4,.8),s0:2.2,s1:.4,c:c[0],c2:c[2],rv:R_(-3,3),dr:1.6});
+    if(Math.random()<.6)P_({t:0,x,y,z,vx:R_(-6,6),vy:R_(10,24),vz:R_(-6,6),life:R_(.5,.9),s0:1.6,s1:.4,c:c[1],a:.9,dr:1.2});break;
+   case'shadow':P_({t:3,x,y,z,vx:dx*12+R_(-6,6),vy:R_(2,10),vz:dz*12+R_(-6,6),life:R_(.6,1.1),s0:3,s1:9,c:[.08,.05,.12],a:.55,dr:1.8});
+    if(Math.random()<.6)P_({t:8,x,y,z,vx:R_(-12,12),vy:R_(6,18),vz:R_(-12,12),life:R_(.4,.7),s0:1.8,s1:.5,c:c[1],c2:c[2],a:.8,st:2,dr:1.5});break;
+   case'death':if(typeof FIRE!='undefined'&&FIRE.violet&&Math.random()<.5*k)FIRE.add(x,y,z,R_(1.6,2.6),R_(5,8),FIRE.violet,Math.random()*9);
+    P_({t:8,x,y,z,vx:R_(-10,10),vy:R_(8,20),vz:R_(-10,10),life:R_(.5,.9),s0:2,s1:.5,c:c[1],c2:c[2],a:.8,st:2,dr:1.4});break;
+   case'poison':{const q=POISON.map(hx);P_({t:6,x,y,z,vx:dx*14+R_(-8,8),vy:R_(-6,6),vz:dz*14+R_(-8,8),life:R_(.5,.8),s0:1.7,s1:1.1,c:q[1],c2:q[2],g:120,st:1.6,dr:.8});
+    if(Math.random()<.5)P_({t:19,x,y,z,vx:R_(-6,6),vy:R_(6,16),vz:R_(-6,6),life:R_(.5,.9),s0:1.2,s1:2.2,c:q[1],c2:q[2],a:.75,dr:1.6});
+    if(Math.random()<.4)P_({t:3,x,y,z,vx:R_(-5,5),vy:R_(3,9),vz:R_(-5,5),life:R_(.7,1.1),s0:3,s1:8,c:[.3,.45,.12],a:.35,dr:1.8});break}
+   case'nature':if(Math.random()<.5)P_({t:4,x,y,z,vx:dx*30+R_(-14,14),vy:R_(4,18),vz:dz*30+R_(-14,14),life:R_(.6,1.1),s0:2.2,s1:1.6,c:c[1],c2:c[2],rot:R_(0,6),rv:R_(-7,7),g:25,dr:1.2});
+    if(Math.random()<.5)P_({t:0,x,y,z,vx:R_(-6,6),vy:R_(4,12),vz:R_(-6,6),life:R_(.4,.7),s0:1.4,s1:.4,c:c[1],a:.8});break;
+   case'steel':if(Math.random()<.5)P_({t:2,x,y,z,vx:dx*50+R_(-40,40),vy:R_(0,40),vz:dz*50+R_(-40,40),life:R_(.12,.28),s0:1,s1:.3,c:c[0],c2:c[2],st:3,dr:2.5});break;
+   case'primal':P_({t:2,x,y,z,vx:dx*50+R_(-30,30),vy:R_(10,40),vz:dz*50+R_(-30,30),life:R_(.25,.5),s0:1.4,s1:.4,c:c[1],c2:c[2],st:2.5,g:40,dr:1.2});
+    if(Math.random()<.4)P_({t:3,x,y,z,vx:R_(-6,6),vy:R_(4,10),vz:R_(-6,6),life:R_(.5,.8),s0:3,s1:7,c:[.35,.18,.08],a:.35,dr:1.6});break;
+   case'arcane':if(Math.random()<.4)P_({t:10,x,y,z,vx:R_(-8,8),vy:R_(6,16),vz:R_(-8,8),life:R_(.5,.9),s0:2.4,s1:1,c:c[1],c2:c[2],rv:R_(-3,3),dr:1.4});
+    P_({t:2,x,y,z,vx:R_(-30,30),vy:R_(0,30),vz:R_(-30,30),life:R_(.2,.4),s0:1,s1:.3,c:c[0],c2:c[2],st:2,dr:2});break}}
+ /* a short forked bolt (lightning), drawn as light for one frame */
+ function fork(x,y,z,L,c,n){if(!FXQ.rib)return;for(let b=0;b<(n||1);b++){const pts=[[x,y,z]],ws=[],fd=[];let px=x,py=y,pz=z;const a=R_(0,6.283),seg=4;
+  for(let i=1;i<=seg;i++){px+=Math.cos(a)*L/seg+R_(-3,3);py+=R_(-3,3);pz+=Math.sin(a)*L/seg+R_(-3,3);pts.push([px,py,pz])}
+  for(let i=0;i<pts.length;i++){ws.push(1.4*(1-i/pts.length)+.3);fd.push(1)}FXQ.rib.push({pts,ws,fd,c,al:1,wh:.8,done:1,tp:1})}}
+ const PART={Fire:'fire',Ice:'ice',Water:'water',Lightning:'bolt',Earth:'earth',Wind:'wind',Holy:'holy',Shadow:'shadow',Death:'death',Nature:'nature',Blade:'steel',Primal:'primal',Arcane:'arcane'};
+
+ /* ---------- the recipe of a melee skill, from its kind, element and description ---------- */
+ const CACHE={};
+ function recipe(id){if(CACHE[id])return CACHE[id];const s=(typeof S!='undefined'&&S[id])||{};let d='';try{d=String(skDesc(id)||'')}catch(e){d=String(s.tx||'')}
+  const t=((s.n||'')+' '+d).toLowerCase(),el=s.t||'Blade';
+  let shape='sweep';
+  if(/spinning|all around|full circle|whirl|around you/.test(t))shape='spin';
+  else if(/thrust|narrow|stab|lance|pierc|lunge|impale|jab/.test(t))shape='thrust';
+  else if(/smash|slam|overhead|crush|hammer|quake|rupture|ground splits|crag|maul\b|colossus/.test(t))shape='smash';
+  else if(/punch|fist|knuckle/.test(t))shape='punch';
+  else if(/claw|rake|rend(ing)? claws|savage/.test(t))shape='claws';
+  const st={bleed:/bleed|wound|lacerat|hemorr|flay|exsang|blood/.test(t),poison:/poison|venom|plague|rot|blight|bile|toxic|fester|envenom/.test(t),
+   stun:/stun/.test(t),slow:/slow|chill|hamstring|cripple|frost/.test(t),weak:/weaken|lowers defense|sunder|damage taken/.test(t),taunt:/taunt/.test(t),
+   knock:/knock|throws? .*back|drags? .* off balance/.test(t),drain:/heals you|drain|siphon|leech|life steal/.test(t)};
+  let pal=PAL[el]||PAL.Blade,part=PART[el]||'steel';
+  /* poison and rot skills of any element look like venom: green ooze over the element's own colour */
+  if(st.poison&&(el=='Death'||el=='Nature'||el=='Shadow'||el=='Blade')){pal=POISON.slice();part='poison'}
+  const R={id,el,shape,st,pal,part,col:pal.map(hx),reach:s.r||60};CACHE[id]=R;return R}
+ window.SK2R=recipe;
+
+ /* which skills this layer draws (and the old motif spray leaves alone) */
+ const MINE=id=>{const s=typeof S!='undefined'&&S[id];return !!(s&&s.k=='arc')};
+ window.SK2MINE=MINE;
+
+ /* ---------- swing state: the hero's current melee skill ---------- */
+ const SW={id:null,R:null,t0:0,until:0,pts:[]};window.SK2SW=SW;
+ function swingStart(R,dur){SW.id=R.id;SW.R=R;SW.t0=performance.now();SW.until=SW.t0+Math.max(260,dur*1000+160);SW.pts.length=0}
+ /* the weapon renderer asks which element to wear (patched into its trail hook): the swing's, while it lasts */
+ window.SKIMB=()=>{try{if(!SW.R||performance.now()>SW.until||!window._SKHERO)return null;return SW.R.el=='Blade'&&!SW.R.st.poison?null:(SW.R.part=='poison'?'Nature':SW.R.el)}catch(e){return null}};
+ {const _pm=playerMesh;playerMesh=function(){window._SKHERO=1;const n0=window.WTRL?WTRL.pts.length:0;try{return _pm.apply(this,arguments)}finally{window._SKHERO=0;
+  /* the blade tip's path this frame, recorded by the weapon renderer, feeds the swing's ribbon */
+  try{if(SW.R&&performance.now()<SW.until&&window.WTRL&&WTRL.pts.length>n0){const now=performance.now();for(let i=n0;i<WTRL.pts.length;i++){const p=WTRL.pts[i];SW.pts.push({x:p.x,y:p.y,z:p.z,t:now})}}}catch(e){}}}}
+
+ function drawSwing(){if(!SW.R||!FXQ.rib)return;const now=performance.now();
+  while(SW.pts.length&&now-SW.pts[0].t>230)SW.pts.shift();if(SW.pts.length<2)return;
+  const R=SW.R,c=R.col,n=SW.pts.length,pts=SW.pts.map(p=>[p.x,p.y,p.z]);
+  const lay=[[7,c[3],.7,0],[4.6,c[2],.95,.04],[2.4,c[1],1,.12],[.7,c[0],.9,.5]];
+  for(const[w,col,al,wh]of lay){const ws=[],fd=[];for(let i=0;i<n;i++){const u=i/(n-1),age=(now-SW.pts[i].t)/230;ws.push(w*Math.pow(Math.sin(Math.PI*Math.min(1,u*1.05)),.5)*(1-age*.6)+.2);fd.push(Math.max(0,1-age))}
+   FXQ.rib.push({pts,ws,fd,c:col,al,wh,done:1,tp:1})}
+  /* the newest stretch of the trail sheds the element */
+  const a=SW.pts[n-1],b=SW.pts[Math.max(0,n-3)],dx=a.x-b.x,dz=a.z-b.z,l=Math.hypot(dx,dz)||1;
+  for(let i=Math.max(0,n-4);i<n;i++){const p=SW.pts[i];shed(R.part,p.x,p.y,p.z,dx/l,dz/l,.9,R.pal)}}
+
+ /* ---------- what leaves the swing, drawn over the arc's lifetime ---------- */
+ function ribArc(x,y,z,r,a0,a1,w,col,al,wh,fd0,tilt){const pts=[],ws=[],fd=[],N=26;for(let i=0;i<=N;i++){const u=i/N,a=a0+(a1-a0)*u;pts.push([x+Math.cos(a)*r,y+Math.sin(u*Math.PI)*3+(tilt||0)*(u-.5),z+Math.sin(a)*r]);ws.push(w*Math.pow(Math.sin(Math.PI*u),.6)+.15);fd.push(fd0==null?1:fd0)}FXQ.rib.push({pts,ws,fd,c:col,al,wh,done:1,tp:1})}
+ function release(f,p){const R=f._sk,c=R.col,a=1-p,x=f.ox!=null?f.ox:f.x,z=f.oy!=null?f.oy:f.y,y0=gy(x,z)+15,fa=f.fa||0,rr=R.reach,dirX=Math.cos(fa),dirZ=Math.sin(fa);
+  if(R.shape=='spin'){const r=rr*(.55+.45*Math.pow(p,.6));for(const[w,col,al,wh]of[[7,c[3],.6,0],[4.4,c[2],.9,.03],[2,c[1],1,.1],[.6,c[0],.9,.45]])ribArc(x,y0,z,r,fa-3.3+p*1.2,fa+2.9+p*1.2,w*a,col,al,wh,a,8);
+   if(p<.6)for(let i=0;i<6;i++){const an=fa+i*1.047+p*4,px=x+Math.cos(an)*r,pz=z+Math.sin(an)*r;shed(R.part,px,y0-4,pz,-Math.sin(an),Math.cos(an),.8,R.pal)}}
+  else if(R.shape=='thrust'){const L=rr*(.35+.9*Math.pow(p,.5)),pts=[],ws=[],fd=[],N=12;for(let i=0;i<=N;i++){const u=i/N,d=8+L*u;pts.push([x+dirX*d,y0,z+dirZ*d]);ws.push((1-u)*.4+Math.sin(Math.PI*Math.min(1,u*1.15))*1);fd.push(a)}
+   for(const[w,col,al,wh]of[[6,c[2],.95,.04],[3,c[1],1,.12],[.8,c[0],.9,.5]])FXQ.rib.push({pts,ws:ws.map(v=>v*w*a+.15),fd,c:col,al,wh,done:1,tp:1});
+   if(p<.55){const tx=x+dirX*(8+L),tz=z+dirZ*(8+L);for(let i=0;i<3;i++)shed(R.part,tx,y0,tz,dirX,dirZ,1,R.pal)}}
+  else if(R.shape=='smash'){const cx=x+dirX*rr*.55,cz=z+dirZ*rr*.55,g=gy(cx,cz)+1.2,r=rr*.7*(.25+.75*Math.pow(p,.45));
+   for(const[w,col,al,wh]of[[5,c[3],.75,0],[2.6,c[2],.95,.05],[.8,c[0],.9,.5]])ribArc(cx,g,cz,r,0,6.283,w*a,col,al,wh,a);
+   if(!f._cr){f._cr=[];for(let i=0;i<7;i++){const an=i/7*6.283+R_(-.3,.3),seg=[];let px=cx,pz=cz;for(let s=1;s<=4;s++){px=cx+Math.cos(an)*rr*.75*s/4+R_(-5,5);pz=cz+Math.sin(an)*rr*.75*s/4+R_(-5,5);seg.push([px,g,pz])}f._cr.push([[cx,g,cz]].concat(seg))}}
+   for(const cr of f._cr){const n=Math.max(2,Math.round(cr.length*Math.min(1,p*3)));const pts=cr.slice(0,n);FXQ.rib.push({pts,ws:pts.map((_,i)=>2.2*(1-i/pts.length)*a+.3),fd:pts.map(()=>a),c:c[1],al:1,wh:.6,flat:1,done:1,tp:1})}
+   if(p<.35)for(let i=0;i<5;i++){const an=R_(0,6.283),d=R_(0,r);shed(R.part,cx+Math.cos(an)*d,g+2,cz+Math.sin(an)*d,Math.cos(an),Math.sin(an),1.2,R.pal)}}
+  else if(R.shape=='punch'){const L=rr*(.3+.7*Math.pow(p,.5)),cx=x+dirX*L,cz=z+dirZ*L;for(const[w,col,al,wh]of[[6,c[2],.95,.04],[2.4,c[1],1,.12],[.7,c[0],.9,.5]])ribArc(cx,y0,cz,8+14*p,fa-1.3,fa+1.3,w*a,col,al,wh,a);
+   if(p<.5)for(let i=0;i<3;i++)shed(R.part,cx,y0,cz,dirX,dirZ,1.2,R.pal)}
+  else if(R.shape=='claws'){for(let k=-1;k<=1;k++){const off=k*7,ox=-dirZ*off,oz=dirX*off,pts=[],N=10;for(let i=0;i<=N;i++){const u=i/N,d=rr*(.2+.85*u)*Math.min(1,p*2.2);pts.push([x+dirX*d+ox+(-dirZ)*Math.sin(u*Math.PI)*6,y0+8-u*10,z+dirZ*d+oz+dirX*Math.sin(u*Math.PI)*6])}
+    for(const[w,col,al,wh]of[[3.6,c[2],.95,.05],[1.1,c[1],1,.3]])FXQ.rib.push({pts,ws:pts.map((_,i)=>w*Math.sin(Math.PI*i/N)*a+.15),fd:pts.map(()=>a),c:col,al,wh,done:1,tp:1})}}
+  else{/* sweep: a crescent of the element thrown out to the skill's reach */const r=rr*(.55+.5*Math.pow(p,.55)),half=.95,span=a*1+.25;
+   const tl=(f._tl==null?(f._tl=(Math.random()<.5?-1:1)*R_(10,18)):f._tl);for(const[w,col,al,wh]of[[8,c[3],.5,0],[5.4,c[2],.85,.03],[2.6,c[1],1,.1],[.7,c[0],.9,.45]])ribArc(x,y0+4,z,r,fa-half*span,fa+half*span,w*a,col,al,wh,a,tl);
+   if(p<.55)for(let i=0;i<4;i++){const an=fa+R_(-half,half)*span;shed(R.part,x+Math.cos(an)*r,y0,z+Math.sin(an)*r,Math.cos(an),Math.sin(an),1,R.pal)}}}
+
+ /* ---------- impacts and what the skill leaves on its targets ---------- */
+ const MARKS=[];
+ function hitAt(e,R){const x=e.x,z=e.y,y=gy(x,z)+16,c=R.col;
+  /* the element's hit */
+  for(let i=0;i<14;i++){const an=R_(0,6.283);shed(R.part,x+Math.cos(an)*4,y+R_(-4,6),z+Math.sin(an)*4,Math.cos(an),Math.sin(an),1.4,R.pal)}
+  P_({t:0,x,y,z,vx:0,vy:0,vz:0,life:.18,s0:10,s1:22,c:c[1],a:.9});P_({t:11,x,y:y-2,z,vx:0,vy:0,vz:0,life:.3,s0:6,s1:26,c:c[2],a:.8});
+  if(R.part=='bolt')fork(x,y,z,22,c[0],4);
+  /* signs of what it does, kept on the target for a moment */
+  const now=performance.now(),mk=(k,ms)=>MARKS.push({e,k,R,until:now+ms,t0:now});
+  if(R.st.bleed)mk('bleed',900);if(R.st.poison)mk('poison',1400);if(R.st.stun)mk('stun',1300);if(R.st.slow)mk('slow',1100);if(R.st.weak)mk('weak',1200);if(R.st.taunt)mk('taunt',1100);if(R.st.drain)mk('drain',700);if(R.st.knock)mk('knock',400)}
+ function drawMarks(){const now=performance.now(),T=now/1000;for(let i=MARKS.length-1;i>=0;i--){const m=MARKS[i],e=m.e;if(now>m.until||!e||e.hp<=0){MARKS.splice(i,1);continue}
+  const x=e.x,z=e.y,g=gy(x,z),r=Math.max(10,(e.r||14)*.6),u=(now-m.t0)/(m.until-m.t0),a=1-u;
+  switch(m.k){
+   case'bleed':if(Math.random()<.5){const q=BLOOD.map(hx);P_({t:6,x:x+R_(-r,r)*.5,y:g+R_(10,22),z:z+R_(-r,r)*.5,vx:R_(-10,10),vy:R_(0,20),vz:R_(-10,10),life:R_(.4,.7),s0:1.5,s1:1,c:q[1],c2:q[2],g:160,st:1.5,dr:.6})}break;
+   case'poison':if(Math.random()<.35){const q=POISON.map(hx);P_({t:19,x:x+R_(-r,r)*.6,y:g+R_(4,18),z:z+R_(-r,r)*.6,vx:R_(-3,3),vy:R_(8,16),vz:R_(-3,3),life:R_(.6,1),s0:1.2,s1:2.4,c:q[1],c2:q[2],a:.8,dr:1.5})}
+    if(Math.random()<.2)P_({t:3,x:x+R_(-r,r)*.5,y:g+6,z:z+R_(-r,r)*.5,vx:0,vy:R_(3,7),vz:0,life:1,s0:4,s1:10,c:[.32,.5,.12],a:.3,dr:1.5});break;
+   case'stun':{const hy=g+(e.r||14)*2.1+6;if(FXQ.rib)for(let k=0;k<3;k++){const an=T*5+k*2.094;P_({t:9,x:x+Math.cos(an)*r*.7,y:hy+Math.sin(T*7+k)*1.5,z:z+Math.sin(an)*r*.7,vx:0,vy:0,vz:0,life:.04,s0:2.6,s1:2.6,c:[1,.95,.6],a:a,one:1})}
+    if(FXQ.rib)ribArc(x,hy,z,r*.7,0,6.283,.8*a,[1,.9,.5],.6,.6);break}
+   case'slow':if(FXQ.rib)ribArc(x,g+1,z,r*(1.1+.1*Math.sin(T*4)),0,6.283,1.4*a,[.6,.88,1],.8,.5);if(Math.random()<.3)P_({t:18,x:x+R_(-r,r),y:g+R_(2,8),z:z+R_(-r,r),vx:0,vy:R_(-2,3),vz:0,life:.8,s0:1.4,s1:.5,c:[.9,.97,1],dr:1.5});break;
+   case'weak':if(Math.random()<.35)P_({t:8,x:x+R_(-r,r)*.6,y:g+R_(18,30),z:z+R_(-r,r)*.6,vx:0,vy:R_(-22,-10),vz:0,life:R_(.5,.8),s0:2,s1:.5,c:[.55,.3,.75],c2:[.2,.08,.3],a:.8,st:2,dr:.5});break;
+   case'taunt':if(FXQ.rib){ribArc(x,g+1.5,z,r*(1.25-.3*u),0,6.283,2*a,[1,.25,.15],.9,.4);ribArc(x,g+(e.r||14)*2.3+4,z,3.5,0,6.283,1.4*a,[1,.35,.2],1,.6)}break;
+   case'drain':if(Math.random()<.7&&typeof P!='undefined'&&P){const sx=x+R_(-r,r)*.5,sz=z+R_(-r,r)*.5,dx=P.x-sx,dz=P.y-sz,l=Math.hypot(dx,dz)||1,sp=Math.min(260,l/.45);P_({t:0,x:sx,y:g+16,z:sz,vx:dx/l*sp,vy:2,vz:dz/l*sp,life:Math.min(.6,l/sp),s0:2.2,s1:1.2,c:m.R.col[1],a:.95,dr:0})}break;
+   case'knock':if(Math.random()<.6)P_({t:3,x:x+R_(-r,r)*.5,y:g+3,z:z+R_(-r,r)*.5,vx:R_(-20,20),vy:R_(4,10),vz:R_(-20,20),life:.7,s0:4,s1:10,c:[.45,.38,.3],a:.4,dr:2});break}}}
+ function enemiesIn(f){const R=f._sk,x=f.ox!=null?f.ox:f.x,z=f.oy!=null?f.oy:f.y,fa=f.fa||0,out=[];let L=[];try{L=E}catch(e){}
+  const half=R.shape=='spin'||R.shape=='smash'?Math.PI:R.shape=='thrust'?.45:1.05;for(const e of L){if(!e||e.hp<=0)continue;const dx=e.x-x,dz=e.y-z,d=Math.hypot(dx,dz);if(d>R.reach+(e.r||14)+6)continue;
+   let da=Math.atan2(dz,dx)-fa;while(da>Math.PI)da-=6.283;while(da<-Math.PI)da+=6.283;if(Math.abs(da)<=half+.2||d<(e.r||14)+8)out.push(e)}return out}
+
+ /* ---------- hooks ---------- */
+ /* the arc's own drawing (the old white crescent) is replaced for every skill drawn here */
+ window.ARCFX=function(f,p){try{if(ON()&&f&&f._sk){release(f,p);return true}}catch(e){}return false};
+ /* new arcs pick up their recipe the first frame they exist; the hero's own also start the swing */
+ {const _u=update;update=function(dt){const r=_u.apply(this,arguments);try{if(typeof FX!='undefined')for(const f of FX){if(f.k!='arc'||f._sk!==undefined)continue;const id=f.sid||f._sv;if(!id||!MINE(id)){f._sk=null;continue}
+    f._sk=recipe(id);const mine=typeof P!='undefined'&&P&&Math.hypot((f.ox!=null?f.ox:f.x)-P.x,(f.oy!=null?f.oy:f.y)-P.y)<30;if(mine)swingStart(f._sk,f.T||.3);
+    const hits=enemiesIn(f),R=f._sk;setTimeout(()=>{try{if(ON())for(const e of hits)hitAt(e,R)}catch(e){}},90)}}catch(e){}return r}}
+ {const _d=draw;draw=function(){const r=_d.apply(this,arguments);return r}}
+ /* drawn with the rest of the frame's light */
+ {const _bp=window.BUBP;if(_bp){window.BUBP=BUBP=function(){const r=_bp.apply(this,arguments);try{if(ON()){drawSwing();drawMarks()}}catch(e){}return r}}}
+ /* the old motif spray stays off for skills drawn here */
+ {const _sc=window.svCast;if(_sc)window.svCast=svCast=function(id){if(MINE(id))return;return _sc.apply(this,arguments)}}
+ {const _sb=window.svBirth;if(_sb)window.svBirth=svBirth=function(R,kind,o){try{if(o&&o.k=='arc'&&MINE(o.sid||o._sv))return}catch(e){}return _sb.apply(this,arguments)}}
+})();
 
 
 </script></body></html>
