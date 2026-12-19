@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.19
+
+Skill effects redesign, batch 1: every melee strike. The white crescent and the sprites picked from words in the description (skulls for anything rotting, claws, bubbles) are gone for melee skills. Now, during the skill's swing your weapon carries its element (flames on the edge, rime, crackling, venom, light, smoke) and the swing leaves a ribbon of the element following the blade. What leaves the swing follows the description: a sweep throws a tilted crescent of the element to its reach, a thrust drives a lance forward, a spinning strike opens a full ring, a smash or slam cracks the ground in a ring, a punch bursts in a short cone, claws rake three streaks. Every enemy caught gets the element's hit, plus a sign of what the skill does: bleed drops, rising poison bubbles, circling stars for a stun, frost at the feet for a slow, dark sinking wisps for weaken, a red ring for taunt, light drawn back to you for a drain, dust for a knock-back. Poison and rot skills (Rot Touch, Plague Rend, Blight Cleave) are a toxic green swirl that drips ooze.
+
 ## 3.6.18
 
 Menus redesigned. No more flash of the old start page while the game loads: a quiet ember screen covers the load until the title is ready. The Vault, the class picker and the starting-gear step now share the title's look: the ember-lit dark with slow rays and drifting embers, a carved ASHEN DESCENT wordmark over a rune divider. The Vault's reliquaries are even in height, show each hero in an arched window with their level, floor and cinders, and keep Delete quiet; empty files offer New hero. The class picker opens on Tank / Damage / Support tabs with larger portraits. New: Wipe account in the Vault, for a completely fresh start. It erases every hero, the shared stash and all its materials, banked loot and the account name and ID, after you type WIPE; settings, key binds, graphics and friends are kept.
