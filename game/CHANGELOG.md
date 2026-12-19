@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.14
+
+Weapon detail pass, batch 4: all 16 daggers, shivs and stilettos and all 7 scythes rebuilt in Blender (bl/blades3_bl.py). Daggers use the new sword blades and hilts at dagger scale: Dirk, a wave-bladed Kris, a gilded curved Khanjar with bone grip, a disc-guard Rondel, a single-edged Hunter's knife, a wire-gripped Sai with prongs, a runed Ritual dagger, plus new designs for the three unnamed ones (baselard with an H hilt, bollock dagger, quillon dagger); shivs (Crude, Obsidian, Hooked) and stilettos (Ring-hilt with a finger ring, Misericorde, Knuckle with a guard bow). Scythes: a curved snath with two leather grips and ferrules, a single-edged curved blade on an iron collar with cord lashing; Twin with a back blade, Bone, an upright War scythe, gilded wings, a Grave scythe with skull and chain, a Halo scythe.
+
 ## 3.6.13
 
 Weapon detail pass, batch 3: all 16 spears and polearms rebuilt in Blender (bl/polearm3_bl.py). Spearheads and polearm blades use the new sword blades (real cross-sections, fullers, ground edges) on tapered riveted sockets with cord whipping, iron langets down the haft, spiked butts and tassels. Spears: Leaf, Winged, Partisan, Pike, plus new designs for the four unnamed ones (boar spear with crossbar, ranseur with side tines, barbed trident, corseque with bat-wing blades). Polearms: Halberd with back hook, Glaive with back spike, Bardiche lashed at two points, Poleaxe with crowned hammer and rondel, plus new guisarme, bec de corbin, naginata (tsuba, habaki, cord-wrapped shaft, tassel) and voulge.
