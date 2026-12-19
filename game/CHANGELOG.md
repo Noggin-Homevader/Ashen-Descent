@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.17
+
+Gear fit pass. The body's torso was modelled inside out, so it caught the light wrongly and showed washed-out, almost white, under robes, coats and harnesses on every class (and as a pale patch at the hips): it now faces outward and takes the garment's colour and shading. Under chain mail the body is no longer drawn at all, so it stops showing through the back of the hauberk in ragged patches. Staves, axes, maces, polearms and bows no longer leave their empty carry strap and hanger rings floating over the shoulder like a little mallet while the weapon is in hand. The clasp toggles on the Mantle, Shawl and Spiked Mantle, which hung a few centimetres in front of the cloth, now sit on it.
+
 ## 3.6.16
 
 Weapon detail pass, batch 6 (last): all 12 bows and 3 crossbows rebuilt in Blender (bl/bows3_bl.py). Bows: laminated limbs (wood back, horn, bone or lacquer belly) curving to recurved tips, a riser with an arrow shelf and a ridged leather grip between gilt bands, horn nocks, a string with a served centre, nocking point and loops; Recurve, a Horn composite with stiff ears, Bone, Yew, a runed Elven bow, a banded Lacquered bow, an Ironshod warbow with iron tips, a scaled Dragonhorn, plus new designs for the four unnamed ones (Sylvan short bow twined with leaves, Warden longbow with iron caps, Sunstrung with a sun disc, a banded Siege warbow). Crossbows: a carved stock with butt plate, trigger lever, groove and bone nut, the prod lashed with cord, an iron stirrup; Classic, a steel-prod Arbalest with a windlass, a Repeater with a magazine and cocking lever.
