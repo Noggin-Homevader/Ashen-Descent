@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.21
+
+Skill effects redesign, batch 2: every projectile skill (162). The faint glow and the spray of sprites around the caster are gone. Each projectile is built from what it is: bolts and orbs are a bright core in a shell of the element with a tapering tail (Firebolt and Fireball are comets of real flame, Frostbolt a ball of rime shedding snow, Zap a crackling spark, Shadow Bolt a smoking violet streak, Death Coil soulfire, Aqua Bolt a rippling globe, Holy Fire light glinting with stars); lances, spears and shards (Ice Lance, Bone Spear, Lance of Light, Sunlance) are long pointed shafts of the element, bone ones in ivory; arrows are the arrow with a thin streak of the element (wind spirals round Tempest Shot, green drips from Poison Arrow); knives, shuriken and cards spin with steel glints; boulders tumble trailing grit; homing missiles waver as they seek. Casting flashes the element at your hand. Hits burst in the element with the same signs as melee (poison bubbles, frost for slows, bleed drops, a dark sink for lowered defence); explosive shots blow out in a ring with a flash, and Harpoon Shot pulls a line back to you.
+
 ## 3.6.20
 
 Swords and daggers are now held by the grip: the models put the guard where the fist closed, so heroes held their blades up by the crossguard. A held blade now sits with the hand round the middle of its grip (two-handers round the upper part, leaving room for the second hand); sheathed and racked blades are unchanged. Shields are worn properly: the shield turns with the forearm, which lies across its back, it stands off the arm far enough that the fist no longer pokes through its face, and it is held by two leather straps (enarmes) wrapped round the forearm and riveted to the shield's back, with buckles, instead of two small blocks. Necks are slimmer and the back of the neck sits in from the head, so the jaw and chin now read as their own shape (male and female bodies).
