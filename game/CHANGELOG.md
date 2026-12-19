@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.13
+
+Weapon detail pass, batch 3: all 16 spears and polearms rebuilt in Blender (bl/polearm3_bl.py). Spearheads and polearm blades use the new sword blades (real cross-sections, fullers, ground edges) on tapered riveted sockets with cord whipping, iron langets down the haft, spiked butts and tassels. Spears: Leaf, Winged, Partisan, Pike, plus new designs for the four unnamed ones (boar spear with crossbar, ranseur with side tines, barbed trident, corseque with bat-wing blades). Polearms: Halberd with back hook, Glaive with back spike, Bardiche lashed at two points, Poleaxe with crowned hammer and rondel, plus new guisarme, bec de corbin, naginata (tsuba, habaki, cord-wrapped shaft, tassel) and voulge.
+
 ## 3.6.12
 
 Weapon detail pass, hafted weapons: all 25 axes, greataxes, maces, warhammers and great mauls rebuilt in Blender (bl/hafted3_bl.py). Hafts: hand-shaped wood, a spiral leather wrap over risers with ferrules, iron langets riveted down from the head, iron bands, butt caps, knobs or spikes and a lanyard ring. Axes: a forged eye with raised rings and a wedge, a cheek ridge and a chased line along the edge, polls, crowned hammer backs, spikes, runes and set gems. Maces: gothic flanges, morningstar spikes in sockets, ribs with rivets, a gilded sceptre cage, a studded hardwood club; the three unnamed maces become a spiked holy-water sprinkler, a gilded bishop's mace with a cross and a skull mace. Hammers and mauls: crowned faces with pyramid teeth, riveted bands and end plates, a war pick with a chased spine, a knapped stone maul bound in leather.
