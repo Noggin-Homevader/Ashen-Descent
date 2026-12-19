@@ -22718,7 +22718,7 @@ var PFM={u:0,d:0,un:0,dn:0,spk:[],cnt:0,ut:0,last:0};
    case'steel':if(Math.random()<.5)P_({t:2,x,y,z,vx:dx*50+R_(-40,40),vy:R_(0,40),vz:dz*50+R_(-40,40),life:R_(.12,.28),s0:1,s1:.3,c:c[0],c2:c[2],st:3,dr:2.5});break;
    case'primal':P_({t:2,x,y,z,vx:dx*50+R_(-30,30),vy:R_(10,40),vz:dz*50+R_(-30,30),life:R_(.25,.5),s0:1.4,s1:.4,c:c[1],c2:c[2],st:2.5,g:40,dr:1.2});
     if(Math.random()<.4)P_({t:3,x,y,z,vx:R_(-6,6),vy:R_(4,10),vz:R_(-6,6),life:R_(.5,.8),s0:3,s1:7,c:[.35,.18,.08],a:.35,dr:1.6});break;
-   case'arcane':if(Math.random()<.4)P_({t:10,x,y,z,vx:R_(-8,8),vy:R_(6,16),vz:R_(-8,8),life:R_(.5,.9),s0:2.4,s1:1,c:c[1],c2:c[2],rv:R_(-3,3),dr:1.4});
+   case'arcane':if(Math.random()<.25)P_({t:9,x,y,z,vx:R_(-8,8),vy:R_(6,16),vz:R_(-8,8),life:R_(.5,.9),s0:2.4,s1:1,c:c[1],c2:c[2],rv:R_(-3,3),dr:1.4});
     P_({t:2,x,y,z,vx:R_(-30,30),vy:R_(0,30),vz:R_(-30,30),life:R_(.2,.4),s0:1,s1:.3,c:c[0],c2:c[2],st:2,dr:2});break}}
  /* a short forked bolt (lightning), drawn as light for one frame */
  function fork(x,y,z,L,c,n){if(!FXQ.rib)return;for(let b=0;b<(n||1);b++){const pts=[[x,y,z]],ws=[],fd=[];let px=x,py=y,pz=z;const a=R_(0,6.283),seg=4;
@@ -22742,11 +22742,12 @@ var PFM={u:0,d:0,un:0,dn:0,spk:[],cnt:0,ut:0,last:0};
   let pal=PAL[el]||PAL.Blade,part=PART[el]||'steel';
   /* poison and rot skills of any element look like venom: green ooze over the element's own colour */
   if(st.poison&&(el=='Death'||el=='Nature'||el=='Shadow'||el=='Blade')){pal=POISON.slice();part='poison'}
+  if(/\bbone|skull|marrow|ossu/.test(t)){pal=['#ffffff','#f4ecd8','#d8ccb0','#5a4a36'];part=el=='Ice'?'ice':'death'}
   const R={id,el,shape,st,pal,part,col:pal.map(hx),reach:s.r||60};CACHE[id]=R;return R}
  window.SK2R=recipe;
 
  /* which skills this layer draws (and the old motif spray leaves alone) */
- const MINE=id=>{const s=typeof S!='undefined'&&S[id];return !!(s&&s.k=='arc')};
+ const MINE=id=>{const s=typeof S!='undefined'&&S[id];return !!(s&&(s.k=='arc'||(window.SK2K&&SK2K[s.k])))};
  window.SK2MINE=MINE;
 
  /* ---------- swing state: the hero's current melee skill ---------- */
@@ -22826,6 +22827,7 @@ var PFM={u:0,d:0,un:0,dn:0,spk:[],cnt:0,ut:0,last:0};
  {const _d=draw;draw=function(){const r=_d.apply(this,arguments);return r}}
  /* drawn with the rest of the frame's light */
  {const _bp=window.BUBP;if(_bp){window.BUBP=BUBP=function(){const r=_bp.apply(this,arguments);try{if(ON()){drawSwing();drawMarks()}}catch(e){}return r}}}
+ window.SK2={shed,recipe,ribArc,fork,hitAt,PAL,POISON,BLOOD,hx,P_,R_,gy,PART,ON,MARKS};
  /* the old motif spray stays off for skills drawn here */
  {const _sc=window.svCast;if(_sc)window.svCast=svCast=function(id){if(MINE(id))return;return _sc.apply(this,arguments)}}
  {const _sb=window.svBirth;if(_sb)window.svBirth=svBirth=function(R,kind,o){try{if(o&&o.k=='arc'&&MINE(o.sid||o._sv))return}catch(e){}return _sb.apply(this,arguments)}}
@@ -22842,6 +22844,86 @@ var PFM={u:0,d:0,un:0,dn:0,spk:[],cnt:0,ut:0,last:0};
 var WGOFC={};
 function WGOF(k,g){if(k in WGOFC)return WGOFC[k];let v=0;try{if(/^(sw|ss|hb|gs|dg|sv|sl)\d/.test(k)){const P_=g.pos,K=1/15000;let lo=0;for(let i=0;i<g.nv;i++){const y=P_[i*3+1]*K;if(y<lo)lo=y}
   const two=/^(gs|hb)/.test(k);v=Math.max(0,Math.min(two?.075:.06,-lo*(two?.34:.5)))}}catch(e){v=0}return WGOFC[k]=v}
+
+
+/* ==== mod 99l_skfx3.js ==== */
+/* ================= SKILL EFFECTS, REDESIGNED: PROJECTILES (3.6.21) =================
+   Projectile skills had a faint element glow in flight and a spray of motif sprites (skulls, bones, snowflakes,
+   flowers) around the caster. Each projectile is now built from what its name and description say it is:
+   - bolts and orbs (Firebolt, Shadow Bolt, Death Coil, Aqua Bolt, Holy Fire ...): a bright core inside a shell of the
+     element with a tapering tail: a comet of real flame, a ball of rime shedding snow, a crackling sphere throwing
+     forks, a smoking shadow, a violet soulfire, a rippling water globe, light with glinting stars;
+   - lances, spears, shards and beams (Ice Lance, Bone Spear, Lance of Light, Sunlance, Void Lance): a long pointed
+     shaft of the element with a streak behind it;
+   - arrows and shots: the arrow itself, with a thin streak of the element behind it (wind spirals round Tempest Shot,
+     green drips from Poison Arrow, sparks from Storm Arrow);
+   - knives, shuriken, cards and darts: the spinning blades with steel glints;
+   - boulders and stones: the rock, trailing grit and dust;
+   - missiles that home: small seeking motes with wavering tails.
+   Casting it flashes the element at the caster's hand instead of throwing sprites. On impact the element bursts on
+   whoever it hits with the same signs as melee (poison bubbles, frost for slows, bleed drops, a dark sink for
+   lowered defence); explosive ones blow out in a ring of the element with a flash, and a harpoon pulls a line back
+   to the shooter. */
+(function(){
+ if(!window.SK2)return;const K2=SK2,{shed,recipe,ribArc,fork,hitAt,hx,P_,R_,gy,ON}=K2;
+ window.SK2K=Object.assign(window.SK2K||{},{proj:1});
+ function kindOf(id,s){if(PK[id])return PK[id];const t=((s.n||'')+' '+id).toLowerCase();let k='orb';
+  if(/knife|knives|shuriken|card|dart|dagger|chakram|star\b|disc/.test(t))k='blade';
+  else if(/arrow|shot|volley|barrage|deadeye|pinning|aimed|multi|harpoon|snipe|quiver|crossbow|bolt shot/.test(t))k='arrow';
+  else if(/boulder|rock|stone|pebble|meteor|toss/.test(t))k='rock';
+  else if(/lance|spear|spike|javelin|beam|prism|needle|shard|icicle|fang|thorn/.test(t))k='lance';
+  else if(/missile/.test(t)||(s.hom))k='missile';
+  return PK[id]=k}
+ const PK={};
+ const LIVE=new Map(),BOOMS=[];
+ function trailOf(p,x,y,z){const now=performance.now();let T=p._t2;if(!T){T=p._t2=[]}if(!T.length||Math.hypot(T[T.length-1][0]-x,T[T.length-1][2]-z)>1.5)T.push([x,y,z,now]);while(T.length&&now-T[0][3]>260)T.shift();if(T.length>40)T.shift();return T}
+ function tail(T,col,w,al,wh){if(T.length<2||!FXQ.rib)return;const n=T.length,pts=T.map(q=>[q[0],q[1],q[2]]),ws=[],fd=[];for(let i=0;i<n;i++){const u=i/(n-1);ws.push(w*Math.pow(u,.8)+.15);fd.push(u)}FXQ.rib.push({pts,ws,fd,c:col,al,wh,done:1,tp:1})}
+ function draw(p){const s=p.s||{},id=p.id||s.id;if(!id)return false;const R=recipe(id),c=R.col,k=kindOf(id,s);
+  const x=p.x,z=p.y,y=gy(x,z)+(p.h0!=null&&p.h0!==null?p.h0:15),sp=Math.hypot(p.vx||0,p.vy||0)||1,dx=(p.vx||0)/sp,dz=(p.vy||0)/sp;
+  if(!LIVE.has(p)){LIVE.set(p,{x,z,y,R,id,s,k,t0:performance.now()});/* the cast flash at the hand */
+   if(p.f=='p'){P_({t:0,x,y,z,vx:0,vy:0,vz:0,life:.16,s0:5,s1:13,c:c[1],a:.9});for(let i=0;i<6;i++)shed(R.part,x,y,z,dx,dz,1,R.pal)}}
+  const L=LIVE.get(p);L.x=x;L.z=z;L.y=y;L.seen=performance.now();
+  const T=trailOf(p,x,y,z),sz=Math.min(1.5,(p.sz||3)/3);
+  switch(k){
+   case'arrow':{try{projMesh(p)}catch(e){}tail(T,c[2],1.6*sz,.85,.05);tail(T,c[0],.45*sz,.9,.5);
+    if(R.part=='wind'&&FXQ.rib&&Math.random()<.6){const t=performance.now()/90;ribArc(x-dx*6,y,z-dz*6,3.2,t,t+4.4,.6,c[1],.8,.2)}
+    if(Math.random()<.6)shed(R.part,x-dx*5,y,z-dz*5,-dx*.3,-dz*.3,.5,R.pal);return true}
+   case'blade':{try{projMesh(p)}catch(e){}tail(T,c[1],1.1*sz,.7,.1);if(Math.random()<.35)P_({t:9,x,y,z,vx:0,vy:0,vz:0,life:.12,s0:2.6,s1:.4,c:[1,1,1],a:.9,rv:6});
+    if(R.part!='steel'&&Math.random()<.4)shed(R.part,x,y,z,-dx*.2,-dz*.2,.4,R.pal);return true}
+   case'rock':{try{projMesh(p)}catch(e){}tail(T,[.5,.4,.3],2.2*sz,.35,0);if(Math.random()<.7)shed('earth',x,y,z,-dx*.2,-dz*.2,.6,R.pal);return true}
+   case'lance':{const Lh=11*sz+7,Lt=4;if(FXQ.rib){const pts=[],ws=[],fd=[],N=8;for(let i=0;i<=N;i++){const u=i/N,d=-Lh+(Lh+Lt)*u;pts.push([x+dx*d,y,z+dz*d]);ws.push(Math.sin(Math.PI*Math.min(1,u*1.05))*Math.pow(u,.35)+.1);fd.push(1)}
+     for(const[w,col,al,wh]of[[3*sz,c[3],.7,0],[2*sz,c[2],.95,.02],[1*sz,c[1],1,.08],[.35*sz,c[0],.9,.4]])FXQ.rib.push({pts,ws:ws.map(v=>v*w+.1),fd,c:col,al,wh,done:1,tp:1})}
+    tail(T.slice(-10),c[2],1*sz,.5,0);if(Math.random()<.8)shed(R.part,x-dx*Lh*.6,y,z-dz*Lh*.6,-dx*.2,-dz*.2,.6,R.pal);return true}
+   case'missile':{P_({t:0,x,y,z,vx:0,vy:0,vz:0,life:.05,s0:4*sz,s1:4*sz,c:c[1],a:1,one:1});P_({t:0,x,y,z,vx:0,vy:0,vz:0,life:.05,s0:1.8*sz,s1:1.8*sz,c:c[0],a:1,one:1});
+    const w=T.map((q,i)=>{const o=Math.sin(i*.9+performance.now()/70)*2*(1-i/T.length);return[q[0]-dz*o,q[1],q[2]+dx*o,q[3]]});tail(w,c[2],1.4*sz,.85,.05);tail(w,c[0],.4*sz,.9,.5);if(Math.random()<.5)shed(R.part,x,y,z,0,0,.4,R.pal);return true}
+   default:{/* an orb: hot core, a shell of the element, a tapering tail */
+    const r=(3.2+2.2*sz);P_({t:0,x,y,z,vx:0,vy:0,vz:0,life:.05,s0:r*1.9,s1:r*1.9,c:c[2],a:.55,one:1});P_({t:0,x,y,z,vx:0,vy:0,vz:0,life:.05,s0:r*1.15,s1:r*1.15,c:c[1],a:.95,one:1});P_({t:0,x,y,z,vx:0,vy:0,vz:0,life:.05,s0:r*.55,s1:r*.55,c:c[0],a:1,one:1});
+    tail(T,c[3],3*sz,.6,0);tail(T,c[2],2*sz,.9,.04);tail(T,c[0],.6*sz,.9,.5);
+    switch(R.part){
+     case'fire':if(typeof FIRE!='undefined'){FIRE.add(x-dx*3,y-2,z-dz*3,r*.7,r*2,FIRE.std,performance.now()/100);if(Math.random()<.7)FIRE.add(x-dx*9,y-2,z-dz*9,r*.45,r*1.3,FIRE.std,Math.random()*9)}shed('fire',x-dx*4,y,z-dz*4,-dx*.3,-dz*.3,.5,R.pal);break;
+     case'bolt':if(Math.random()<.6)fork(x,y,z,R_(6,12),c[0],2);shed('bolt',x,y,z,0,0,.5,R.pal);break;
+     case'ice':for(let i=0;i<2;i++)P_({t:18,x:x+R_(-r,r),y:y+R_(-r,r),z:z+R_(-r,r),vx:-dx*20,vy:R_(-4,4),vz:-dz*20,life:R_(.4,.7),s0:1.4,s1:.5,c:[.95,.99,1],dr:1.5});if(Math.random()<.3)shed('ice',x,y,z,-dx,-dz,.5,R.pal);break;
+     case'water':{const t=performance.now()/120;for(let i=0;i<2;i++){const a=t+i*3.14;P_({t:6,x:x+Math.cos(a)*r,y:y+Math.sin(a)*r*.6,z:z+Math.sin(a)*r,vx:-dx*30,vy:R_(0,10),vz:-dz*30,life:.35,s0:1.2,s1:.8,c:c[1],c2:c[2],g:120,dr:1})}break}
+     case'holy':if(Math.random()<.6)P_({t:9,x:x+R_(-r,r),y:y+R_(-r,r),z:z+R_(-r,r),vx:-dx*10,vy:R_(-4,8),vz:-dz*10,life:R_(.3,.5),s0:2,s1:.3,c:[1,1,.85],rv:4,dr:1.5});break;
+     default:if(Math.random()<.8)shed(R.part,x-dx*3,y,z-dz*3,-dx*.3,-dz*.3,.6,R.pal)}
+    return true}}}
+ /* impacts: when a projectile is gone, it burst where it last was */
+ function impacts(){const now=performance.now();for(const[p,L]of LIVE){if(PR.includes(p)&&now-L.seen<300)continue;LIVE.delete(p);if(now-L.seen>400)continue;
+   const R=L.R;let hit=null,bd=1e9;try{for(const e of E){if(!e||e.hp<=0)continue;const d=Math.hypot(e.x-L.x,e.y-L.z)-(e.r||14);if(d<bd){bd=d;hit=e}}}catch(e){}
+   const near=hit&&bd<24;
+   if(near&&p.f=='p')hitAt(hit,R);else for(let i=0;i<10;i++){const an=R_(0,6.283);shed(R.part,L.x+Math.cos(an)*3,L.y,L.z+Math.sin(an)*3,Math.cos(an),Math.sin(an),1.2,R.pal)}
+   const s=L.s||{};if(p.boom||(s.r>0&&/xplod|burst|ball|boulder|toss|flare|barrage|bomb/i.test((s.n||'')+' '+(s.ft||'')+' '+(s.d||''))))BOOMS.push({x:L.x,z:L.z,y:gy(L.x,L.z),r:s.r||50,R,t0:now});
+   if(/harpoon|hook|pull/i.test(s.n||'')&&near&&typeof P!='undefined'){BOOMS.push({line:1,a:[P.x,P.y],b:hit,R,t0:now})}}}
+ function booms(){const now=performance.now();for(let i=BOOMS.length-1;i>=0;i--){const b=BOOMS[i],u=(now-b.t0)/420;if(u>=1){BOOMS.splice(i,1);continue}const c=b.R.col,a=1-u;
+  if(b.line){if(!b.b||!FXQ.rib)continue;const y=gy(b.a[0],b.a[1])+15;FXQ.rib.push({pts:[[b.a[0],y,b.a[1]],[b.b.x,y,b.b.y]],ws:[.6*a+.1,.6*a+.1],fd:[a,a],c:c[1],al:.9,wh:.3,done:1,tp:1});continue}
+  if(u<.05){P_({t:0,x:b.x,y:b.y+12,z:b.z,vx:0,vy:0,vz:0,life:.22,s0:b.r*.4,s1:b.r*.8,c:c[1],a:.9});for(let k=0;k<26;k++){const an=R_(0,6.283),d=R_(0,b.r*.35);shed(b.R.part,b.x+Math.cos(an)*d,b.y+R_(4,16),b.z+Math.sin(an)*d,Math.cos(an),Math.sin(an),1.8,b.R.pal)}
+   P_({t:3,x:b.x,y:b.y+6,z:b.z,vx:0,vy:8,vz:0,life:1.1,s0:b.r*.3,s1:b.r*.7,c:[.12,.1,.09],a:.35,dr:1})}
+  const rr=b.r*(.25+.85*Math.pow(u,.5));for(const[w,col,al,wh]of[[5,c[3],.6,0],[3,c[2],.9,.05],[1,c[0],.9,.5]])ribArc(b.x,b.y+1.5,b.z,rr,0,6.283,w*a,col,al,wh,a)}}
+
+ /* hooks: drawn in place of the old projectile look; impacts and blasts with the frame's light */
+ {const _pf=window.PROJFX;window.PROJFX=function(p){try{if(ON()&&p&&(p.id||(p.s&&p.s.id))&&typeof S!='undefined'&&S[p.id||p.s.id]&&S[p.id||p.s.id].k=='proj'&&draw(p))return true}catch(e){}return _pf?_pf(p):false}}
+ {const _bp=window.BUBP;if(_bp)window.BUBP=BUBP=function(){const r=_bp.apply(this,arguments);try{if(ON()){impacts();booms()}}catch(e){}return r}}
+})();
 
 
 </script></body></html>
