@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.20
+
+Swords and daggers are now held by the grip: the models put the guard where the fist closed, so heroes held their blades up by the crossguard. A held blade now sits with the hand round the middle of its grip (two-handers round the upper part, leaving room for the second hand); sheathed and racked blades are unchanged. Shields are worn properly: the shield turns with the forearm, which lies across its back, it stands off the arm far enough that the fist no longer pokes through its face, and it is held by two leather straps (enarmes) wrapped round the forearm and riveted to the shield's back, with buckles, instead of two small blocks. Necks are slimmer and the back of the neck sits in from the head, so the jaw and chin now read as their own shape (male and female bodies).
+
 ## 3.6.19
 
 Skill effects redesign, batch 1: every melee strike. The white crescent and the sprites picked from words in the description (skulls for anything rotting, claws, bubbles) are gone for melee skills. Now, during the skill's swing your weapon carries its element (flames on the edge, rime, crackling, venom, light, smoke) and the swing leaves a ribbon of the element following the blade. What leaves the swing follows the description: a sweep throws a tilted crescent of the element to its reach, a thrust drives a lance forward, a spinning strike opens a full ring, a smash or slam cracks the ground in a ring, a punch bursts in a short cone, claws rake three streaks. Every enemy caught gets the element's hit, plus a sign of what the skill does: bleed drops, rising poison bubbles, circling stars for a stun, frost at the feet for a slow, dark sinking wisps for weaken, a red ring for taunt, light drawn back to you for a drain, dust for a knock-back. Poison and rot skills (Rot Touch, Plague Rend, Blight Cleave) are a toxic green swirl that drips ooze.
