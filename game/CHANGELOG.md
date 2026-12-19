@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.18
+
+Menus redesigned. No more flash of the old start page while the game loads: a quiet ember screen covers the load until the title is ready. The Vault, the class picker and the starting-gear step now share the title's look: the ember-lit dark with slow rays and drifting embers, a carved ASHEN DESCENT wordmark over a rune divider. The Vault's reliquaries are even in height, show each hero in an arched window with their level, floor and cinders, and keep Delete quiet; empty files offer New hero. The class picker opens on Tank / Damage / Support tabs with larger portraits. New: Wipe account in the Vault, for a completely fresh start. It erases every hero, the shared stash and all its materials, banked loot and the account name and ID, after you type WIPE; settings, key binds, graphics and friends are kept.
+
 ## 3.6.17
 
 Gear fit pass. The body's torso was modelled inside out, so it caught the light wrongly and showed washed-out, almost white, under robes, coats and harnesses on every class (and as a pale patch at the hips): it now faces outward and takes the garment's colour and shading. Under chain mail the body is no longer drawn at all, so it stops showing through the back of the hauberk in ragged patches. Staves, axes, maces, polearms and bows no longer leave their empty carry strap and hanger rings floating over the shoulder like a little mallet while the weapon is in hand. The clasp toggles on the Mantle, Shawl and Spiked Mantle, which hung a few centimetres in front of the cloth, now sit on it.

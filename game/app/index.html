@@ -347,7 +347,7 @@ body.tc.edit #dg{outline:2px dashed #ffd23a;outline-offset:3px;touch-action:none
 <p><small>Move the cursor freely; hold right mouse to look around, or press Tab for action camera (mouse always looks, Tab again for the cursor). WASD moves relative to the camera, left click attacks what is under the cursor, 1-6 cast skills toward it, F interacts (talk, open chests, pick up, take the stairs), R toggles auto-attack, Shift rolls, Q/E potions, wheel zooms, I bag, L level up.</small></p></div>
 <div id="gal" hidden><div id="gh"><b>Armory of Ash</b><span id="gm" class="gr"></span><button id="gx">Close</button></div><div id="gp"></div></div>
 <div class="pg" id="ov" hidden><div id="ovc"></div></div>
-<div class="pg" id="dth" hidden></div><div class="pg" id="st"><div><h1>Ashen Descent</h1><p>Descend dungeon after dungeon. Loot gear, kindle your ember, find tomes to learn new skills, and keep a Phoenix Feather in your bag: without one, death is final.</p><button id="sg" style="float:right;min-height:34px">Gallery</button><div id="stc"></div>
+<div class="pg" id="dth" hidden></div><style>#st>div>h1,#st>div>p,#sg{display:none}#mboot{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at 50% 45%,#2a160c 0,#0d0806 60%,#050302 100%);transition:opacity .6s}#mboot.gone{opacity:0;pointer-events:none}#mboot i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff2c0 0,#ffb347 30%,#e0561a 62%,#3a1406 100%);box-shadow:0 0 18px #ff7a2a,0 0 44px #ff5a1a88;animation:mbp 1.6s ease-in-out infinite}#mboot b{font:700 13px Almendra,Georgia,serif;letter-spacing:.5em;text-transform:uppercase;color:#a8865a;text-indent:.5em}@keyframes mbp{50%{transform:scale(.7);box-shadow:0 0 8px #ff7a2a,0 0 20px #ff5a1a55}}</style><div id="mboot"><i></i><b>Kindling</b></div><div class="pg" id="st"><div><h1>Ashen Descent</h1><p>Descend dungeon after dungeon. Loot gear, kindle your ember, find tomes to learn new skills, and keep a Phoenix Feather in your bag: without one, death is final.</p><button id="sg" style="float:right;min-height:34px">Gallery</button><div id="stc"></div>
 <div id="cls"></div></div></div>
 <script>
 /* ================= KEY BINDS =================
@@ -22467,6 +22467,184 @@ var PFM={u:0,d:0,un:0,dn:0,spk:[],cnt:0,ut:0,last:0};
   PFM.spk.push(rec);PFM.spk.sort((a,b)=>b.ms-a.ms);if(PFM.spk.length>12)PFM.spk.length=12}
  if(PFM.dn>=300){try{const f=window.PTLG&&PTLG.cur;if(f){const p=f.perf||(f.perf={upd:0,drw:0,n:0,spikes:0,worst:[]});p.upd=Math.round((p.upd*p.n+PFM.u/Math.max(1,PFM.un)*300)/(p.n+300)*10)/10;p.drw=Math.round((p.drw*p.n+PFM.d/PFM.dn*300)/(p.n+300)*10)/10;p.n+=300;p.spikes+=PFM.cnt;p.worst=p.worst.concat(PFM.spk).sort((a,b)=>b.ms-a.ms).slice(0,10)}}catch(e){}
   PFM.u=PFM.d=PFM.un=PFM.dn=PFM.cnt=0;PFM.spk=[]}}}}
+
+
+/* ==== mod 99i_menus.js ==== */
+/* ================= MENUS, PUT TOGETHER (3.6.18) =================
+   The title, the Vault (save files) and the class picker share one look now: the title's ember-lit dark with its
+   slow rays and drifting embers behind every menu, a carved wordmark over a rune divider at the top, and the same
+   arched, gold-edged panels. The Vault's reliquaries are even in height, show the hero in an arched window with
+   their level, floor and cinders, and keep the quiet actions quiet. The class picker opens on Tank/Damage/Support
+   tabs with bigger portraits. On startup a static ember screen covers the page until the title is ready, so the
+   old plain start page never flashes up. */
+(function(){
+ const VER=()=>{try{return window.GAMEVER||(window.GAMEJSON&&GAMEJSON.version)||''}catch(e){return''}};
+ const RUNES='\u16A0\u16C7\u16B1\u16DF\u16C9\u16A8\u16DE\u16B9';
+ const wordmark=()=>`<div class="am-wm" aria-label="Ashen Descent"><span>Ashen</span><i></i><span>Descent</span></div>`;
+ const divider=()=>`<div class="am-dv" aria-hidden="true"><i></i><b>${RUNES.split('').join('</b><b>')}</b><i></i></div>`;
+
+ /* one backdrop for every menu page: embers drifting up over the ember-lit dark */
+ function backdrop(){const st=$('st');if(!st)return;st.classList.add('am-bk');
+  if(!st.querySelector(':scope>.am-rays')){const r=document.createElement('div');r.className='am-rays';st.prepend(r)}
+  if(!st.querySelector(':scope>canvas.am-sk')){const c=document.createElement('canvas');c.className='am-sk';st.prepend(c);try{tEmbers(c)}catch(e){}}}
+
+ /* ---------- the Vault ---------- */
+ const _t=title;
+ title=function(){const r=_t.apply(this,arguments);
+  try{backdrop();const st=$('st');st.classList.remove('am-cls');st.classList.add('am-vault');
+   const vh=document.querySelector('#cls .vh');
+   if(vh){const lg=vh.querySelector('.vlg');if(lg)lg.remove()}if(vh&&!vh.querySelector('.am-wm')){const vht=vh.querySelector('.vht');if(vht){vht.insertAdjacentHTML('afterbegin',wordmark()+divider());const h=vht.querySelector('h2');if(h)h.textContent='The Vault'}}
+   /* every hero shows level, floor and cinders; the time it was saved sits under them */
+   document.querySelectorAll('#cls .vs:not(.emp)').forEach(v=>{const u=v.querySelector('.va u'),s=v.querySelector('.vst');if(u&&s&&!s.querySelector('.am-lv')){const lv=(u.textContent||'').replace(/\D+/g,'');s.insertAdjacentHTML('afterbegin',`<span class="am-lv"><em>Level</em>${lv}</span>`)}});
+   document.querySelectorAll('#cls .vs.emp').forEach(v=>{const b=v.querySelector('button');if(b){b.classList.remove('pri');b.classList.add('am-new');b.innerHTML='<i>+</i> New hero'}const bb=v.querySelector('b');if(bb)bb.textContent='Empty vault';const sm=v.querySelector('small');if(sm)sm.textContent='A new hero waits here'});
+   const vf=document.querySelector('#cls .vf');
+   if(vf&&!vf.dataset.m){vf.dataset.m=1;const ic={'Import backup code':'\u2913','Gallery':'\u25C8','Title screen':'\u27F2'};vf.querySelectorAll('button').forEach(b=>{const t=b.textContent.trim();if(ic[t])b.innerHTML=`<i>${ic[t]}</i>${t}`});
+    const w=document.createElement('button');w.className='am-wipe';w.innerHTML='<i>\u2716</i>Wipe account';w.onclick=amWipe;vf.appendChild(w);
+    const v=VER();if(v)vf.insertAdjacentHTML('afterend',`<div class="am-ver">Ashen Descent ${v}</div>`)}
+  }catch(e){}
+  return r};
+
+ /* ---------- wiping the account for a fresh start ----------
+    Erases every hero, the shared stash and its materials, banked loot and the account itself. Settings, key binds,
+    graphics and friends are kept. Typing WIPE confirms it; the game then starts over at the title. */
+ function amWipe(){if(document.querySelector('.am-wd'))return;const d=document.createElement('div');d.className='am-wd';
+  d.innerHTML=`<div class="am-wb" role="dialog" aria-modal="true"><b>Wipe account</b>
+   <p>This starts you over from nothing. It permanently erases:</p>
+   <ul><li>all ${SVN||3} hero files and their backups</li><li>the shared stash and every material in it</li><li>banked loot and cinders</li><li>your account name and ID</li></ul>
+   <p class="am-keep">Kept: settings, key binds, graphics and your friends list.</p>
+   <label>Type <em>WIPE</em> to confirm<input spellcheck="false" autocomplete="off" maxlength="8"></label>
+   <div class="am-wr"><button class="am-wc">Cancel</button><button class="am-wx" disabled>Wipe everything</button></div></div>`;
+  document.body.appendChild(d);const inp=d.querySelector('input'),go=d.querySelector('.am-wx');inp.focus();
+  inp.oninput=()=>{go.disabled=inp.value.trim().toUpperCase()!=='WIPE'};
+  inp.onkeydown=e=>{e.stopPropagation();if(e.key=='Enter'&&!go.disabled)go.click();if(e.key=='Escape')d.remove()};
+  d.querySelector('.am-wc').onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove()};
+  go.onclick=()=>{try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^ad_sv\d+$|^ad_svb|^ad_acct$|^ad_stash$|^ad_bank$|^ad_bst$|^ad_bst_mig$/.test(k))ks.push(k)}ks.forEach(k=>localStorage.removeItem(k))}catch(e){}
+   try{if(window.ACC){for(const k in ACC)delete ACC[k]}}catch(e){}
+   go.disabled=true;go.textContent='Wiped. Starting over\u2026';setTimeout(()=>location.reload(),700)}}
+ window.amWipe=amWipe;
+
+ /* ---------- the class picker: role tabs ---------- */
+ const _m=menu;
+ menu=function(){if(!MR)try{MR=Object.keys(BNR)[0]}catch(e){}
+  const r=_m.apply(this,arguments);
+  try{backdrop();const st=$('st');st.classList.remove('am-vault');st.classList.add('am-cls');
+   const cls=$('cls'),back=cls.querySelector(':scope>button'),bn=cls.querySelector('.bnrs'),g=cls.querySelector('.cg.cs');
+   if(back){back.className='am-back';back.innerHTML='\u25C2 Save files'}
+   if(bn){bn.insertAdjacentHTML('beforebegin',`<div class="am-hd">${wordmark()}${divider()}<h2>Choose your calling</h2><small>Pick a role, then the hero who answers it. Each class has its own elements and skills.</small></div>`);
+    bn.classList.add('am-tabs');bn.querySelectorAll('.bnr i').forEach(i=>{i.textContent=i.textContent.replace(/[\u25B2\u25BC]/g,'').trim()});
+    if(g)bn.after(g)}
+   cls.querySelectorAll('.cg.cs .cc').forEach(c=>{if(!c.querySelector('.am-go'))c.insertAdjacentHTML('beforeend','<em class="am-go">Choose \u25B8</em>')});
+   const p=cls.querySelector(':scope>p');if(p&&/Pick a banner/.test(p.textContent))p.remove();
+  }catch(e){}
+  return r};
+ menuRole=function(r){MR=r;menu()};
+
+ /* the next steps of making a hero (subclass, starting gear) wear the same frame */
+ for(const fn of['subPick','kitPick']){const f=window[fn];if(typeof f!='function')continue;
+  window[fn]=function(){const r=f.apply(this,arguments);try{backdrop();const st=$('st');st.classList.remove('am-vault');st.classList.add('am-cls');const h=$('cls').querySelector(':scope>h2');if(h&&!$('cls').querySelector('.am-hd'))h.insertAdjacentHTML('beforebegin',`<div class="am-hd sm">${divider()}</div>`)}catch(e){}return r}}
+ try{subPick=window.subPick;kitPick=window.kitPick}catch(e){}
+
+ /* ---------- the title: a version line and a gentler prompt ---------- */
+ const _s=splashShow;
+ splashShow=function(){const r=_s.apply(this,arguments);
+  try{const el=$('splash');if(el&&!el.querySelector('.am-tf')){const v=VER();el.insertAdjacentHTML('beforeend',`<div class="am-tf"><span>${v?'Version '+v:''}</span><span>Click or press Enter</span></div>`)}
+   const b=$('mboot');if(b){b.classList.add('gone');setTimeout(()=>b.remove(),700)}}catch(e){}
+  return r};
+ /* if the title is already up (this file loads after it), lift the boot screen now */
+ setTimeout(()=>{try{const b=$('mboot');if(b&&(!$('splash')||!$('splash').hidden||!$('st').hidden)){b.classList.add('gone');setTimeout(()=>b.remove(),700)}
+  const el=$('splash');if(el&&!el.hidden&&!el.querySelector('.am-tf')){const v=VER();el.insertAdjacentHTML('beforeend',`<div class="am-tf"><span>${v?'Version '+v:''}</span><span>Click or press Enter</span></div>`)}
+  if($('st')&&!$('st').hidden&&$('st').classList.contains('vault'))backdrop()}catch(e){}},0);
+
+ const css=document.createElement('style');css.textContent=`
+/* shared backdrop */
+#st.am-bk{position:fixed;inset:0;overflow:auto;background:radial-gradient(ellipse at 50% 30%,#2a160c 0,#140b07 55%,#070403 100%)!important;display:block;padding:clamp(14px,4vh,48px) 16px 40px;box-sizing:border-box}
+#st.am-bk[hidden]{display:none}
+#st.am-bk>.am-sk{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#st.am-bk>.am-rays{position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-conic-gradient(from 0deg at 50% 18%,#ff7a2a0c 0 4deg,transparent 4deg 13deg);-webkit-mask:radial-gradient(circle at 50% 18%,#000 0,transparent 60%);mask:radial-gradient(circle at 50% 18%,#000 0,transparent 60%);animation:trot 90s linear infinite}
+#st.am-bk>div:not(.am-rays){position:relative;z-index:1;width:auto;max-width:min(1040px,100%)!important;margin:0 auto}
+/* wordmark and divider */
+.am-wm{display:flex;align-items:center;justify-content:center;gap:14px;font:700 clamp(22px,3.4vw,34px)/1 Almendra,Georgia,serif;letter-spacing:.26em;text-transform:uppercase}
+.am-wm span{background:linear-gradient(#ffe7a8,#e8a040 55%,#9a5418);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #000) drop-shadow(0 0 14px #ff6a1a66)}
+.am-wm i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#fff2c0 0,#ffb347 30%,#e0561a 60%,#3a1406 100%);box-shadow:0 0 14px #ff7a2a,0 0 30px #ff5a1a88;animation:mpl 3s ease-in-out infinite}
+@keyframes mpl{50%{box-shadow:0 0 8px #ff7a2a,0 0 18px #ff5a1a55;transform:scale(.88)}}
+.am-dv{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 6px;color:#c88a3a;font-size:13px;opacity:.85;max-width:560px}
+.am-dv i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#8a6a42 30%,#d9a83a)}.am-dv i:last-child{transform:scaleX(-1)}
+.am-dv b{font-weight:400;text-shadow:0 0 6px #ff7a2a88}
+/* ---------- the Vault ---------- */
+#st.am-vault .vh{flex-direction:column;align-items:center;gap:0;border:0;margin:0 0 18px;padding:0}
+#st.am-vault .vlg{display:none}
+#st.am-vault .vht{text-align:center;display:flex;flex-direction:column;align-items:center}
+#st.am-vault .vht h2{font:700 15px Almendra,Georgia,serif;letter-spacing:.42em;color:#e8c890;margin:2px 0 8px;text-indent:.42em}
+#st.am-vault .vht small{display:inline-flex;align-items:center;gap:4px;padding:4px 6px 4px 12px;border-radius:999px;background:#0008;border:1px solid #4a3622;font-size:12px;color:#a8946e}
+#st.am-vault .vht .accr{border-radius:999px}
+#st.am-vault .vg{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;align-items:stretch}
+#st.am-vault .vs{border-style:solid;padding:18px 18px 16px;gap:2px;border-radius:150px 150px 14px 14px/110px 110px 14px 14px;background:linear-gradient(180deg,#22170f 0,#140d08 60%,#0f0906);border:1.5px solid color-mix(in srgb,var(--a,#d9a83a) 50%,#3a2a18);
+ box-shadow:inset 0 0 0 5px #0c0805,inset 0 0 0 6px #7a5a3255,inset 0 30px 60px -30px color-mix(in srgb,var(--a,#d9a83a) 30%,transparent),0 14px 30px #000b}
+#st.am-vault .vs.emp{border:1.5px solid #3a2c1c;background:linear-gradient(180deg,#18110b,#0d0805);opacity:.92;box-shadow:inset 0 0 0 5px #0a0604,inset 0 0 0 6px #5a422433,0 10px 24px #0009}
+#st.am-vault .vs.emp:hover{opacity:1}
+#st.am-vault .va{width:168px;height:196px;border-radius:84px 84px 12px 12px;margin:0 0 10px;background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--a,#d9a83a) 45%,#000) 0,#120a06 75%);
+ box-shadow:0 0 0 2px #0c0805,0 0 0 4px color-mix(in srgb,var(--a,#d9a83a) 65%,#000),0 0 28px color-mix(in srgb,var(--a,#d9a83a) 35%,transparent),inset 0 -30px 40px #0008}
+#st.am-vault .va img{transform:scale(1.25);transform-origin:50% 35%;object-position:50% 30%}
+#st.am-vault .vs.emp .va{background:radial-gradient(circle at 50% 50%,#1a0d06,#070403 75%);box-shadow:0 0 0 2px #0a0604,0 0 0 4px #5a4224,inset 0 0 30px #000}
+#st.am-vault .vs.emp .va canvas{position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;opacity:.6}
+#st.am-vault .va i{top:8px;background:#000c;border:1px solid #6a4a2a88}
+#st.am-vault .va u{bottom:8px}
+#st.am-vault .vs b{font-size:22px}
+#st.am-vault .vs>small:not(.vt){letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:#b8a47a}
+#st.am-vault .vst{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin:10px 0 4px}
+#st.am-vault .vst span{min-width:0;padding:6px 4px;border-radius:10px;background:linear-gradient(#0a0705,#000a);border:1px solid #3a2c1c;font-size:18px;align-items:center}
+#st.am-vault .vs .vt{margin-bottom:auto}
+#st.am-vault .vs .pri{margin-top:12px;min-height:44px;font:700 15px Almendra,Georgia,serif;letter-spacing:.14em;text-transform:uppercase}
+#st.am-vault .vs .vdel{border:0;background:none;min-height:24px;margin-top:4px;opacity:.55;text-decoration:underline;text-underline-offset:3px}
+#st.am-vault .vs.emp .am-new{margin-top:auto;width:100%;min-height:42px;background:transparent;border:1.5px dashed #8a6a42;color:#e8c890;font:700 14px Almendra,Georgia,serif;letter-spacing:.12em;text-transform:uppercase;border-radius:10px}
+#st.am-vault .vs.emp .am-new:hover{border-style:solid;border-color:#ffb347;color:#ffd78a;background:#ff7a2a14;box-shadow:0 0 18px #ff7a2a33}
+#st.am-vault .vs.emp .am-new i{font-style:normal;font-size:18px;margin-right:4px}
+#st.am-vault .vf{margin-top:22px;gap:10px}
+#st.am-vault .vf button{background:#0007;border:1px solid #4a3622;border-radius:999px;padding:6px 16px;color:#d8c49c}
+#st.am-vault .vf button:hover{border-color:#c88a3a;color:#ffd78a;background:#ff7a2a12}
+#st.am-vault .vf button i{font-style:normal;margin-right:7px;color:#e0a050}
+.am-vault .vf .am-wipe,#st.am-vault .vf .am-wipe{border-color:#5a2a22;color:#c88a7a}#st.am-vault .vf .am-wipe:hover{border-color:#e0563a;color:#ffb0a0;background:#e0563a18}#st.am-vault .vf .am-wipe i{color:#e0563a}
+.am-wd{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:#000b;backdrop-filter:blur(3px)}
+.am-wb{width:min(420px,92vw);padding:20px 22px;border-radius:14px;background:linear-gradient(#24140e,#120a07);border:1.5px solid #7a2a1a;box-shadow:0 20px 60px #000,0 0 40px #e0563a33;color:#e0ccb0}
+.am-wb>b{display:block;font:700 20px Almendra,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#ff9a7a;margin-bottom:8px}
+.am-wb p{margin:6px 0;font-size:13px}.am-wb ul{margin:4px 0 8px 18px;padding:0;font-size:13px;color:#f0d8c0}.am-wb .am-keep{color:#a8946e;font-size:12px}
+.am-wb label{display:block;margin-top:12px;font-size:12px;color:#c8b48c}.am-wb label em{font-style:normal;font-weight:700;color:#ff9a7a;letter-spacing:.1em}
+.am-wb input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:8px 10px;border-radius:8px;border:1.5px solid #5a3a28;background:#0009;color:#ffd8c0;font:700 16px system-ui;letter-spacing:.2em;text-align:center;text-transform:uppercase;outline:none}
+.am-wb input:focus{border-color:#e0563a}
+.am-wr{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.am-wr button{min-height:36px}
+.am-wx{background:linear-gradient(#c23a22,#7a1a10);border:1px solid #ff7a5a;color:#fff}.am-wx:disabled{opacity:.4;filter:grayscale(.6);cursor:not-allowed}
+.am-ver{text-align:center;margin-top:14px;font-size:11px;letter-spacing:.14em;color:#6a5a44;text-transform:uppercase}
+/* ---------- the class picker ---------- */
+#st.am-cls .am-hd{text-align:center;margin:0 0 16px}
+#st.am-cls .am-hd h2{text-align:center!important;width:100%;display:block;margin:4px 0 4px;font:700 26px Almendra,Georgia,serif;letter-spacing:.12em;color:#f0d8a0;text-transform:none}
+#st.am-cls .am-hd h2::after{display:none}
+#st.am-cls .am-hd small{color:#a8946e}
+#st.am-cls .am-hd.sm{margin:0 0 6px}
+#st.am-cls .am-back{position:sticky;top:0;z-index:3;display:inline-flex;width:auto!important;margin:0 0 4px!important;padding:5px 14px;border-radius:999px;background:#0009;border:1px solid #4a3622;color:#d8c49c;font-size:13px;min-height:32px}
+#st.am-cls .am-back:hover{border-color:#c88a3a;color:#ffd78a}
+#st.am-cls .am-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+#st.am-cls .am-tabs .bnr{margin:0;min-height:0;padding:12px 14px;border-radius:12px;text-align:center;opacity:.62;transition:opacity .15s,transform .15s,box-shadow .15s}
+#st.am-cls .am-tabs .bnr b{font-size:20px;letter-spacing:.2em}
+#st.am-cls .am-tabs .bnr small{display:block;font-size:12px}
+#st.am-cls .am-tabs .bnr i{position:static;display:block;margin-top:4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+#st.am-cls .am-tabs .bnr:hover{opacity:.9}
+#st.am-cls .am-tabs .bnr.on{opacity:1;transform:translateY(-2px);box-shadow:0 0 0 1.5px var(--b),0 10px 26px #000a,0 0 30px color-mix(in srgb,var(--b) 35%,transparent)}
+#st.am-cls .cg.cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr))!important;gap:12px!important}
+#st.am-cls .cg.cs .cc{position:relative;display:flex;align-items:center!important;gap:14px!important;padding:10px 14px 10px 10px!important;min-height:120px;border-radius:14px;text-align:left;
+ background:linear-gradient(100deg,color-mix(in srgb,var(--a) 16%,#160f0a) 0,#120c08 45%,#0e0906);border:1.5px solid color-mix(in srgb,var(--a) 45%,#3a2a18);box-shadow:inset 0 0 0 3px #0a0604,0 8px 20px #0009;transition:transform .15s,box-shadow .15s,border-color .15s}
+#st.am-cls .cg.cs .cc:hover{transform:translateY(-2px);border-color:var(--a);box-shadow:inset 0 0 0 3px #0a0604,0 12px 26px #000b,0 0 24px color-mix(in srgb,var(--a) 35%,transparent)}
+#st.am-cls .cg.cs .cc img{width:86px!important;height:100px!important;aspect-ratio:auto!important;flex:none;object-fit:cover;object-position:50% 22%;border-radius:43px 43px 8px 8px!important;background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--a) 45%,#000),#0a0604 75%);box-shadow:0 0 0 2px #0a0604,0 0 0 3px color-mix(in srgb,var(--a) 60%,#000)}
+#st.am-cls .cg.cs .cc .ct b{font:700 20px Almendra,Georgia,serif!important;color:var(--a);letter-spacing:.04em}
+#st.am-cls .cg.cs .cc .ct small{margin:2px 0 6px!important;color:#c8b48c;line-height:1.35;font-size:12px}
+#st.am-cls .cg.cs .cc .chips{justify-content:flex-start}
+#st.am-cls .cg.cs .cc .chips{margin:0}
+#st.am-cls .cg.cs .cc .am-go{position:absolute;right:12px;top:10px;font:700 11px system-ui;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--a);opacity:0;transition:opacity .15s}
+#st.am-cls .cg.cs .cc:hover .am-go{opacity:.9}
+@media(max-width:620px){#st.am-cls .am-tabs{grid-template-columns:1fr}#st.am-vault .va{width:140px;height:164px}}
+/* ---------- the title ---------- */
+#splash .am-tf{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:space-between;padding:0 18px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a52;pointer-events:none}
+#splash.naming .am-tf{display:none}
+`;document.head.appendChild(css)})();
 
 
 </script></body></html>
