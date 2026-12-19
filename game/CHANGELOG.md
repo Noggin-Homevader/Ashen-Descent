@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.15
+
+Weapon detail pass, batch 5: all 14 staves, 3 skull staves and 4 wands rebuilt in Blender (bl/staves3_bl.py), each with its focus gem glowing in the item's element. Staves: roots cradling the gem, a shepherd's crook with charms, a gilded crescent, an iron rune cage, a carved totem with feathers and horns, a flame brazier, frost shards, a rayed sunburst, a clockwork of turning gears (the old one was oversized), plus new designs for the five unnamed staves (a coiled serpent with gem eyes, a rune obelisk, a storm fork with a copper coil, dragon wings over a claw, a moon ring). Skull staves: a staff of stacked vertebrae, a horned ram skull, a hanging lantern with a skull inside. Wands: tapered with a set gem, bone, spiral and thorn.
+
 ## 3.6.14
 
 Weapon detail pass, batch 4: all 16 daggers, shivs and stilettos and all 7 scythes rebuilt in Blender (bl/blades3_bl.py). Daggers use the new sword blades and hilts at dagger scale: Dirk, a wave-bladed Kris, a gilded curved Khanjar with bone grip, a disc-guard Rondel, a single-edged Hunter's knife, a wire-gripped Sai with prongs, a runed Ritual dagger, plus new designs for the three unnamed ones (baselard with an H hilt, bollock dagger, quillon dagger); shivs (Crude, Obsidian, Hooked) and stilettos (Ring-hilt with a finger ring, Misericorde, Knuckle with a guard bow). Scythes: a curved snath with two leather grips and ferrules, a single-edged curved blade on an iron collar with cord lashing; Twin with a back blade, Bone, an upright War scythe, gilded wings, a Grave scythe with skull and chain, a Halo scythe.
