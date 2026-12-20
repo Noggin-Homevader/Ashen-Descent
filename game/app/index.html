@@ -23342,7 +23342,7 @@ html body #ov.dock>#ovc:has(>.shopw.ldg){width:min(1020px,80vw)!important}
   for(let i=0;i<Math.max(cap,inv.length);i++){const x=inv[i];if(!x){h+='<i></i>';continue}let src='';try{src=ico(x)}catch(e){}
    const rc=x.k=='gear'&&typeof RC!='undefined'?RC[x.r]:'';h+=`<i class="${rc?'r':''}" style="${rc?'--rc:'+rc:''}" title="${(typeof NAMEOF=='function'?NAMEOF(x):x.n||'').replace(/"/g,'&quot;')}"><img src="${src}" alt="">${x.n>1&&x.k!='gear'?`<b>${x.n}</b>`:''}</i>`}
   return`<div class="ldk"><span>Your bag</span></div><div class="ldpg">${h}</div>`}
- function counterTop(w){const c=w.querySelector('.ldc');if(!c)return;const sel=w.querySelector('.ldl .bt.sel'),hov=w._hov,src=(hov||sel);const big=c.querySelector('.ldbig');
+ function counterTop(w){const c=w.querySelector('.ldc');if(!c)return;const sel=w.querySelector('.ldl .bt.sel'),hov=w._hov,src=(sel||hov);const big=c.querySelector('.ldbig');
   if(src){const img=src.querySelector('img.ic');big.innerHTML=img?`<img src="${img.src}" alt="">`:'';c.style.setProperty('--sc',src.style.getPropertyValue('--sc')||src.style.borderColor||'#c8a06a')}else{big.innerHTML='';c.style.removeProperty('--sc')}}
  function supExtras(w){if(tab()!='sup'||typeof SHS=='undefined'||!SHS||SHS.t!='sup')return;const ac=w.querySelector('#hp .ac');if(!ac||ac.querySelector('.ldn'))return;const k=SHS.k;if(k=='tome')return;
   const b5=document.createElement('button');b5.className='ldn';b5.textContent='Buy 5';b5.onclick=()=>ldBuyN(k,5);const bm=document.createElement('button');bm.className='ldn';bm.textContent='Buy max';bm.onclick=()=>ldBuyN(k,99);ac.insertBefore(bm,ac.children[1]||null);ac.insertBefore(b5,bm)}
@@ -23376,8 +23376,11 @@ html body #ov.dock>#ovc:has(>.shopw.ldg){width:min(1020px,80vw)!important}
   if(document.activeElement===document.body&&s.q)try{inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}catch(e){}}
  /* the shop's hover writes the item into #hp (and the floating tip): in the ledger keep only #hp */
  {const _h=window.hovr;if(typeof hovr=='function'){const h0=hovr;hovr=window.hovr=function(n){const w=document.querySelector('#ovc .shopw.ldg');if(w){try{const hp=w.querySelector('#hp');if(typeof hq=='function'&&n>=0&&hq())return;
-     if(hp&&!(typeof SHS!='undefined'&&SHS&&n>=0)){hp.innerHTML=n>=0&&TP[n]?TP[n]:HD;supExtras(w)}return}catch(e){}}return h0.apply(this,arguments)}}}
+     if(hp&&!(typeof SHS!='undefined'&&SHS)){hp.innerHTML=n>=0&&TP[n]?TP[n]:HD;supExtras(w)}return}catch(e){}}return h0.apply(this,arguments)}}}
  {const _ss=showShop;showShop=function(){const r=_ss.apply(this,arguments);try{build()}catch(e){console.warn('ledger',e)}return r}}
+ /* the Apothecary's old cauldron spot kept an invisible wall: the station is added to the room's collision at its first place
+    (centre, radius 62, since its cr:0 reads as unset) before it moves to the corner. Drop that stale circle after entering. */
+ {const _e=enterShop;enterShop=function(id){const r=_e.apply(this,arguments);try{if(id=='sup'&&typeof CPO!='undefined'){for(let i=CPO.length-1;i>=0;i--){const c=CPO[i];if(Math.abs(c.x-SRW/2)<1&&Math.abs(c.y-300)<1&&c.r>=50)CPO.splice(i,1)}}}catch(e){}return r}}
  window.LDG={build,apply};
 })();
 
