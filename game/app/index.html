@@ -3378,7 +3378,7 @@ let y1=ly*ca-lz*sa,z1=ly*sa+lz*ca,x2=lx*cz_-y1*sz_,y2=lx*sz_+y1*cz_;let X=cx+x2,
 y1=ny*ca-nz*sa;let nz1=ny*sa+nz*ca;const nx2=nx*cz_-y1*sz_,ny2=nx*sz_+y1*cz_;
 buf[q]=F.ox+s*(X*cy_+Z*sy);buf[q+1]=F.oy+s*Y*F.ys;buf[q+2]=F.oz+s*(-X*sy+Z*cy_);buf[q+3]=nx2*cy_+nz1*sy;buf[q+4]=ny2;buf[q+5]=-nx2*sy+nz1*cy_;let kr=1,kg=1,kb=1;if(pnt){const u=pt[v+1]*.5+.5,m=Math.sin(pt[v]*5.3+sd)*Math.sin(pt[v+1]*6.1+sd*1.7)*Math.sin(pt[v+2]*5.7+sd*.6),f=(.9+.16*u+.06*ny)*(1+.08*m);kr=f*(1.03+.05*(u-.5));kg=f;kb=f*(.97-.05*(u-.5))}buf[q+6]=r*kr;buf[q+7]=g_*kg;buf[q+8]=b*kb;buf[q+9]=em;q+=10}n+=ix.length}
 const K=h=>R3.hc(h);
-function lof(R,col,o){o=o||{};if(F.skip||!R||R.length<2)return;const N=o.seg||(F.hq===2?14:F.hq>0?11:F.hq<0?6:8),L=R.length,need=((L-1)*N*6+(o.open?0:2*N*3));if(n+need>buf.length/10-10)return;
+function lof(R,col,o){o=o||{};if(F.skip||!R||R.length<2)return;const N=o.seg||(F.hq===2?14:F.hq>0?11:F.hq<0?6:8),L=R.length,need=((L-1)*N*6+(o.open?0:2*N*3));if(n+need>buf.length/10-10)flush();if(n+need>buf.length/10-10)return;
 let r=col[0],g_=col[1],b=col[2];if(F.tk){r+=(F.tc[0]-r)*F.tk;g_+=(F.tc[1]-g_)*F.tk;b+=(F.tc[2]-b)*F.tk}if(F.fl){r+=(1-r)*F.fl;g_+=(1-g_)*F.fl;b+=(1-b)*F.fl}const em=(o.mt&&!(o.em>.05)&&F.em<.01)?-o.mt:Math.max(o.em||0,F.em*.5),s=F.s,cy_=F.cy,sy=F.sy;
 const PT=[],NR=[],TT=[];
 for(let i=0;i<L;i++){const a=R[Math.max(0,i-1)].c,c=R[Math.min(L-1,i+1)].c;let t=R[i].t||[a[0]-c[0],a[1]-c[1],a[2]-c[2]];let tl=Math.hypot(t[0],t[1],t[2])||1;t=[t[0]/tl,t[1]/tl,t[2]/tl];TT.push(t);
@@ -3396,7 +3396,7 @@ function wpt(p){const X=p[0]+p[1]*F.rl,Y=p[1],Z=p[2]+p[1]*F.pl;return{x:F.ox+F.s
 function ry(a){const c=Math.cos(a),s_=Math.sin(a),cy=F.cy,sy=F.sy;F.cy=cy*c-sy*s_;F.sy=sy*c+cy*s_}
 /* wmxF: draw a model through a mapping (lx,ly,lz)->[x,y,z] in the frame, with normals turned by a basis X,Y,Z;
    used to fit one template mesh (a scabbard) to each blade's own taper and curve */
-function wmxF(g,map,X,Y,Z,pal,tr){if(F.skip||!g)return;const nt=g.cnt[Math.max(0,Math.min(4,tr|0))];if(n+nt*3>buf.length/10-10)return;const nv=g.nv,P=g.pos,N=g.nr,K15=1/15000;
+function wmxF(g,map,X,Y,Z,pal,tr){if(F.skip||!g)return;const nt=g.cnt[Math.max(0,Math.min(4,tr|0))];if(n+nt*3>buf.length/10-10)flush();if(n+nt*3>buf.length/10-10)return;const nv=g.nv,P=g.pos,N=g.nr,K15=1/15000;
 if(!g.tw||g.tw.length<nv*6)g.tw=new Float32Array(nv*6);const tw=g.tw;
 for(let v=0;v<nv;v++){const q=map(P[v*3]*K15,P[v*3+1]*K15,P[v*3+2]*K15);let x=q[0],y=q[1],z=q[2];x+=y*F.rl;z+=y*F.pl;y+=z*F.pt;const j=v*6;tw[j]=x;tw[j+1]=y;tw[j+2]=z;
  const nx=N[v*3]/127,ny=N[v*3+1]/127,nz=N[v*3+2]/127,wx=X[0]*nx+Y[0]*ny+Z[0]*nz,wy=X[1]*nx+Y[1]*ny+Z[1]*nz,wz=X[2]*nx+Y[2]*ny+Z[2]*nz,l=Math.hypot(wx,wy,wz)||1;tw[j+3]=wx/l;tw[j+4]=wy/l;tw[j+5]=wz/l}
@@ -3406,7 +3406,7 @@ for(let i=0;i<nt*3;i++){const v=ix[i],j=v*6,X_=tw[j],Y_=tw[j+1],Z_=tw[j+2],nx=tw
  let r,g_,b,e=pe[3];if(e>0){r=pe[0];g_=pe[1];b=pe[2]}else{r=pe[0]*sh;g_=pe[1]*sh;b=pe[2]*sh;e=e<0&&F.em<.01?e:Math.max(0,fe)}
  if(tk){r+=(tc[0]-r)*tk;g_+=(tc[1]-g_)*tk;b+=(tc[2]-b)*tk}if(fl){r+=(1-r)*fl;g_+=(1-g_)*fl;b+=(1-b)*fl}
  buf[q+6]=r;buf[q+7]=g_;buf[q+8]=b;buf[q+9]=e;q+=10}n+=nt*3}
-function wmx(g,O,X,Y,Z,pal,tr,bend){if(F.skip||!g)return;if(window.WHILT&&WHILT.on&&!bend){const c_=WHILT.go(g);if(c_){wmx(c_.b,O,X,Y,Z,pal,tr);wmx(c_.h,[O[0]+Y[0]*c_.dy,O[1]+Y[1]*c_.dy,O[2]+Y[2]*c_.dy],X,Y,Z,pal,tr);return}}const nt=g.cnt[Math.max(0,Math.min(4,tr|0))];if(n+nt*3>buf.length/10-10)return;const nv=g.nv,P=g.pos,N=g.nr,K15=1/15000;
+function wmx(g,O,X,Y,Z,pal,tr,bend){if(F.skip||!g)return;if(window.WHILT&&WHILT.on&&!bend){const c_=WHILT.go(g);if(c_){wmx(c_.b,O,X,Y,Z,pal,tr);wmx(c_.h,[O[0]+Y[0]*c_.dy,O[1]+Y[1]*c_.dy,O[2]+Y[2]*c_.dy],X,Y,Z,pal,tr);return}}const nt=g.cnt[Math.max(0,Math.min(4,tr|0))];if(n+nt*3>buf.length/10-10)flush();if(n+nt*3>buf.length/10-10)return;const nv=g.nv,P=g.pos,N=g.nr,K15=1/15000;
 if(!g.tw||g.tw.length<nv*6)g.tw=new Float32Array(nv*6);const tw=g.tw,bh=bend?bend[0]:0,bz=bend?bend[1]:0;
 for(let v=0;v<nv;v++){const lx=P[v*3]*K15,ly=P[v*3+1]*K15;let lz=P[v*3+2]*K15;if(bh){const u=ly/bh;lz+=bz*(1-u*u)}const nx=N[v*3]/127,ny=N[v*3+1]/127,nz=N[v*3+2]/127;
  let x=O[0]+X[0]*lx+Y[0]*ly+Z[0]*lz,y=O[1]+X[1]*lx+Y[1]*ly+Z[1]*lz,z=O[2]+X[2]*lx+Y[2]*ly+Z[2]*lz;x+=y*F.rl;z+=y*F.pl;y+=z*F.pt;const j=v*6;tw[j]=x;tw[j+1]=y;tw[j+2]=z;
@@ -3432,7 +3432,7 @@ let WMC=null;const WSP=[0,1.1,-1.6,2.2,-.7];
 function wmLoad(){if(WMC)return WMC;const s=atob(WPD),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const dv=new DataView(u.buffer),al=n=>(n+3)&~3;let o=0;WMC={};
 for(const name of WPN){const nv=dv.getUint32(o,true),nt=dv.getUint32(o+4,true),py=dv.getFloat32(o+8,true),cnt=[];for(let k=0;k<5;k++)cnt.push(dv.getUint32(o+12+k*4,true));o+=32;
 const pos=new Int16Array(u.buffer.slice(o,o+nv*6));o+=nv*6;const nr=new Int8Array(u.buffer.slice(o,o+nv*3));o+=nv*3;const mat=u.slice(o,o+nv);o+=nv;const sh=u.slice(o,o+nv);o+=nv;const pt=u.slice(o,o+nv);o+=nv;o=al(o);o+=nt;o=al(o);const idx=new Uint16Array(u.buffer.slice(o,o+nt*6));o+=nt*6;o=al(o);WMC[name]={nv,nt,py,cnt,pos,nr,mat,sh,pt,idx}}return WMC}
-function wmesh(name,hx,hy,hz,wax,waz,tr,pal,t,sc){sc=sc||1;const g=wmLoad()[name];if(!g)return false;const nt=g.cnt[Math.max(0,Math.min(4,tr))],ca=Math.cos(wax),sa=Math.sin(wax),cz=Math.cos(waz),sz=Math.sin(waz),K15=sc/15000;if(n+nt*3>buf.length/10-10)return true;let q=n*10;const s=F.s,cy_=F.cy,sy=F.sy,tk=F.tk,fl=F.fl,tc=F.tc;
+function wmesh(name,hx,hy,hz,wax,waz,tr,pal,t,sc){sc=sc||1;const g=wmLoad()[name];if(!g)return false;const nt=g.cnt[Math.max(0,Math.min(4,tr))],ca=Math.cos(wax),sa=Math.sin(wax),cz=Math.cos(waz),sz=Math.sin(waz),K15=sc/15000;if(n+nt*3>buf.length/10-10)flush();if(n+nt*3>buf.length/10-10)return true;let q=n*10;const s=F.s,cy_=F.cy,sy=F.sy,tk=F.tk,fl=F.fl,tc=F.tc;
 for(let i=0;i<nt*3;i++){const v=g.idx[i];let lx=g.pos[v*3]*K15,ly=g.pos[v*3+1]*K15,lz=g.pos[v*3+2]*K15,nx=g.nr[v*3]/127,ny=g.nr[v*3+1]/127,nz=g.nr[v*3+2]/127;const pr=g.pt[v];
 if(pr){const a=t*WSP[pr],c=Math.cos(a),s2=Math.sin(a);const x3=lx*c+lz*s2,z3=-lx*s2+lz*c;lx=x3;lz=z3;const nx3=nx*c+nz*s2,nz3=-nx*s2+nz*c;nx=nx3;nz=nz3}
 const y1=ly*ca-lz*sa,z1=ly*sa+lz*ca,x2=lx*cz-y1*sz,y2=lx*sz+y1*cz;let X=hx+x2,Y=hy+y2,Z=hz+z1;X+=Y*F.rl;Z+=Y*F.pl;Y+=Z*F.pt;
@@ -13743,7 +13743,7 @@ function FTNDRAW(T){try{if(!FOUNT.built||typeof camp=='undefined'||!camp||(typeo
  const now=performance.now(),hpOn=FTNS.hpOn>now,mpOn=FTNS.mpOn>now,D=FTNS.drink>now;
  const rib=(pts,ws,c,al,wh)=>{if(FXQ.rib)FXQ.rib.push({pts,ws,fd:pts.map(()=>1),c,al,wh:wh==null?.45:wh,done:1,tp:1})};
  /* the sphere of water and its brighter heart */
- if(typeof sfxBub=='function'){sfxBub(x,cy,z,13+Math.sin(t*2.3)*.6,13.6+Math.sin(t*1.7)*.6,'Water',.9,.35,1);sfxBub(x,cy,z,6,6,'Water',.6,.6,2)}
+ if(window.FTNORB)FTNORB(x,cy,z,t);else if(typeof sfxBub=='function'){sfxBub(x,cy,z,13+Math.sin(t*2.3)*.6,13.6+Math.sin(t*1.7)*.6,'Water',.9,.35,1);sfxBub(x,cy,z,6,6,'Water',.6,.6,2)}
  /* rings of water circling the sphere, each a travelling arc */
  for(let k=0;k<3;k++){const tilt=[.5,-.7,1.2][k],yaw=[0,2.1,4.2][k],R=17+k*2.5,sp=[1.3,-1,1.6][k],a0=t*sp+k*2;const pts=[],ws=[];
   for(let i=0;i<=16;i++){const u=i/16,a=a0+u*2.4,px=Math.cos(a)*R,py=Math.sin(a)*R*Math.sin(tilt),pz=Math.sin(a)*R*Math.cos(tilt);
@@ -13756,7 +13756,7 @@ function FTNDRAW(T){try{if(!FOUNT.built||typeof camp=='undefined'||!camp||(typeo
     round the cradle (faster near it) and drifts outward, carrying soft swirls of light and shadow with it; every drop that
     falls back from the sphere sends its own ring out across the current; the centre wells up gently. Deep blue-green in the
     middle, lighter toward the rim, a foam line at the stone, and glints where the surface catches the light. */
- {const R0=FOUNT.R-5.5,Y=19.25,NR=20,NA=52,T3=CHM.tri3,deep=[.03,.15,.19],mid=[.06,.33,.39],rim=[.18,.52,.56],hi=[.8,.96,1];CHM.setF(0,0,0,1,0,0,0,null,0);
+ if(window.FTNPOOL){const R0=FOUNT.R-5.5,Y=19.25,NR=20,NA=52,T3=CHM.tri3,deep=[.03,.15,.19],mid=[.06,.33,.39],rim=[.18,.52,.56],hi=[.8,.96,1];CHM.setF(0,0,0,1,0,0,0,null,0);
   const drops=[];for(let k=0;k<6;k++){const age=((t*.7+k/6)%1)/.7,tl=t-age,a=k*1.05+tl*.4;drops.push([Math.cos(a)*36,Math.sin(a)*36,age])}
   const F_=(r,a)=>{const sw=a-t*(.18+4/(r+10)),rr=r-t*1.8,u=Math.cos(sw)*r,v=Math.sin(sw)*r;
     let f=.45*Math.sin(u*.17+Math.sin(v*.13+t*.4)*1.6+rr*.05)*Math.cos(v*.15-Math.sin(u*.11-t*.3)*1.3)+.25*Math.sin(rr*.35+Math.sin(sw*3)*1.2)+.3*Math.sin(r*.5-t*2.6)*Math.exp(-r/16);
@@ -23383,6 +23383,43 @@ html body #ov.dock>#ovc:has(>.shopw.ldg){width:min(1020px,80vw)!important}
     (centre, radius 62, since its cr:0 reads as unset) before it moves to the corner. Drop that stale circle after entering. */
  {const _e=enterShop;enterShop=function(id){const r=_e.apply(this,arguments);try{if(id=='sup'&&typeof CPO!='undefined'){for(let i=CPO.length-1;i>=0;i--){const c=CPO[i];if(Math.abs(c.x-SRW/2)<1&&Math.abs(c.y-300)<1&&c.r>=50)CPO.splice(i,1)}}}catch(e){}return r}}
  window.LDG={build,apply};
+})();
+
+
+/* ==== mod 99p_fountain.js ==== */
+/* ================= THE HEALING FOUNTAIN'S ORB (3.6.26) =================
+   The floating orb was two caustic bubbles, which read as a glass mesh ball. It is now a sphere of real water held in
+   a ward: the inside is a body of water (the basin's own reflective water surface, so it ripples and catches the light
+   like the pool below), its skin wobbling as liquid does, deep teal drifting slowly toward violet where the magic runs
+   through it, with currents of brighter water sliding over its surface and motes of light inside. Round it, a clear
+   hex-cell shield shell holds it together. The pool itself now shows only the basin's water (the drawn flow pool sat a
+   hair above it and the two flickered against each other from a distance). */
+(function(){
+ const TAU=6.2832,NA=26,NB=16;
+ let VB=null;
+ function sphere(x,y,z,R,t){/* a wobbling water sphere, written straight into the frame (pos, normal, colour, surface code) */
+  const code=(typeof TM!='undefined'&&TM.WA)||.0825,h=.5+.5*Math.sin(t*.23);
+  const deep=[.04+.05*h,.24-.03*h,.32+.06*h],lite=[.16+.1*h,.55-.04*h,.62+.08*h];
+  const P=[];for(let j=0;j<=NB;j++){const v=j/NB,ph=v*Math.PI,sy=Math.cos(ph),sr=Math.sin(ph);const row=[];
+   for(let i=0;i<=NA;i++){const u=i/NA,th=u*TAU,nx=Math.cos(th)*sr,nz=Math.sin(th)*sr;
+    const w=1+.045*Math.sin(th*3+t*1.7+sy*2)+.035*Math.sin(ph*4-t*2.3+th)+.02*Math.sin(th*5-t*3.1);
+    const r=R*w;const ca=Math.pow(Math.max(0,Math.sin(th*4+t*1.6+Math.sin(ph*5-t*1.1)*1.5)),6)*.55+Math.pow(Math.max(0,Math.sin(ph*7-t*2+th*2)),8)*.35,mg=Math.pow(Math.max(0,Math.sin(th*2-t*.8+ph*3)),4)*.5;row.push([x+nx*r,y+sy*r*.97,z+nz*r,nx,sy,nz,.35+.45*(.5+.5*sy),ca,mg])}P.push(row)}
+  const tri=[];const put=q=>{const k=q[6],ca=q[7],mg=q[8],c=[deep[0]+(lite[0]-deep[0])*k+ca*.55+mg*.22,deep[1]+(lite[1]-deep[1])*k+ca*.7+mg*.05,deep[2]+(lite[2]-deep[2])*k+ca*.7+mg*.35];tri.push(q[0],q[1],q[2],q[3],q[4],q[5],c[0],c[1],c[2],code)};
+  for(let j=0;j<NB;j++)for(let i=0;i<NA;i++){const a=P[j][i],b=P[j][i+1],c=P[j+1][i],d=P[j+1][i+1];put(a);put(c);put(b);put(b);put(c);put(d)}
+  if(!VB||VB.length!==tri.length)VB=new Float32Array(tri.length);VB.set(tri);try{CHM.raw(VB)}catch(e){}}
+ window.FTNORB=function(x,cy,z,t){
+  const R=11.2+Math.sin(t*1.3)*.25;
+  sphere(x,cy,z,R,t);
+  /* currents: brighter water sliding over the surface */
+  if(typeof FXQ!='undefined'&&FXQ.rib)for(let k=0;k<3;k++){const tilt=[.35,-.6,1.1][k],yw=[0,2.1,4.2][k],a0=t*[.9,-.7,1.1][k]+k*2,pts=[],ws=[],fd=[];
+   for(let i=0;i<=14;i++){const u=i/14,a=a0+u*2.2,rr=R*1.03,px=Math.cos(a)*rr,py=Math.sin(a)*rr*Math.sin(tilt),pz=Math.sin(a)*rr*Math.cos(tilt);
+    pts.push([x+px*Math.cos(yw)-pz*Math.sin(yw),cy+py,z+px*Math.sin(yw)+pz*Math.cos(yw)]);ws.push(1.3*Math.sin(u*Math.PI)+.15);fd.push(.7*Math.sin(u*Math.PI))}
+   FXQ.rib.push({pts,ws,fd,c:k==1?[.62,.55,1]:[.55,.95,1],al:.55,wh:.25,done:1,tp:1})}
+  /* glints on the water and a slow violet shimmer of magic */
+  if(window.SPFX){if(Math.random()<.35){const a=Math.random()*TAU,b=Math.random()*Math.PI;SPFX.add({t:9,x:x+Math.cos(a)*Math.sin(b)*R*1.02,y:cy+Math.cos(b)*R,z:z+Math.sin(a)*Math.sin(b)*R*1.02,vx:0,vy:0,vz:0,life:.35,s0:2.2,s1:.2,c:[1,1,1],c2:[.7,.95,1],a:.9,rv:3})}
+   if(Math.random()<.12){const a=Math.random()*TAU;SPFX.add({t:8,x:x+Math.cos(a)*R*1.05,y:cy-R*.3+Math.random()*R*.6,z:z+Math.sin(a)*R*1.05,vx:-Math.sin(a)*6,vy:4,vz:Math.cos(a)*6,life:1.2,s0:2,s1:.5,c:[.75,.6,1],c2:[.4,.3,.9],a:.6,st:2})}}
+  /* the ward: a clear shield of hex cells round the water */
+  if(typeof FXQ!='undefined'&&FXQ.bub){const r=13.4+Math.sin(t*2.3)*.4;FXQ.bub.push({o:[x,cy,z],r:[r,r*1.02,r],e:7,f:.55,h:.2,g:-999,s:1,a:[.55,.9,1],b:[.85,1,1]})}};
 })();
 
 

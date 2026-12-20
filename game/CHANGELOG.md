@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.26
+
+The Healing Fountain: the pool no longer flickers between two looks. Two water surfaces sat a hair apart and fought over which one showed from a distance; the dark reflective water is the one that stays. The floating orb is now a sphere of real water held inside a clear hex-cell shield: its surface wobbles like liquid, light runs across it in moving streaks, and a faint violet shimmer shows the magic in it. Also fixed: like the shopkeepers before them, weapons, scabbards and some strapped and lofted gear could be dropped from a busy frame; every mesh is now always drawn.
+
 ## 3.6.25
 
 Every storm now has a body of its own as well as its strikes. Tempests and storm fortresses gather a thundercloud that flickers with lightning; tornadoes, cyclones, hurricanes and maelstroms are a twisting funnel that wanders to where it strikes, with debris and dust; Bladestorm and Death Blossom keep blades whirling around you and each strike is a cross-slash; Arrow Storm and Rain of Arrows drop real arrows that stick in the ground; swarms are a cloud of glowing insects (Plague of Souls: ghostly souls) that chase their targets; stampedes are spirit beasts charging through in a trail of dust; Eclipse darkens the sky with a ringed sun; Hellstorm, Inferno and Heavenfall drop burning stars, Earthshatter, Landslide and Avalanche drop rocks; Absolute Zero drives snow and ice; Downpour rains.
