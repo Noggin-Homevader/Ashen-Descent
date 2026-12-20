@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.24
+
+Fixed: the Armory's Buy + Equip (or Buy + Swap) button vanished from the new shop counter as soon as the mouse left the row you had picked; it now stays with the selected item, and the counter keeps showing that item while you browse. Fixed: an invisible wall in the middle of the Apothecary, where the cauldron used to stand before it moved to its brewing corner.
+
 ## 3.6.23
 
 Shops: the Apothecary, Armory, Guild Shop and Sell tabs are now a ledger and a counter. On the left: a search field, categories worked out from the stock (Health, Mana, Weapons, Armor, Jewelry, Featured...), sorting by price, name or level, and one row per item with its icon, rarity colour, level or stock and price. On the right: the item you hover or pick, large, with its stats, comparison and buy buttons (supplies also get Buy 5 and Buy max), your Cinders and your whole bag. Fixed: shopkeepers (and sometimes other characters) lost their face, hands and body when the frame's geometry buffer was nearly full; the body is now always drawn. Mother Ashbloom has a proper face again. Skill effects batch 4: every ground zone has its own look (flames for pyres and scorched earth, falling embers for cinder rain, rain with ripples, driving snow and ice crystals, whirlpool spirals, wind and sand, holy sigils with light shafts, growing vines and brambles, scattered caltrops and spikes, static sparks, totems that pulse, quake cracks, hanging clouds, rune fields, pools of darkness and a healing spring).
