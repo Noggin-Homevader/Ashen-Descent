@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.25
+
+Every storm now has a body of its own as well as its strikes. Tempests and storm fortresses gather a thundercloud that flickers with lightning; tornadoes, cyclones, hurricanes and maelstroms are a twisting funnel that wanders to where it strikes, with debris and dust; Bladestorm and Death Blossom keep blades whirling around you and each strike is a cross-slash; Arrow Storm and Rain of Arrows drop real arrows that stick in the ground; swarms are a cloud of glowing insects (Plague of Souls: ghostly souls) that chase their targets; stampedes are spirit beasts charging through in a trail of dust; Eclipse darkens the sky with a ringed sun; Hellstorm, Inferno and Heavenfall drop burning stars, Earthshatter, Landslide and Avalanche drop rocks; Absolute Zero drives snow and ice; Downpour rains.
+
 ## 3.6.24
 
 Fixed: the Armory's Buy + Equip (or Buy + Swap) button vanished from the new shop counter as soon as the mouse left the row you had picked; it now stays with the selected item, and the counter keeps showing that item while you browse. Fixed: an invisible wall in the middle of the Apothecary, where the cauldron used to stand before it moved to its brewing corner.

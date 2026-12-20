@@ -23066,7 +23066,7 @@ function WGOF(k,g){if(k in WGOFC)return WGOFC[k];let v=0;try{if(/^(sw|ss|hb|gs|d
    drop burning stones or rocks; absolute zero drives snow and drops ice; downpours rain. */
 (function(){
  if(!window.SK2||!window.SK4)return;const {shed,recipe,ribArc,fork,hitAt,P_,R_,gy,ON}=SK2;const {blast,pillar,sigil,cracks,lay4,scheduleHits,hitsIn}=SK4;
- window.SK2K=Object.assign(window.SK2K||{},{zone:1});/* storms join once their bodies are tested (SK5STORM) */
+ window.SK2K=Object.assign(window.SK2K||{},{zone:1,storm:1});
  const low=id=>{const s=(typeof S!='undefined'&&S[id])||{};let d='';try{d=String(skDesc(id)||'')}catch(e){}return[((s.n||'')+' '+id+' '+d).toLowerCase(),s]};
  const ZA={},SA={};
  function zarch(id){if(ZA[id])return ZA[id];const[t,s]=low(id),el=s.t;let a;
@@ -23097,7 +23097,7 @@ function WGOF(k,g){if(k in WGOFC)return WGOFC[k];let v=0;try{if(/^(sw|ss|hb|gs|d
   else if(el=='Lightning'||/thunder|tempest/.test(t))a='lightning';
   else if(/blade|blossom/.test(t))a='blades';
   else if(el=='Ice'||/zero/.test(t))a='snow';
-  else if(/downpour|rain/.test(t))a='rain';
+  else if(/downpour|\brain\b/.test(((s.n||'')+' '+id).toLowerCase())&&!/arrow/.test(t))a='rain';
   else if(/wildgrowth|gaia/.test(t))a='growth';
   else a='meteor';
   return SA[id]=a}
@@ -23188,7 +23188,7 @@ function WGOF(k,g){if(k in WGOFC)return WGOFC[k];let v=0;try{if(/^(sw|ss|hb|gs|d
  const LIVE={};/* storm bodies by skill id while its strikes keep coming */
  const SST=new WeakMap();
  function live(f){const id=f.sid,now=performance.now();let L=LIVE[id];if(!L||now-L.last>900){L=LIVE[id]={id,A:sarch(id),t0:now,last:now,fx:f.x,fz:f.y,bugs:null,seed:Math.random()*99}}L.last=now;L.tx=f.x;L.tz=f.y;return L}
- function strike(f,p,pf){const id=f.sid,A=sarch(id),R=recipe(id),c=R.col,x=f.x,z=f.y,g=gy(x,z);let o=SST.get(f);if(!o){o={seed:Math.random()*99,dir:R_(0,6.283)};SST.set(f,o);live(f)}
+ function strike(f,p,pf){const id=f.sid,A=sarch(id),R=recipe(id),c=R.col,x=f.x,z=f.y,g=gy(x,z);let o=SST.get(f);if(!o){o={seed:Math.random()*99,dir:R_(0,6.283)};SST.set(f,o);live(f)}else{const L=LIVE[id];if(L)L.last=performance.now()}
   const q=pf<1&&p>=pf?(p-pf)/(1-pf):0,landed=p>=pf;
   const hitOnce=()=>{if(!o.hit){o.hit=1;scheduleHits(f,R,x,z,f.r,0)}};
   switch(A){
@@ -23215,17 +23215,18 @@ function WGOF(k,g){if(k in WGOFC)return WGOFC[k];let v=0;try{if(/^(sw|ss|hb|gs|d
  function body(L){const now=performance.now(),A=L.A,R=recipe(L.id),c=R.col,s=S[L.id]||{},age=(now-L.t0)/1000,since=(now-L.last)/1000,a=Math.max(0,Math.min(1,age*3,1-(since-.3)/.6));if(a<=0){delete LIVE[L.id];return}
   const dt=Math.min(.05,(now-(L.lt||now))/1000);L.lt=now;const o={dt},cx=P.x,cz=P.y,g=gy(cx,cz),rr=Math.min(220,(s.r||140)*.9);
   switch(A){
-   case'lightning':{for(let i=rate(o,26);i--;){const[px,pz]=disc(cx,cz,rr);P_({t:3,x:px,y:g+R_(140,170),z:pz,vx:R_(-8,8),vy:R_(-2,2),vz:R_(-8,8),life:R_(1.2,1.8),s0:R_(22,30),s1:R_(40,55),c:[.2,.2,.26],a:.55*a,dr:.4})}
-    if(Math.random()<dt*6){const[px,pz]=disc(cx,cz,rr*.8);P_({t:0,x:px,y:g+150,z:pz,vx:0,vy:0,vz:0,life:.12,s0:30,s1:45,c:c[1],a:.5*a})}break}
+   case'lightning':{for(let i=rate(o,26);i--;){const[px,pz]=disc(cx,cz,rr);P_({t:3,x:px,y:g+R_(72,95),z:pz,vx:R_(-8,8),vy:R_(-2,2),vz:R_(-8,8),life:R_(1.2,1.8),s0:R_(22,30),s1:R_(40,55),c:[.34,.36,.46],a:.5*a,dr:.4})}
+    if(Math.random()<dt*6){const[px,pz]=disc(cx,cz,rr*.8);P_({t:0,x:px,y:g+84,z:pz,vx:0,vy:0,vz:0,life:.12,s0:30,s1:45,c:c[1],a:.5*a})}break}
    case'twister':{L.fx+=(L.tx-L.fx)*Math.min(1,dt*2.5);L.fz+=(L.tz-L.fz)*Math.min(1,dt*2.5);const x=L.fx,z=L.fz,gg=gy(x,z),sp=age*9;
-    for(let k=0;k<9;k++){const h=k*13,r=5+k*k*.55+k*2,an=sp*(1-k*.04)+k*.9;ribArc(x+Math.sin(age*3+k*.5)*k*.8,gg+h,z,r,an,an+3.6,(1.4+k*.18)*a,c[k%2?1:2],.75,.12,a,3)}
-    for(let i=rate(o,24);i--;){const k=R_(0,8),h=k*13,r=5+k*k*.55+k*2,an=R_(0,6.283),v=R_(60,100);const part=R.part=='water'?6:R.part=='blade'?7:4;P_({t:part,x:x+Math.cos(an)*r,y:gg+h,z:z+Math.sin(an)*r,vx:-Math.sin(an)*v,vy:R_(10,30),vz:Math.cos(an)*v,life:R_(.4,.7),s0:part==4?2.4:1.8,s1:1.2,c:part==4?[.55,.5,.4]:c[0],c2:c[2],rot:R_(0,6),rv:R_(-9,9),a:.9,dr:.3})}
+    for(let k=0;k<12;k++){const h=k*11,r=3+k*k*.22+k*1.2,an=sp*(1-k*.03)+k*.9,ox=Math.sin(age*2.4+k*.45)*k*1.1;for(const[w,col,al,wh]of[[2.6,c[2],.55,.05],[1.2,c[0],.9,.35]])ribArc(x+ox,gg+h,z,r,an,an+4.2,(w+k*.15)*a,col,al,wh,a,3)}
+    for(let i=rate(o,30);i--;){const k=R_(0,11),an=R_(0,6.283),r=3+k*k*.22+k*1.2;P_({t:3,x:x+Math.cos(an)*r,y:gg+k*11,z:z+Math.sin(an)*r,vx:-Math.sin(an)*50,vy:R_(20,40),vz:Math.cos(an)*50,life:.6,s0:5,s1:10,c:[.6,.58,.54],a:.22*a,dr:.5})}
+    for(let i=rate(o,24);i--;){const k=R_(0,11),h=k*11,r=3+k*k*.22+k*1.2,an=R_(0,6.283),v=R_(60,100);const part=R.part=='water'?6:R.part=='blade'?7:4;P_({t:part,x:x+Math.cos(an)*r,y:gg+h,z:z+Math.sin(an)*r,vx:-Math.sin(an)*v,vy:R_(10,30),vz:Math.cos(an)*v,life:R_(.4,.7),s0:part==4?2.4:1.8,s1:1.2,c:part==4?[.55,.5,.4]:c[0],c2:c[2],rot:R_(0,6),rv:R_(-9,9),a:.9,dr:.3})}
     for(let i=rate(o,8);i--;){const an=R_(0,6.283);P_({t:3,x:x+Math.cos(an)*10,y:gg+2,z:z+Math.sin(an)*10,vx:Math.cos(an)*30,vy:4,vz:Math.sin(an)*30,life:.9,s0:6,s1:16,c:[.55,.5,.44],a:.3,dr:1.5})}break}
    case'blades':{const n=5,r=Math.min(70,rr*.45),spin=age*8;for(let k=0;k<n;k++){const a0=spin+k*6.283/n;for(const Lr of lay4(c))ribArc(cx,g+14+Math.sin(spin+k)*2,cz,r,a0,a0+.7,Lr[0]*.8*a,Lr[1],Lr[2],Lr[3],a,4)}break}
    case'swarm':{const souls=/soul/.test(low(L.id)[0]),N=46;if(!L.bugs){L.bugs=[];for(let i=0;i<N;i++){const[px,pz]=disc(cx,cz,30);L.bugs.push({x:px,z:pz,y:g+R_(8,22),vx:0,vz:0,ph:Math.random()*9})}}
     const tx=L.tx,tz=L.tz;for(const b of L.bugs){const dx=tx-b.x,dz=tz-b.z,d=Math.hypot(dx,dz)||1;b.vx+=(dx/d*260+R_(-600,600))*dt;b.vz+=(dz/d*260+R_(-600,600))*dt;const sp=Math.hypot(b.vx,b.vz),mx=150;if(sp>mx){b.vx*=mx/sp;b.vz*=mx/sp}b.x+=b.vx*dt;b.z+=b.vz*dt;const yy=gy(b.x,b.z)+12+Math.sin(age*9+b.ph)*5;
-     if(souls)P_({t:8,x:b.x,y:yy,z:b.z,vx:0,vy:0,vz:0,life:.05,s0:2.6,s1:2.6,c:[.75,1,.85],c2:[.3,.6,.45],a:.8*a,one:1});else P_({t:0,x:b.x,y:yy,z:b.z,vx:0,vy:0,vz:0,life:.05,s0:1.3,s1:1.3,c:R.part=='poison'||s.t=='Nature'?[.85,1,.3]:c[0],a:.95*a,one:1})}break}
-   case'eclipse':{const h=g+170,x=cx,z=cz;P_({t:0,x,y:h,z,vx:0,vy:0,vz:0,life:.05,s0:46,s1:46,c:c[1],a:.35*a,one:1});P_({t:3,x,y:h,z,vx:0,vy:0,vz:0,life:.08,s0:30,s1:30,c:[.04,.02,.07],a:.95*a,one:1});
+     if(souls)P_({t:8,x:b.x,y:yy,z:b.z,vx:0,vy:0,vz:0,life:.05,s0:5,s1:4,c:[.75,1,.85],c2:[.3,.6,.45],a:.9*a});else P_({t:0,x:b.x,y:yy,z:b.z,vx:0,vy:0,vz:0,life:.05,s0:2.6,s1:2.2,c:R.part=='poison'||s.t=='Nature'?[.9,1,.35]:c[0],a:1*a})}break}
+   case'eclipse':{const h=g+82,x=cx+Math.sin(L.seed)*30,z=cz-110;P_({t:0,x,y:h,z,vx:0,vy:0,vz:0,life:.06,s0:58,s1:58,c:c[0],a:.55*a});P_({t:3,x,y:h,z,vx:0,vy:0,vz:0,life:.08,s0:36,s1:36,c:[.03,.01,.05],a:1*a});
     for(let i=rate(o,18);i--;){const[px,pz]=disc(cx,cz,rr);P_({t:8,x:px,y:g+R_(60,120),z:pz,vx:0,vy:R_(-30,-15),vz:0,life:R_(1,1.6),s0:2.4,s1:.8,c:c[1],c2:c[3],a:.7*a,st:2,dr:.3})}break}
    case'snow':case'rain':{for(let i=rate(o,A=='snow'?70:110);i--;){const[px,pz]=disc(cx,cz,rr);if(A=='snow')P_({t:18,x:px,y:g+R_(60,110),z:pz,vx:R_(25,45),vy:R_(-60,-35),vz:R_(-10,10),life:R_(1.2,1.8),s0:R_(1.2,2.2),s1:1,c:[.95,.98,1],a:.9*a,rv:3});else P_({t:6,x:px,y:g+R_(60,90),z:pz,vx:0,vy:-220,vz:0,life:.32,s0:.6,s1:.6,c:c[0],c2:c[1],a:.7*a,st:2.5,dr:0})}break}
    case'meteor':{const ty=s.t;for(let i=rate(o,20);i--;){const[px,pz]=disc(cx,cz,rr);if(ty=='Fire')P_({t:2,x:px,y:g+R_(80,130),z:pz,vx:R_(-10,10),vy:R_(-40,-25),vz:R_(-10,10),life:2,s0:1.6,s1:.8,c:c[0],c2:c[2],a:.9*a});else if(ty=='Earth'||ty=='Primal')P_({t:3,x:px,y:g+R_(2,6),z:pz,vx:R_(-8,8),vy:R_(4,10),vz:R_(-8,8),life:1.2,s0:6,s1:14,c:[.55,.47,.38],a:.3*a,dr:1.2});else P_({t:9,x:px,y:g+R_(60,110),z:pz,vx:0,vy:R_(-30,-15),vz:0,life:1.6,s0:2,s1:.6,c:c[0],c2:c[2],a:.8*a,rv:2})}break}
@@ -23233,8 +23234,8 @@ function WGOF(k,g){if(k in WGOFC)return WGOFC[k];let v=0;try{if(/^(sw|ss|hb|gs|d
    case'stampede':{for(let i=rate(o,10);i--;){const[px,pz]=disc(cx,cz,rr);P_({t:3,x:px,y:g+2,z:pz,vx:R_(-10,10),vy:R_(4,10),vz:R_(-10,10),life:1.2,s0:6,s1:14,c:[.55,.47,.38],a:.28*a,dr:1.2})}break}
   }}
  const isStorm=f=>f&&f.sid&&typeof S!='undefined'&&S[f.sid]&&S[f.sid].k=='storm';
- {const _bf=window.BLASTFX;window.BLASTFX=function(f,p,T,pf){try{if(window.SK5STORM&&ON()&&isStorm(f))return strike(f,p,pf)}catch(e){}return _bf?_bf.apply(this,arguments):false}}
- {const _bp=window.BUBP;if(_bp)window.BUBP=BUBP=function(){const r=_bp.apply(this,arguments);try{if(ON()&&typeof P!='undefined'&&P)for(const k in LIVE)body(LIVE[k])}catch(e){}return r}}
+ {const _bf=window.BLASTFX;window.BLASTFX=function(f,p,T,pf){try{if(window.SK5STORM!==0&&ON()&&isStorm(f))return strike(f,p,pf)}catch(e){}return _bf?_bf.apply(this,arguments):false}}
+ {const _bp=window.BUBP;if(_bp)window.BUBP=BUBP=function(){const r=_bp.apply(this,arguments);try{if(ON()&&typeof P!="undefined"&&P)for(const k in LIVE)body(LIVE[k])}catch(e){}return r}}
  window.SK5={zone,strike,zarch,sarch,LIVE};
 })();
 
