@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.27
+
+Casting: your hero no longer just raises both hands. After a study of how World of Warcraft and Final Fantasy XIV build their casts, every spell now winds up, gathers power while the cast bar fills, then releases it, in a gesture that fits what it does. Bolts: one hand aims while the other draws back with the power, then thrusts it forward. Sky strikes and storms: both hands rise overhead and bring it down. Novas and ground spells: arms cross at the chest, then fling wide. Heals, wards and buffs: palms together, then rising open. Curses and marks: a clawed hand twisting forward, then a flick. Earth and nature: hands low, pulling up from the ground, then heaved high. The element gathers visibly in your hands (flames, frost, sparks, light, smoke, leaves, grit) and flashes out on release. Instant spells are quick one-handed casts that alternate hands. The Abomination: the sagging gut and the torn wound in its side are gone; it now has a hard, muscled abdomen and even shoulders. Every graft is rebuilt in finer detail: a true wolf's head (long muzzle, tall ears, fangs, thick ruff), a heavier bull's head (brow, jaw, curls, ringed horns), curved serrated bone scythes with a spine and a blood groove, thick bristled spider legs with hooked claws, raised scarred sigil brands with glowing runes, and thicker ectoplasm veins with swellings.
+
 ## 3.6.26
 
 The Healing Fountain: the pool no longer flickers between two looks. Two water surfaces sat a hair apart and fought over which one showed from a distance; the dark reflective water is the one that stays. The floating orb is now a sphere of real water held inside a clear hex-cell shield: its surface wobbles like liquid, light runs across it in moving streaks, and a faint violet shimmer shows the magic in it. Also fixed: like the shopkeepers before them, weapons, scabbards and some strapped and lofted gear could be dropped from a busy frame; every mesh is now always drawn.
