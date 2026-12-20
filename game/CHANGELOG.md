@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.23
+
+Shops: the Apothecary, Armory, Guild Shop and Sell tabs are now a ledger and a counter. On the left: a search field, categories worked out from the stock (Health, Mana, Weapons, Armor, Jewelry, Featured...), sorting by price, name or level, and one row per item with its icon, rarity colour, level or stock and price. On the right: the item you hover or pick, large, with its stats, comparison and buy buttons (supplies also get Buy 5 and Buy max), your Cinders and your whole bag. Fixed: shopkeepers (and sometimes other characters) lost their face, hands and body when the frame's geometry buffer was nearly full; the body is now always drawn. Mother Ashbloom has a proper face again. Skill effects batch 4: every ground zone has its own look (flames for pyres and scorched earth, falling embers for cinder rain, rain with ripples, driving snow and ice crystals, whirlpool spirals, wind and sand, holy sigils with light shafts, growing vines and brambles, scattered caltrops and spikes, static sparks, totems that pulse, quake cracks, hanging clouds, rune fields, pools of darkness and a healing spring).
+
 ## 3.6.22
 
 Every nova and blast skill now has its own effect, based on what it is: whirling blade storms, war-cry shock rings, curse sigils and chains, plague clouds, frost spikes, ground-splitting slams, radiant pillars. Blasts draw a warning sigil on the ground, then strike from the sky (lightning bolts, falling stars, solar beams), erupt from below (geysers, spikes) or lock the spot in ice crystals.

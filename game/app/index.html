@@ -3787,7 +3787,7 @@ const gm=K(o.glm||o.gl||'#4a3624');skEmit(g,B,[[1,1,1],K(o.cl),K(o.cl2||o.cl),K(
 function skHood(o,st,hy,hs,hd,hv,mode){const g=skLoad(SKO,'o'),T=st.t,sw=Math.sin(T/650+(st.id||0))*.07,B=[SKI(),mrot(SKI(),[0,.7,-.2],sw*1.5,sw*.6)],hc=K(o.hcl||o.cl||'#6a2a3a'),tm=K(o.trim||'#8a6a3a'),pg=hd=='plague',mkc=hv=='bone'?'#e2dac2':hv=='brass'?'#b8923c':'#6e4c30',mk2=hv=='bone'?'#a89e84':hv=='brass'?'#7a5a20':'#3e2a1a',rim=hv=='bone'?'#8a8068':'#c8a850',pal=[[1,1,1],hc,hc,tm,K(mkc),K(mk2),K(rim),K('#0c0a10'),K(pg?(o.ey||'#9aff5a'):'#ffffff'),K('#e8e2cc'),K('#b8b098'),K('#0c0a10'),K('#f4f0e0'),K('#2a1c10'),[1,1,1],[1,1,1]];
 const msk=K(o.sk||'#6a9a3a');if(mode=='gob'||mode=='orc'){pal[14]=msk;pal[15]=K(mx(o.sk||'#6a9a3a','#000000',.25));pal[1]=K(mx(o.sk||'#6a9a3a','#e08a8a',.55))}const G=mode=='gob'?[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0]:mode=='orc'?[0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0]:mode=='skull'?[0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]:[0,0,0,0,1,(hd=='rhood'||(hd=='hood'&&!o.hero))?1:0,(o.trim||hd=='rhood')?1:0,pg?1:0,0,0,0,0,0,0,0,0];if(pg)G[6]=0;const kk=mode=='mskull'?1.32:1;if(mode=='mskull'){pal[9]=K(o.sk||'#e8e2cc');pal[10]=K(mx(o.sk||'#e8e2cc','#000000',.18))}skEmit(g,B,pal,mode=='mskull'?[0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]:G,[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],hs*kk,hs*kk,hs*kk,hy-(mode=='mskull'?.585*kk:.6)*hs)}
 function skHead(o,st,hy,hs,hair,ln){const g=skLoad(SKH,'h'),T=st.t,sw=Math.sin(T/650+(st.id||0))*.07,B=[SKI(),mrot(SKI(),[0,.7,-.2],sw*1.5,sw*.6)],sk=K(o.sk||'#e8c09a'),hh=K(o.hr||'#3a2a1c'),pal=[[1,1,1],sk,sk,sk,sk,sk,sk,sk,sk,sk,sk,sk,K(o.hrb||'#c04a4a'),K(mx(o.sk||'#e8c09a','#7a2e2e',.45)),hh,K(mx(o.hr||'#3a2a1c','#ffffff',.22))];skEmit(g,B,pal,[1,ln=='pony'&&hair?1:0,ln=='long'&&hair?1:0,ln=='braid'&&hair?1:0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,hair?1:0,hair?1:0,1,hair?1:0,hair?1:0],hs,hs,hs,hy-.6*hs)}
-function skEmit(g,B,pal,SHOWG,SHOWC,kx,ky,kz,ty){if(F.hq<0&&g.lo)g=g.lo;{let need=g.nt*3;if(g.gt){need=0;for(let i=0;i<16;i++)if(SHOWG[i])need+=g.gt[i]*3}if(n+need>buf.length/10-10)return}
+function skEmit(g,B,pal,SHOWG,SHOWC,kx,ky,kz,ty){if(F.hq<0&&g.lo)g=g.lo;{let need=g.nt*3;if(g.gt){need=0;for(let i=0;i<16;i++)if(SHOWG[i])need+=g.gt[i]*3}if(n+need>buf.length/10-10){flush();if(n+need>buf.length/10-10)return}}
 const tmp=g.tmp,pos=g.pos,nr=g.nr,bn=g.bn,tc=g.tmc||(g.tmc=new Float32Array(g.nv*4));
 const LD=F.hq<0&&window.SKLODF?SKLODF(g):null,VL=LD?LD.vl:null,NV_=VL?VL.length:g.nv;const mt0=g.mt,FIT=window.SKFIT?SKFITS:null;
 const rl=F.rl,pl=F.pl,pt=F.pt,TK=F.tk,TC=F.tc,FL=F.fl,em=F.em*.5;
@@ -23010,8 +23010,8 @@ function WGOF(k,g){if(k in WGOFC)return WGOFC[k];let v=0;try{if(/^(sw|ss|hb|gs|d
   return true}
 
  /* ---------- blasts ---------- */
- function blast(f,p,pf){const id=f.sid||f._sv,R=recipe(id),A=arch(id),c=R.col,o=state(f),x=f.x,z=f.y,g=gy(x,z),rot=performance.now()/500+o.seed;
-  if(p<pf||(pf<=0&&p<.0001)){const u=pf>0?p/pf:1;/* the warning: a sigil drawn where it will land */sigil(x,g+1,z,f.r*(1.05-.25*u),rot,c,.35+.65*u,A=='sky'?6:5);
+ function blast(f,p,pf,O){O=O||{};const id=f.sid||f._sv,R=recipe(id),A=O.A||arch(id),c=R.col,o=state(f),x=f.x,z=f.y,g=gy(x,z),rot=performance.now()/500+o.seed;
+  if(p<pf||(pf<=0&&p<.0001)){const u=pf>0?p/pf:1;/* the warning: a sigil drawn where it will land */if(O.sig===0){ribArc(x,g+1,z,f.r*.55*(1.1-.3*u),0,6.283,1.2*u,c[1],.7,.15,u)}else sigil(x,g+1,z,f.r*(1.05-.25*u),rot,c,.35+.65*u,A=='sky'?6:5);
    if(A=='rise'&&Math.random()<.6)P_({t:3,x:x+R_(-f.r,f.r)*.5,y:g+2,z:z+R_(-f.r,f.r)*.5,vx:0,vy:R_(4,10),vz:0,life:.6,s0:4,s1:9,c:c[2],a:.3,dr:1.4});
    if(A=='sky'&&u>.55&&FXQ.rib){/* the strike coming down */const yy=g+240*(1-(u-.55)/.45);if(R.part=='bolt'){const pts=[[x+R_(-14,14),g+260,z+R_(-14,14)]];for(let s=1;s<=7;s++)pts.push([x+R_(-12,12)*(1-s/7),g+260-(260-(yy-g))*s/7,z+R_(-12,12)*(1-s/7)]);FXQ.rib.push({pts,ws:pts.map(()=>1.6),fd:pts.map(()=>1),c:c[0],al:1,wh:.75,done:1,tp:1})}
     else{P_({t:0,x,y:yy,z,vx:0,vy:0,vz:0,life:.05,s0:9,s1:9,c:c[1],a:1,one:1});P_({t:0,x,y:yy,z,vx:0,vy:0,vz:0,life:.05,s0:4,s1:4,c:c[0],a:1,one:1});pillar(x,z,yy,Math.min(120,g+260-yy),3,c,.7);if(R.part=='fire'&&typeof FIRE!='undefined')FIRE.add(x,yy,z,5,14,FIRE.std,rot)}}
@@ -23029,7 +23029,356 @@ function WGOF(k,g){if(k in WGOFC)return WGOFC[k];let v=0;try{if(/^(sw|ss|hb|gs|d
  const MINEK=k=>f=>{const id=f&&(f.sid||f._sv);return id&&typeof S!='undefined'&&S[id]&&S[id].k==k};
  const isNova=MINEK('nova'),isBlast=MINEK('blast');
  {const _nv=window.NOVAFX;window.NOVAFX=NOVAFX=function(f,p,T){try{if(ON()&&f&&f.k=='nova'&&isNova(f))return nova(f,p)}catch(e){}return _nv?_nv(f,p,T):false}}
+ window.SK4={blast,nova,arch,pillar,sigil,cracks,state,scheduleHits,lay4,hitsIn};
  window.BLASTFX=function(f,p,T,pf){try{if(ON()&&isBlast(f))return blast(f,p,pf)}catch(e){}return false};
+})();
+
+
+/* ==== mod 99n_skfx5.js ==== */
+/* ================= SKILL EFFECTS, REDESIGNED: GROUND ZONES AND STORMS (3.6.23) =================
+   Lingering zones were one patch of element particles each. Each is now drawn from what the skill is:
+   fire ground (pyres, scorched earth, molten ground, holy fire)  - tongues of flame over the area, embers rising;
+       cinder rain and ashfall also drop burning flakes from above; volcanic vents erupt every few seconds;
+   rain (healing rain, purifying rain)                             - streaks falling from above, ripples on the ground;
+   blizzard, chill mist, glacial field, ice tomb                  - driving snow and low mist; ice tombs and glacial
+                                                                     fields leave crystals standing in the ice;
+   whirlpools, undertow, void rifts, grave tides                   - spiral arms turning inward, the element drawn
+                                                                     to the centre;
+   cyclones, squalls, whirlwind fields, breezes, sandstorms       - wind arcs racing round at several heights, leaves
+                                                                     or sand carried with them;
+   consecration, hallowed and sanctified ground                    - a slowly turning holy sigil, motes of light
+                                                                     rising, shafts of light falling now and then;
+   entangle, roots, overgrowth, briars, earthen grip, wild growth - vines and brambles growing out of the ground;
+   caltrops, razor fields, spike traps, bone fields, bear traps   - blades, spikes or bones scattered and glinting;
+   static and charged fields                                       - sparks jumping between points on the ground;
+   totems (healing, storm, thunder, lightning rod)                 - a carved pole that pulses its power outward;
+   earthquakes and tremors                                         - cracks, dust and stones hopping;
+   miasma, plague, spores, smoke                                   - a cloud hanging low over the ground;
+   rune and hex fields, snares                                     - a sigil with runes floating up from it;
+   nightfall, gloom, nightmares, wither                            - a pool of darkness with wisps rising;
+   life springs                                                    - a fountain of living water.
+   Storms (strikes raining round you) keep their strikes but each has a body of its own:
+   tempests and storm fortresses gather a thunder-cloud overhead that the bolts come out of; cyclones, hurricanes,
+   tornadoes and maelstroms are a funnel that wanders to where it strikes; blade storms and death blossoms keep
+   blades whirling round you and each strike is a cross-slash; arrow storms rain real arrows that stick where they
+   land; swarms are a cloud of insects (or souls) that chase their targets; stampedes are spirit beasts charging
+   through; eclipses darken the sky with a ringed sun; meteor storms (hellstorm, armageddon, heavenfall, avalanche)
+   drop burning stones or rocks; absolute zero drives snow and drops ice; downpours rain. */
+(function(){
+ if(!window.SK2||!window.SK4)return;const {shed,recipe,ribArc,fork,hitAt,P_,R_,gy,ON}=SK2;const {blast,pillar,sigil,cracks,lay4,scheduleHits,hitsIn}=SK4;
+ window.SK2K=Object.assign(window.SK2K||{},{zone:1});/* storms join once their bodies are tested (SK5STORM) */
+ const low=id=>{const s=(typeof S!='undefined'&&S[id])||{};let d='';try{d=String(skDesc(id)||'')}catch(e){}return[((s.n||'')+' '+id+' '+d).toLowerCase(),s]};
+ const ZA={},SA={};
+ function zarch(id){if(ZA[id])return ZA[id];const[t,s]=low(id),el=s.t;let a;
+  if(/totem|lightning rod/.test(t))a='totem';
+  else if(/spring/.test(t))a='spring';
+  else if(/cinder|ashfall/.test(t))a='fire';
+  else if(/\brain\b/.test(t))a='rain';
+  else if(/whirlpool|undertow|maelstrom|vortex|rift|drown|tide/.test(t))a='vortex';
+  else if(/blizzard|chill|glacial|ice tomb|frost/.test(t))a='snow';
+  else if(/cyclone|squall|whirlwind|gust|breeze|sandstorm/.test(t))a='wind';
+  else if(/consecrat|hallowed|sanctif|spirit ground|crusade/.test(t))a='holy';
+  else if(/entangle|root|overgrowth|vine|briar|grip|growth|bramble/.test(t))a='roots';
+  else if(/caltrop|razor|spike|trap|rockfield|bone field/.test(t))a='shards';
+  else if(/static|charged/.test(t))a='static';
+  else if(/earthquake|tremor|heave/.test(t))a='quake';
+  else if(/miasma|plague|spore|smoke|pestilence|fog|cloud|foul air/.test(t))a='cloud';
+  else if(/rune|hex|snare/.test(t))a='rune';
+  else if(/fire|flame|pyre|scorch|molten|vent|burn/.test(t))a='fire';
+  else if(/nightfall|gloom|nightmare|wither|decrep|dark|grave/.test(t))a='dark';
+  else a={Fire:'fire',Ice:'snow',Water:'vortex',Holy:'holy',Nature:'roots',Lightning:'static',Earth:'quake',Shadow:'dark',Death:'dark',Wind:'wind',Arcane:'rune',Blade:'shards',Primal:'quake'}[el]||'rune';
+  return ZA[id]=a}
+ function sarch(id){if(SA[id])return SA[id];const[t,s]=low(id),el=s.t;let a;
+  if(/tornado|cyclone|hurricane|maelstrom/.test(t))a='twister';
+  else if(/stampede|herd|avatar|spirits sweep/.test(t))a='stampede';
+  else if(/swarm|flies|plague|pestilence|pandemic|souls/.test(t))a='swarm';
+  else if(/eclipse|oblivion|darkness falls/.test(t))a='eclipse';
+  else if(/arrow/.test(t))a='arrows';
+  else if(el=='Lightning'||/thunder|tempest/.test(t))a='lightning';
+  else if(/blade|blossom/.test(t))a='blades';
+  else if(el=='Ice'||/zero/.test(t))a='snow';
+  else if(/downpour|rain/.test(t))a='rain';
+  else if(/wildgrowth|gaia/.test(t))a='growth';
+  else a='meteor';
+  return SA[id]=a}
+ const flameOf=ty=>{try{return{Shadow:FIRE.violet,Arcane:FIRE.violet,Nature:FIRE.green,Death:FIRE.green,Ice:FIRE.blue,Water:FIRE.blue}[ty]||FIRE.std}catch(e){return null}};
+ const ZS=new WeakMap();
+ const disc=(x,z,r)=>{const an=R_(0,6.283),d=Math.sqrt(Math.random())*r;return[x+Math.cos(an)*d,z+Math.sin(an)*d,an,d]};
+ const rate=(o,n)=>{const v=n*o.dt;return Math.floor(v)+(Math.random()<v%1?1:0)};
+ function zag(a,b,y,j,c,w,al){if(!FXQ.rib)return;const pts=[];for(let s=0;s<=6;s++){const u=s/6;pts.push([a[0]+(b[0]-a[0])*u+(s&&s<6?R_(-j,j):0),y+(s&&s<6?R_(0,j*.8):0),a[1]+(b[1]-a[1])*u+(s&&s<6?R_(-j,j):0)])}FXQ.rib.push({pts,ws:pts.map(()=>w),fd:pts.map(()=>al),c,al:1,wh:.6,done:1,tp:1})}
+
+ /* ---------- ground zones ---------- */
+ function zone(z,T){const id=z.id,A=zarch(id),R=recipe(id),c=R.col,x=z.x,y0=z.y,g=gy(x,y0),r=z.r||80,now=performance.now();
+  let o=ZS.get(z);if(!o){o={t0:now,last:now,seed:Math.random()*99};ZS.set(z,o)}o.dt=Math.min(.05,(now-o.last)/1000);o.last=now;
+  const a=Math.max(0,Math.min(1,((z.d0||5)-z.t)*3,z.t*1.5));if(a<=0)return true;const age=(now-o.t0)/1000,rot=age*.6+o.seed,heal=!!(S[id]&&S[id].heal);
+  /* the edge: every zone shows where it ends */
+  ribArc(x,g+1,y0,r,rot,rot+6.283,1.1*a,c[1],.6,.12,a*.7);ribArc(x,g+1,y0,r*.97,-rot,-rot+6.283,.5*a,c[0],.5,.3,a*.5);
+  switch(A){
+   case'fire':{if(!o.fl){o.fl=[];const n=Math.min(20,Math.round(r*r/560)+4);for(let i=0;i<n;i++){const[px,pz]=disc(x,y0,r*.92);o.fl.push([px,pz,R_(5,8),R_(16,28),Math.random()*99])}}
+    const fs=flameOf(z.ty);if(typeof FIRE!='undefined'&&fs)for(const f of o.fl){const fl=.75+.25*Math.sin(age*7+f[4]);FIRE.add(f[0],gy(f[0],f[1])+.5,f[1],f[2],f[3]*fl*a+2,fs,f[4])}
+    for(let i=rate(o,r*.25);i--;){const[px,pz]=disc(x,y0,r);P_({t:2,x:px,y:g+R_(2,8),z:pz,vx:R_(-6,6),vy:R_(25,55),vz:R_(-6,6),life:R_(.8,1.4),s0:1.4,s1:.3,c:c[0],c2:c[2],a:.9,dr:.4})}
+    if(/cinder|ash/.test(low(id)[0]))for(let i=rate(o,r*.35);i--;){const[px,pz]=disc(x,y0,r);P_({t:2,x:px+R_(-20,20),y:g+R_(90,140),z:pz,vx:R_(-10,10),vy:R_(-70,-45),vz:R_(-10,10),life:2,s0:1.8,s1:1,c:c[0],c2:c[2],a:.95,dr:0})}
+    if(/vent|volcan/.test(low(id)[0])){const k=Math.floor(age/1.6);if(o.vk!==k){o.vk=k;o.vt=now}const q=(now-(o.vt||0))/700;if(q<1){pillar(x,y0,g,(50+r*.4)*Math.sin(Math.PI*q),8*(1-q),c,1-q);if(Math.random()<.8)for(let i=0;i<2;i++)P_({t:12,x:x+R_(-4,4),y:g+10,z:y0+R_(-4,4),vx:R_(-40,40),vy:R_(60,110),vz:R_(-40,40),life:1.2,s0:R_(1.5,3),s1:1.5,c:[.22,.16,.12],c2:c[1],g:200,rot:R_(0,6),rv:R_(-6,6)})}}
+    break}
+   case'rain':{for(let i=rate(o,r*1.1);i--;){const[px,pz]=disc(x,y0,r);P_({t:6,x:px,y:g+R_(50,80),z:pz,vx:0,vy:-200,vz:0,life:.3,s0:.6,s1:.6,c:c[0],c2:c[1],a:.7,st:2.5,dr:0})}
+    if(!o.rp)o.rp=[];if(Math.random()<o.dt*r*.12){const[px,pz]=disc(x,y0,r*.95);o.rp.push([px,pz,now])}
+    o.rp=o.rp.filter(q=>now-q[2]<600);for(const q of o.rp){const u=(now-q[2])/600;ribArc(q[0],gy(q[0],q[1])+.6,q[1],2+u*9,0,6.283,.7*(1-u)*a,c[0],.8,.3,(1-u)*a)}
+    if(heal)for(let i=rate(o,r*.12);i--;){const[px,pz]=disc(x,y0,r*.9);P_({t:9,x:px,y:g+R_(2,8),z:pz,vx:0,vy:R_(14,26),vz:0,life:1,s0:2,s1:.5,c:[.75,1,.75],c2:[.3,.9,.4],a:.8,rv:2})}
+    break}
+   case'snow':{for(let i=rate(o,r*.7);i--;){const[px,pz]=disc(x,y0,r);P_({t:18,x:px,y:g+R_(40,90),z:pz,vx:R_(20,45)*Math.cos(age*.5),vy:R_(-55,-30),vz:R_(20,45)*Math.sin(age*.5),life:R_(1,1.6),s0:R_(1.2,2.2),s1:1,c:[.95,.98,1],a:.9,rv:3})}
+    for(let i=rate(o,r*.12);i--;){const[px,pz]=disc(x,y0,r*.9);P_({t:3,x:px,y:g+R_(2,6),z:pz,vx:R_(-6,6),vy:2,vz:R_(-6,6),life:R_(1.5,2.4),s0:R_(10,14),s1:R_(20,28),c:[.78,.88,.98],a:.22,dr:1.2})}
+    if(/tomb|glacial/.test(low(id)[0])&&!o.cr){o.cr=1;const n=Math.min(16,Math.round(r/7));for(let i=0;i<n;i++){const[px,pz]=disc(x,y0,r*.85);P_({t:7,x:px,y:gy(px,pz)+R_(4,9),z:pz,vx:0,vy:0,vz:0,life:Math.max(.5,z.t),s0:R_(6,12),s1:5,c:c[0],c2:c[2],st:2.6,rot:1.57+R_(-.5,.5),rv:0,dr:4})}}
+    break}
+   case'vortex':{const sp=age*2.2,arms=3;if(FXQ.rib)for(let k=0;k<arms;k++){const pts=[],ws=[],fd=[];for(let i=0;i<=18;i++){const u=i/18,an=sp+k*6.283/arms+u*3.4,rr=r*(1-u*.9);pts.push([x+Math.cos(an)*rr,g+1.2+u*2,y0+Math.sin(an)*rr]);ws.push((1.2+u*2.4)*a);fd.push(a*(.3+.7*u))}
+      FXQ.rib.push({pts,ws:ws.map(v=>v*2.2),fd,c:c[2],al:.7,wh:.03,flat:1,done:1,tp:1});FXQ.rib.push({pts,ws,fd,c:c[0],al:.85,wh:.25,flat:1,done:1,tp:1})}
+    for(let i=rate(o,r*.35);i--;){const an=R_(0,6.283),rr=r*R_(.7,1),tx=-Math.sin(an),tz=Math.cos(an);P_({t:R.part=='shadow'||R.part=='death'?8:6,x:x+Math.cos(an)*rr,y:g+R_(2,6),z:y0+Math.sin(an)*rr,vx:(tx*.9-Math.cos(an)*.6)*rr*1.4,vy:-2,vz:(tz*.9-Math.sin(an)*.6)*rr*1.4,life:.7,s0:1.8,s1:.6,c:c[0],c2:c[2],a:.85,dr:0})}
+    P_({t:0,x,y:g+3,z:y0,vx:0,vy:0,vz:0,life:.05,s0:r*.22,s1:r*.22,c:c[3],a:.5*a,one:1});break}
+   case'wind':{const sand=/sand/.test(low(id)[0]),cc=sand?[[1,.92,.7],[.85,.72,.48],[.65,.5,.3],[.3,.22,.12]]:c;
+    for(let k=0;k<4;k++){const an=age*(4+k*.6)+k*1.7,rr=r*(.35+.18*k);ribArc(x,g+4+k*6,y0,rr,an,an+2.1,1.4*a,cc[1],.75,.15,a,3)}
+    for(let i=rate(o,r*(sand?.6:.18));i--;){const an=R_(0,6.283),rr=r*R_(.3,.95),tx=-Math.sin(an),tz=Math.cos(an),v=R_(60,110);
+     if(sand)P_({t:3,x:x+Math.cos(an)*rr,y:g+R_(2,18),z:y0+Math.sin(an)*rr,vx:tx*v,vy:R_(0,6),vz:tz*v,life:R_(.8,1.3),s0:R_(5,8),s1:R_(12,18),c:cc[2],a:.3,dr:.8});
+     else P_({t:4,x:x+Math.cos(an)*rr,y:g+R_(4,20),z:y0+Math.sin(an)*rr,vx:tx*v,vy:R_(4,12),vz:tz*v,life:R_(.7,1.1),s0:2.4,s1:2,c:R.part=='wind'?[.62,.85,.55]:c[1],rot:R_(0,6),rv:R_(-8,8),a:.9,dr:.6})}
+    if(heal)for(let i=rate(o,r*.1);i--;){const[px,pz]=disc(x,y0,r*.9);P_({t:9,x:px,y:g+R_(2,8),z:pz,vx:0,vy:R_(14,26),vz:0,life:1,s0:2,s1:.5,c:[.75,1,.75],c2:[.3,.9,.4],a:.8,rv:2})}
+    break}
+   case'holy':{sigil(x,g+1.1,y0,r*.82,rot*.4,c,a*.75,6);
+    for(let i=rate(o,r*.3);i--;){const[px,pz]=disc(x,y0,r*.9);P_({t:9,x:px,y:g+R_(2,8),z:pz,vx:0,vy:R_(16,30),vz:0,life:R_(1,1.5),s0:2.2,s1:.4,c:c[0],c2:c[2],a:.85,rv:2})}
+    if(!o.sh)o.sh=[];if(Math.random()<o.dt*1.3){const[px,pz]=disc(x,y0,r*.75);o.sh.push([px,pz,now])}o.sh=o.sh.filter(q=>now-q[2]<900);
+    for(const q of o.sh){const u=(now-q[2])/900;pillar(q[0],q[1],gy(q[0],q[1]),90,3.2*Math.sin(Math.PI*u),c,.7*Math.sin(Math.PI*u)*a)}break}
+   case'roots':{if(!o.vn){o.vn=[];const n=Math.min(14,Math.round(r/7)+3);for(let i=0;i<n;i++){const[px,pz]=disc(x,y0,r*.8),an=R_(0,6.283),L=R_(12,24),cu=R_(-2,2),H=R_(8,18),pts=[];for(let k=0;k<=10;k++){const u=k/10,aa=an+cu*u;pts.push([px+Math.cos(aa)*L*u*.6,gy(px,pz)+H*Math.sin(u*2.6)*(1-u*.3),pz+Math.sin(aa)*L*u*.6])}o.vn.push({pts,d:R_(0,.6),w:R_(1.4,2.4)})}}
+    if(FXQ.rib)for(const v of o.vn){const u=Math.max(0,Math.min(1,(age-v.d)/.7)),m=Math.max(2,Math.round(v.pts.length*u));if(u<=0)continue;const pts=v.pts.slice(0,m).map((q,i)=>[q[0],q[1]+Math.sin(age*2+i)*.4,q[2]]),ws=pts.map((_,i)=>v.w*(1-i/pts.length*.7)*a+.2);FXQ.rib.push({pts,ws:ws.map(w=>w*1.6),fd:pts.map(()=>a),c:[.1,.22,.06],al:1,wh:0,done:1,tp:1});FXQ.rib.push({pts,ws:ws.map(w=>w*.7),fd:pts.map(()=>a),c:[.32,.62,.2],al:1,wh:.05,done:1,tp:1})}
+    if(typeof SPFX!='undefined'&&SPFX.vine&&Math.random()<o.dt*2*a){const[px,pz]=disc(x,y0,r*.85);SPFX.vine([px,gy(px,pz)+.5,pz],R_(0,6.283),R_(14,28),R_(1.2,1.8),R_(1.2,1.8))}
+    const thorny=/briar|bramble|thorn|overgrowth/.test(low(id)[0]);if(thorny&&Math.random()<o.dt*6){const[px,pz]=disc(x,y0,r*.85);P_({t:7,x:px,y:gy(px,pz)+R_(3,6),z:pz,vx:0,vy:0,vz:0,life:R_(1,1.6),s0:R_(3,5),s1:2,c:[.4,.55,.2],c2:[.2,.3,.1],st:2.4,rot:1.57+R_(-.6,.6),rv:0,dr:3})}
+    if(heal||/heal|growth/.test(low(id)[0]))for(let i=rate(o,r*.12);i--;){const[px,pz]=disc(x,y0,r*.9);P_({t:9,x:px,y:g+R_(2,8),z:pz,vx:0,vy:R_(14,26),vz:0,life:1,s0:2,s1:.5,c:[.8,1,.7],c2:[.3,.9,.3],a:.8,rv:2})}
+    for(let i=rate(o,r*.05);i--;){const[px,pz]=disc(x,y0,r);P_({t:4,x:px,y:g+R_(1,4),z:pz,vx:R_(-4,4),vy:R_(2,6),vz:R_(-4,4),life:1.4,s0:2.2,s1:2,c:[.35,.65,.25],rot:R_(0,6),rv:R_(-2,2),a:.9})}
+    break}
+   case'shards':{const t=low(id)[0],bone=/bone/.test(t),stone=/stone|rock|spike trap|spikes/.test(t)&&z.ty=='Earth',trap=/bear trap|dusk trap|\btrap\b/.test(t)&&!/spike/.test(t);
+    if(!o.sd){o.sd=1;const life=Math.max(.6,z.t);
+     if(trap){/* jaws: a ring of teeth around the trap */const n=12;for(let i=0;i<n;i++){const an=i/n*6.283;P_({t:7,x:x+Math.cos(an)*8,y:g+4,z:y0+Math.sin(an)*8,vx:0,vy:0,vz:0,life,s0:4,s1:4,c:[.75,.75,.8],c2:[.3,.3,.35],st:2,rot:1.57,rv:0,dr:9})}}
+     const n=trap?0:Math.min(22,Math.round(r*r/380)+5);for(let i=0;i<n;i++){const[px,pz]=disc(x,y0,r*.9);
+      if(stone)P_({t:7,x:px,y:gy(px,pz)+R_(4,8),z:pz,vx:0,vy:0,vz:0,life,s0:R_(6,10),s1:6,c:[.62,.55,.45],c2:[.3,.25,.2],st:2.3,rot:1.57+R_(-.3,.3),rv:0,dr:9});
+      else P_({t:7,x:px,y:gy(px,pz)+R_(3,5),z:pz,vx:0,vy:0,vz:0,life,s0:R_(5,8),s1:5,c:bone?[1,.97,.88]:z.ty=='Blade'?c[0]:[.82,.82,.88],c2:bone?[.6,.55,.45]:z.ty=='Blade'?c[2]:[.3,.3,.36],st:2.4,rot:1.57+R_(-.9,.9),rv:0,dr:9})}}
+    if(Math.random()<o.dt*r*.08){const[px,pz]=disc(x,y0,r*.9);P_({t:9,x:px,y:g+R_(2,5),z:pz,vx:0,vy:0,vz:0,life:.3,s0:2.6,s1:.2,c:[1,1,1],c2:c[0],a:.9,rv:4})}
+    if(trap)ribArc(x,g+2,y0,9,0,6.283,1.4*a,c[1],.9,.2,a);break}
+   case'static':{if(Math.random()<o.dt*Math.min(14,4+r/10)){const p1=disc(x,y0,r*.9),p2=disc(p1[0],p1[1],Math.min(40,r*.5));zag(p1,p2,g+R_(2,5),4,c[0],1,1);P_({t:0,x:p2[0],y:g+3,z:p2[1],vx:0,vy:0,vz:0,life:.12,s0:4,s1:1,c:c[0],a:.9})}
+    for(let i=rate(o,r*.15);i--;){const[px,pz]=disc(x,y0,r);P_({t:2,x:px,y:g+2,z:pz,vx:R_(-20,20),vy:R_(10,40),vz:R_(-20,20),life:.3,s0:1.2,s1:.3,c:c[0],c2:c[1],a:.9})}break}
+   case'totem':{const wood=[.36,.24,.14],h=34,pulse=(age%1.3)/1.3,heal2=heal||/heal|rebirth/.test(low(id)[0]);
+    if(FXQ.rib){const pts=[[x,g,y0],[x,g+h,y0]];FXQ.rib.push({pts,ws:[3.4,2.6],fd:[1,1],c:wood,al:1,wh:0,done:1,tp:1});FXQ.rib.push({pts:[[x-6,g+h-6,y0],[x+6,g+h-6,y0]],ws:[1.6,1.6],fd:[1,1],c:wood,al:1,wh:0,done:1,tp:1})}
+    P_({t:0,x,y:g+h+3,z:y0,vx:0,vy:0,vz:0,life:.05,s0:7+2*Math.sin(age*6),s1:7,c:c[0],a:.9*a,one:1});
+    ribArc(x,g+1.2,y0,r*pulse,0,6.283,2.2*(1-pulse)*a,c[1],.85,.2,(1-pulse)*a);
+    if(z.ty=='Lightning'&&Math.random()<o.dt*5){const q=disc(x,y0,r*.9);zag([x,y0],[q[0],q[1]],g+h,6,c[0],1.1,1)}
+    if(heal2)for(let i=rate(o,r*.15);i--;){const[px,pz]=disc(x,y0,r*.9);P_({t:9,x:px,y:g+R_(2,8),z:pz,vx:0,vy:R_(14,26),vz:0,life:1,s0:2,s1:.5,c:[.8,1,.75],c2:[.3,.9,.35],a:.8,rv:2})}break}
+   case'quake':{const cr=cracks(o,x,g+.8,y0,r*.9,8);if(FXQ.rib)for(const s of cr)FXQ.rib.push({pts:s,ws:s.map((_,i)=>(2-i*.3)*a+.3),fd:s.map(()=>a),c:c[1],al:.9,wh:.3,flat:1,done:1,tp:1});
+    for(let i=rate(o,r*.12);i--;){const[px,pz]=disc(x,y0,r);P_({t:3,x:px,y:g+2,z:pz,vx:R_(-8,8),vy:R_(6,14),vz:R_(-8,8),life:1.2,s0:5,s1:12,c:[.55,.46,.36],a:.35,dr:1.2})}
+    for(let i=rate(o,r*.08);i--;){const[px,pz]=disc(x,y0,r);P_({t:12,x:px,y:g+2,z:pz,vx:R_(-10,10),vy:R_(40,70),vz:R_(-10,10),life:.8,s0:R_(1.2,2.4),s1:1.2,c:[.42,.36,.3],c2:[.25,.2,.16],g:220,rot:R_(0,6),rv:R_(-8,8)})}break}
+   case'cloud':{const q=R.part=='poison'||z.ty=='Nature'?[.55,.85,.22]:z.ty=='Shadow'?[.36,.3,.42]:R.col[2];
+    for(let i=rate(o,r*.28);i--;){const[px,pz]=disc(x,y0,r*.92);P_({t:3,x:px,y:g+R_(2,12),z:pz,vx:R_(-6,6),vy:R_(1,5),vz:R_(-6,6),life:R_(1.4,2.2),s0:R_(9,13),s1:R_(20,30),c:q,a:.45,dr:1.2})}
+    if(Math.random()<o.dt*r*.08)shed(R.part,x+R_(-r,r)*.6,g+R_(4,14),y0+R_(-r,r)*.6,0,0,.6,R.pal);break}
+   case'rune':{sigil(x,g+1.1,y0,r*.8,rot*.7,c,a*.85,5);
+    for(let i=rate(o,r*.12);i--;){const[px,pz]=disc(x,y0,r*.8);P_({t:10,x:px,y:g+R_(2,6),z:pz,vx:0,vy:R_(10,20),vz:0,life:R_(1,1.4),s0:3,s1:2,c:c[0],c2:c[2],a:.9,rot:R_(0,6),rv:0})}break}
+   case'dark':{for(let i=rate(o,r*.25);i--;){const[px,pz]=disc(x,y0,r*.9);P_({t:3,x:px,y:g+R_(1,5),z:pz,vx:R_(-4,4),vy:R_(1,4),vz:R_(-4,4),life:R_(1.4,2),s0:R_(8,12),s1:R_(16,24),c:z.ty=='Death'?[.24,.3,.2]:[.18,.12,.26],a:.55,dr:1.2})}
+    for(let i=rate(o,r*.1);i--;){const[px,pz]=disc(x,y0,r*.85);P_({t:8,x:px,y:g+R_(2,6),z:pz,vx:R_(-4,4),vy:R_(14,26),vz:R_(-4,4),life:R_(1,1.5),s0:2.6,s1:.6,c:c[1],c2:c[3],a:.8,st:2,dr:.4})}break}
+   case'spring':{for(let i=rate(o,40);i--;){const an=R_(0,6.283),sp=R_(8,22);P_({t:6,x:x+R_(-2,2),y:g+4,z:y0+R_(-2,2),vx:Math.cos(an)*sp,vy:R_(70,100),vz:Math.sin(an)*sp,life:R_(.9,1.2),s0:R_(1.6,2.4),s1:1.2,c:c[0],c2:c[1],a:.85,g:170})}
+    pillar(x,y0,g,22+4*Math.sin(age*5),2.6,c,.6*a);
+    for(let i=rate(o,r*.14);i--;){const[px,pz]=disc(x,y0,r*.9);P_({t:9,x:px,y:g+R_(2,8),z:pz,vx:0,vy:R_(14,26),vz:0,life:1,s0:2,s1:.5,c:[.8,1,.85],c2:[.3,.9,.6],a:.8,rv:2})}break}
+  }
+  return true}
+ {const _zf=window.ZONEFX;window.ZONEFX=ZONEFX=function(z,T){try{if(ON()&&z&&z.id&&typeof S!='undefined'&&S[z.id]&&S[z.id].k=='zone')return zone(z,T)}catch(e){}return _zf?_zf.apply(this,arguments):false}}
+
+ /* ---------- storms ---------- */
+ const LIVE={};/* storm bodies by skill id while its strikes keep coming */
+ const SST=new WeakMap();
+ function live(f){const id=f.sid,now=performance.now();let L=LIVE[id];if(!L||now-L.last>900){L=LIVE[id]={id,A:sarch(id),t0:now,last:now,fx:f.x,fz:f.y,bugs:null,seed:Math.random()*99}}L.last=now;L.tx=f.x;L.tz=f.y;return L}
+ function strike(f,p,pf){const id=f.sid,A=sarch(id),R=recipe(id),c=R.col,x=f.x,z=f.y,g=gy(x,z);let o=SST.get(f);if(!o){o={seed:Math.random()*99,dir:R_(0,6.283)};SST.set(f,o);live(f)}
+  const q=pf<1&&p>=pf?(p-pf)/(1-pf):0,landed=p>=pf;
+  const hitOnce=()=>{if(!o.hit){o.hit=1;scheduleHits(f,R,x,z,f.r,0)}};
+  switch(A){
+   case'arrows':{const ang=o.dir,dx=Math.cos(ang)*.35,dz=Math.sin(ang)*.35;
+    if(!landed){const u=pf>0?p/pf:1,h=180*(1-u);const tip=[x-dx*h,g+h,z-dz*h],tail=[tip[0]-dx*16,tip[1]+16,tip[2]-dz*16];if(FXQ.rib){FXQ.rib.push({pts:[tail,tip],ws:[.9,.7],fd:[1,1],c:[.32,.22,.12],al:1,wh:0,done:1,tp:1});FXQ.rib.push({pts:[[tail[0]-dx*30,tail[1]+30,tail[2]-dz*30],tail],ws:[.1,1.2],fd:[0,.6],c:c[0],al:.7,wh:.4,done:1,tp:1})}return true}
+    hitOnce();if(!o.d){o.d=1;for(let i=0;i<5;i++)P_({t:3,x,y:g+2,z,vx:R_(-15,15),vy:R_(6,14),vz:R_(-15,15),life:.6,s0:3,s1:8,c:[.55,.48,.4],a:.4,dr:2})}
+    const a=1-q;if(FXQ.rib){const tip=[x,g+.5,z],tail=[x-dx*14,g+11,z-dz*14];FXQ.rib.push({pts:[tail,tip],ws:[.9,.7],fd:[a,a],c:[.32,.22,.12],al:1,wh:0,done:1,tp:1});FXQ.rib.push({pts:[[tail[0]-dx*3,tail[1]+3,tail[2]-dz*3],tail],ws:[2.2,1.6],fd:[a,a],c:[.9,.88,.82],al:1,wh:0,done:1,tp:1})}
+    return true}
+   case'blades':{if(!landed)return true;hitOnce();const a=1-q,L=f.r*.75*Math.min(1,q*4);if(FXQ.rib)for(const s of[1,-1]){const an=o.dir+s*.8,cx=Math.cos(an),cz=Math.sin(an),pts=[],ws=[],fd=[];for(let i=0;i<=8;i++){const u=i/8-.5;pts.push([x+cx*u*L,g+14-u*s*10,z+cz*u*L]);ws.push(3*Math.sin(Math.PI*(u+.5))*a+.2);fd.push(a)}
+      for(const[k,col,al,wh]of[[1.8,c[2],.8,.05],[.6,c[0],.95,.5]])FXQ.rib.push({pts,ws:ws.map(v=>v*k),fd,c:col,al,wh,done:1,tp:1})}
+    if(q<.2&&Math.random()<.8)shed(R.part,x,g+12,z,R_(-1,1),R_(-1,1),1,R.pal);return true}
+   case'stampede':{const ang=o.dir,cx=Math.cos(ang),cz=Math.sin(ang),u=Math.min(1,p*1.15),hx=x+cx*(u*200-140),hz=z+cz*(u*200-140),hg=gy(hx,hz),a=p<.85?1:(1-p)/.15;
+    if(Math.abs(u*200-140)<f.r)hitOnce();
+    /* a spirit beast: a glowing body and head bounding forward, dust behind */const b=Math.abs(Math.sin(p*30))*5;
+    P_({t:0,x:hx,y:hg+12+b,z:hz,vx:0,vy:0,vz:0,life:.05,s0:13,s1:13,c:c[2],a:.55*a,one:1});P_({t:0,x:hx+cx*12,y:hg+18+b,z:hz+cz*12,vx:0,vy:0,vz:0,life:.05,s0:7,s1:7,c:c[1],a:.7*a,one:1});P_({t:0,x:hx,y:hg+12+b,z:hz,vx:0,vy:0,vz:0,life:.05,s0:5,s1:5,c:c[0],a:.8*a,one:1});
+    if(FXQ.rib){const pts=[[hx-cx*50,hg+12,hz-cz*50],[hx,hg+12+b,hz]];FXQ.rib.push({pts,ws:[.2,7*a],fd:[0,a*.6],c:c[1],al:.6,wh:.1,done:1,tp:1})}
+    if(Math.random()<.8)P_({t:3,x:hx-cx*6,y:hg+2,z:hz-cz*6,vx:R_(-10,10),vy:R_(5,12),vz:R_(-10,10),life:.9,s0:5,s1:13,c:[.55,.47,.38],a:.35,dr:1.6});return true}
+   case'swarm':{if(!landed)return true;hitOnce();if(q<.6)shed(R.part,x+R_(-10,10),g+R_(5,15),z+R_(-10,10),0,0,.7,R.pal);return true}
+   case'twister':{if(!landed)return true;hitOnce();const a=1-q;ribArc(x,g+2,z,f.r*(.3+.7*q),q*8,q*8+4.5,2*a,c[1],.8,.15,a);if(q<.3&&Math.random()<.7)shed(R.part,x,g+6,z,R_(-1,1),R_(-1,1),1,R.pal);return true}
+   case'growth':return blast(f,p,pf,{A:'rise',sig:0})||(landed&&!o.v&&(o.v=1));
+   case'rain':return blast(f,p,pf,{A:'rise',sig:0});
+   case'snow':return blast(f,p,pf,{A:p<pf?'sky':'crystal',sig:0});
+   default:return blast(f,p,pf,{A:'sky',sig:0})}}
+ function body(L){const now=performance.now(),A=L.A,R=recipe(L.id),c=R.col,s=S[L.id]||{},age=(now-L.t0)/1000,since=(now-L.last)/1000,a=Math.max(0,Math.min(1,age*3,1-(since-.3)/.6));if(a<=0){delete LIVE[L.id];return}
+  const dt=Math.min(.05,(now-(L.lt||now))/1000);L.lt=now;const o={dt},cx=P.x,cz=P.y,g=gy(cx,cz),rr=Math.min(220,(s.r||140)*.9);
+  switch(A){
+   case'lightning':{for(let i=rate(o,26);i--;){const[px,pz]=disc(cx,cz,rr);P_({t:3,x:px,y:g+R_(140,170),z:pz,vx:R_(-8,8),vy:R_(-2,2),vz:R_(-8,8),life:R_(1.2,1.8),s0:R_(22,30),s1:R_(40,55),c:[.2,.2,.26],a:.55*a,dr:.4})}
+    if(Math.random()<dt*6){const[px,pz]=disc(cx,cz,rr*.8);P_({t:0,x:px,y:g+150,z:pz,vx:0,vy:0,vz:0,life:.12,s0:30,s1:45,c:c[1],a:.5*a})}break}
+   case'twister':{L.fx+=(L.tx-L.fx)*Math.min(1,dt*2.5);L.fz+=(L.tz-L.fz)*Math.min(1,dt*2.5);const x=L.fx,z=L.fz,gg=gy(x,z),sp=age*9;
+    for(let k=0;k<9;k++){const h=k*13,r=5+k*k*.55+k*2,an=sp*(1-k*.04)+k*.9;ribArc(x+Math.sin(age*3+k*.5)*k*.8,gg+h,z,r,an,an+3.6,(1.4+k*.18)*a,c[k%2?1:2],.75,.12,a,3)}
+    for(let i=rate(o,24);i--;){const k=R_(0,8),h=k*13,r=5+k*k*.55+k*2,an=R_(0,6.283),v=R_(60,100);const part=R.part=='water'?6:R.part=='blade'?7:4;P_({t:part,x:x+Math.cos(an)*r,y:gg+h,z:z+Math.sin(an)*r,vx:-Math.sin(an)*v,vy:R_(10,30),vz:Math.cos(an)*v,life:R_(.4,.7),s0:part==4?2.4:1.8,s1:1.2,c:part==4?[.55,.5,.4]:c[0],c2:c[2],rot:R_(0,6),rv:R_(-9,9),a:.9,dr:.3})}
+    for(let i=rate(o,8);i--;){const an=R_(0,6.283);P_({t:3,x:x+Math.cos(an)*10,y:gg+2,z:z+Math.sin(an)*10,vx:Math.cos(an)*30,vy:4,vz:Math.sin(an)*30,life:.9,s0:6,s1:16,c:[.55,.5,.44],a:.3,dr:1.5})}break}
+   case'blades':{const n=5,r=Math.min(70,rr*.45),spin=age*8;for(let k=0;k<n;k++){const a0=spin+k*6.283/n;for(const Lr of lay4(c))ribArc(cx,g+14+Math.sin(spin+k)*2,cz,r,a0,a0+.7,Lr[0]*.8*a,Lr[1],Lr[2],Lr[3],a,4)}break}
+   case'swarm':{const souls=/soul/.test(low(L.id)[0]),N=46;if(!L.bugs){L.bugs=[];for(let i=0;i<N;i++){const[px,pz]=disc(cx,cz,30);L.bugs.push({x:px,z:pz,y:g+R_(8,22),vx:0,vz:0,ph:Math.random()*9})}}
+    const tx=L.tx,tz=L.tz;for(const b of L.bugs){const dx=tx-b.x,dz=tz-b.z,d=Math.hypot(dx,dz)||1;b.vx+=(dx/d*260+R_(-600,600))*dt;b.vz+=(dz/d*260+R_(-600,600))*dt;const sp=Math.hypot(b.vx,b.vz),mx=150;if(sp>mx){b.vx*=mx/sp;b.vz*=mx/sp}b.x+=b.vx*dt;b.z+=b.vz*dt;const yy=gy(b.x,b.z)+12+Math.sin(age*9+b.ph)*5;
+     if(souls)P_({t:8,x:b.x,y:yy,z:b.z,vx:0,vy:0,vz:0,life:.05,s0:2.6,s1:2.6,c:[.75,1,.85],c2:[.3,.6,.45],a:.8*a,one:1});else P_({t:0,x:b.x,y:yy,z:b.z,vx:0,vy:0,vz:0,life:.05,s0:1.3,s1:1.3,c:R.part=='poison'||s.t=='Nature'?[.85,1,.3]:c[0],a:.95*a,one:1})}break}
+   case'eclipse':{const h=g+170,x=cx,z=cz;P_({t:0,x,y:h,z,vx:0,vy:0,vz:0,life:.05,s0:46,s1:46,c:c[1],a:.35*a,one:1});P_({t:3,x,y:h,z,vx:0,vy:0,vz:0,life:.08,s0:30,s1:30,c:[.04,.02,.07],a:.95*a,one:1});
+    for(let i=rate(o,18);i--;){const[px,pz]=disc(cx,cz,rr);P_({t:8,x:px,y:g+R_(60,120),z:pz,vx:0,vy:R_(-30,-15),vz:0,life:R_(1,1.6),s0:2.4,s1:.8,c:c[1],c2:c[3],a:.7*a,st:2,dr:.3})}break}
+   case'snow':case'rain':{for(let i=rate(o,A=='snow'?70:110);i--;){const[px,pz]=disc(cx,cz,rr);if(A=='snow')P_({t:18,x:px,y:g+R_(60,110),z:pz,vx:R_(25,45),vy:R_(-60,-35),vz:R_(-10,10),life:R_(1.2,1.8),s0:R_(1.2,2.2),s1:1,c:[.95,.98,1],a:.9*a,rv:3});else P_({t:6,x:px,y:g+R_(60,90),z:pz,vx:0,vy:-220,vz:0,life:.32,s0:.6,s1:.6,c:c[0],c2:c[1],a:.7*a,st:2.5,dr:0})}break}
+   case'meteor':{const ty=s.t;for(let i=rate(o,20);i--;){const[px,pz]=disc(cx,cz,rr);if(ty=='Fire')P_({t:2,x:px,y:g+R_(80,130),z:pz,vx:R_(-10,10),vy:R_(-40,-25),vz:R_(-10,10),life:2,s0:1.6,s1:.8,c:c[0],c2:c[2],a:.9*a});else if(ty=='Earth'||ty=='Primal')P_({t:3,x:px,y:g+R_(2,6),z:pz,vx:R_(-8,8),vy:R_(4,10),vz:R_(-8,8),life:1.2,s0:6,s1:14,c:[.55,.47,.38],a:.3*a,dr:1.2});else P_({t:9,x:px,y:g+R_(60,110),z:pz,vx:0,vy:R_(-30,-15),vz:0,life:1.6,s0:2,s1:.6,c:c[0],c2:c[2],a:.8*a,rv:2})}break}
+   case'growth':{for(let i=rate(o,14);i--;){const[px,pz]=disc(cx,cz,rr);P_({t:4,x:px,y:g+R_(60,100),z:pz,vx:R_(-15,15),vy:R_(-25,-12),vz:R_(-15,15),life:2.4,s0:2.4,s1:2,c:[.4,.72,.28],rot:R_(0,6),rv:R_(-4,4),a:.9*a})}break}
+   case'stampede':{for(let i=rate(o,10);i--;){const[px,pz]=disc(cx,cz,rr);P_({t:3,x:px,y:g+2,z:pz,vx:R_(-10,10),vy:R_(4,10),vz:R_(-10,10),life:1.2,s0:6,s1:14,c:[.55,.47,.38],a:.28*a,dr:1.2})}break}
+  }}
+ const isStorm=f=>f&&f.sid&&typeof S!='undefined'&&S[f.sid]&&S[f.sid].k=='storm';
+ {const _bf=window.BLASTFX;window.BLASTFX=function(f,p,T,pf){try{if(window.SK5STORM&&ON()&&isStorm(f))return strike(f,p,pf)}catch(e){}return _bf?_bf.apply(this,arguments):false}}
+ {const _bp=window.BUBP;if(_bp)window.BUBP=BUBP=function(){const r=_bp.apply(this,arguments);try{if(ON()&&typeof P!='undefined'&&P)for(const k in LIVE)body(LIVE[k])}catch(e){}return r}}
+ window.SK5={zone,strike,zarch,sarch,LIVE};
+})();
+
+
+/* ==== mod 99o_shopui.js ==== */
+/* ================= THE MERCHANT'S LEDGER (3.6.23) =================
+   Buying and selling tabs (Supplies, Armory, Guild Shop, Guild Materials, Sell & Salvage) were grids of large cards that
+   left most of the window empty and the price and level in small print. They are now a ledger and a counter:
+   left  - the ledger: a search field, category chips (worked out from what is on sale), sorting (price, name, level),
+           column headings, and one row per item: icon in a rarity-lit socket, name in its rarity colour, its kind and
+           level below, stock or level in its own column and the price on a coin tab; rows you cannot afford are dimmed;
+   right - the counter: the item under the cursor or the one you picked, large, with its stats and comparison and the
+           buy/sell buttons (supplies also get Buy 5 and Buy max), then your purse and a view of your whole bag.
+   Every action is the shop's own (buy, buyG, gspBuy, sell...), so nothing about prices or stock changes.
+   Also: Mother Ashbloom's look was a shadowed face under a hood the newer body no longer draws, which left a black
+   face under her hair; she now has a weathered herbalist's skin with green eyes. */
+(function(){
+ const LT={sup:1,arm:1,gsp:1,gsh:1,sell:1};
+ const ST=window.LDGS=window.LDGS||{};/* per tab: q (search), c (category), s (sort) */
+ try{const n=(window.CNPALL||CNP).find(n=>n.id=='sup');if(n&&n.lk&&n.lk.sk=='#101a14')Object.assign(n.lk,{sk:'#c49a7a',fc:'#c49a7a',ey:'#3f8a52'})}catch(e){}
+ const css=document.createElement('style');css.textContent=`
+#ovc:has(>.shopw.ldg){width:min(1080px,94vw)!important;max-width:94vw!important}
+html body #ov.dock>#ovc:has(>.shopw.ldg){width:min(1020px,80vw)!important}
+#ovc .shopw.ldg{width:auto!important;max-width:none!important}
+.shopw.ldg .swb{display:grid!important;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+.shopw.ldg .ldl{min-width:0;display:flex;flex-direction:column;gap:6px}
+.shopw.ldg .ldr{position:sticky;top:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+/* toolbar */
+.ldtb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ldq{flex:1 1 180px;position:relative}
+.ldq input{width:100%;box-sizing:border-box;height:30px;padding:0 10px 0 30px;border-radius:15px;border:1px solid #8a6a3080;background:#0c0806;color:#f0e2c8;font:13px inherit;outline:none}
+.ldq input:focus{border-color:#e8b860;box-shadow:0 0 0 2px #e8b86033}
+.ldq::before{content:'';position:absolute;left:11px;top:9px;width:9px;height:9px;border:2px solid #c8a060;border-radius:50%}
+.ldq::after{content:'';position:absolute;left:21px;top:20px;width:6px;height:2px;background:#c8a060;transform:rotate(45deg)}
+.ldsort{height:30px;border-radius:15px;border:1px solid #8a6a3080;background:#0c0806;color:#f0e2c8;padding:0 10px;font:12px inherit}
+.ldcat{display:flex;gap:4px;flex-wrap:wrap}
+#ovc .shopw .ldcat button{min-height:0!important;height:24px;padding:0 10px!important;border-radius:12px!important;font-size:11px!important;letter-spacing:.06em;text-transform:uppercase;background:#1a120c!important;border:1px solid #6a4e2a!important;color:#d8c4a0!important;box-shadow:none!important}
+#ovc .shopw .ldcat button.on{background:linear-gradient(#e8b860,#a8742c)!important;color:#1c1006!important;border-color:#ffe2a0!important}
+#ovc .shopw .ldcat button i{font-style:normal;opacity:.65;margin-left:4px}
+/* the ledger */
+.ldh{display:grid;grid-template-columns:44px minmax(0,1fr) 92px 84px;gap:10px;padding:0 10px 4px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#b89a68;border-bottom:1px solid #c8a06a40}
+.ldh span:nth-child(3),.ldh span:nth-child(4){text-align:right}
+#ovc .shopw.ldg .bg.bg{display:flex!important;flex-direction:column!important;gap:2px!important;grid-template-columns:none!important;max-height:min(56vh,540px);overflow:auto;scrollbar-width:thin;padding:2px 4px 2px 0}
+#ovc .shopw.ldg .bg.bg>.bt.bt{display:grid!important;grid-template-columns:44px minmax(0,1fr) 92px 84px;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left!important;
+ min-height:0!important;height:auto;padding:5px 10px!important;border-radius:7px!important;border:1px solid transparent!important;border-left:3px solid var(--sc,#6a5030)!important;
+ background:linear-gradient(90deg,color-mix(in srgb,var(--sc,#6a5030) 10%,#1b130d),#140e09 60%)!important;box-shadow:none!important;transform:none!important;filter:none;font-size:13px!important;overflow:visible}
+#ovc .shopw.ldg .bg.bg>.bt.bt{flex:0 0 auto!important;min-height:46px!important}
+#ovc .shopw.ldg .bg.bg>.bt.bt>.bs{display:block!important}
+#ovc .shopw.ldg .bg.bg>.bt.bt:nth-child(even){background:linear-gradient(90deg,color-mix(in srgb,var(--sc,#6a5030) 10%,#20170f),#18110b 60%)!important}
+#ovc .shopw.ldg .bg.bg>.bt.bt::before,#ovc .shopw.ldg .bg.bg>.bt.bt::after{display:none!important}
+#ovc .shopw.ldg .bg.bg>.bt.bt:hover{border-color:#c8a06a66!important;border-left-color:var(--sc,#c8a06a)!important;background:linear-gradient(90deg,color-mix(in srgb,var(--sc,#c8a06a) 22%,#2a1d12),#1c140d 70%)!important}
+#ovc .shopw.ldg .bg.bg>.bt.bt.sel{border-color:#e8c070!important;border-left-color:#ffe2a0!important;background:linear-gradient(90deg,#4a3218,#241809 75%)!important;box-shadow:0 0 0 1px #e8c07055,0 0 14px #ffb06033!important}
+#ovc .shopw.ldg .bg.bg>.bt.bt>img.ic{grid-row:1/3;grid-column:1;width:40px!important;height:40px!important;margin:0!important;padding:2px;box-sizing:border-box;border-radius:8px;
+ background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--sc,#8a6a40) 45%,transparent),#0a0705 75%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc,#8a6a40) 70%,#000),0 1px 3px #000a;transform:none!important}
+#ovc .shopw.ldg .bg.bg>.bt.bt>.bn{grid-column:2;grid-row:1;position:static!important;display:block!important;min-height:0!important;margin:0!important;justify-content:flex-start;font-size:13.5px!important;line-height:1.2!important;font-weight:600;
+ color:color-mix(in srgb,var(--sc,#f0e2c8) 55%,#fff4e0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ovc .shopw.ldg .bg.bg>.bt.bt>.bs{grid-column:2;grid-row:2;position:static!important;font-size:10px!important;letter-spacing:.1em!important;opacity:.7;text-align:left}
+#ovc .shopw.ldg .bg.bg>.bt.bt>.bf{grid-column:3/5;grid-row:1/3;display:grid!important;grid-template-columns:92px 84px;column-gap:10px;align-items:center;border:0!important;margin:0!important;padding:0!important;width:auto!important;font-size:12px!important}
+#ovc .shopw.ldg .bg.bg>.bt.bt>.bf>:first-child:not(:only-child){text-align:right;opacity:.85}
+#ovc .shopw.ldg .bg.bg>.bt.bt>.bf>:only-child{grid-column:2;justify-self:end}
+#ovc .shopw.ldg .bg.bg>.bt.bt>.bf>.pr,#ovc .shopw.ldg .bg.bg>.bt.bt>.bf>b:last-child{justify-self:end;display:inline-flex;align-items:center;gap:5px;padding:2px 9px 2px 5px!important;border-radius:11px;border:1px solid #8a6a30;background:linear-gradient(#3a2a12,#1e1408);color:#ffd890;font-weight:700;font-size:12.5px}
+#ovc .shopw.ldg .bg.bg>.bt.bt>.bf>.pr::before{content:'';width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c0,#e8a830 55%,#7a4a10);box-shadow:0 0 4px #ffb04066}
+#ovc .shopw.ldg .bg.bg>.bt.bt.no{opacity:.55}
+#ovc .shopw.ldg .bg.bg>.bt.bt.no>.bf>.pr{color:#ff9a8a;border-color:#7a3a2a}
+#ovc .shopw.ldg .bg.bg>.bt.bt>.cbx{position:absolute;right:auto;left:-7px;top:50%;transform:translateY(-50%)}
+#ovc .shopw.ldg .bg.bg>.bt.bt.ldx{display:none!important}
+.shopw.ldg .ldl>h2{margin:8px 0 2px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#e8c890}
+.ldnone{padding:16px;text-align:center;opacity:.7;font-size:12px}
+/* the counter */
+.ldr .ldc{border:1px solid #8a6a3070;border-radius:12px;padding:12px;background:radial-gradient(120% 60% at 50% 0,color-mix(in srgb,var(--sc,#c8a06a) 18%,transparent),transparent 70%),linear-gradient(#1e150e,#100b07);box-shadow:inset 0 1px 0 #ffffff12,0 6px 16px #0008}
+.ldr .ldc .ldbig{display:flex;justify-content:center;margin:-2px 0 8px}
+.ldr .ldc .ldbig img{width:84px;height:84px;padding:6px;border-radius:14px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--sc,#c8a06a) 40%,transparent),#0a0705 72%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc,#c8a06a) 70%,#000),0 4px 12px #000c}
+#ovc .shopw.ldg .ldr #hp.dt{position:static!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;max-height:46vh;overflow:auto;scrollbar-width:thin}
+#ovc .shopw.ldg .ldr #hp .ac{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#ovc .shopw.ldg .ldr #hp .ac button{flex:1 1 120px}
+.ldr .ldk{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#b89a68;margin:0 0 6px;display:flex;justify-content:space-between}
+.ldr .ldpk{border:1px solid #8a6a3050;border-radius:12px;padding:10px;background:#0d0906}
+.ldpk .ldpg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.ldpk .ldpg i{aspect-ratio:1;border-radius:6px;background:#1a120c;box-shadow:inset 0 0 0 1px #3a2a1a;display:flex;align-items:center;justify-content:center;position:relative}
+.ldpk .ldpg i img{width:86%;height:86%}
+.ldpk .ldpg i b{position:absolute;right:2px;bottom:0;font:700 9px sans-serif;color:#fff;text-shadow:0 1px 2px #000}
+.ldpk .ldpg i.r{box-shadow:inset 0 0 0 1.5px var(--rc)}
+.ldpurse{display:flex;gap:8px;align-items:center;font-size:13px}.ldpurse i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c0,#e8a830 55%,#7a4a10)}
+.ldpurse b{color:#ffd890;font-size:15px}.ldpurse small{margin-left:auto;opacity:.75}
+@media (max-width:860px){.shopw.ldg .swb{grid-template-columns:1fr}.shopw.ldg .ldr{position:static}}
+`;document.head.appendChild(css);
+
+ const tab=()=>typeof SHT!='undefined'?SHT:'';
+ const txt=e=>(e&&e.textContent||'').trim();
+ const lvOf=b=>{const m=txt(b.querySelector('.bf')).match(/\bL(\d+)/);return m?+m[1]:0};
+ const prOf=b=>{const m=txt(b.querySelector('.pr')||b.querySelector('.bf b:last-child')).replace(/,/g,'').match(/(\d+)/);return m?+m[1]:0};
+ /* a category for each row: its label, or for supplies the kind of draught */
+ function catOf(b){const l0=txt(b.querySelector('.bs'));if(/FEATURED/.test(l0))return'Featured';if(/FUTURE/.test(l0))return'Next level';const l=l0.replace(/^GUILD · \s*/,'');const n=txt(b.querySelector('.bn')).toLowerCase();
+  if(/^SUPPLY|^TOME/.test(l)){if(/health/.test(n))return'Health';if(/mana/.test(n))return'Mana';if(/tonic|draught|elixir/.test(n))return'Tonics';if(/tome|book/.test(n)||/^TOME/.test(l))return'Tomes';return'Other'}
+  const G={WEAPON:'Weapons',OFFHAND:'Weapons',HELM:'Armor',CHEST:'Armor',SHOULDER:'Armor',HANDS:'Armor',LEGS:'Armor',FEET:'Armor',CAPE:'Armor',RING:'Jewelry',AMULET:'Jewelry',POT:'Potions',MATERIAL:'Materials'};
+  return G[l]||(l?l.charAt(0)+l.slice(1).toLowerCase():'Other')}
+ function apply(w){const s=ST[tab()]||(ST[tab()]={q:'',c:'All',s:'def'}),q=s.q.toLowerCase();let shown=0;
+  for(const g of w.querySelectorAll('.ldl .bg')){const rows=[...g.querySelectorAll(':scope>.bt')];
+   for(const b of rows){const ok=(!q||txt(b.querySelector('.bn')).toLowerCase().includes(q))&&(s.c=='All'||b.dataset.cat==s.c);b.classList.toggle('ldx',!ok);if(ok)shown++}
+   const key={pa:b=>prOf(b),pd:b=>-prOf(b),nm:b=>txt(b.querySelector('.bn')),lv:b=>-lvOf(b),def:b=>+b.dataset.ix}[s.s]||(b=>+b.dataset.ix);
+   rows.sort((a,b)=>{const x=key(a),y=key(b);return typeof x=='string'?x.localeCompare(y):x-y}).forEach(b=>g.appendChild(b))}
+  const no=w.querySelector('.ldnone');if(no)no.hidden=shown>0;
+  for(const c of w.querySelectorAll('.ldcat button'))c.classList.toggle('on',c.dataset.c==s.c)}
+ function bagHtml(){let h='';const cap=(typeof CAP=='function'?CAP():24),inv=(P&&P.inv)||[];
+  for(let i=0;i<Math.max(cap,inv.length);i++){const x=inv[i];if(!x){h+='<i></i>';continue}let src='';try{src=ico(x)}catch(e){}
+   const rc=x.k=='gear'&&typeof RC!='undefined'?RC[x.r]:'';h+=`<i class="${rc?'r':''}" style="${rc?'--rc:'+rc:''}" title="${(typeof NAMEOF=='function'?NAMEOF(x):x.n||'').replace(/"/g,'&quot;')}"><img src="${src}" alt="">${x.n>1&&x.k!='gear'?`<b>${x.n}</b>`:''}</i>`}
+  return`<div class="ldk"><span>Your bag</span></div><div class="ldpg">${h}</div>`}
+ function counterTop(w){const c=w.querySelector('.ldc');if(!c)return;const sel=w.querySelector('.ldl .bt.sel'),hov=w._hov,src=(hov||sel);const big=c.querySelector('.ldbig');
+  if(src){const img=src.querySelector('img.ic');big.innerHTML=img?`<img src="${img.src}" alt="">`:'';c.style.setProperty('--sc',src.style.getPropertyValue('--sc')||src.style.borderColor||'#c8a06a')}else{big.innerHTML='';c.style.removeProperty('--sc')}}
+ function supExtras(w){if(tab()!='sup'||typeof SHS=='undefined'||!SHS||SHS.t!='sup')return;const ac=w.querySelector('#hp .ac');if(!ac||ac.querySelector('.ldn'))return;const k=SHS.k;if(k=='tome')return;
+  const b5=document.createElement('button');b5.className='ldn';b5.textContent='Buy 5';b5.onclick=()=>ldBuyN(k,5);const bm=document.createElement('button');bm.className='ldn';bm.textContent='Buy max';bm.onclick=()=>ldBuyN(k,99);ac.insertBefore(bm,ac.children[1]||null);ac.insertBefore(b5,bm)}
+ window.ldBuyN=function(k,n){let got=0;for(let i=0;i<n;i++){const g=P.gold,c=(P.inv||[]).length,h=JSON.stringify(P.stk||{});try{buy(k)}catch(e){break}if(P.gold===g&&(P.inv||[]).length===c&&JSON.stringify(P.stk||{})===h)break;got++}if(got>1)try{toast('Bought '+got)}catch(e){}};
+ function build(){const w=document.querySelector('#ovc .shopw');if(!w||!LT[tab()])return;const body=w.querySelector('.swb');if(!body||body.querySelector('.ldl'))return;if(!body.querySelector('.bg>.bt'))return;
+  w.classList.add('ldg');const hp=body.querySelector('#hp');
+  const L=document.createElement('div');L.className='ldl';const R=document.createElement('div');R.className='ldr';
+  for(const ch of[...body.children])if(ch!==hp)L.appendChild(ch);
+  /* rows: number them, tag categories, carry the rarity colour */
+  const rows=[...L.querySelectorAll('.bg>.bt')];rows.forEach((b,i)=>{b.dataset.ix=i;b.dataset.cat=catOf(b);{const bs=b.querySelector('.bs');if(bs&&/^SUPPLY$/.test(txt(bs)))bs.textContent=b.dataset.cat}if(!b.style.getPropertyValue('--sc')){const c=b.style.borderColor;if(c&&!/var\(/.test(c))b.style.setProperty('--sc',c)}});
+  const cats={};for(const b of rows)cats[b.dataset.cat]=(cats[b.dataset.cat]||0)+1;const ck=Object.keys(cats);
+  const s=ST[tab()]||(ST[tab()]={q:'',c:'All',s:'def'});if(s.c!='All'&&!cats[s.c])s.c='All';
+  const hasLv=rows.some(b=>lvOf(b)>0);
+  const tb=document.createElement('div');tb.className='ldtb';
+  tb.innerHTML=`<label class="ldq"><input type="search" placeholder="Search ${rows.length} items" value="${s.q.replace(/"/g,'&quot;')}"></label><select class="ldsort"><option value="def">Shop order</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="nm">Name</option>${hasLv?'<option value="lv">Level: highest</option>':''}</select>`+
+   (ck.length>1?`<div class="ldcat" style="flex-basis:100%"><button data-c="All">All<i>${rows.length}</i></button>${ck.map(c=>`<button data-c="${c}">${c}<i>${cats[c]}</i></button>`).join('')}</div>`:'');
+  const head=document.createElement('div');head.className='ldh';const sell=tab()=='sell';head.innerHTML=`<span></span><span>Item</span><span>${sell?'Held':hasLv?'Level':'Stock'}</span><span>${sell?'Value':'Price'}</span>`;
+  const firstBg=L.querySelector('.bg');firstBg.parentNode.insertBefore(head,firstBg);const sec=[...L.children].find(e=>e.tagName=='H2'||e.classList.contains('ldh')||e.classList.contains('bg')||e.classList.contains('ssel'));L.insertBefore(tb,sec||L.firstChild);
+  const none=document.createElement('div');none.className='ldnone';none.textContent='Nothing here matches.';none.hidden=true;L.appendChild(none);
+  const inp=tb.querySelector('input'),so=tb.querySelector('select');so.value=s.s;
+  inp.oninput=()=>{s.q=inp.value;apply(w)};so.onchange=()=>{s.s=so.value;apply(w)};
+  for(const c of tb.querySelectorAll('.ldcat button'))c.onclick=()=>{s.c=c.dataset.c;apply(w)};
+  /* the counter */
+  const C=document.createElement('div');C.className='ldc';C.innerHTML='<div class="ldbig"></div>';if(hp)C.appendChild(hp);R.appendChild(C);
+  const pk=document.createElement('div');pk.className='ldpk';pk.innerHTML=`<div class="ldpurse"><i></i><b>${(P.gold||0).toLocaleString()}</b> Cinders</div><div style="height:8px"></div>`+bagHtml();R.appendChild(pk);
+  body.append(L,R);
+  /* hovering a row shows it on the counter (the floating tooltip is not needed beside it) */
+  for(const b of rows){b.addEventListener('mouseenter',()=>{w._hov=b;counterTop(w)});b.addEventListener('mouseleave',()=>{w._hov=null;counterTop(w)})}
+  apply(w);counterTop(w);supExtras(w);
+  const sel=L.querySelector('.bt.sel');if(sel)try{sel.scrollIntoView({block:'nearest'})}catch(e){}
+  if(document.activeElement===document.body&&s.q)try{inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}catch(e){}}
+ /* the shop's hover writes the item into #hp (and the floating tip): in the ledger keep only #hp */
+ {const _h=window.hovr;if(typeof hovr=='function'){const h0=hovr;hovr=window.hovr=function(n){const w=document.querySelector('#ovc .shopw.ldg');if(w){try{const hp=w.querySelector('#hp');if(typeof hq=='function'&&n>=0&&hq())return;
+     if(hp&&!(typeof SHS!='undefined'&&SHS&&n>=0)){hp.innerHTML=n>=0&&TP[n]?TP[n]:HD;supExtras(w)}return}catch(e){}}return h0.apply(this,arguments)}}}
+ {const _ss=showShop;showShop=function(){const r=_ss.apply(this,arguments);try{build()}catch(e){console.warn('ledger',e)}return r}}
+ window.LDG={build,apply};
 })();
 
 
