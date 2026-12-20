@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.22
+
+Every nova and blast skill now has its own effect, based on what it is: whirling blade storms, war-cry shock rings, curse sigils and chains, plague clouds, frost spikes, ground-splitting slams, radiant pillars. Blasts draw a warning sigil on the ground, then strike from the sky (lightning bolts, falling stars, solar beams), erupt from below (geysers, spikes) or lock the spot in ice crystals.
+
 ## 3.6.21
 
 Skill effects redesign, batch 2: every projectile skill (162). The faint glow and the spray of sprites around the caster are gone. Each projectile is built from what it is: bolts and orbs are a bright core in a shell of the element with a tapering tail (Firebolt and Fireball are comets of real flame, Frostbolt a ball of rime shedding snow, Zap a crackling spark, Shadow Bolt a smoking violet streak, Death Coil soulfire, Aqua Bolt a rippling globe, Holy Fire light glinting with stars); lances, spears and shards (Ice Lance, Bone Spear, Lance of Light, Sunlance) are long pointed shafts of the element, bone ones in ivory; arrows are the arrow with a thin streak of the element (wind spirals round Tempest Shot, green drips from Poison Arrow); knives, shuriken and cards spin with steel glints; boulders tumble trailing grit; homing missiles waver as they seek. Casting flashes the element at your hand. Hits burst in the element with the same signs as melee (poison bubbles, frost for slows, bleed drops, a dark sink for lowered defence); explosive shots blow out in a ring with a flash, and Harpoon Shot pulls a line back to you.
