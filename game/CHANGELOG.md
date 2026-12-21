@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.29
+
+Your summons and companions now show what they are doing. Every attack is wound up before it lands: archers lower the bow between shots, raise it to aim and draw the string before they loose; spellcasting summons raise a hand while the bolt gathers; fighters and beasts draw back before the blow. While they wind up, a line fills along the ground from them to their target with a ring where the shot will land (ranged), or an arc fills in front of them (melee), in the summon's colour. They also turn to face what they are aiming at. Damage is unchanged.
+
 ## 3.6.28
 
 Armour now layers as one outfit. Surcoats, tunics, mail and brigandines no longer wear their tabard as flat boards on the chest and thighs: the tabard is cloth, hanging from the belt in folded bands that sway as you walk, with trimmed edges and an embroidered hem (front and back). Fur collars tuck in at the neck inside pauldrons instead of sitting on top of them like a ring. Under a mantle, shawl or capelet, the robe's stole and chest trims no longer poke out from beneath it. A staff or other weapon carried on your back now rides over a mantle or shawl instead of vanishing under it.
