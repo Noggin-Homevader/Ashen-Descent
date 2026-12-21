@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.28
+
+Armour now layers as one outfit. Surcoats, tunics, mail and brigandines no longer wear their tabard as flat boards on the chest and thighs: the tabard is cloth, hanging from the belt in folded bands that sway as you walk, with trimmed edges and an embroidered hem (front and back). Fur collars tuck in at the neck inside pauldrons instead of sitting on top of them like a ring. Under a mantle, shawl or capelet, the robe's stole and chest trims no longer poke out from beneath it. A staff or other weapon carried on your back now rides over a mantle or shawl instead of vanishing under it.
+
 ## 3.6.27
 
 Casting: your hero no longer just raises both hands. After a study of how World of Warcraft and Final Fantasy XIV build their casts, every spell now winds up, gathers power while the cast bar fills, then releases it, in a gesture that fits what it does. Bolts: one hand aims while the other draws back with the power, then thrusts it forward. Sky strikes and storms: both hands rise overhead and bring it down. Novas and ground spells: arms cross at the chest, then fling wide. Heals, wards and buffs: palms together, then rising open. Curses and marks: a clawed hand twisting forward, then a flick. Earth and nature: hands low, pulling up from the ground, then heaved high. The element gathers visibly in your hands (flames, frost, sparks, light, smoke, leaves, grit) and flashes out on release. Instant spells are quick one-handed casts that alternate hands. The Abomination: the sagging gut and the torn wound in its side are gone; it now has a hard, muscled abdomen and even shoulders. Every graft is rebuilt in finer detail: a true wolf's head (long muzzle, tall ears, fangs, thick ruff), a heavier bull's head (brow, jaw, curls, ringed horns), curved serrated bone scythes with a spine and a blood groove, thick bristled spider legs with hooked claws, raised scarred sigil brands with glowing runes, and thicker ectoplasm veins with swellings.
