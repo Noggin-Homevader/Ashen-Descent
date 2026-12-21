@@ -6067,7 +6067,7 @@ var HERO3D=(()=>{
     return{c,rx,rz,fd,fq,fp:-fq*Math.PI/2,f2:.45}};
    LF(ys.map(y=>ring(y,0)),rc,{seg:56,em:o.float?.14:0});if(!coat&&!o.float&&bot>.03){const us=[bot+.06,bot+.02,Math.max(.02,bot-.025)].map(y=>{const r=ring(y,.004);r.fp+=.9;r.f2=.6;return r});LF(us,dk(cl2,.9),{seg:56,open:1})}if(o.float){for(let k=0;k<7;k++){const an=k/7*6.2832,yy=bot-.02;UPn(Math.cos(an)*.09*B,yy-.04,Math.sin(an)*.07*B,.022,.07,.012,dk(rc,.8),{ax:lean+Math.sin(t*3+k)*.25,em:.14})}}
    const hem=col(o.hem)||tr,yb=bot,h1=ring(yb+.012,.003),h0=ring(yb,.003);LF([h1,h0],hem,{open:1,seg:56,em:.08});{const g1=ring(yb+.034,.0035),g0=ring(yb+.027,.0035);LF([g1,g0],hem,{open:1,seg:56,em:.06});const ER=ring(yb+.0205,.0042),NE=Math.round(22*B);for(let k=0;k<NE;k++){const th=k/NE*6.2832,rho=1+ER.fd*(Math.sin(th*ER.fq+ER.fp)+ER.f2*Math.sin(th*ER.fq*1.618+ER.fp*.7+1.3));PP(ER.c[0]+Math.cos(th)*ER.rx*rho,ER.c[1],ER.c[2]+Math.sin(th)*ER.rz*rho,.0055,.0055,.0025,k%2?hem:dk(hem,.75),{lo:1,ay:-th,az:.785,em:.05})}}
-   if(o.stole){const sc_=col(o.stole)||tr;for(const sd of[-1,1])UP(sd*.04,.66,.088,.016,.14,.006,sc_,{ax:lean-.08})}
+   if(o.stole&&!SGM0){const sc_=col(o.stole)||tr;for(const sd of[-1,1])UP(sd*.04,.66,.088,.016,.14,.006,sc_,{ax:lean-.08})}
    if(o.emb){UP(0,.735,.092,.024,.024,.006,tr,{em:.5})}
 
    /* ---- robe / coat tailoring: front opening with trim, hem embroidery, sash tails, collar, lapels and buttons ---- */
@@ -6095,14 +6095,11 @@ var HERO3D=(()=>{
     else if(v==5){UB(x,y,z,.014*sc,.014*sc,.004,c,{lo:1,az:.785,em:.2});UB(x,y,z+.002,.006*sc,.006*sc,.004,dk(c,.6),{lo:1,az:.785})}
     else{for(const s2 of[-1,0,1])UB(x+s2*.01*sc,y+(s2?0:.006)*sc,z,.003*sc,.02*sc,.004,c,{lo:1,em:.15});UB(x,y-.016*sc,z,.016*sc,.003*sc,.004,c,e)}};
    if(/Surcoat|Tunic|Mail|Brigandine/.test(nm)){const half=/Mail|Brigandine/.test(nm),z0=.088+fz;
-    UB(0,.745,z0+.012,.066,.06,.006,cc,{lo:1,ax:lean-.12});UB(0,.655,z0-.002,.06,.05,.006,cc,{lo:1});
-    const yb=half?.47:.36,sw2=-sw*.03;UB(0,(.58+yb)/2,z0+.02,.062,(.58-yb)/2,.006,cc,{lo:1,ax:lean-.08+sw2});UB(0,yb,z0+.02+.005,.064,.006,.008,ac,{lo:1,em:.08});
-    UB(0,.6,-.082-fz,.06,.06,.006,cc,{lo:1});UB(0,(.58+yb)/2,-.09-fz,.062,(.58-yb)/2,.006,cc,{lo:1,ax:lean+.08});
-    for(const sd of[-1,1])UB(sd*.064,.62,z0+.012,.004,.13,.006,ac,{lo:1,em:.06});emb(0,.71,z0+.022,1.25,ac)}
+    const yb=half?.47:.36;if(window.TABARD)TABARD(UB,z0,yb,fz,cc,ac,sw,lean,t+id,half);emb(0,.735,z0+.026,1.05,ac)}
    else if(/Plate/.test(nm)){emb(0,.745,.112,1.1,ac);for(const sd of[-1,1])UB(sd*.075,.7,.09,.004,.06,.004,ac,{lo:1,az:-sd*.25,em:.1});if(GA.th.riv||GA.th.rust)for(let k=0;k<6;k++)UB((k%3-1)*.06,.79-(k>2?.18:0),.094,.005,.005,.004,dk(pm,.5),{lo:1})}
    else if(/Vest|Jerkin|Leathers|Coat|Cloak/.test(nm)&&!robe){for(let k=0;k<7;k++){const u=k/6,x=-.1+u*.2,y=.81-u*.2;UB(x,y,.092+Math.sin(u*3.14)*.014,.012,.012,.006,lc,{lo:1,az:.78})}
     for(let k=0;k<3;k++){const u=.2+k*.28;UB(-.1+u*.2,.81-u*.2,.106+Math.sin(u*3.14)*.012,.012,.016,.008,dk(lc,.8),{lo:1})}UB(0,.71,.108,.012,.012,.005,ac,{lo:1,em:.25,az:.78})}
-   else{for(const sd of[-1,1])UB(sd*.026,.66,.096,.014,.15,.005,ac,{lo:1,ax:lean-.06,em:.06});for(let k=0;k<3;k++)emb(0,.76-k*.07,.104,.55,ac)}
+   else if(SGM0){for(const sd of[-1,1])UB(sd*.026,.585,.098,.012,.07,.005,ac,{lo:1,ax:lean-.06,em:.06});emb(0,.6,.104,.55,ac)}else{for(const sd of[-1,1])UB(sd*.026,.66,.096,.014,.15,.005,ac,{lo:1,ax:lean-.06,em:.06});for(let k=0;k<3;k++)emb(0,.76-k*.07,.104,.55,ac)}
    if(GA.r>=1)LF([UR(.835,.072,.058,-.006),UR(.82,.08,.066,-.006)],ac,{open:1,em:.1});
    if(GA.th.gem&&GA.r>=1)UB(0,.8,.075+fz,.012,.014,.008,ac,{lo:1,em:.6,n:.7});
    if(gw_&&(GA.r>=2||GA.th.rune))for(const sd of[-1,1])for(let k=0;k<3;k++)UB(sd*(.1-k*.006),.7-k*.04,.072,.003,.016,.003,gw_,{lo:1,em:1,az:sd*.4});
@@ -6117,11 +6114,11 @@ var HERO3D=(()=>{
   if(o.studs&&!plate)for(let k=0;k<6;k++){const an=-.8+k*.32;UB(Math.sin(an)*.12,.7,Math.cos(an)*.085,.006,.006,.006,tr,{em:.2})}
   if(o.rune){const rn=col(o.rune);for(const sd of[-1,1]){UB(sd*.05,.74,.104,.012,.016,.004,rn,{em:1,n:2});UB(sd*.05,.74,.106,.005,.007,.003,dk(rn,.4),{em:.3,n:2})}}
   const TGF=o.fur&&!o.race&&typeof wmxT=='function'&&window.TGX&&TGX.ok&&TGX.ready&&window.TGKD&&TGKD.tg_furcol;
-  if(TGF){const fc=col(o.fur)||kc('#6a5a48'),fz=plate?1:.86,fy=plate?0:-.012,O0=U([0,fy,0]),Uv=v=>{const a_=U(v),b_=U([0,0,0]);return[a_[0]-b_[0],a_[1]-b_[1],a_[2]-b_[2]]};
+  if(TGF){const fc=col(o.fur)||kc('#6a5a48'),fz=(plate?1:.86)*(G.Shoulder&&!SGM0?.64:1),fy=(plate?0:-.012)+(G.Shoulder&&!SGM0?.016:0),O0=U([0,fy,0]),Uv=v=>{const a_=U(v),b_=U([0,0,0]);return[a_[0]-b_[0],a_[1]-b_[1],a_[2]-b_[2]]};
    /* the sculpted fur ruff (texgear.js): long baked fur with hanging locks, in the trim's colour */
    wmxT('tg_furcol',O0,Uv([B*fz,0,0]),Uv([0,1,0]),Uv([0,0,B*fz]),[[fc[0],fc[1],fc[2],0],(q=>[q[0],q[1],q[2],0])(dk(fc,.6))],0,null);
    if(FITR)FITR.l.push([[.866+fy,.074,.066,-.004],[.852+fy,.124*fz,.098*fz,0],[.826+fy,.158*fz,.118*fz,0],[.8+fy,.154*fz,.114*fz,0],[.787+fy,.13*fz,.1*fz,0],[.76+fy,.12*fz,.092*fz,0]])}
-  else if(o.fur){const fc=col(o.fur)||kc('#6a5a48'),f2=dk(fc,.72),f3=mixc(fc,kc('#f4ecdc'),.18),fz=plate?1:.86,fy=plate?0:-.012;LF([UR(.866+fy,.07,.062,-.004),UR(.852+fy,.112*fz,.088*fz),UR(.826+fy,.142*fz,.106*fz),UR(.8+fy,.138*fz,.102*fz),UR(.787+fy,.118*fz,.09*fz)],fc,{seg:22});
+  else if(o.fur){const fc=col(o.fur)||kc('#6a5a48'),f2=dk(fc,.72),f3=mixc(fc,kc('#f4ecdc'),.18),fz=(plate?1:.86)*(G.Shoulder&&!SGM0?.64:1),fy=(plate?0:-.012)+(G.Shoulder&&!SGM0?.016:0);LF([UR(.866+fy,.07,.062,-.004),UR(.852+fy,.112*fz,.088*fz),UR(.826+fy,.142*fz,.106*fz),UR(.8+fy,.138*fz,.102*fz),UR(.787+fy,.118*fz,.09*fz)],fc,{seg:22});
    /* layered pelt: a dark underlayer, staggered tufts of varied size and lie, and tapering locks in two uneven rows with lighter tips */
    if(!SGM0){const hs=k=>{const x=Math.sin(k*12.9898+3.1)*43758.5453;return x-Math.floor(x)};
     for(let k=0;k<22;k++){const an=(k+hs(k)*.6)/22*6.2832,ca=Math.cos(an),sa=Math.sin(an),s=.75+hs(k+7)*.5;UB(ca*(.112+hs(k+3)*.02)*fz,.826+fy+hs(k+5)*.014,sa*(.086+hs(k+3)*.014)*fz,.03*s*fz,.022*s,.028*s*fz,k%3==0?f2:k%3==1?fc:mixc(fc,f3,.5),{n:1.05,ax:-sa*(.3+hs(k)*.3),az:ca*(.3+hs(k+1)*.3)})}
@@ -6271,7 +6268,7 @@ var HERO3D=(()=>{
    if(KIND=='2h')return{p:[s*.1,.93,-.125],ax:Math.PI+.08+pend*.02,az:-s*.5};
    if(KIND=='xbow')return{p:[0,.74,-.14],ax:-.06+pend*.02,az:s*.18};
    return{p:[s*.07,.74,-.125],ax:-.08+pend*.02,az:s*.6}};
-  const AN=wt?anchor():null;if(AN&&CAPED&&!AN.hip)AN.p[2]-=.035;if(AN&&!AN.hip&&shd>=.5&&st.off&&st.off.ot=='shield'&&!(st.wt&&st.bow))AN.p[2]-=.06;/* a weapon slung on the back rides over a shield carried there, not through it */
+  const AN=wt?anchor():null;if(AN&&!AN.hip&&SGM0){AN.p[2]-=.055;AN.p[1]+=.02}if(AN&&CAPED&&!AN.hip)AN.p[2]-=.035;if(AN&&!AN.hip&&shd>=.5&&st.off&&st.off.ot=='shield'&&!(st.wt&&st.bow))AN.p[2]-=.06;/* a weapon slung on the back rides over a shield carried there, not through it */
   /* hip scabbards hang outside robes, coats and plate skirts instead of sinking into them */
   if(AN&&AN.hip&&CAPED&&typeof AN.ax=='number'){/* under a cape the scabbard hangs nearly straight down beside the leg, so the cape covers it */const d_=AN.ax-Math.PI;if(d_>.22)AN.ax=Math.PI+.22+(d_-.22)*.15;AN.p[2]=Math.max(AN.p[2],.03)}
   if(AN&&AN.hip){const bulk=robe?.06:coat?.04:plate>=1?.025:mail?.015:0;if(bulk){AN.p[0]+=Math.sign(AN.p[0]||ws)*bulk;if(!AN.sus)AN.az*=1+bulk*14;AN.p[2]+=bulk*.25}}const ANW=AN?U([AN.p[0]*B,AN.p[1],AN.p[2]*B]):null;/* a second blade gets its own scabbard: a sword on the hip opposite the main one (each drawn across the body), a dagger at the back of the hip */if(st.off&&!st.off.dwt&&st.off.ot=='dagger'){st.off=Object.assign({},st.off,{dwt:'dagger',dwb:st.off.dwb||(/Dirk/.test(st.off.ob||'')?'Dagger|S:3':'Stiletto|S:1')})}const DWS=!!(AN&&AN.hip&&st.off&&st.off.dwt),AN2=!DWS?null:(st.off.dwt=='axe'||st.off.dwt=='mace')?{p:[-ws*.122,.6,.03],ax:Math.PI+.08,az:-ws*.07,tw:st.off.dwt=='axe'?-1.5708:0,hip:1}:(st.off.dwt=='sword'?{p:[wt=='sword'?ws*.15:-ws*.15,.6,.056],ax:Math.PI+.6,az:wt=='sword'?ws*.022:-ws*.022,tw:-1.5708,hip:1,sus:1}:{p:[-ws*.1,.575,-.098],ax:Math.PI+1.05,az:-ws*.12,tw:-1.5708,hip:1});if(AN2&&wt=='dagger'&&st.off.dwt=='dagger')AN2.p=[-ws*.1,.575,-.098];const ANW2=AN2?U([AN2.p[0]*B,AN2.p[1],AN2.p[2]*B]):null;
@@ -23526,6 +23523,30 @@ const EP={Fire:2,Ice:18,Water:6,Holy:9,Light:9,Arcane:10,Shadow:8,Death:8,Nature
     for(let i=0;i<10;i++){const a=R_(0,6.283),b=R_(-.6,.9),sp=R_(30,70);ADD({t:pt==4||pt==12?2:pt,x:Q[0],y:Q[1],z:Q[2],vx:Math.cos(a)*Math.cos(b)*sp,vy:Math.sin(b)*sp,vz:Math.sin(a)*Math.cos(b)*sp,life:.35,s0:1.6,s1:.2,c:c[0],c2:c[2],rot:R_(0,6),rv:R_(-8,8),a:.95,dr:2})}}}};
  window.CASTANIM={fam,heroState,poseFor,G};
 })();
+
+
+/* ==== mod 99r_outfit.js ==== */
+/* ================= OUTFITS THAT LAYER AS ONE (3.6.28) =================
+   Surcoats, tunics, mail and brigandines wore their tabard as flat boards: two on the chest and a long one from the
+   waist to the thigh, front and back, like a sign hung on the body. The tabard is now cloth: it falls from under the
+   belt in bands, each band folded in three (the middle fold standing out, the side folds turned back), widening a
+   little toward the hem, swinging with the stride, with trimmed edges and an embroidered hem. The back panel is the
+   same, shorter. The chest keeps only the armour's own emblem. */
+window.TABARD=function(UB,z0,yb,fz,cc,ac,sw,lean,ph,half){
+ const dk=(c,k)=>[c[0]*k,c[1]*k,c[2]*k],N=half?4:6,top=.575;
+ const hang=(zf,dir,len,sg)=>{/* dir: 1 front, -1 back */const y1=top-(top-yb)*len;
+  for(let k=0;k<N;k++){const u0=k/N,u1=(k+1)/N,ya=top+(y1-top)*u0,yb2=top+(y1-top)*u1,ym=(ya+yb2)/2,hh=(ya-yb2)/2+.003;
+   const w=.05+.012*u1,swing=-sw*.035*u1*dir,flare=.012*u1+.004*Math.sin(ph*1.7+k)*u1,z=zf+dir*(.006+.03*u1*u1)+swing;
+   const tilt=lean+dir*(-.08-.22*u1)-sw*.12*u1*dir;
+   /* three folds: the middle stands proud, the sides turn back */
+   UB(0,ym,z+dir*.004,w*.36,hh,.0045,cc,{lo:1,ax:tilt});
+   for(const sd of[-1,1]){UB(sd*w*.68,ym,z-dir*.002,w*.34,hh,.0045,dk(cc,.84),{lo:1,ax:tilt,ay:-sd*dir*(.28+flare)});
+    UB(sd*(w+.004),ym,z-dir*.004,.0035,hh,.005,ac,{lo:1,ax:tilt,ay:-sd*dir*(.3+flare),em:.06})}}
+  /* the hem: a band of trim with a row of stitches */const zh=zf+dir*(.036)-sw*.035*dir,th=lean+dir*(-.3)-sw*.12*dir,wh=.062;
+  UB(0,y1+.004,zh,wh,.006,.0065,ac,{lo:1,ax:th,em:.08});for(let k=-3;k<=3;k++)UB(k*.017,y1+.013,zh+dir*.002,.004,.0035,.004,dk(ac,.7),{lo:1,ax:th})};
+ hang(z0+.012,1,1);hang(-.088-fz,-1,.8);
+ /* where it is held: a strip of the cloth over the belt, front and back */
+ UB(0,.6,z0+.014,.054,.022,.005,cc,{lo:1,ax:lean-.04});UB(0,.6,-.082-fz,.054,.022,.005,cc,{lo:1,ax:lean+.04})};
 
 
 </script></body></html>
