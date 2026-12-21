@@ -6263,7 +6263,7 @@ var HERO3D=(()=>{
    /* a sword hangs from the belt outside the hip and thigh, hilt forward and tip back as it was worn;
       a dagger rides at the back of the hip (a kidney-dagger carry), clear of the weapon hand */
    if(wt=='sword')return{p:[-s*.15,.6,.056],ax:Math.PI+.6+pend*.05,az:-s*.022,tw:-1.5708,hip:1,sus:1};
-   if(wt=='dagger')return{p:[s*.1,.575,-.098],ax:Math.PI+1.05+pend*.04,az:s*.12,tw:-1.5708,hip:1};
+   if(wt=='dagger')return CAPED?{p:[s*.13,.585,.022],ax:Math.PI+.3+pend*.04,az:s*.1,tw:-1.5708,hip:1}:{p:[s*.1,.575,-.098],ax:Math.PI+1.05+pend*.04,az:s*.12,tw:-1.5708,hip:1};
    if(wt=='wand')return{p:[s*.11,.6,.03],ax:Math.PI+.12+pend*.05,az:0,hip:1};
    if(!bk)return{p:[s*.122,.6,.03],ax:Math.PI+.08+pend*.09,az:s*.07,tw:wt=='axe'?-1.5708:0,hip:1};
    if(KIND=='2h')return{p:[s*.1,.93,-.125],ax:Math.PI+.08+pend*.02,az:-s*.5};
@@ -23621,6 +23621,140 @@ window.HANDPK={"m": {"b": "fAHcAgQA5zQkBy8JMTK0Df4E9jfxCwkYEDH/Cs0P/CrzCXsILC28C
   if(met&&limb){const k0=[O[0]+d[0]*.058+n[0]*-.004,O[1]+d[1]*.058+n[1]*-.004,O[2]+d[2]*.058+n[2]*-.004];limb([k0[0]-l[0]*.024,k0[1]-l[1]*.024,k0[2]-l[2]*.024],[k0[0]+l[0]*.022,k0[1]+l[1]*.022,k0[2]+l[2]*.022],[[0,.0085,.007],[.5,.0105,.0085],[1,.0085,.007]],c,1,{seg:6})}
   return true}catch(e){window.HANDERR=String(e&&e.stack||e);return false}};
  {const _h=window.HERO3D;if(_h){const f=function(o){window.HSEX=o&&o.sex=='f'?'f':'m';return _h.apply(this,arguments)};for(const k in _h)f[k]=_h[k];window.HERO3D=f}}
+})();
+
+
+/* ==== mod 99u_skfx6.js ==== */
+/* ================= SKILL EFFECTS, REDESIGNED: BUFFS, WARDS, HEALS, RENEWALS, MANA (3.6.31) =================
+   Support skills all threw the same rising helix of motif sprites (buffs) or a drizzle of crosses (heals).
+   Each is now drawn as what it does, the way MMOs and anime stage a power-up, a shield or a heal:
+   - empower (damage / crit buffs: Avatar, Avenging Wrath, Berserk...): the power wells up from the ground. A shock ring
+     kicks out at the feet, the element flares up the body as a column (flame tongues, crackling arcs, light and
+     feathers, smoke, frost, leaves, dust) and bursts out above the head; Holy adds wings of light.
+   - shout (War Cry, Rally, Battle Shout, Roar): rings of force burst out from the chest and roll forward.
+   - harden (armour buffs: Stoneskin, Barkskin, Molten Shell, Blessing): the body is armoured from outside in. Plates,
+     crystals, bark or light fly in from a ring round you and lock on, then a shell flash.
+   - quicken (speed / cooldown buffs: Tailwind, Time Warp, Quickening): rings race up the body and wind streaks spiral
+     round it; Arcane time magic spins a clock-face rune at the feet.
+   - ward (absorb shields): the shield is built. Hex cells (or the element's own pieces: ice shards, stone slabs,
+     water, vines, feathers) converge from all sides and seal into the bubble with a flash.
+   - heal: light falls on whoever is healed, as a soft column with motes rising off them and a bloom at their feet;
+     a heal on an ally travels there as a curving stream of light instead of a straight green line.
+   - renewal (heals over time): a flower or ring of the element opens at the feet and a slow spiral rises.
+   - mana (Meditate, Mana Spring, Siphon): motes are drawn inward, spiralling into the chest, and flash there; a siphon
+     pulls dark threads out of nearby enemies.
+   - bloodlust: a red pulse rolls out and blood mist hangs round you; haste: a burst of wind.
+   Barrier domes keep their element domes (3.6.6). */
+(function(){
+ if(!window.SK2)return;const {shed,recipe,ribArc,P_,R_,gy,ON,hx}=SK2;
+ const MYK={buff:1,ward:1,heal:1,regen:1,mana:1,haste:1,lust:1};
+ window.SK2K=Object.assign(window.SK2K||{},MYK);
+ const low=id=>{const s=(typeof S!='undefined'&&S[id])||{};let d='';try{d=String(skDesc(id)||'')}catch(e){}return[((s.n||'')+' '+id+' '+d).toLowerCase(),s]};
+ const H=48;/* the hero's height in world units */
+ const LIVE=[];
+ /* sub-archetype from the skill */
+ const AR={};
+ function arch(id){if(AR[id])return AR[id];const[t,s]=low(id);let a=s.k;
+  if(s.k=='buff'){const bx=s.bx||{};
+   if(/cry|shout|roar|rally|bellow|howl|horn|anthem|chant|hymn|song|war ?drum/.test(t))a='shout';
+   else if(bx.arm&&!bx.dmg&&!bx.crt)a='harden';
+   else if((bx.spd||bx.cdr)&&!bx.dmg&&!bx.crt)a='quicken';
+   else if(bx.reg&&!bx.dmg)a='renew';
+   else if(bx.mpr)a='mana';
+   else if(bx.lust)a='lust';
+   else a='empower'}
+  else if(s.k=='regen')a='renew';
+  else if(s.k=='haste')a='quicken';
+  return AR[id]=a}
+ window.SK6=Object.assign(window.SK6||{},{arch});
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ let CLK=0;const now=()=>CLK;
+ {const _u=update;update=function(dt){const r=_u.apply(this,arguments);if(dt>0&&dt<1)CLK+=dt;return r}}
+ /* pieces each element sends in to build armour or a ward */
+ const PIECE={Ice:{t:7,s:2.6},Earth:{t:12,s:2.6},Holy:{t:15,s:2.4},Nature:{t:4,s:2.4},Water:{t:6,s:2},Fire:{t:1,s:3},Arcane:{t:20,s:2.6},
+  Lightning:{t:2,s:2},Shadow:{t:8,s:2.6},Death:{t:13,s:2.2},Wind:{t:8,s:2.4},Primal:{t:2,s:2},Blade:{t:16,s:2.6}};
+
+ function start(id,tgt){const R=recipe(id),a=arch(id),s=S[id]||{};const o={id,R,a,t0:now(),T:a=='heal'||a=='renew'?1.5:a=='mana'?1.3:1.2,tgt:tgt||null,el:R.el,
+   seed:Math.random()*6.283,pts:[],holy:R.el=='Holy',spun:0};
+  LIVE.push(o);if(LIVE.length>24)LIVE.shift();
+  /* the moment of casting: particle bursts that run by themselves */
+  const T=pos(o),x=T.x,z=T.z,g=T.g,c=R.col;
+  if(a=='empower'||a=='lust'){
+   for(let i=0;i<26;i++){const an=i/26*6.283;P_({t:3,x:x+Math.cos(an)*8,y:g+2,z:z+Math.sin(an)*8,vx:Math.cos(an)*R_(70,110),vy:R_(4,14),vz:Math.sin(an)*R_(70,110),life:R_(.5,.8),s0:4,s1:12,c:a=='lust'?[.35,.05,.05]:[.42,.38,.34],a:.45,dr:2.6})}
+   for(let i=0;i<34;i++){const an=Math.random()*6.283,rr=R_(4,14);shed(R.part,x+Math.cos(an)*rr,g+R_(0,H),z+Math.sin(an)*rr,0,0,1.2,R.pal)}}
+  else if(a=='shout'){const f=P.face||{x:1,y:0};for(let i=0;i<18;i++){const an=Math.atan2(f.y,f.x)+R_(-.9,.9),sp=R_(120,190);P_({t:3,x:x+f.x*8,y:g+H*.6,z:z+f.y*8,vx:Math.cos(an)*sp,vy:R_(-6,10),vz:Math.sin(an)*sp,life:R_(.35,.55),s0:3,s1:10,c:[.5,.45,.4],a:.35,dr:3})}}
+  else if(a=='harden'||s.k=='ward'){const PC=PIECE[R.el]||PIECE.Arcane,N=s.k=='ward'?30:22;
+   for(let i=0;i<N;i++){const an=i/N*6.283+o.seed,el=R_(-.6,1.1),r0=R_(48,64),tt=R_(.32,.5),hy=g+H*.5+Math.sin(el)*22;
+    const sx=x+Math.cos(an)*Math.cos(el)*r0,sy=hy+Math.sin(el)*r0*.4,sz=z+Math.sin(an)*Math.cos(el)*r0,ex=x+Math.cos(an)*Math.cos(el)*(s.k=='ward'?26:12),ez=z+Math.sin(an)*Math.cos(el)*(s.k=='ward'?26:12);
+    P_({t:PC.t,x:sx,y:sy,z:sz,vx:(ex-sx)/tt,vy:(hy-sy)/tt,vz:(ez-sz)/tt,life:tt,s0:PC.s*1.3,s1:PC.s,c:c[1],c2:c[2],rot:R_(0,6),rv:R_(-6,6),g:0,dr:0,dl:i*.006})}}
+  else if(a=='quicken'){for(let i=0;i<20;i++){const an=i/20*6.283;P_({t:8,x:x+Math.cos(an)*10,y:g+3,z:z+Math.sin(an)*10,vx:Math.cos(an)*90-Math.sin(an)*60,vy:R_(10,30),vz:Math.sin(an)*90+Math.cos(an)*60,life:R_(.35,.55),s0:2.4,s1:.6,c:c[0],c2:c[1],st:5,a:.8,dr:2})}}
+  else if(a=='mana'){/* motes start wide and spiral in (drawn live) */}
+  return o}
+ function pos(o){let x=P.x,z=P.y;if(o.tgt){x=o.tgt.x;z=o.tgt.y}return{x,z,g:gy(x,z)}}
+ const rib=(pts,w,c,al,wh,a)=>{if(FXQ.rib&&pts.length>1)FXQ.rib.push({pts,ws:pts.map((_,i)=>typeof w=='function'?w(i/(pts.length-1)):w),fd:pts.map(()=>a==null?1:a),c,al,wh,done:1,tp:1})};
+ function draw(o){const u=(now()-o.t0)/o.T;if(u>=1)return false;const T=pos(o),x=T.x,z=T.z,g=T.g,R=o.R,c=R.col,a=1-u,ease=1-Math.pow(1-Math.min(1,u*1.6),3);
+  switch(o.a){
+   case'empower':case'lust':{/* a column of the element up the body, flaring out above the head */
+    const k=Math.min(1,u*3),fade=u<.6?1:1-(u-.6)/.4,col=o.a=='lust'?[[1,.85,.8],[1,.25,.2],[.6,.02,.02]]:[c[0],c[1],c[2]];
+    for(let j=0;j<4;j++){const ph=o.seed+j*1.571+u*7;const pts=[];for(let i=0;i<=10;i++){const v=i/10,hh=v*H*1.25*k,rr=13*(1-v*.5)+3*Math.sin(v*9+ph);pts.push([x+Math.cos(ph+v*2.6)*rr,g+hh,z+Math.sin(ph+v*2.6)*rr])}
+     rib(pts,v=>Math.sin(Math.min(1,v*1.4)*Math.PI*.9)*5.5*fade+.3,col[2],.6,.03,fade);rib(pts,v=>Math.sin(Math.min(1,v*1.4)*Math.PI*.9)*2.2*fade+.15,col[1],.85,.2,fade);rib(pts,v=>(1-v)*.8*fade+.1,col[0],.95,.6,fade)}
+    for(let q=0;q<3;q++)if(Math.random()<fade){const an=Math.random()*6.283;shed(o.a=='lust'?'primal':R.part,x+Math.cos(an)*11,g+R_(2,H*.9),z+Math.sin(an)*11,0,0,1,o.a=='lust'?SK2.BLOOD:R.pal)}
+    if(u<.5)ribArc(x,g+1,z,18+u*80,0,6.283,3*(1-u*2),col[1],.8,.4);
+    if(o.holy&&u>.15){/* wings of light */const wv=Math.min(1,(u-.15)*3)*fade;for(const sd of[1,-1]){for(let f=0;f<5;f++){const pts=[];for(let i=0;i<=8;i++){const v=i/8;pts.push([x+sd*(4+v*26*wv)*Math.cos(.2*f),g+H*.68+v*(14-f*5)*wv+Math.sin(v*3)*4,z-6-v*4])}rib(pts,v=>(1-v*.7)*2*wv,[1,.95,.75],.8,.6,wv)}}}
+    if(Math.random()<.8*fade){const an=Math.random()*6.283;shed(o.a=='lust'?'primal':R.part,x+Math.cos(an)*10,g+R_(4,H),z+Math.sin(an)*10,0,0,.8,o.a=='lust'?SK2.BLOOD:R.pal)}
+    break}
+   case'shout':{/* force rings rolling out from the chest, forward-biased */
+    const f=P.face||{x:1,y:0},hd=Math.atan2(f.y,f.x);for(let k=0;k<3;k++){const v=clamp((u-k*.12)/.6,0,1);if(v<=0||v>=1)continue;const r=10+v*90;ribArc(x+f.x*r*.35,g+H*.62-v*10,z+f.y*r*.35,r,hd-1.1,hd+1.1,4*(1-v),c[1],.85*(1-v),.3)}
+    break}
+   case'harden':{/* the shell closes: a band sweeping up the body, then a flash */
+    const v=clamp((u-.3)/.5,0,1);if(v>0&&v<1){for(let s=0;s<2;s++){const hh=g+v*H*1.05,rr=14-v*3;ribArc(x,hh-s*3,z,rr,0,6.283,2.4*(1-v*.5),c[s?2:1],.85,.25)}}
+    if(u>.75){const f=(u-.75)/.25;ribArc(x,g+H*.5,z,16+f*10,0,6.283,4*(1-f),c[0],.9*(1-f),.7)}
+    if(o.el=='Earth'&&Math.random()<.4)P_({t:3,x:x+R_(-12,12),y:g+2,z:z+R_(-12,12),vx:0,vy:R_(6,14),vz:0,life:.9,s0:4,s1:10,c:[.45,.38,.28],a:.35,dr:1.6});
+    break}
+   case'ward':{/* cells sealing: rings of the bubble close from the equator to the poles, then a flash */
+    const v=clamp((u-.28)/.45,0,1),r=27;if(v>0){for(let i=0;i<5;i++){const lat=(i/4-.5)*2.2*v,rr=r*Math.cos(lat),hh=g+H*.6+Math.sin(lat)*r*.95;ribArc(x,hh,z,rr,o.seed,o.seed+6.283,1.4*a,c[1],.7*a,.35)}}
+    if(u>.72){const f=(u-.72)/.28;for(let i=0;i<14;i++)if(Math.random()<.5){const an=Math.random()*6.283,el=R_(-1,1.2);P_({t:20,x:x+Math.cos(an)*Math.cos(el)*r,y:g+H*.6+Math.sin(el)*r,z:z+Math.sin(an)*Math.cos(el)*r,vx:0,vy:0,vz:0,life:.35,s0:4,s1:6,c:c[0],c2:c[1],a:.8*(1-f),g:0,dr:0})}}
+    break}
+   case'quicken':{/* rings racing up the body, wind spirals; time magic gets a clock at the feet */
+    for(let k=0;k<3;k++){const v=((u*2.2)+k/3)%1;ribArc(x,g+v*H*1.1,z,13-v*4,0,6.283,1.8*(1-v)*a,c[1],.85,.3)}
+    for(let j=0;j<2;j++){const pts=[];for(let i=0;i<=14;i++){const v=i/14,an=o.seed+j*3.14+v*5+u*12;pts.push([x+Math.cos(an)*(16-v*4),g+v*H*1.15,z+Math.sin(an)*(16-v*4)])}rib(pts,v=>Math.sin(v*Math.PI)*1.6*a,c[0],.75,.45,a)}
+    if(o.el=='Arcane'){const r=26;ribArc(x,g+.6,z,r,0,6.283,1.4*a,c[1],.8,.4);for(let h=0;h<12;h++){const an=h/12*6.283;rib([[x+Math.cos(an)*r*.86,g+.7,z+Math.sin(an)*r*.86],[x+Math.cos(an)*r,g+.7,z+Math.sin(an)*r]],1,c[0],.8,.5,a)}
+     for(const[L,sp]of[[r*.75,-u*14],[r*.5,-u*1.2]])rib([[x,g+.8,z],[x+Math.cos(sp)*L,g+.8,z+Math.sin(sp)*L]],1.6,c[0],.9,.5,a)}
+    break}
+   case'heal':{/* light falling on whoever is healed, motes rising off them, a bloom at the feet */
+    const fall=clamp(u/.35,0,1),fade=u<.5?1:1-(u-.5)/.5;
+    for(let j=0;j<3;j++){const off=(j-1)*4,top=g+H*2.2,pts=[];for(let i=0;i<=6;i++){const k=i/6;pts.push([x+off*(1-k*.4),top-(top-g)*fall*k,z])}rib(pts,k=>[3,4.5,2.5][j]*(.35+.65*k)*fade,j==1?c[0]:c[1],.5*fade,.5,fade)}
+    if(u>.25&&u<.9)ribArc(x,g+1,z,8+(u-.25)*34,0,6.283,2.6*fade,c[1],.8,.5);
+    if(Math.random()<.9*fade){const an=Math.random()*6.283,rr=R_(2,13);P_({t:R.el=='Nature'?4:R.el=='Water'?19:0,x:x+Math.cos(an)*rr,y:g+R_(2,H*.6),z:z+Math.sin(an)*rr,vx:0,vy:R_(14,30),vz:0,life:R_(.6,1),s0:2.4,s1:.5,c:c[0],c2:c[1],a:.9,g:0,dr:.6})}
+    if(Math.random()<.35*fade)P_({t:28,x:x+R_(-10,10),y:g+R_(10,H),z:z+R_(-10,10),vx:0,vy:R_(10,18),vz:0,life:.8,s0:3,s1:1,c:c[0],c2:c[1],a:.85,g:0,dr:.5});
+    if(o.from&&u<.6){/* the stream from the caster to an ally */const A=o.from,B=[x,g+H*.55,z],v=Math.min(1,u/.3),pts=[];
+     for(let i=0;i<=16;i++){const k=i/16*v;pts.push([A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k+Math.sin(k*Math.PI)*28,A[2]+(B[2]-A[2])*k])}
+     rib(pts,k=>2.8*(1-u/.6)+.2,c[1],.75,.3,1-u/.6);rib(pts,k=>1*(1-u/.6)+.1,c[0],.95,.6,1-u/.6)}
+    break}
+   case'renew':{/* a flower of the element opens at the feet, a slow spiral rises */
+    const v=clamp(u/.4,0,1),fade=u<.6?1:1-(u-.6)/.4,pet=7;
+    for(let p=0;p<pet;p++){const an=o.seed+p/pet*6.283,L=22*v,pts=[];for(let i=0;i<=6;i++){const k=i/6;pts.push([x+Math.cos(an)*L*k,g+.8+Math.sin(k*Math.PI)*2*v,z+Math.sin(an)*L*k])}rib(pts,k=>Math.sin(k*Math.PI)*7*fade+.3,c[1],.75*fade,.3,fade);rib(pts,k=>Math.sin(k*Math.PI)*2.2*fade+.1,c[0],.9*fade,.6,fade)}
+    const pts=[];for(let i=0;i<=20;i++){const k=i/20,an=o.seed+k*9+u*3;pts.push([x+Math.cos(an)*(12-k*4),g+k*H*1.2*Math.min(1,u*1.6),z+Math.sin(an)*(12-k*4)])}rib(pts,k=>(1-k)*2.6*fade+.15,c[1],.8,.35,fade);rib(pts,k=>(1-k)*1*fade+.1,c[0],.9,.6,fade);
+    if(Math.random()<.8*fade){const an=Math.random()*6.283;P_({t:R.el=='Nature'?5:R.el=='Water'?19:R.el=='Fire'?1:0,x:x+Math.cos(an)*12,y:g+3,z:z+Math.sin(an)*12,vx:-Math.sin(an)*12,vy:R_(12,24),vz:Math.cos(an)*12,life:1,s0:2.2,s1:.6,c:c[0],c2:c[1],a:.85,g:0,dr:.5,rot:R_(0,6),rv:R_(-3,3)})}
+    break}
+   case'mana':{/* motes drawn in, spiralling to the chest */
+    const cy=g+H*.62,fade=u<.75?1:1-(u-.75)/.25;
+    for(let j=0;j<5;j++){const pts=[];const st=Math.max(0,u*1.4-.1);for(let i=0;i<=10;i++){const k=i/10,r=60*(1-st-k*.25);if(r<=1)break;const an=o.seed+j*1.257+k*1.4+u*5;pts.push([x+Math.cos(an)*r,cy+(r/60)*14*Math.sin(j+u*4),z+Math.sin(an)*r])}rib(pts,k=>(1-k)*1.8*fade+.15,o.el=='Shadow'||o.el=='Death'?c[2]:c[1],.85,.35,fade)}
+    if(u>.7){const f=(u-.7)/.3;ribArc(x,cy,z,4+f*18,0,6.283,3*(1-f),c[0],.9*(1-f),.7)}
+    if(/siphon|drain|leech/.test(low(o.id)[0])&&typeof E!='undefined'){for(const e of E){if(!e||e.hp<=0||e.ally||Math.hypot(e.x-x,e.y-z)>220)continue;const eg=gy(e.x,e.y);const pts=[];for(let i=0;i<=10;i++){const k=i/10;pts.push([e.x+(x-e.x)*k,eg+20+(cy-eg-20)*k+Math.sin(k*Math.PI)*16,e.y+(z-e.y)*k])}rib(pts,k=>1.4*fade,c[2],.8,.2,fade)}}
+    break}
+  }
+  return true}
+ /* heals cast on an ally: the base game draws a straight green line (FX 'bolt' #9be39b); take it over */
+ function grabHealBolt(o){try{for(const f of FX){if(f.k=='bolt'&&f.c=='#9be39b'&&!f._s6&&f.t>=f.T-.02){f._s6=1;f.t=0;o.tgt={x:f.b.x,y:f.b.y};o.from=[f.a.x,gy(f.a.x,f.a.y)+H*.7,f.a.y];return}}}catch(e){}}
+ {const _sc=window.svCast;window.svCast=svCast=function(id){try{const s=S[id];if(s&&MYK[s.k]&&ON()){const o=start(id);if(s.k=='heal'||s.k=='regen')grabHealBolt(o);return}}catch(e){}return _sc&&_sc.apply(this,arguments)}}
+ /* lingering: haste streaks while you run */
+ function haste(){try{if(!(P.bf&&P.bf.spd>0))return;const sp=Math.hypot(P.vx||0,P.vy||0);if(sp<40)return;const g=gy(P.x,P.y),dx=(P.vx||0)/sp,dz=(P.vy||0)/sp;
+  for(let k=0;k<2;k++){const h=g+R_(8,H*.9),sd=R_(-1,1)*12;const bx=P.x-dz*sd,bz=P.y+dx*sd;rib([[bx-dx*30,h,bz-dz*30],[bx-dx*6,h,bz-dz*6]],k2=>.25+k2*.9,[.85,.95,1],.45,.5,.8)}}catch(e){}}
+ {const _bp=window.BUBP;if(_bp)window.BUBP=BUBP=function(){const r=_bp.apply(this,arguments);try{if(ON()&&typeof P!='undefined'&&P){for(let i=LIVE.length-1;i>=0;i--)if(!draw(LIVE[i]))LIVE.splice(i,1);haste();
+   /* the standing buff bands round the hero (3.5) were full-height columns at full strength for the whole buff; they now sit lower and quieter so the cast moment reads and stacked buffs do not cage the hero */
+   if(FXQ.buff)for(const q of FXQ.buff){if(q._s6||Math.abs(q.o[0]-P.x)>.01||Math.abs(q.o[2]-P.y)>.01)continue;q._s6=1;if(q.k)q.k[1]*=.5;if(q.r)q.r=[q.r[0],q.r[1]*.66,q.r[2]]}}}catch(e){}return r}}
+ window.SK6.start=start;window.SK6.LIVE=LIVE;
 })();
 
 
