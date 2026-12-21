@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.30
+
+Heads and hands rebuilt from a proper anatomical base mesh (MakeHuman, CC0). Faces now have real proportions: eyes at mid-head with an almond-shaped opening and lids (no more round staring eyes), a sculpted nose, lips with a lip line, brow ridge, cheekbones, jaw and anatomical ears; brows sit on the brow ridge. Hands are sculpted (palm pads, knuckles, three-jointed fingers, nails, an opposable thumb), sized to the body, relaxed at rest and closing round a weapon's handle with a grip chosen for its thickness, thumb wrapped over. Bare hands are skin-coloured unless gloves are worn. Helmets, hoods and hair still fit the new skulls.
+
 ## 3.6.29
 
 Your summons and companions now show what they are doing. Every attack is wound up before it lands: archers lower the bow between shots, raise it to aim and draw the string before they loose; spellcasting summons raise a hand while the bolt gathers; fighters and beasts draw back before the blow. While they wind up, a line fills along the ground from them to their target with a ring where the shot will land (ranged), or an arc fills in front of them (melee), in the summon's colour. They also turn to face what they are aiming at. Damage is unchanged.
