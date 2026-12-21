@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.33
+
+Elementals are now solid sculpted bodies (broad shoulders, chest, arms with fists, a head with brow and jaw, rising out of a vortex; stone ones stand on legs) with their element flowing over them every frame: lava veins crawling up cracked obsidian on fire elementals, water streaming down in bands, ice facets with a glowing cold core, a storm body that roils and lights up with lightning, wind spiralling round itself, rough stone with moss and pulsing green cracks. Their flame crowns, shards, whirlpools and drifting motes stay. Ice Barrier's wireframe cage is now a ring of ice crystals growing round the bubble. Hands have two more grip sizes, so thick staff and polearm hafts are properly wrapped. Lesser potion icons are no longer blank. The Guild Store's Materials tab now matches the shop ledger: search, category chips, one row per item with price and Buy / x5 / x10.
+
 ## 3.6.32
 
 Skill effects, batch 6, the last group. Chain skills now link each target with the element itself: forking lightning, a lashing whip of flame, glowing chain links of light, vines, black tendrils, strings of ice shards or ropes of water, with a burst on each hit. Dashes and charges leave a streak with after-images and kick up dust where you leave and land; teleports (Shadowstep, Blink, Assassinate) implode where you were and burst where you arrive. Rooted and ensnared foes show what holds them: vines up their legs, shackles of glowing links pinned to the ground, water coils, grey hands at the ankles, frost, shadow or stone. Fear rolls out a wave of darkness with ghostly faces, and feared foes tremble under a dark cloud. Every summoned minion arrives through a summoning circle with a pillar of its element, and revives bring down a column of light with falling feathers.
