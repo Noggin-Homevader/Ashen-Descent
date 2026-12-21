@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.32
+
+Skill effects, batch 6, the last group. Chain skills now link each target with the element itself: forking lightning, a lashing whip of flame, glowing chain links of light, vines, black tendrils, strings of ice shards or ropes of water, with a burst on each hit. Dashes and charges leave a streak with after-images and kick up dust where you leave and land; teleports (Shadowstep, Blink, Assassinate) implode where you were and burst where you arrive. Rooted and ensnared foes show what holds them: vines up their legs, shackles of glowing links pinned to the ground, water coils, grey hands at the ankles, frost, shadow or stone. Fear rolls out a wave of darkness with ghostly faces, and feared foes tremble under a dark cloud. Every summoned minion arrives through a summoning circle with a pillar of its element, and revives bring down a column of light with falling feathers.
+
 ## 3.6.31
 
 Skill effects, batch 5: buffs, wards, heals, renewals and mana. Damage buffs well up from the ground as a column of their element with a shock ring (Holy ones spread wings of light); war cries and rallies throw rings of force forward; armour buffs pull plates, crystals or light in from around you and seal them on; speed and cooldown buffs race rings up the body with wind spirals (time magic turns a clock at your feet); wards are built from their element's pieces flying in and sealing into the bubble; heals drop a column of light on the target with motes and crosses rising, and heals on allies travel as a curving stream; renewals open a flower at the feet with a rising spiral; mana spells draw motes spiralling into the chest, and siphons pull threads from nearby enemies. Haste leaves wind streaks while you run. The standing buff glow round the hero is quieter and lower, so stacked buffs no longer cage you. A dagger worn under a cape now rides at the side of the hip where it can be seen.
