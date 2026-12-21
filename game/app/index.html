@@ -23758,4 +23758,112 @@ window.HANDPK={"m": {"b": "fAHcAgQA5zQkBy8JMTK0Df4E9jfxCwkYEDH/Cs0P/CrzCXsILC28C
 })();
 
 
+/* ==== mod 99v_skfx7.js ==== */
+/* ================= SKILL EFFECTS, REDESIGNED: CHAINS, DASHES, BINDINGS, FEAR, SUMMONS, REVIVES (3.6.32) =================
+   The last group of skills, each drawn as what it does:
+   - chains (Chain Lightning, Chain Heal-style leaps): every hop is a real link between the two bodies, not a straight
+     line. Lightning forks and crackles, fire is a lashing whip of flame, holy light a chain of glowing links, nature a
+     vine, shadow and death a black tendril, ice a string of shards, water a rope of water, and each hop lands with a
+     burst on the one it strikes.
+   - dashes and charges: a streak of the element along the path at body height with after-images of light, dust or
+     fire kicked up where you leave and land; teleports blink instead (you implode where you were and burst where you
+     arrive, with no trail between).
+   - roots and ensnares: whoever is held shows what holds them while it lasts. Vines spiral up their legs (Nature),
+     shackles of glowing links pin them to the ground (Holy, Fire), water coils round them (Water), grey hands hold
+     their ankles (Death), frost crusts their feet (Ice), shadows wrap them (Shadow), stone clamps them (Earth).
+   - fear: a howling wave of darkness rolls out with ghostly faces flying outward, and every feared foe trembles under
+     a dark cloud while it lasts.
+   - summons: each minion arrives through a summoning circle of its element, with a pillar of light (or darkness, or
+     flame...) rising out of it.
+   - revive: a column of light with falling feathers and a ring of wings. */
+(function(){
+ if(!window.SK2)return;const {shed,recipe,ribArc,P_,R_,gy,ON}=SK2;
+ window.SK2K=Object.assign(window.SK2K||{},{chain:1,dash:1,fear:1,summon:1,revive:1,ensn:1});
+ const H=48;let CLK=0;const now=()=>CLK;const LIVE=[];
+ const add=o=>{o.t0=now();LIVE.push(o);if(LIVE.length>60)LIVE.shift();return o};
+ const rib=(pts,w,c,al,wh,a)=>{if(FXQ.rib&&pts.length>1)FXQ.rib.push({pts,ws:pts.map((_,i)=>typeof w=='function'?w(i/(pts.length-1)):w),fd:pts.map(()=>a==null?1:a),c,al,wh,done:1,tp:1})};
+ const sk=id=>(typeof S!='undefined'&&S[id])||{};
+ /* ---------- chains: take over the straight hop lines the game pushes for chain skills ---------- */
+ function chainStyle(el){return{Lightning:'bolt',Fire:'whip',Primal:'whip',Holy:'links',Arcane:'links',Nature:'vine',Shadow:'tendril',Death:'tendril',Ice:'shards',Water:'rope',Wind:'rope',Earth:'links',Blade:'links'}[el]||'bolt'}
+ function grabChains(){try{for(const f of FX){if(f.k!='bolt'||f._s7||f._sv==null)continue;const s=sk(f._sv);if(s.k!='chain'&&!(s.k=='ensn'&&s.jump))continue;f._s7=1;
+   const R=recipe(f._sv);add({k:'hop',R,st:chainStyle(R.el),a:[f.a.x,f.a.y],b:[f.b.x,f.b.y],dl:f.dl||0,T:.5+(f.dl||0),seed:Math.random()*99});f.t=0}}catch(e){}}
+ function hop(o,u){const t=u*o.T-o.dl;if(t<0)return;const v=t/(o.T-o.dl),R=o.R,c=R.col;const ga=gy(o.a[0],o.a[1]),gb=gy(o.b[0],o.b[1]);
+  const A=[o.a[0],ga+H*.55,o.a[1]],B=[o.b[0],gb+H*.5,o.b[1]],grow=Math.min(1,v*5),fade=v<.4?1:1-(v-.4)/.6;if(fade<=0)return;
+  const pt=(k,sag)=>[A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k-Math.sin(k*Math.PI)*(sag||0),A[2]+(B[2]-A[2])*k];
+  const L=Math.hypot(B[0]-A[0],B[2]-A[2]),N=Math.max(8,Math.round(L/10));
+  if(!o.hit&&grow>=1){o.hit=1;for(let i=0;i<14;i++)shed(R.part,B[0],B[1],B[2],R_(-1,1),R_(-1,1),1.4,R.pal);P_({t:11,x:B[0],y:B[1],z:B[2],vx:0,vy:0,vz:0,life:.3,s0:3,s1:16,c:c[0],a:.8})}
+  switch(o.st){
+   case'bolt':{if(Math.random()<.7||!o.jp){o.jp=[];for(let i=0;i<=N;i++){const k=i/N*grow,p=pt(k);if(i&&i<N){p[0]+=R_(-6,6);p[1]+=R_(-6,6);p[2]+=R_(-6,6)}o.jp.push(p)}}
+    rib(o.jp,3.2*fade,c[2],.8,.1,fade);rib(o.jp,1.1*fade,c[0],1,.7,fade);if(Math.random()<.4*fade){const k=Math.random()*grow,p=pt(k);const q=[p,[p[0]+R_(-14,14),p[1]+R_(-10,6),p[2]+R_(-14,14)]];rib(q,.8*fade,c[1],.9,.5,fade)}break}
+   case'whip':{const pts=[];for(let i=0;i<=N;i++){const k=i/N*grow;const p=pt(k,-10);p[1]+=Math.sin(k*9-t*30)*5*(1-k);pts.push(p)}rib(pts,k=>(2.8-k*1.6)*fade+.3,c[2],.85,.08,fade);rib(pts,k=>(1.2-k*.6)*fade,c[0],.95,.6,fade);
+    if(Math.random()<.8)shed(R.part,...pt(Math.random()*grow),0,0,.7,R.pal);break}
+   case'links':{const n=Math.max(4,Math.round(L/9));for(let i=0;i<n*grow;i++){const k=(i+.5)/n,p=pt(k,6),d=[B[0]-A[0],0,B[2]-A[2]],l=Math.hypot(d[0],d[2])||1,dx=d[0]/l*3.4,dz=d[2]/l*3.4,up=i%2?[0,2.2,0]:[-dz*.6,0,dx*.6];
+     const q=[[p[0]-dx,p[1],p[2]-dz],[p[0]+up[0],p[1]+up[1],p[2]+up[2]],[p[0]+dx,p[1],p[2]+dz],[p[0]-up[0],p[1]-up[1],p[2]-up[2]],[p[0]-dx,p[1],p[2]-dz]];rib(q,1.1*fade,c[1],.9,.45,fade)}
+    rib([A,pt(grow,6)],2.4*fade,c[2],.35,.1,fade);break}
+   case'vine':{const pts=[];for(let i=0;i<=N;i++){const k=i/N*grow,p=pt(k,-6);p[0]+=Math.sin(k*14+o.seed)*3;p[2]+=Math.cos(k*14+o.seed)*3;pts.push(p)}rib(pts,1.8*fade+.2,[.25,.45,.15],1,.05,fade);rib(pts,.7*fade,c[1],.9,.3,fade);
+    if(Math.random()<.5)P_({t:4,x:pts[pts.length-1][0],y:pts[pts.length-1][1],z:pts[pts.length-1][2],vx:R_(-10,10),vy:R_(0,10),vz:R_(-10,10),life:.7,s0:2.2,s1:1.6,c:c[1],c2:c[2],rot:R_(0,6),rv:R_(-5,5),g:30});break}
+   case'tendril':{for(let j=0;j<3;j++){const pts=[];for(let i=0;i<=N;i++){const k=i/N*grow,p=pt(k,-4);const w=Math.sin(k*Math.PI)*7;p[0]+=Math.sin(k*8+j*2+t*6)*w;p[1]+=Math.cos(k*7+j)*w*.5;p[2]+=Math.cos(k*8+j*2+t*6)*w;pts.push(p)}rib(pts,k=>(1.6-k)*fade+.2,j?c[3]:c[2],.85,.05,fade)}
+    if(Math.random()<.5)P_({t:3,...xyz(pt(Math.random()*grow)),vx:0,vy:R_(4,10),vz:0,life:.8,s0:4,s1:9,c:[.08,.05,.12],a:.5,dr:1.5});break}
+   case'shards':{const n=Math.max(4,Math.round(L/12));for(let i=0;i<n*grow;i++){const k=(i+.5)/n,p=pt(k,4);if(Math.random()<.4)P_({t:7,x:p[0],y:p[1],z:p[2],vx:0,vy:0,vz:0,life:.06,s0:3.2,s1:3.2,c:c[1],c2:c[2],rot:i,g:0,dr:0})}
+    rib([A,pt(grow,4)],1.6*fade,c[1],.6,.4,fade);break}
+   case'rope':{for(let j=0;j<2;j++){const pts=[];for(let i=0;i<=N;i++){const k=i/N*grow,p=pt(k,-5);const an=k*16+j*3.14+t*10;p[0]+=Math.cos(an)*2.2;p[1]+=Math.sin(an)*2.2;pts.push(p)}rib(pts,1.8*fade,j?c[2]:c[1],.85,.35,fade)}
+    if(Math.random()<.6)shed(R.part,...pt(Math.random()*grow),0,0,.6,R.pal);break}}}
+ const xyz=p=>({x:p[0],y:p[1],z:p[2]});
+ /* ---------- dashes ---------- */
+ function dashStart(id,x0,z0,x1,z1){const s=sk(id),R=recipe(id),tp=!!s.tp||/blink|teleport|shadowstep|shadow step|phase|flicker/.test((s.n||'').toLowerCase());
+  const g0=gy(x0,z0),g1=gy(x1,z1),c=R.col;
+  if(tp){for(let i=0;i<22;i++){const an=Math.random()*6.283,el=R_(-1,1.3),r=R_(16,26);P_({t:R.el=='Shadow'||R.el=='Death'?3:0,x:x0+Math.cos(an)*r,y:g0+H*.5+Math.sin(el)*r,z:z0+Math.sin(an)*r,vx:-Math.cos(an)*r*4,vy:-Math.sin(el)*r*4,vz:-Math.sin(an)*r*4,life:.22,s0:4,s1:1,c:R.el=='Shadow'?[.1,.06,.16]:c[1],a:.8,g:0,dr:0})}
+   for(let i=0;i<24;i++){const an=Math.random()*6.283,el=R_(-1,1.3),sp=R_(80,140);P_({t:R.el=='Shadow'||R.el=='Death'?3:2,x:x1,y:g1+H*.5,z:z1,vx:Math.cos(an)*Math.cos(el)*sp,vy:Math.sin(el)*sp,vz:Math.sin(an)*Math.cos(el)*sp,life:R_(.25,.45),s0:R.el=='Shadow'?6:2,s1:R.el=='Shadow'?12:.5,c:R.el=='Shadow'?[.1,.06,.16]:c[0],c2:c[1],a:.8,st:2,dr:2.5})}
+   add({k:'blink',R,x:x1,z:z1,T:.35});return}
+  add({k:'dash',R,a:[x0,z0],b:[x1,z1],T:.55});
+  for(const[x,z,g,k]of[[x0,z0,g0,1],[x1,z1,g1,1.4]])for(let i=0;i<14*k;i++){const an=Math.random()*6.283;P_({t:3,x,y:g+2,z,vx:Math.cos(an)*R_(30,70),vy:R_(4,16),vz:Math.sin(an)*R_(30,70),life:R_(.4,.7),s0:3,s1:9,c:[.42,.38,.33],a:.4,dr:2.2})}}
+ function dash(o,u){const R=o.R,c=R.col,a=1-u,A=o.a,B=o.b,ga=gy(A[0],A[1]),gb=gy(B[0],B[1]);const dx=B[0]-A[0],dz=B[1]-A[1],L=Math.hypot(dx,dz)||1;
+  for(const[h,w,col,wh]of[[.62,5,c[2],.05],[.62,2,c[0],.6],[.25,3,c[1],.2]]){const pts=[];for(let i=0;i<=10;i++){const k=i/10;pts.push([A[0]+dx*k,ga+(gb-ga)*k+H*h,A[1]+dz*k])}rib(pts,k=>w*k*a+.1,col,.8*a,wh,a)}
+  /* after-images: ghostly silhouettes of light standing along the path */
+  if(!o.gh){o.gh=1;for(let j=1;j<=4;j++){const k=j/5,x=A[0]+dx*k,z=A[1]+dz*k,g=ga+(gb-ga)*k;for(let i=0;i<7;i++)P_({t:0,x:x+R_(-3,3),y:g+H*(.15+i*.12),z:z+R_(-3,3),vx:0,vy:0,vz:0,life:.25+k*.25,s0:7-Math.abs(i-3.5),s1:2,c:c[1],a:.35+.1*k,g:0,dr:0})}}
+  if(Math.random()<a)shed(R.part,A[0]+dx*Math.random(),ga+R_(5,H*.8),A[1]+dz*Math.random(),dx/L,dz/L,1,R.pal)}
+ function blink(o,u){const a=1-u;ribArc(o.x,gy(o.x,o.z)+1,o.z,8+u*26,0,6.283,3*a,o.R.col[1],.9*a,.4)}
+ /* ---------- fear ---------- */
+ function fearStart(id){const R=recipe(id),x=P.x,z=P.y,g=gy(x,z);add({k:'fear',R,x,z,T:.9});
+  for(let i=0;i<10;i++){const an=i/10*6.283+R_(-.2,.2);P_({t:13,x:x+Math.cos(an)*10,y:g+H*.6,z:z+Math.sin(an)*10,vx:Math.cos(an)*R_(90,130),vy:R_(6,20),vz:Math.sin(an)*R_(90,130),life:R_(.6,.9),s0:6,s1:9,c:[.75,.65,1],a:.75,g:0,dr:.8})}
+  try{for(const e of E)if(e&&e.hp>0&&!e.ally&&Math.hypot(e.x-x,e.y-z)<140)e._fear7=CLK+2.6}catch(_){}}
+ function fear(o,u){const g=gy(o.x,o.z),a=1-u,c=o.R.col;for(let k=0;k<3;k++){const v=Math.min(1,Math.max(0,u*1.4-k*.15));if(v<=0||v>=1)continue;const r=12+v*130;ribArc(o.x,g+2+k*6,o.z,r,0,6.283,(5-k)*(1-v),k?c[3]||c[2]:[.12,.06,.18],.75*(1-v),.05)}
+  if(Math.random()<a)P_({t:3,x:o.x+R_(-30,30),y:g+3,z:o.z+R_(-30,30),vx:R_(-40,40),vy:R_(2,8),vz:R_(-40,40),life:1,s0:8,s1:20,c:[.07,.04,.1],a:.5,dr:1.4})}
+ function fearOn(){try{for(const e of E){if(!e||!(e._fear7>CLK)||e.hp<=0)continue;const g=gy(e.x,e.y),hy=g+(e.r||14)*2.2+6;
+  if(Math.random()<.35)P_({t:3,x:e.x+R_(-6,6),y:hy,z:e.y+R_(-6,6),vx:R_(-4,4),vy:R_(2,6),vz:R_(-4,4),life:.7,s0:6,s1:11,c:[.1,.06,.14],a:.55,dr:1.4});
+  if(Math.random()<.12)P_({t:13,x:e.x,y:hy+4,z:e.y,vx:0,vy:8,vz:0,life:.5,s0:4,s1:5,c:[.8,.7,1],a:.6,g:0});
+  e._shk=(e._shk||0)+1}}catch(_){}}
+ /* ---------- bindings on rooted foes ---------- */
+ const BIND={Nature:'vine',Holy:'links',Fire:'links',Primal:'links',Water:'coil',Death:'hands',Ice:'frost',Shadow:'wrap',Arcane:'links',Earth:'stone',Wind:'coil',Lightning:'links',Blade:'links'};
+ const BC={Nature:[[.25,.45,.15],[.5,.85,.3]],Holy:[[1,.85,.45],[1,1,.85]],Fire:[[1,.45,.1],[1,.85,.5]],Primal:[[1,.35,.15],[1,.75,.5]],Water:[[.2,.55,1],[.75,.92,1]],
+  Death:[[.6,.65,.55],[.85,.95,.8]],Ice:[[.6,.85,1],[1,1,1]],Shadow:[[.15,.08,.25],[.6,.35,1]],Arcane:[[.55,.35,1],[.9,.8,1]],Earth:[[.45,.38,.3],[.7,.6,.48]],Wind:[[.7,.95,.9],[1,1,1]],Lightning:[[.6,.5,1],[1,1,.8]],Blade:[[.6,.65,.75],[.95,.97,1]]};
+ function binds(){try{for(const e of E){if(!e||!(e.rt>0)||e.hp<=0)continue;const el=e._rty||'Nature',st=BIND[el]||'vine',col=BC[el]||BC.Nature,x=e.x,z=e.y,g=gy(x,z),r=(e.r||14)*.75,h=(e.r||14)*1.6,f=Math.min(1,e.rt*2),T=CLK;
+  if(st=='vine'||st=='wrap'||st=='coil'){for(let j=0;j<(st=='vine'?3:2);j++){const pts=[];for(let i=0;i<=14;i++){const k=i/14,an=j*2.094+k*(st=='coil'?9:6)+(st=='coil'?T*3:0),rr=r*(1.05-k*.25);pts.push([x+Math.cos(an)*rr,g+k*h*f,z+Math.sin(an)*rr])}rib(pts,k=>(st=='vine'?1.4:1.1)*(1-k*.5)+.15,col[0],st=='wrap'?.7:.85,st=='wrap'?0:.04,1);rib(pts,k=>.35*(1-k*.5),col[1],.7,.25,1)}}
+  else if(st=='links'){for(let j=0;j<3;j++){const an=j*2.094+.4,ax=x+Math.cos(an)*r*2.2,az=z+Math.sin(an)*r*2.2,pts=[];for(let i=0;i<=6;i++){const k=i/6;pts.push([ax+(x-ax)*k,g+1+k*h*.45,az+(z-az)*k])}rib(pts,1.6,col[0],.95,.35,1);rib(pts,.6,col[1],1,.7,1);ribArc(ax,g+.6,az,2.5,0,6.283,1.2,col[0],.9,.4)}
+   ribArc(x,g+h*.45,z,r*.9,0,6.283,1.6,col[0],.95,.4)}
+  else if(st=='hands'){for(let j=0;j<4;j++){const an=j*1.571+.6,bx=x+Math.cos(an)*r*.9,bz=z+Math.sin(an)*r*.9;for(let f_=0;f_<4;f_++){const fa=an+(f_-1.5)*.25;rib([[bx,g,bz],[bx+Math.cos(fa)*2,g+h*.28*f,bz+Math.sin(fa)*2],[x+Math.cos(fa)*r*.45,g+h*.38*f,z+Math.sin(fa)*r*.45]],.9,col[0],1,.2,1)}}}
+  else if(st=='frost'){if(Math.random()<.5)P_({t:7,x:x+R_(-r,r),y:g+R_(1,h*.4),z:z+R_(-r,r),vx:0,vy:0,vz:0,life:.25,s0:R_(3,5),s1:3,c:col[0],c2:col[1],rot:R_(0,6),g:0,dr:0});ribArc(x,g+1,z,r*1.1,0,6.283,3,col[0],.6,.5)}
+  else if(st=='stone'){for(let j=0;j<5;j++){const an=j*1.257,px=x+Math.cos(an)*r,pz=z+Math.sin(an)*r;rib([[px,g,pz],[px*0.7+x*.3,g+h*.35,pz*.7+z*.3]],3,col[0],1,.05,1)}}}}catch(_){}}
+ /* ---------- summons: a circle and a pillar for each arrival ---------- */
+ function summons(){try{for(const m of MIN){if(!m||m._s7||m._sv==null)continue;m._s7=1;const R=recipe(m._sv);add({k:'circle',R,x:m.x,z:m.y,T:1.1,seed:Math.random()*6.283});
+   const g=gy(m.x,m.y);for(let i=0;i<16;i++){const an=Math.random()*6.283;shed(R.part,m.x+Math.cos(an)*12,g+R_(2,30),m.y+Math.sin(an)*12,0,0,1.2,R.pal)}}}catch(_){}}
+ function circle(o,u){const g=gy(o.x,o.z),a=u<.7?1:1-(u-.7)/.3,c=o.R.col,v=Math.min(1,u*4),r=20*v;
+  ribArc(o.x,g+.6,o.z,r,0,6.283,1.6*a,c[1],.9,.45);ribArc(o.x,g+.7,o.z,r*.72,0,6.283,1*a,c[0],.9,.5);
+  const n=5,pts=[];for(let i=0;i<=n;i++){const an=o.seed+u*2+i*(2*6.283/n);pts.push([o.x+Math.cos(an)*r*.72,g+.8,o.z+Math.sin(an)*r*.72])}rib(pts,.9*a,c[1],.85,.4,a);
+  if(o.np)return;const ph=Math.max(0,Math.min(1,(u-.1)/.4)),top=g+H*1.6*ph;for(const[w,col,al,wh]of[[11,c[2],.4,.02],[5,c[1],.7,.2],[1.6,c[0],.9,.6]])rib([[o.x,g,o.z],[o.x,top,o.z]],k=>w*(1-k*.5)*a,col,al,wh,a)}
+ /* ---------- revive ---------- */
+ function revive(o,u){const g=gy(o.x,o.z),a=u<.6?1:1-(u-.6)/.4;rib([[o.x,g+H*2.6,o.z],[o.x,g,o.z]],k=>(4+k*8)*a,[1,.95,.75],.6*a,.5,a);ribArc(o.x,g+1,o.z,10+u*30,0,6.283,2.4*a,[1,.9,.55],.9,.5);
+  if(Math.random()<.6*a)P_({t:15,x:o.x+R_(-16,16),y:g+H*1.6,z:o.z+R_(-16,16),vx:0,vy:-14,vz:0,life:1.6,s0:4,s1:3,c:[1,.97,.88],rv:2,g:6,dr:2})}
+ /* ---------- hooks ---------- */
+ const DRAW={hop:(o,u)=>hop(o,u),dash,blink,fear,circle,revive};
+ {const _u=update;update=window.update=function(dt){const r=_u.apply(this,arguments);if(dt>0&&dt<1)CLK+=dt;try{if(ON()){grabChains();summons()}}catch(_){}return r}}
+ {const _c=cast;cast=window.cast=function(id){const s=sk(id),x0=P?P.x:0,z0=P?P.y:0;const r=_c.apply(this,arguments);
+  try{if(ON()&&s.k=='dash'&&P&&Math.hypot(P.x-x0,P.y-z0)>20)dashStart(id,x0,z0,P.x,P.y)}catch(e){}return r}}
+ {const _sc=window.svCast;window.svCast=svCast=function(id){try{const s=sk(id);if(ON()&&s.k=='fear'){fearStart(id);return}if(ON()&&s.k=='revive'){add({k:'revive',x:P.x,z:P.y,T:1.8});return}
+   if(ON()&&s.k=='ensn'){const R=recipe(id);let T=null;try{T=aim&&aim()}catch(_){}const x=s.self?P.x:T?T.x:P.x+(P.face&&P.face.x||1)*120,z=s.self?P.y:T?T.y:P.y+(P.face&&P.face.y||0)*120;add({k:'circle',R,x,z,T:.8,seed:0,np:1});return}}catch(e){}return _sc&&_sc.apply(this,arguments)}}
+ {const _bp=window.BUBP;if(_bp)window.BUBP=BUBP=function(){const r=_bp.apply(this,arguments);try{if(ON()&&typeof P!='undefined'&&P){for(let i=LIVE.length-1;i>=0;i--){const o=LIVE[i],u=(now()-o.t0)/o.T;if(u>=1){LIVE.splice(i,1);continue}DRAW[o.k](o,Math.max(0,u))}binds();fearOn()}}catch(e){window.SK7ERR=String(e&&e.stack||e)}return r}}
+ window.SK7={LIVE,dashStart,fearStart,add,chainStyle};
+})();
+
+
 </script></body></html>
