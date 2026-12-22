@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.8.0
+
+Monsters now fight by rank. E winds up a heavy blow. D has a trait such as Armoured, Swift or Volatile. C adds a marked ground attack and a spell you can break. B adds a second trait and a signature move. A has a second phase and an enrage timer. S has a name, calls helpers and erupts the ground. SS can't be stunned: fill its stagger bar to bring it down. Stun a monster during its wind-up to cancel the attack. SSS monsters no longer turn up at random: they are very rare hunts that sleep on a floor, never block your way, and guard a massive hoard. The Rekindling Table now stands in Mirefen and every other town after it.
+
 ## 3.7.0
 
 Your basic attack now runs by itself, on the move too, at the speed of the weapon you hold and your Attack Speed. Slow weapons hit harder, quick ones softer. A weapon no longer makes your skills recover faster or slower. Skills of the same family share a short cooldown; dodging, guarding and healing never block your attacks. A key pressed a moment early is remembered. In a party, heroes above the host sync down to the host's level. Every hero carries one Last Ember, a unique trinket that brings you back where you fell when you have no Phoenix Feather. Another can only be made at the new Rekindling Table in the Apothecary of Mirefen, the floor 60 town.

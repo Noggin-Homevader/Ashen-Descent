@@ -20845,7 +20845,7 @@ function abPanel(){const W=600,H=420,K=2;let c=ROOMS.bpc;if(!c){c=ROOMS.bpc=docu
 /* ================= 3.0 COMBAT STAGE 1: THREAT RANKS AND FLOOR-BASED MONSTERS =================
    Monsters no longer follow the hero. Every floor has a monster level (the level a hero normally has there: 3 per
    floor, the same yardstick the XP curve uses) and a home rank from its depth band (F floors 1-4, E 5-14, D 15-24,
-   C 25-39, B 40-54, A 55-74, S 75-94, SS 95-119, SSS 120+). Each monster rolls a rank relative to home: most are the
+   C 25-39, B 40-54, A 55-74, S 75-94, SS 95+; SSS only as a rare hunt). Each monster rolls a rank relative to home: most are the
    home rank, some below, a few above. Health doubles per rank, damage grows 1.35x per rank. A home-rank monster takes
    20 to 25 s to kill solo for a hero with level and gear for that floor.
    The hero against the floor:
@@ -20856,12 +20856,12 @@ function abPanel(){const W=600,H=420,K=2;let c=ROOMS.bpc;if(!c){c=ROOMS.bpc=docu
      less (capped).
    - XP falls off on floors far below your level (rank 2 above home and up are exempt), and higher ranks give more. */
 var RK={N:['F','E','D','C','B','A','S','SS','SSS'],
- BAND:[[1,0],[5,1],[15,2],[25,3],[40,4],[55,5],[75,6],[95,7],[120,8]],
+ BAND:[[1,0],[5,1],[15,2],[25,3],[40,4],[55,5],[75,6],[95,7]],
  OFF:[[-3,6],[-2,12],[-1,22],[0,40],[1,14],[2,4.5],[3,1.2],[4,.25]],
- HP:{'-3':.125,'-2':.25,'-1':.5,0:1,1:2,2:4,3:8,4:16},
- DM:{'-3':.45,'-2':.55,'-1':.75,0:1,1:1.35,2:1.8,3:2.45,4:3.3},
- LV:{'-3':-3,'-2':-2,'-1':-1,0:0,1:2,2:4,3:6,4:8},
- XP:{'-3':.25,'-2':.4,'-1':.65,0:1,1:1.8,2:3.2,3:6,4:12},
+ HP:{'-3':.125,'-2':.25,'-1':.5,0:1,1:2,2:4,3:8,4:16,5:20},
+ DM:{'-3':.45,'-2':.55,'-1':.75,0:1,1:1.35,2:1.8,3:2.45,4:3.3,5:4},
+ LV:{'-3':-3,'-2':-2,'-1':-1,0:0,1:2,2:4,3:6,4:8,5:12},
+ XP:{'-3':.25,'-2':.4,'-1':.65,0:1,1:1.8,2:3.2,3:6,4:12,5:60},
  HOMEHITS:26,     /* plain hits a home-rank monster takes from a matching hero: about 22 s at that hero's pace */
  HOMEDMG:.05,     /* share of a matching hero's health per home-rank blow, after armor */
  BOSSX:2.5,      /* 3.5.1: floor bosses: health x2.5 a monster of their rank (was 2) */
@@ -20875,12 +20875,13 @@ function rkVar(r){const sd=r>=6?.03:r>=4?.05:.07;return 1+Math.max(-2*sd,Math.mi
 function rkHeroLv(){try{return window.SYLV?SYLV():P.lv||1}catch(e){return 1}}
 /* roll a rank for a fresh monster */
 function rkRoll(e){if(e.trk!=null)return e.trk;const home=rkHome(fl);let k;
- if(e.boss)k=2;else if(e.hb)k=3;else{let t=Math.random()*RK.OFF.reduce((a,b)=>a+b[1],0);k=0;for(const[o,w]of RK.OFF){if(t<w){k=o;break}t-=w}
+ if(e.boss)k=2;else if(e.hb)k=3;else{let t=(window.rsRnd?rsRnd(e,3):Math.random())*RK.OFF.reduce((a,b)=>a+b[1],0);k=0;for(const[o,w]of RK.OFF){if(t<w){k=o;break}t-=w}
   if(e.t=='brute'&&k<0)k=0;if(e.mut)k=Math.max(k,1);if(e.grd||e.cmd)k=Math.max(k,1);if(e.uq)k=Math.max(k,2);if(e.race=='dragon'&&e.dr)k+={whelp:0,drake:1,wyvern:1,wyrm:2,elder:3}[e.dr.k]||0;k=Math.min(k,4)}
- const r=Math.max(0,Math.min(8,home+k));e.trk=r;e.rkk=Math.max(-3,Math.min(4,r-home));return r}
+ /* SSS is never rolled (3.8.0: it only comes as a hunt); on the deepest floors a stronger SS keeps its extra strength */
+ const r=Math.max(0,Math.min(7,home+k));e.trk=r;e.rkk=Math.max(-3,Math.min(4,k>0?k:r-home));return r}
 /* monster level: from the floor and the rank only */
 eLv=window.eLv=function(e){if(e._lv!=null)return e._lv;if(!P)return 1;rkRoll(e);
- let lv=rkMLV(fl)+RK.LV[e.rkk]+(e.boss||e.hb?0:Math.floor(Math.random()*3)-1);lv=Math.max(1,lv);e._lv=lv;
+ let lv=rkMLV(fl)+RK.LV[e.rkk]+(e.boss||e.hb?0:Math.floor((window.rsRnd?rsRnd(e,4):Math.random())*3)-1);lv=Math.max(1,lv);e._lv=lv;
  const w=(RATT[e.race]||[2,2,2,2,1]).slice(),rm=ROLEA[e.t];if(rm)for(let i=0;i<5;i++)w[i]+=rm[i];const tot=w.reduce((a,b)=>a+b,0)||1,pts=(8+lv*5)*(e.boss?2:e.uq?1.6:e.cmd?1.5:e.mut?1.3:1);
  e._at=w.map(v=>Math.round(pts*v/tot));e._cr=Math.min(20,2+e._at[1]*.08+e._at[4]*.06);return lv};
 /* 3.2: the floor's reference hero, capped by the real one. A monster is sized for the damage and health of a hero at the
@@ -21166,6 +21167,7 @@ function aiCastTick(e,dt){const c=e._cs;if(!c)return;if(e.dead){delete e._cs;ret
  if(e.st>0||(!e.boss&&!e.bv&&c.hp0-e.hp>=th)){delete e._cs;e.cd=1.4+Math.random()*.5;const now=Date.now()/1000;if(e.kcd)for(const k in e.kcd)e.kcd[k]=Math.max(e.kcd[k]||0,now+1.5);else e.kcd={};
   try{FT.push({x:e.x,y:e.y-e.r-22,t:.9,s:'Interrupted!',c:'#9ad0ff'});burst(e.x,e.y,8,'#9ad0ff',80,.3,2)}catch(_){}AI.nint=(AI.nint||0)+1;return}
  if(DGG&&!e.los&&!e.cleric){c.nl=(c.nl||0)+dt;if(c.nl>1.2){delete e._cs;e.cd=.4;return}}
+ if(c.t>=c.T&&c.fn){delete e._cs;let q=P;try{q=mpTgt(e)||P}catch(_){}c.fn(e,q);return}
  if(c.t>=c.T){delete e._cs;const _r=P;let tg=P;try{tg=mpTgt(e)||P}catch(_){}P=tg;try{const d=Math.hypot(P.x-e.x,P.y-e.y)||1;e.cd=0;
   if(!ECAST0(e,d)&&e.mage&&d<e.rng+60){e.cd=3;e.at=.34;ZN.push({x:P.x,y:P.y,t:1,r:44,src:e,t0:Date.now(),dm:e.dm*1.3})}else if(e.cd<=0)e.cd=1}finally{P=_r}AI.nfire=(AI.nfire||0)+1}}
 AI.cast=1;
@@ -21760,7 +21762,7 @@ var BXS={s:[],last:null};try{const o=JSON.parse(localStorage.getItem('ad_bxdps')
 function bxSave(){try{localStorage.setItem('ad_bxdps',JSON.stringify({s:BXS.s.slice(-40)}))}catch(_){}}
 function bxPace(){const a=BXS.s.slice(-40).map(x=>x[0]).filter(v=>v>0&&isFinite(v)).sort((p,q)=>p-q);if(a.length<BX.min)return 0;return a[Math.min(a.length-1,Math.floor(a.length*.75))]}
 /* ranks */
-{const _r=rkRoll;rkRoll=window.rkRoll=function(e){if(e&&e.trk==null&&(e.boss||e.hb)&&BX.on){const home=rkHome(fl),k=e.hb?4:3;e.trk=Math.min(8,home+k);e.rkk=Math.max(-3,Math.min(4,e.trk-home));return e.trk}return _r.apply(this,arguments)}}
+{const _r=rkRoll;rkRoll=window.rkRoll=function(e){if(e&&e.trk==null&&(e.boss||e.hb)&&BX.on){const home=rkHome(fl),k=e.hb?4:3;e.trk=Math.min(7,home+k);e.rkk=k;return e.trk}return _r.apply(this,arguments)}}
 /* time tough kills */
 {const _h=hurt;hurt=window.hurt=function(e,k){const alive=e&&!e.dead&&e.hp>0;if(alive&&!e.ally&&!e._bxf&&(k||0)>0)e._bxf=Date.now();const r=_h.apply(this,arguments);
  try{if(alive&&e&&!e.ally&&!e.boss&&!e.hb&&(e.dead||e.hp<=0)&&!e._bxd&&e._bxf&&e.rkk>=1&&!camp){e._bxd=1;const t=(Date.now()-e._bxf)/1000;if(t>=1&&e.mh>0){BXS.s.push([Math.round(e.mh/t),fl,e.rkk]);if(BXS.s.length>60)BXS.s.splice(0,BXS.s.length-60);bxSave()}}}catch(_){}return r}}
@@ -24183,7 +24185,7 @@ window.HANDPK={"m": {"b": "fAHcAgYA5zQkBy8JMTK0Df4E9jfxCwkYEDH/Cs0P/CrzCXsILC28C
    LEVEL SYNC: in a party, heroes above the host fight at the host's level (attributes, health, mana, damage and gear).
      Heroes below the host stay at their own level. Alone there is no sync.
    THE LAST EMBER: every hero carries one, in a Trinket slot. When you fall with no Phoenix Feather left it burns out and
-     you rise where you fell. The only way to get another is the Rekindling Table in the Apothecary of floor 60's town. */
+     you rise where you fell. The only way to get another is a Rekindling Table: in the Apothecary of floor 60's town and every other town after. */
 
 /* ---------- weapon speed ---------- */
 var WSPD={dagger:.6,wand:.8,shortbow:.8,sword:.9,spear:1,axe:1.1,staff:1.1,longbow:1.2,mace:1.2,scythe:1.3,crossbow:1.6,greatsword:1.6};
@@ -24260,7 +24262,7 @@ window.TRKREV=function(){if(!trkHas())return false;P.trk=0;P.trkg=1;trkBurnSave(
   FX.push({x:P.x,y:P.y,r:150,t:.6,T:.6,c:'#ffb347',k:'nova',sc:1});fx(P.x,P.y,120,'#ffb347');shake&&shake(6)}catch(e){}
  /* the blast of heat throws nearby foes back */
  try{for(const e of E){const d=dist(P,e);if(!e.ally&&d<150&&!e.boss){e.st=Math.max(e.st>0?e.st:0,1.2);const nx=e.x+(e.x-P.x)/(d||1)*40,ny=e.y+(e.y-P.y)/(d||1)*40;if(!DGG||DGG[Math.floor(ny/CSZ)*DGW+Math.floor(nx/CSZ)]==1){e.x=nx;e.y=ny}}}}catch(e){}
- toast('The Last Ember burns out, and you rise where you fell. Only the Rekindling Table in '+TTH[TRK.town].n+' can light another.');return true};
+ toast('The Last Ember burns out, and you rise where you fell. Only a Rekindling Table can light another: '+TTH[TRK.town].n+' (floor 60) has the first.');return true};
 /* its icon: a coal held in an iron cage */
 function trkIcon(lit){const k=lit?'l':'d';if(TRK[k])return TRK[k];const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');
  g.fillStyle='#1a1410';g.fillRect(0,0,96,96);if(lit){const h=g.createRadialGradient(48,54,4,48,54,46);h.addColorStop(0,'#ff9a3acc');h.addColorStop(1,'#ff5a1a00');g.fillStyle=h;g.fillRect(0,0,96,96)}
@@ -24271,11 +24273,12 @@ function trkIcon(lit){const k=lit?'l':'d';if(TRK[k])return TRK[k];const c=docume
  g.lineCap='round';for(const[w,s]of[[7,'#17130f'],[4,'#6e665c'],[1.4,'#b8ae9e']]){g.strokeStyle=s;g.lineWidth=w;for(const x of[-25,-9,9,25]){g.beginPath();g.moveTo(48+x*.35,28);g.quadraticCurveTo(48+x*1.12,54,48+x*.35,82);g.stroke()}
   g.beginPath();g.ellipse(48,28,11,4,0,0,7);g.stroke();g.beginPath();g.ellipse(48,82,11,4,0,0,7);g.stroke();g.beginPath();g.ellipse(48,55,25,6,0,0,3.14);g.stroke()}
  return TRK[k]=c.toDataURL()}
-function trkTip(){const on=trkHas();return`<b style="color:${on?'#ffb347':'#9a9086'}">${TRK.n}${on?'':' (burnt out)'}</b><br><small>Unique · Trinket</small><br><small>${on?'When you fall with no Phoenix Feather left, it burns out and you rise where you fell, fully restored.':'It has been spent. Without it or a Phoenix Feather, death is final.'}</small><br><small>You can only carry one. Another can only be made at the Rekindling Table, in the Apothecary of ${TTH[TRK.town].n} (floor 60).</small>`}
+function trkTip(){const on=trkHas();return`<b style="color:${on?'#ffb347':'#9a9086'}">${TRK.n}${on?'':' (burnt out)'}</b><br><small>Unique · Trinket</small><br><small>${on?'When you fall with no Phoenix Feather left, it burns out and you rise where you fell, fully restored.':'It has been spent. Without it or a Phoenix Feather, death is final.'}</small><br><small>You can only carry one. Another can only be made at the Rekindling Table, in the Apothecary of ${TTH[TRK.town].n} (floor 60) and of every other town below it.</small>`}
 window.TRKCELL=function(){if(!P)return'';const on=trkHas(),n=tpAdd(trkTip());return`<button class="pc" style="border-color:${on?'#ff9a3a':'#4a4038'};${on?'box-shadow:0 0 10px #ff7a2a88':'filter:grayscale(.6)'}" onmouseenter="hovr(${n})" onmouseleave="hovr(-1)" onclick="toast('${on?'The Last Ember is lit: it will bring you back once.':'The Last Ember is burnt out. Rekindle one in '+TTH[TRK.town].n+'.'}')"><img class="ic" src="${trkIcon(on)}" alt=""><small>Trinket</small></button>`};
 
 /* ---------- the Rekindling Table ---------- */
-function rkTown(){return townIdx()%TTH.length==TRK.town}
+/* Mirefen (floors 60-79) and every other town after it */
+function rkTown(){const i=townIdx();return i>=TRK.town&&(i-TRK.town)%2==0}
 function rkSpot(){return{x:SRW-140,z:172}}
 {const _sd=shopDisp;shopDisp=window.shopDisp=function(){const r=_sd.apply(this,arguments);try{if(SHOPIN&&SHOPIN.id=='sup'&&rkTown()){const s=rkSpot();r.push({k:'emb',x:s.x,z:s.z,h:44,r:48,cr:32,bd:1,tab:'ember'})}}catch(e){}return r}}
 BENCHN.ember=['Rekindling','the Rekindling Table'];BENCHI.ember='\u{1F525}';BENCHSAY.emb=['Use the Rekindling Table','Light a new Last Ember'];
@@ -24326,6 +24329,153 @@ window.TRKWEAR=function(o,c){const {UB,lean,t,sw}=c,s=c.ws||1,ir=CHM.K('#4e4842'
  UB(x,y,z+.006+sy,.0125,.0145,.012,CHM.K('#ff8a3a'),{lo:1,n:.85,em:.9+.3*Math.sin(t*3)});UB(x+.003,y+.004,z+.012+sy,.007,.008,.007,CHM.K('#ffd98a'),{lo:1,n:.9,em:1});
  for(const q of[-1,0,1])UB(x+q*.0115,y,z+.018-Math.abs(q)*.009+sy,.0018,.0185,.0018,ir,{lo:1,n:.6});for(const q of[-1,1])UB(x,y+q*.0185,z+.006+sy,.0105,.003,.0105,ir,{lo:1,n:.8})};
 {const _p=playerMesh;playerMesh=window.playerMesh=function(){window.TRKON=trkHas()?1:0;try{return _p.apply(this,arguments)}finally{window.TRKON=0}}}
+
+
+/* ==== mod 99zz_rankstyle.js ==== */
+/* ================= COMBAT STAGE 3 (3.8.0): EVERY RANK FIGHTS ITS OWN WAY =================
+   Each rank keeps everything from the ranks under it (floor bosses, hidden bosses and commanders keep their own kits):
+   E   a heavy blow with a wind-up (marked ground);
+   D   a trait, shown before the name and on the target bar;
+   C   a marked ground attack in the family's own shape, and a spell with a cast bar that a stun or heavy hit breaks;
+   B   a second trait and a signature move;
+   A   a second phase at half health, and an enrage timer;
+   S   (above the floor's normal) a name of its own, helpers at two thirds and one third, and erupting ground;
+   SS  can't be stunned or rooted: control and damage fill a stagger bar; full, it reels for 4 s and takes 30% more;
+   SSS never rolled: at most one HUNT on a floor, asleep in its lair and announced. Very rare on the early floors.
+       Leaving it alone is fine: it never blocks the way down. Its hoard is by far the best in the game.
+   A stun during a wind-up wipes the marked ground. Packs take turns: only one ordinary monster starts a special at a time. */
+var RSTY={on:1,tok:0,TR:{},AR:{},hunt:null,
+ enr:{'-3':60,'-2':60,'-1':60,0:60,1:90,2:150,3:260,4:420,5:720},
+ hc:[[95,.08],[75,.06],[55,.04],[40,.025],[25,.012],[10,.006],[3,.003]]};
+/* ---------- traits ---------- */
+RSTY.TR={armoured:{n:'Armoured',w:3,d:'30% less from weapon skills',like:/golem|crab|skeleton|orc|bear|minotaur/},warded:{n:'Warded',w:3,d:'30% less from magic',like:/wraith|cultist|imp/},
+ swift:{n:'Swift',w:3,d:'25% faster',like:/wolf|bat|lynx|goblin|gobtaur/},vampiric:{n:'Vampiric',w:2,d:'heals when it hurts you',like:/bat|wraith|spider/},
+ volatile:{n:'Volatile',w:1.4,d:'explodes when it dies',like:/slime|imp|goblin/},shielding:{n:'Shielding',w:1.6,d:'shields its allies',like:/cultist|skeleton/},
+ frenzied:{n:'Frenzied',w:2.4,d:'40% more damage when badly hurt',like:/wolf|orc|bear|minotaur|gobtaur/}};
+/* in a party everyone must see the same ranks and traits: draw them from the floor's seed and the monster's number */
+function rsRnd(e,salt){try{const r=MP.run;if(r&&r.go&&e.nid!=null){let h=((r.go.seed>>>0)^Math.imul(e.nid+1,2654435761)^Math.imul(salt+7,40503))>>>0;h^=h>>>15;h=Math.imul(h,2246822519)>>>0;h^=h>>>13;h=Math.imul(h,3266489917)>>>0;h^=h>>>16;return(h>>>0)/4294967296}}catch(_){}return Math.random()}
+function rsBig(e){return !!(e.boss||e.hb||e.cmd||e.ally)}
+function rsTraits(e){if(e._trs)return;e._trs=1;if(e.trk==null||e.boss||e.hb||e.ally)return;let n=e.hunt?3:e.trk>=4?2:e.trk>=2?1:0;if(!n)return;const L=[],K=Object.keys(RSTY.TR);
+ for(let i=0;i<n;i++){let tot=0;const w=K.map(k=>{const T=RSTY.TR[k],v=L.includes(k)?0:T.w*(T.like.test(e.race)?2.6:1);tot+=v;return v});let t=rsRnd(e,11+i)*tot,j=0;while(j<w.length-1&&t>=w[j]){t-=w[j];j++}L.push(K[j])}
+ e.trt=L;if(L.includes('swift')){e.sp*=1.25}
+ if(!e.hunt&&!e.uq&&!e.cmd&&e.nm)e.nm=RSTY.TR[L[0]].n+' '+e.nm}
+function rsHas(e,k){return !!(e&&e.trt&&e.trt.includes(k))}
+{const _e=eLv;eLv=window.eLv=function(e){const had=e._lv!=null,r=_e.apply(this,arguments);if(!had&&RSTY.on)try{rsTraits(e);rsName(e)}catch(x){console.warn('traits',x)}return r}}
+{const _t=TBAR;TBAR=window.TBAR=function(T){const r=_t.apply(this,arguments);try{if(T&&T.trt&&T.hp>0){const s=document.querySelector('#tbar .tbn small');if(s&&!s._t)s._t=1;const w=T.trt.map(k=>RSTY.TR[k].n).join(' · ');if(s&&!s.textContent.includes(w))s.textContent+=' · '+w}}catch(_){}return r}}
+/* ---------- names for S and up ---------- */
+const RSN1=['Vor','Ghal','Mor','Skar','Dra','Uth','Zar','Kel','Hroth','Bal','Nyx','Thul','Gor','Az','Xar'],RSN2=['gath','mok','rak','vane','thar','goth','zul','dren','kash','mir','bane','rok','esh','dun'],
+ RSN3=['the Unburied','Ash-Eater','the Hollow Crown','Marrowlord','the Last Howl','Gravebreaker','the Red Tithe','Night\'s Hunger','the Unforgiven','Worldscar','of the Ninth Seal','the Oathless'];
+function rsName(e){if(e._rsn||e.trk==null||rsBig(e)||e.uq||!(e.hunt||e.trk>=6&&e.rkk>=1))return;e._rsn=1;const p=(L,s)=>L[Math.floor(rsRnd(e,s)*L.length)%L.length];e.nm=p(RSN1,21)+p(RSN2,22)+' '+p(RSN3,23)}
+/* ---------- specials ---------- */
+function rsTg(e){try{return mpTgt(e)||P}catch(_){return P}}
+/* marked ground can be stepped out of, so it hurts: about three plain blows from a normal monster, less extra from the
+   ranks whose blows are already heavy */
+const RSZK={1:2.4,2:2,3:1.7,4:1.4,5:1};
+function rsZ(e,x,y,t,r,k){k*=RSZK[e.rkk]||3;ZN.push({x:Math.max(20,Math.min(W-20,x)),y:Math.max(20,Math.min(H-20,y)),t,r,src:e,t0:Date.now(),dm:e.dm*k,sp:1})}
+function rsSay(e,s,c){FT.push({x:e.x,y:e.y-e.r-18,t:1.1,s,c:c||'#ffb070',z:14})}
+/* the family's marked attack and its signature: v = 0 marked (rank C), 1 signature (rank B and up) */
+RSTY.AR={
+ brute:{m:'Groundbreaker',g:'Earthshatter',f(e,p,a,v){if(!v){for(let j=0;j<4;j++)rsZ(e,e.x+Math.cos(a)*(46+j*50),e.y+Math.sin(a)*(46+j*50),.95+j*.14,36,1.7);return 1.3}
+   rsZ(e,e.x,e.y,1.25,96,2.4);for(let j=0;j<8;j++){const b=a+j*.785;rsZ(e,e.x+Math.cos(b)*170,e.y+Math.sin(b)*170,1.9,44,1.9)}return 1.9}},
+ skirm:{m:'Pounce',g:'Savage Hunt',f(e,p,a,v){const n=v?3:1;for(let j=0;j<n;j++)SCH.push({t:j*.75+.01,fn:()=>{if(e.dead||e.st>0||!E.includes(e))return;const q=rsTg(e),x=q.x+(q.vx||0)*.35,y=q.y+(q.vy||0)*.35;rsZ(e,x,y,.7,v?46:42,v?1.7:1.8);SCH.push({t:.62,fn:()=>{if(e.dead||e.st>0||!E.includes(e))return;if(typeof aiWalk!='function'||aiWalk(x,y)){burst(e.x,e.y,8,'#d8c8a8',90,.3,2);e.x=x+(e.x>x?18:-18);e.y=y;e.at=.3}}})}});return v?2.6:1.2}},
+ swarm:{m:'Firepots',g:'Rain of Pots',f(e,p,a,v){const n=v?9:3;for(let j=0;j<n;j++)rsZ(e,p.x+(j?R(-1,1)*(v?150:70):0),p.y+(j?R(-1,1)*(v?120:60):0),1+j*(v?.16:.25),v?42:38,1.5);return v?1.6:1.1}},
+ soldier:{m:'Shield Crash',g:'Phalanx',f(e,p,a,v){const row=(d,t)=>{for(let j=-2;j<=2;j++)rsZ(e,e.x+Math.cos(a)*d-Math.sin(a)*j*46,e.y+Math.sin(a)*d+Math.cos(a)*j*46,t,32,1.7)};row(56,1);if(v){row(120,1.45);row(184,1.9)}return v?1.9:1.2}},
+ phaser:{m:'Grave Mark',g:'Haunting',f(e,p,a,v){rsZ(e,p.x,p.y,1.1,v?60:50,1.8);if(v){for(let j=0;j<6;j++){const b=j*1.047+a;rsZ(e,p.x+Math.cos(b)*120,p.y+Math.sin(b)*120,1.6,46,1.8)}SCH.push({t:1.15,fn:()=>{if(!e.dead&&E.includes(e)&&!(e.st>0)&&typeof aiBlink=='function')aiBlink(e,rsTg(e))}})}return v?1.4:1}},
+ fanatic:{m:'Blood Circle',g:'Rite of the Ninth',f(e,p,a,v){if(!v){for(let j=0;j<5;j++){const b=j*1.257+a;rsZ(e,p.x+Math.cos(b)*66,p.y+Math.sin(b)*66,1.2,34,1.7)}return 1.2}
+   for(const b of[0,1.571,3.142,4.712])for(let j=0;j<4;j++)rsZ(e,p.x+Math.cos(b+a)*(j*58),p.y+Math.sin(b+a)*(j*58),1.05+j*.2,36,j?1.7:.6);return 1.8}}};
+RSTY.AR.none=RSTY.AR.brute;
+function rsArch(e){return RSTY.AR[AIARC[e.race]]?AIARC[e.race]:'none'}
+/* the spell a non-caster learns at rank C: broken by a stun or a heavy hit */
+const RSPELL={brute:'War Shout',soldier:'Second Wind',skirm:'Blood Howl',swarm:'Frenzy Call',phaser:'Soul Siphon',fanatic:'Dark Rite',none:'War Shout'};
+function rsCast(e){const k=rsArch(e);e._cs={t:0,T:1.7,nm:RSPELL[k],hp0:e.hp,big:1,fn(q,p){try{
+  if(k=='soldier'||k=='fanatic'){q.hp=Math.min(q.mh,q.hp+q.mh*.1);rsSay(q,'+10%','#9be39b')}
+  if(k=='phaser'){if(dist(q,p)<360){const _p=P;P=p;try{HSRC={e:q,how:'zone'};hitP(q.dm*1.4)}finally{P=_p}q.hp=Math.min(q.mh,q.hp+q.mh*.07);FX.push({x:q.x,y:q.y,r:60,t:.5,T:.5,c:'#b9a0ff',k:'nova',ty:'Shadow',sc:.9})}}
+  else for(const o of E){if(o.dead||o.ally||dist(o,q)>280||o._emp>0)continue;o._emp=8;o.dm*=1.2;rsSay(o,'Emboldened','#ffb347')}
+  FX.push({x:q.x,y:q.y,r:120,t:.5,T:.5,c:'#ffb347',k:'nova',sc:1});q.cd=Math.max(q.cd,.5)}catch(x){console.warn('spell',x)}}};e._rsh=1.7}
+/* while a special is winding up the monster stands its ground */
+{const _m=MV;MV=window.MV=function(e){if(e._rsh>0)return;return _m.apply(this,arguments)}}
+{const _m=AIR;AIR=window.AIR=function(e){if(e._rsh>0)return;return _m.apply(this,arguments)}}
+{const _m=ESTRAFE;ESTRAFE=window.ESTRAFE=function(e){if(e._rsh>0)return;return _m.apply(this,arguments)}}
+function rsStart(e,hold,cd,free){e._rsh=hold;e.wu=0;e.at=.34;e.cd=Math.max(e.cd||0,hold*.8);if(!free)RSTY.tok=1.1;return cd}
+function rsSpecials(e,dt,p){const d=dist(e,p),k=e.trk,ph=e._ph2?.7:1,slow=e.rkk<0?1.7:e.rkk==0?1.25:1,free=e.rkk>=2||e.hunt,see=!DGG||e.los!==false;
+ if(!e._sq)e._sq={h:R(2.5,6),m:R(5,10),s:R(8,14),g:R(9,16),c:R(12,18),z:4};const q=e._sq;for(const i in q)q[i]-=dt/(slow*ph);
+ if(e._cs||e._rsh>0||e.st>0||!see||d>420||e._flee>0||!free&&RSTY.tok>0)return;
+ const a=Math.atan2(p.y-e.y,p.x-e.x),A=RSTY.AR[rsArch(e)];
+ if(e.hunt&&q.c<=0&&e.hp<e.mh*.8){q.c=rsStart(e,3.1,24,1);rsZ(e,e.x,e.y,3,270,3.6);rsSay(e,'CATACLYSM: RUN!','#ff4a2a');toast(e.nm+' gathers a Cataclysm. Get clear!');shake(8);return}
+ if(k>=4&&q.g<=0){q.g=rsStart(e,A.f(e,p,a,1),R(18,24),free);rsSay(e,A.g+'!','#ff8a5a');return}
+ if(k>=3&&!e.kit&&!e.mage&&!e.cleric&&q.s<=0){q.s=R(15,20);if(!free)RSTY.tok=1.1;rsCast(e);return}
+ if(k>=3&&q.m<=0){q.m=rsStart(e,A.f(e,p,a,0),R(10,14),free);rsSay(e,A.m,'#ffc080');return}
+ if(k>=1&&q.h<=0&&!e.rng&&d<e.r+58){q.h=rsStart(e,.8,R(7,10),free);rsZ(e,e.x+Math.cos(a)*(e.r+20),e.y+Math.sin(a)*(e.r+20),.75,34+e.r*.35,1.75);rsSay(e,'!','#ffd27a')}}
+/* ---------- the tick (host or solo) ---------- */
+{const _u=update;update=window.update=function(dt){const r=_u.apply(this,arguments);try{if(!RSTY.on||!P||!started||over||camp||!E||!E.length)return r;let guest=false;try{guest=mpG()}catch(_){}
+ if(RSTY.hunt)rsHuntTick(dt,guest);if(guest)return r;if(RSTY.tok>0)RSTY.tok-=dt;
+ for(const e of E.slice()){if(e.dead||e.ally||!e._lvs)continue;if(e._rsh>0){e._rsh-=dt;if(e.st>0&&e._rsh>0){e._rsh=0;const n=ZN.length;ZN=ZN.filter(z=>!(z.src===e&&z.sp));if(ZN.length<n)rsSay(e,'Broken!','#9ad0ff')}}
+  if(e._emp>0){e._emp-=dt;if(e._emp<=0)e.dm/=1.2}
+  if(e._sw>0)e._sw-=dt;
+  if(rsBig(e))continue;
+  if(rsHas(e,'frenzied')&&!e._frz&&e.hp<e.mh*.3){e._frz=1;e.dm*=1.4;rsSay(e,'Frenzied!','#ff5a3a')}
+  if(e.trk>=7&&!(e.hunt&&RSTY.hunt&&!RSTY.hunt.woke))rsStagger(e,dt);
+  if(!e.ag)continue;const p=rsTg(e);
+  if(rsHas(e,'shielding')){e._shc=(e._shc==null?4:e._shc)-dt;if(e._shc<=0){e._shc=11;let n=0;for(const o of E)if(o!=e&&!o.dead&&!o.ally&&!o.boss&&dist(o,e)<240){o.ab=Math.max(o.ab||0,o.mh*.08);o.abt=5;n++}if(n){rsSay(e,'Shields its pack','#7ac8ff');FX.push({x:e.x,y:e.y,r:110,t:.45,T:.45,c:'#7ac8ff',k:'nova',sc:.9})}}}
+  if(e.trk>=5){
+   if(!e._ph2&&e.hp<e.mh*.5){e._ph2=1;e.dm*=1.2;e.sp*=1.15;e.st=Math.min(e.st,0);e._rsh=.9;rsZ(e,e.x,e.y,.9,e.r*3.2,1.6);rsSay(e,'Second phase!','#ff6a4a');FX.push({x:e.x,y:e.y,r:100,t:.5,T:.5,c:'#ff5a3a',k:'nova',sc:1.1});burst(e.x,e.y,22,'#ff6a4a',160,.6,3)}
+   if(e.hp<e.mh||e._ft)e._ft=(e._ft||0)+dt;const lim=RSTY.enr[e.hunt?5:e.rkk]||60;if(!e._enr&&e._ft>lim*(MP.run?.8:1)){e._enr=1;e.dm*=1.5;e.sp*=1.15;rsSay(e,'ENRAGED','#ff2a1a');shake(4)}
+   if((e._ph2||e._enr)&&Math.random()<dt*7)burst(e.x+R(-e.r,e.r),e.y+R(-e.r*.6,e.r*.3),1,e._enr?'#ff3020':'#ff8a4a',40,.7,2)}
+  if(e.hunt||e.trk>=6&&e.rkk>=1){
+   if(!e._ann&&!e.hunt&&(!DGG||e.los)){e._ann=1;toast(e.nm+', rank '+RK.N[e.trk]+', has seen you.');shake(4)}
+   for(const [i,f] of[[1,.66],[2,.33]])if(e.hp<e.mh*f&&!(e._hlp>=i)&&E.length<40){e._hlp=i;const n=e.hunt?3:2,L0=E.length;pack(e.race,0,n,e.x,e.y,HMf(),DMf());const home=rkHome(fl);E.slice(L0).forEach(x=>{x.ag=1;x.pk=e.pk;x.trk=Math.max(0,home-1);x.rkk=x.trk-home;/* fighters, never healers */if(x.cleric||x.mage){x.cleric=x.mage=0;x.kit=null;x.rng=0;x.t='grunt'}});rsSay(e,'To me!','#ffd23a')}
+   const q=e._sq;if(q&&q.z<=0&&dist(e,p)<520){q.z=e._ph2?4:6;rsZ(e,p.x,p.y,1.3,52,1.3);for(let j=0;j<2;j++)rsZ(e,p.x+R(-170,170),p.y+R(-130,130),1.3+j*.25,48,1.3)}}
+  rsSpecials(e,dt,p)}}catch(x){if(!RSTY.er){RSTY.er=x;console.warn('rankstyle',x)}}return r}}
+/* ---------- SS: stagger ---------- */
+function rsStagger(e,dt){if(e._stgT>0){e._stgT-=dt;e.st=Math.max(e.st,.1);e.mk=Math.max(e.mk>0?e.mk:0,.2);if(e._stgT<=0)e._stg=0;e._shp=e.hp;return}
+ let add=0;if(e.st>0){add+=6+e.st*9;e.st=0}if(e.rt>0){add+=8;e.rt=0}if(e._shp!=null&&e.hp<e._shp)add+=(e._shp-e.hp)/e.mh*(e.hunt?260:150);e._shp=e.hp;
+ e._stg=Math.max(0,Math.min(100,(e._stg||0)+add-dt*1.2));
+ if(e._stg>=100){e._stgT=4;e._rsh=0;delete e._cs;ZN=ZN.filter(z=>!(z.src===e&&z.sp));e.st=4;e.mk=4;rsSay(e,'STAGGERED','#9ad0ff');shake(6);FX.push({x:e.x,y:e.y,r:130,t:.5,T:.5,c:'#9ad0ff',k:'nova',sc:1.1})}}
+/* ---------- traits on hits ---------- */
+{const _h=hurt;hurt=window.hurt=function(e,k,ty,fc){try{if(e&&e.trt&&k>0){const m=typeof CK!='undefined'&&CK&&atkCat(CK)=='magic';if(m?rsHas(e,'warded'):rsHas(e,'armoured'))k*=.7}}catch(_){}return _h.call(this,e,k,ty,fc)}}
+{const _h=hitP;hitP=window.hitP=function(d){const e=typeof HSRC!='undefined'&&HSRC&&HSRC.e,h0=P.hp,p=P,r=_h.apply(this,arguments);try{if(e&&!e.dead&&rsHas(e,'vampiric')&&p.hp<h0&&!(e._sw>0)){e._sw=.6;e.hp=Math.min(e.mh,e.hp+e.mh*.03);FT.push({x:e.x,y:e.y-e.r-10,t:.6,s:'+',c:'#ff6a7a'})}}catch(_){}return r}}
+{const _d=deathE;deathE=window.deathE=function(e,g){const r=_d.apply(this,arguments);try{if(!g&&!camp&&rsHas(e,'volatile')){ZN.push({x:e.x,y:e.y,t:1.15,r:66,src:e,t0:Date.now(),dm:e.dm*1.7});rsSay(e,'Volatile!','#ff8a3a')}
+  if(!camp&&!e._ph){if(e.hunt)rsHoard(e);else if(e.trk>=6&&e.rkk>=1&&!e.boss&&!e.hb&&!e.ally)rsSpoils(e)}}catch(x){console.warn('spoils',x)}return r}}
+/* ---------- rewards ---------- */
+function rsGive(L,e){L.filter(Boolean).forEach((i,k)=>{const a=k*2.4,d=14+k*3.2;GR.push({i,x:e.x+Math.cos(a)*d,y:e.y+Math.sin(a)*d*.8})})}
+function rsSpoils(e){const il=ilv(),ss=e.trk>=7;rsGive([gear(il+3,2),{k:'mat',t:'ess',n:ss?2:1},ss?{k:'mat',t:'core',n:1}:null,Math.random()<(ss?.35:.12)?gear(il+4,3):null],e)}
+function rsHoard(e){const f0=fl,il=ilv();let L=[];/* the early floors cap rarity: the hoard ignores that */try{fl=Math.max(fl,30);for(let i=0;i<4;i++)L.push(gear(il+5,3));L.push(mkNamed(il+6,P.cls));for(let i=0,t=0;i<2&&t<400;t++){const s=setDrop({boss:1},il+3);if(s){L.push(s);i++}}}finally{fl=f0}
+ L.push({k:'mat',t:'core',n:6},{k:'mat',t:'ess',n:12});g2Init();P.hb.heartbloom=(P.hb.heartbloom||0)+10;P.hb.starlily=(P.hb.starlily||0)+10;P.cm=P.cm||{};P.cm.starmetal=(P.cm.starmetal||0)+5;
+ if(relRoom({k:'feather'}))relPut({k:'feather',n:1});const g=60000+2500*fl;P.gold+=g;P.sss=(P.sss||0)+1;
+ /* at least two whole levels */
+ P.xp+=Math.round(need()*2.2);let n=0;while(P.xp>=need()&&n++<60){P.xp-=need();P.lv++;P.pts+=2;P.sp++}P.hp=mxh();P.mp=mxm();
+ rsGive(L,e);mkChest(e.x,e.y+60,3,{tr:false});mkChest(e.x+70,e.y+50,3,{tr:false});mkChest(e.x-70,e.y+50,3,{tr:false});
+ for(let k=0;k<5;k++)SCH.push({t:k*.22+.01,fn:()=>{fx(e.x+R(-60,60),e.y+R(-40,40),110,k%2?'#fff08a':'#ffb347');burst(e.x,e.y,40,'#fff08a',260,1.1,3,-20)}});shake(14);
+ toast('☠ '+e.nm+' is slain! Its hoard is yours: '+g.toLocaleString()+' Cinders, a Phoenix Feather, legendary gear and rare materials.');RSTY.hunt=null}
+/* ---------- the SSS hunt ---------- */
+function rsHuntP(f){if(f%10==0)return 0;for(const[a,p]of RSTY.hc)if(f>=a)return p;return 0}
+{const _s=spawn;spawn=window.spawn=function(){const r=_s.apply(this,arguments);RSTY.hunt=null;RSTY.tok=0;try{if(RSTY.on&&!camp&&!BENCH_())rsHunt(Math.random()<(RSTY.force?1:rsHuntP(fl)))}catch(x){console.warn('hunt',x)}return r}}
+function BENCH_(){try{return !!(BENCH&&BENCH.run)}catch(_){return false}}
+function rsHunt(go){if(!go||!DGR||DGR.length<5)return;const rs=DGR.slice(Math.max(2,Math.floor(DGR.length/3)),-1).filter(q=>q!==DGX.cmdRoom&&!q.sm&&q!==DGX.sec);if(!rs.length)return;
+ rs.sort((a,b)=>b.w*b.h-a.w*a.h);const rm=rs[0],pool=['orc','minotaur','wraith','cultist','bear','skeleton','golem','gobtaur'].filter(q=>RD[q]&&AIARC[q]),race=pick(pool);
+ E=E.filter(e=>e.boss||e.hb||e.cmd||e.uq||Math.hypot(e.x-rm.px,e.y-rm.py)>230);const n0=E.length;pack(race,0,1,rm.px,rm.py,HMf(),DMf());const e=E[E.length-1];if(!e||E.length==n0)return;
+ e.t='brute';e.rng=0;e.mage=e.cleric=0;e.kit=null;e.mut=0;e.wd=0;e.hunt=1;e.trk=8;e.rkk=5;e.r=Math.round(e.r*1.75);e.sp=Math.max(e.sp,78);e.x=rm.px;e.y=rm.py;e.ag=0;e.pk=-77;try{push(e,e.r)}catch(_){}
+ RSTY.hunt={e,hx:e.x,hy:e.y,told:0,t:0};ETO=E.length-1;try{mmRebuild()}catch(_){}}
+function rsHuntTick(dt,guest){const h=RSTY.hunt,e=h.e;if(e.dead||!E.includes(e)){if(e.dead||h.t>5)RSTY.hunt=null;h.t+=dt;return}h.t+=dt;
+ if(h.told==0&&h.t>3.5){h.told=1;toast('☠ SSS HUNT: '+(e.nm||'something terrible')+' sleeps on this floor. You don\'t have to fight it. If you do, bring everything.');shake(10)}
+ if(guest)return;
+ /* sized like a boss, for a long fight at your own pace against tough monsters, never less than its rank */
+ if(!e._hsz&&e._lvs){e._hsz=1;try{const pc=bxPace(),b0=e.mh;if(pc>0){const H=Math.max(b0,Math.min(b0*20,pc*420*(MP.hs||1)));e.hp=H*(e.hp/e.mh);e.mh=H}else{e.mh*=2.5;e.hp*=2.5}}catch(_){}}
+ const p=rsTg(e),d=dist(e,p);
+ if(!h.woke){if(e.hp<e.mh-.5||d<165&&(!DGG||e.los)){h.woke=1;e.ag=1;toast(e.nm+' WAKES.');shake(14);FX.push({x:e.x,y:e.y,r:190,t:.7,T:.7,c:'#fff08a',k:'nova',sc:1.3});AUD.hurt&&0}else{e.ag=0;e.cd=Math.max(e.cd||0,.6);e.st=Math.max(e.st>0?e.st:0,.12);if(Math.random()<dt*1.2)FT.push({x:e.x+R(-6,6),y:e.y-e.r-14,t:1.2,s:'z',c:'#c9b46a'})}return}
+ /* run far enough and it goes home and heals */
+ if(d>950){h.far=(h.far||0)+dt;if(h.far>5){e.hp=Math.min(e.mh,e.hp+e.mh*.06*dt);if(e.hp>=e.mh){h.woke=0;h.far=0;e.ag=0;e._ph2=0}}}else h.far=0;
+ if(Math.random()<dt*9)burst(e.x+R(-e.r,e.r),e.y+R(-e.r*.7,e.r*.4),1,Math.random()<.5?'#fff08a':'#3a2a10',50,.9,3)}
+/* ---------- overhead: names of S and up, and the stagger bar ---------- */
+function rsDraw(){requestAnimationFrame(rsDraw);try{const c3_=document.getElementById('c3');let c=document.getElementById('rsov');const L=P&&started&&!camp&&!over&&E?E.filter(e=>!e.dead&&!e.ally&&e._lvs&&(e.hunt||e._rsn||e.trk>=7&&e.ag&&!rsBig(e))&&(!DGG||e.vs>0||e.los)):[];
+ if(!L.length||!c3_){if(c&&c._on){c._on=0;c.style.display='none'}return}
+ if(!c){c=document.createElement('canvas');c.id='rsov';c.style.cssText='position:fixed;pointer-events:none;z-index:28;background:transparent;border:0';document.body.appendChild(c)}
+ const r=c3_.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);if(c.width!=w||c.height!=h){c.width=w;c.height=h}Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:w+'px',height:h+'px',display:'block'});c._on=1;
+ const g=c.getContext('2d');g.clearRect(0,0,w,h);g.textAlign='center';const sx=w/(c3_.width||w),sy=h/(c3_.height||h);
+ for(const e of L){const s=scr3(e.x,e.y,(e.r||12)*3.9+(window.GHT?GHT(e.x,e.y):0));if(!s)continue;const x=s.x*sx,y=s.y*sy;if(x<-80||x>w+80||y<-20||y>h+20)continue;
+  if(e._rsn||e.hunt){const R_=RKS[e.trk]||RKS[8];g.font=(e.hunt?'bold 17px':'bold 13px')+' Georgia,serif';g.lineWidth=4;g.strokeStyle='#000c';const tx=(e.hunt?'☠ ':'')+R_[1]+'  '+e.nm;if(e.hunt){g.shadowColor='#ffb020';g.shadowBlur=12}g.strokeText(tx,x,y-14);g.fillStyle=R_[2];g.fillText(tx,x,y-14);g.shadowBlur=0}
+  if(e.trk>=7&&e.ag){const f=e._stgT>0?e._stgT/4:(e._stg||0)/100,W_=e.hunt?96:58;g.fillStyle='#000b';g.fillRect(x-W_/2-1,y-9,W_+2,6);g.fillStyle=e._stgT>0?'#e8f6ff':'#6ab8ff';g.fillRect(x-W_/2,y-8,W_*Math.min(1,f),4)}}}catch(_){}}
+requestAnimationFrame(rsDraw);
 
 
 </script></body></html>
