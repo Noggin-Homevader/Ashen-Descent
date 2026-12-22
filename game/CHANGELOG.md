@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.9.0
+
+Every tenth floor is now held by its own Floor Guardian, a named champion with a fight you can learn. Each has a fixed set of attacks, more phases and less mercy the deeper you go, and is stronger than anything before it. Watch the bar at the top: it names each attack and tells you how to answer it. Stand in the light, break the soul anchors, and stagger it out of its Chant of Ruin. Stuns and damage fill its stagger bar; when it falls, give it everything. Take too long and it goes berserk. The first victory over each Guardian pays a much larger hoard.
+
 ## 3.8.0
 
 Monsters now fight by rank. E winds up a heavy blow. D has a trait such as Armoured, Swift or Volatile. C adds a marked ground attack and a spell you can break. B adds a second trait and a signature move. A has a second phase and an enrage timer. S has a name, calls helpers and erupts the ground. SS can't be stunned: fill its stagger bar to bring it down. Stun a monster during its wind-up to cancel the attack. SSS monsters no longer turn up at random: they are very rare hunts that sleep on a floor, never block your way, and guard a massive hoard. The Rekindling Table now stands in Mirefen and every other town after it.

@@ -5304,6 +5304,7 @@ function mpHook2(rm){
   if(d.k=='gack'){try{giftAck(m.peer,d)}catch(e){mpErr(e)}return}
   if(d.k=='hl'){try{mpHealIn(m.peer,d)}catch(e){mpErr(e)}return}
   if(d.k=='rv'){try{mpReviveIn(m.peer,d)}catch(e){mpErr(e)}return}
+  if(d.k=='gd'){if(MP.run&&!MP.run.host&&m.peer===MP.run.hostPeer&&window.GDIN)GDIN(d);return}
   if(d.k=='rvall'){if(MP.run&&!MP.run.host&&m.peer===MP.run.hostPeer)try{mpReviveAll()}catch(e){mpErr(e)}return}
   if(d.k=='bf'){if(MP.run)try{mpBuffIn(m.peer,d)}catch(e){mpErr(e)}return}
   if(d.k=='cb'){if(MP.run&&mpMember(m.peer)){const g=MP.gh[m.peer],i_=String(d.id||'');if(g)g.cb=i_&&S[i_]?{id:i_,t0:performance.now(),T:Math.max(.2,Math.min(6,+d.T||1))}:null}return}
@@ -24476,6 +24477,158 @@ function rsDraw(){requestAnimationFrame(rsDraw);try{const c3_=document.getElemen
   if(e._rsn||e.hunt){const R_=RKS[e.trk]||RKS[8];g.font=(e.hunt?'bold 17px':'bold 13px')+' Georgia,serif';g.lineWidth=4;g.strokeStyle='#000c';const tx=(e.hunt?'☠ ':'')+R_[1]+'  '+e.nm;if(e.hunt){g.shadowColor='#ffb020';g.shadowBlur=12}g.strokeText(tx,x,y-14);g.fillStyle=R_[2];g.fillText(tx,x,y-14);g.shadowBlur=0}
   if(e.trk>=7&&e.ag){const f=e._stgT>0?e._stgT/4:(e._stg||0)/100,W_=e.hunt?96:58;g.fillStyle='#000b';g.fillRect(x-W_/2-1,y-9,W_+2,6);g.fillStyle=e._stgT>0?'#e8f6ff':'#6ab8ff';g.fillRect(x-W_/2,y-8,W_*Math.min(1,f),4)}}}catch(_){}}
 requestAnimationFrame(rsDraw);
+
+
+/* ==== mod 99zzg_guardian.js ==== */
+/* ================= FLOOR GUARDIANS (3.9.0) =================
+   Every tenth floor is held by its Guardian: a named champion, always the same one on the same floor, so its fight can be
+   learned. It is the hardest thing met up to that floor.
+   - A fight is a fixed ROTATION of mechanics (GDM), not random skills. Each phase adds one and shortens the pause between
+     them. Deeper Guardians have more phases, more mechanics and hit harder.
+   - It can't be stunned or rooted. Stuns, damage and broken chants fill its STAGGER bar; full, it falls for 6 s and takes
+     30% more.
+   - Some mechanics must be ANSWERED, not just dodged: stand in the light, break the anchors, stagger it out of its chant.
+   - Health is set for a long fight at your own pace (GDN.secs), scaled by the party. Past its time limit it goes berserk.
+   - Leave the hall and it heals.
+   GDN.size (1 = a party of up to five) is where 10-player raid versions will plug in. */
+var GDN={gapA:{anchors:80,doom:55,light:38,adds:45},on:1,e:null,size:1,safe:[],cast:null,hud:null};
+/* race, name, title, element, colour, scale, rotation: the first two open the fight, each phase adds the next */
+GDN.L=[
+ {race:'orc',nm:'Grumthar',ti:'the Gatebreaker',el:'Earth',col:'#d6a25a',r:50,rot:['cleave','slams','adds'],hi:'So the gate opens. It will close on you.'},
+ {race:'spider',nm:'Sythra',ti:'Queen of Threads',el:'Nature',col:'#8be07c',r:52,rot:['mark','cleave','adds','rings'],hi:'So many legs have walked in. None walked out.'},
+ {race:'skeleton',nm:'Vael',ti:'the Unlit King',el:'Death',col:'#7affb0',r:52,rot:['cleave','rings','anchors','doom'],hi:'Kneel. You will be easier to bury.'},
+ {race:'minotaur',nm:'Cinderhorn',ti:'Lord of the Maze',el:'Fire',col:'#ff7a3a',r:56,rot:['charge','cleave','mark','rings','light'],hi:'The maze has no way out. I ate it.'},
+ {race:'wraith',nm:'The Drowned Cantor',ti:'Voice Below the Tide',el:'Water',col:'#6fc0ff',r:54,rot:['mark','rings','doom','light','beams'],hi:'Listen. The water still sings your name.'},
+ {race:'cultist',nm:'Morvessa',ti:'the Blood Abbess',el:'Shadow',col:'#e0506a',r:52,rot:['mark','cleave','anchors','doom','light'],hi:'Your blood remembers me, child.'},
+ {race:'golem',nm:'Ironwake',ti:'the Sleepless Engine',el:'Lightning',col:'#ffe26a',r:62,rot:['slams','beams','charge','anchors','rings','doom'],hi:'INTRUDERS: FIVE. CORRECTION: ZERO.'},
+ {race:'bear',nm:'Old Frostmaw',ti:'Who Ate the Winter',el:'Ice',col:'#a8e6ff',r:62,rot:['charge','slams','pull','light','rings','adds'],hi:'...'},
+ {race:'gobtaur',nm:'Kharzul',ti:'the Stormhoof',el:'Wind',col:'#c8f8e8',r:60,rot:['charge','beams','mark','pull','light','doom'],hi:'Run. I like it better when they run.'},
+ {race:'dragon',nm:'Azhrakar',ti:'the Ashen Wyrm',el:'Fire',col:'#ff5a2a',r:70,rot:['cleave','slams','beams','light','anchors','rings','doom'],hi:'I burned this place once. I kept what was worth keeping.'},
+ {race:'imp',nm:'The Ninth Seal',ti:'Unbroken',el:'Arcane',col:'#c8a0ff',r:58,rot:['rings','beams','anchors','pull','doom','light','mark'],hi:'Eight others held. Then you came to me.'},
+ {race:'wraith',nm:'Nihaal',ti:'the Last Floor',el:'Shadow',col:'#b9a0ff',r:66,rot:['pull','rings','light','beams','anchors','doom','mark','charge'],hi:'There is nothing under me. There is nothing after me.'}];
+function gdTier(f){return Math.max(1,Math.floor((f||fl)/10))}
+function gdDef(f){const t=gdTier(f),n=GDN.L.length,i=(t-1)%n,asc=Math.floor((t-1)/n);return Object.assign({t,asc},GDN.L[i],asc?{nm:GDN.L[i].nm+' '+['','Ascended','Unbound','Eternal'][Math.min(3,asc)]}:{})}
+function gdPhases(t){return t<=1?2:t<=4?3:t<=8?4:5}
+GDN.secs=t=>Math.min(360,150+16*t);
+/* ---------- raising the Guardian: it takes the place of the old random boss ---------- */
+{const _s=spawn;spawn=window.spawn=function(){const r=_s.apply(this,arguments);GDN.e=null;GDN.safe=[];GDN.cast=null;try{if(GDN.on&&!camp&&fl%10==0){const o=E.find(e=>e.boss);if(o)gdRaise(o)}}catch(x){console.warn('guardian',x)}return r}}
+function gdRaise(o){const D=gdDef(),x=o.x,y=o.y;E=E.filter(e=>e!==o);add('brute',HMf()*9,DMf()*1.5,D.race,'boss');const e=E[E.length-1];
+ if(D.race=='dragon'){e.dr={k:'elder',s:'ember'}}
+ e.x=x;e.y=y;e.ag=0;e.r=D.r;e.sp=88+2*Math.min(12,D.t);e.nm=D.nm+', '+D.ti;e.gd=D.t;e.rng=0;e.ar=Math.min(e.ar||0,.2);
+ e.bv={el:D.el,ty:D.el,pre:'',col:D.col,sk:['slam','quake','rain'],pa:'brutal'};e.ph=0;e.rg=0;e.brw=0;e.tr=0;e.bq=[99,99,99];e.bann=1;e._bx=1;e._bxe=1;
+ GDN.e=e;return e}
+/* ---------- helpers ---------- */
+function gdC(){const a=DGR&&DGR[2];return a&&DGX.boss?{x:a.px,y:a.py,rx:a.w*CSZ/2-60,ry:a.h*CSZ/2-60}:{x:W/2,y:H/2,rx:W/2-60,ry:H/2-60}}
+function gdZ(e,x,y,t,r,k){ZN.push({x:Math.max(20,Math.min(W-20,x)),y:Math.max(20,Math.min(H-20,y)),t,r,src:e,t0:Date.now(),dm:e.dm*k,gd:1})}
+function gdClr(e){ZN=ZN.filter(z=>!z.gd);GDN.safe=[]}
+/* a blow worth a share of the target's own health, whatever armour they wear (shields and guards still work) */
+function gdLvK(e){try{const g=rkHeroLv()-(e._lv||eLv(e));return g>0?Math.max(.8,1-.08*Math.sqrt(g)):Math.min(1.6,1+.1*Math.sqrt(-g))}catch(_){return 1}}
+function gdPct(e,f){HSRC={e,how:'zone',pct:1};if(P.ghost){mpHitGhost(P,(P.mh||mxh())*f*1.5);return}try{const s=st(),AK=1.5*(20+7.6*((window.ELV||P.lv)+3));P.iv=0;hitP(mxh()*f*(AK+s.arm)/AK/gdLvK(e))}catch(_){hitP(mxh()*f)}}
+function gdAll(fn){mpEach(fn)}
+function gdPl(){const L=[];gdAll(()=>L.push(P));return L}
+function gdSay(e,s){FT.push({x:e.x,y:e.y-e.r-26,t:1.4,s,c:e.bv.col,z:19})}
+function gdBoom(x,y,r,c){FX.push({x,y,r,t:.6,T:.6,c,k:'nova',sc:1.3});burst(x,y,40,c,260,.9,3)}
+/* ---------- mechanics: go() starts it and returns its length; end() runs when it completes ---------- */
+var GDM={
+ cleave:{n:'Rending Sweep',tip:'Get behind it',go(e,p){const a=Math.atan2(p.y-e.y,p.x-e.x);e._ga=a;for(let i=-3;i<=3;i++)for(let j=0;j<4;j++)gdZ(e,e.x+Math.cos(a+i*.27)*(e.r+18+j*54),e.y+Math.sin(a+i*.27)*(e.r+18+j*54),1.35,34+j*4,1.7);return 1.5}},
+ slams:{n:'Sundering Steps',tip:'Keep moving',go(e){const n=3+Math.min(3,e.ph);for(let k=0;k<n;k++)SCH.push({t:k*.75+.01,fn:()=>{if(!gdOk(e))return;gdAll(()=>gdZ(e,P.x+(P.vx||0)*.35,P.y+(P.vy||0)*.35,.95,62,1.6))}});return n*.75+.5}},
+ rings:{n:'In, Then Out',tip:'Stand close, then get away',go(e){const k=e.ph>=2,T=1.6;for(const[R_,n,r]of[[150,12,46],[232,18,48],[316,24,50]])for(let i=0;i<n;i++)gdZ(e,e.x+Math.cos(i/n*6.2832)*R_,e.y+Math.sin(i/n*6.2832)*R_,T,r,2);
+   gdZ(e,e.x,e.y,T+1.35,138,2.4);if(k)SCH.push({t:T+.4,fn:()=>{if(gdOk(e))gdAll(()=>gdZ(e,P.x,P.y,1.5,48,1.5))}});return T+1.5}},
+ beams:{n:'Turning Spokes',tip:'Turn with the spokes',go(e){const arms=e.ph>=3?4:3,dir=Math.random()<.5?-1:1,a0=Math.random()*6.28,N=9;for(let k=0;k<N;k++)SCH.push({t:k*.42+.01,fn:()=>{if(!gdOk(e))return;for(let m=0;m<arms;m++){const a=a0+m/arms*6.2832+dir*k*.3;for(let j=0;j<6;j++)gdZ(e,e.x+Math.cos(a)*(e.r+30+j*66),e.y+Math.sin(a)*(e.r+30+j*66),.95,37,1.5)}}});return N*.42+.9}},
+ mark:{n:'Brand',tip:'Carry the fire away from the middle',go(e){gdAll(()=>{const q=P;FT.push({x:P.x,y:P.y-40,t:1.4,s:'BRANDED',c:e.bv.col,z:18});for(let k=0;k<3;k++)SCH.push({t:.9+k*.9,fn:()=>{if(!gdOk(e))return;const x=q.x,y=q.y,L=9+e.ph*2;for(let j=0;j<L;j++)SCH.push({t:j*1.25+.01,fn:()=>{if(gdOk(e))gdZ(e,x,y,1.2,50,j?1:1.5)}})}})});return 3.2}},
+ charge:{n:'Stampede',tip:'Sidestep the line',go(e,p){const n=2+(e.ph>=2?1:0);for(let k=0;k<n;k++)SCH.push({t:k*1.7+.01,fn:()=>{if(!gdOk(e))return;const L=gdPl(),q=L[Math.floor(Math.random()*L.length)]||P,a=Math.atan2(q.y-e.y,q.x-e.x),D=Math.min(620,Math.hypot(q.x-e.x,q.y-e.y)+190),x0=e.x,y0=e.y,c=gdC();e._ga=a;for(let j=1;j*58<=D;j++)gdZ(e,x0+Math.cos(a)*j*58,y0+Math.sin(a)*j*58,.95,46,2.1);
+     let x1=Math.max(c.x-c.rx,Math.min(c.x+c.rx,x0+Math.cos(a)*D)),y1=Math.max(c.y-c.ry,Math.min(c.y+c.ry,y0+Math.sin(a)*D));e._dash={t:-.9,T:.42,x0,y0,x1,y1}}});return n*1.7+.3}},
+ pull:{n:'Hungering Dark',tip:'Run against the pull, then out',go(e){e._pull=2.4;gdZ(e,e.x,e.y,3.5,215,2.6);return 3.7}},
+ adds:{n:'Call the Guard',tip:'Kill the guard before it digs in',go(e){if(E.length<40){const L0=E.length,n=2+Math.min(3,Math.ceil(e.gd/3))+Math.round((MP.hs||1)-1);pack(e.race=='dragon'||e.race=='golem'?'imp':e.race,0,n,e.x,e.y,HMf(),DMf());const home=rkHome(fl);E.slice(L0).forEach((x,i)=>{x.ag=1;x.bm=e;x.trk=Math.max(0,home-1);x.rkk=x.trk-home;const a=i/n*6.28;x.x=e.x+Math.cos(a)*120;x.y=e.y+Math.sin(a)*120})}return 1.4}},
+ /* answered */
+ anchors:{n:'Soul Anchors',tip:'Break the anchors!',ans:1,T:26,go(e){const c=gdC(),n=3+(e.gd>=8?1:0)+(MP.hs>2?1:0),a0=Math.random()*6.28;for(let i=0;i<n;i++){const a=a0+i/n*6.2832;add('grunt',1,1,'imp','');const q=E[E.length-1];Object.assign(q,{anc:1,nm:'Soul Anchor',x:c.x+Math.cos(a)*330,y:c.y+Math.sin(a)*300,sp:0,rng:0,mage:0,cleric:0,kit:null,mut:0,r:20,_lvs:1,trk:0,rkk:-3,_trs:1,ag:1,cd:1e9,dm:0,dg:0,ar:0,xp:0,bm:e,sh:0,col:e.bv.col,pk:-88});q._lv=e._lv||1;q.mh=q.hp=Math.max(5,(e._b0||e.mh)*.018)}e._anc=1;return this.T},
+  tick(e,dt){const n=E.filter(q=>q.anc&&!q.dead).length;if(!n){e._anc=0;gdStagAdd(e,35);gdSay(e,'The anchors break!');return'win'}e.hp=Math.min(e.mh,e.hp+e.mh*.0022*n*dt)},
+  end(e){const n=E.filter(q=>q.anc&&!q.dead).length;if(!n)return;E.forEach(q=>{if(q.anc)q.dead=1});E=E.filter(q=>!q.anc);e._anc=0;gdBoom(e.x,e.y,420,e.bv.col);shake(14);toast(e.nm+' drinks the anchors dry!');e.hp=Math.min(e.mh,e.hp+e.mh*.03*n);gdAll(()=>gdPct(e,.2+.14*n))}},
+ doom:{n:'Chant of Ruin',tip:'Stagger it before the chant ends!',ans:1,T:11,go(e){e._dm0=e.hp;e._dmN=0;return this.T-Math.min(2.5,e.gd*.2)},
+  tick(e){/* the chant breaks at a set share of its health in damage, or on stuns */const need=e.mh*(.032+.0012*e.gd);e._dmN=Math.min(1,(e._dmN>1?1:0)+(e._dm0-e.hp)/need+(e._dmS||0));if(e._dmN>=1){e._dmS=0;gdFall(e,5,'Chant broken!');return'win'}},
+  end(e){e._dmS=0;gdBoom(e.x,e.y,520,e.bv.col);shake(18);toast('The chant is finished.');gdAll(()=>gdPct(e,Math.min(.9,.55+.03*e.gd)))}},
+ light:{n:'World Goes Dark',tip:'Stand in the light!',ans:1,T:5.2,go(e){const p=gdPl()[0]||P,c=gdC(),n=e.ph>=3?1:2,T=this.T-Math.min(1.4,e.gd*.12);GDN.safe=[];for(let i=0;i<n;i++){const a=Math.random()*6.28,d=170+Math.random()*110;GDN.safe.push({x:Math.max(c.x-c.rx+80,Math.min(c.x+c.rx-80,p.x+Math.cos(a)*d*(i?-1:1))),y:Math.max(c.y-c.ry+80,Math.min(c.y+c.ry-80,p.y+Math.sin(a)*d*(i?-1:1))),r:62,t:T,T})}return T},
+  end(e){const S=GDN.safe;GDN.safe=[];gdBoom(e.x,e.y,560,'#301830');shake(16);gdAll(()=>{if(!S.some(s=>dist(s,P)<s.r+4))gdPct(e,Math.min(.95,.6+.03*e.gd));else FT.push({x:P.x,y:P.y-36,t:.9,s:'Safe',c:'#ffe9a0',z:15})})}}};
+function gdOk(e){return !e.dead&&E.includes(e)&&!(e._fall>0)&&!over}
+/* ---------- stagger ---------- */
+function gdStagAdd(e,v){if(!(e._fall>0))e._stg=Math.min(100,(e._stg||0)+v)}
+function gdFall(e,t,s){e._fall=t;e._stg=100;GDN.cast=null;e._dash=null;e._pull=0;gdClr(e);e.mk=t;gdSay(e,s||'STAGGERED');toast(e.nm+' is down: everything you have!');shake(10);FX.push({x:e.x,y:e.y,r:170,t:.6,T:.6,c:'#9ad0ff',k:'nova',sc:1.2});gdSync(1)}
+/* ---------- the fight ---------- */
+function gdRot(e){const D=gdDef(),n=Math.min(D.rot.length,2+e.ph+(D.t>=6?1:0));return D.rot.slice(0,n)}
+function gdStart(e,k,p){const M=GDM[k];gdClr(e);const T=M.go(e,p);GDN.cast={k,t:0,T};e.at=.34;e.wu=0;gdSay(e,M.n+'!');if(M.ans){toast(M.tip);shake(5)}try{AUD.cast&&0}catch(_){}gdSync(1)}
+{const _B=BOSSAI;BOSSAI=window.BOSSAI=function(e,d,dx,dy,dt){if(!e.gd||!GDN.on)return _B.apply(this,arguments);if(e.dead||mpG())return false;return gdAI(e,d,dx,dy,dt)}}
+function gdAI(e,d,dx,dy,dt){const D=gdDef(),NP=gdPhases(D.t);
+ if(!e._in){if(DGG&&!e.los&&d>520)return true;e._in=1;e._gt=0;e._gap=3.2;e._ri=0;gdIntro(D);gdSync(1)}
+ e._gt+=dt;e.st=0;
+ if(e.tr>0){e.tr=Math.max(0,e.tr-dt);return true}
+ if(e._fall>0)return true;
+ /* phases */
+ const nx=1-(e.ph+1)/NP;if(e.ph<NP-1&&e.hp<=e.mh*nx&&!(GDN.cast&&GDM[GDN.cast.k].ans)){e.hp=Math.max(e.hp,e.mh*(nx-.01));e.ph++;e.tr=2;GDN.cast=null;e._dash=null;e._pull=0;gdClr(e);e.dm*=1.08;e._gap=1.2;const R_=gdRot(e);e._ri=R_.length-1;/* open the phase with what is new */
+  gdSay(e,'PHASE '+(e.ph+1));toast(e.nm+': phase '+(e.ph+1)+' of '+NP+'. New: '+GDM[R_[R_.length-1]].n+'.');gdBoom(e.x,e.y,200,e.bv.col);shake(12);gdSync(1);return true}
+ /* berserk */
+ if(!e._bz&&e._gt>GDN.secs(D.t)*1.9){e._bz=1;e.dm*=2;e.sp*=1.25;toast(e.nm+' goes BERSERK. End it now!');gdSay(e,'BERSERK');shake(16);gdSync(1)}
+ if(e._pull>0){e._pull-=dt;gdAll(()=>{const l=dist(P,e);if(l>e.r+14&&!P.ghost){const v=Math.min(118,60+e.gd*5)*dt;P.x+=(e.x-P.x)/l*v;P.y+=(e.y-P.y)/l*v}})}
+ if(e._dash){const q=e._dash;q.t+=dt;if(q.t>0){const u=Math.min(1,q.t/q.T);e.x=q.x0+(q.x1-q.x0)*u;e.y=q.y0+(q.y1-q.y0)*u;if(Math.random()<.6)burst(e.x,e.y,3,e.bv.col,80,.4,3);if(u>=1){e._dash=null;shake(6)}}}
+ const c=GDN.cast;if(c){const M=GDM[c.k];c.t+=dt;for(const s of GDN.safe)s.t-=dt;if(M.tick){const w=M.tick(e,dt);if(w=='win'){if(GDN.cast)GDN.cast=null;e._gap=Math.max(e._gap||0,2.5);gdSync(1);return true}}
+  if(c.t>=c.T){GDN.cast=null;if(M.end)M.end(e);e._gap=Math.max(2.1,4.4-.45*e.ph-.08*e.gd);gdSync(1)}
+  /* anchors let it keep fighting; everything else holds it in place */
+  return c.k!='anchors'}
+ e._gap-=dt;if(e._gap<=0){const R_=gdRot(e);let k=R_[e._ri%R_.length];e._ri++;/* the answered ones need time between them */e._gu=e._gu||{};for(let i=0;i<R_.length&&(GDN.gapA[k]||0)>e._gt-(e._gu[k]??-999);i++){k=R_[e._ri%R_.length];e._ri++}e._gu[k]=e._gt;gdStart(e,k,P);return true}
+ return false}
+/* stagger, falling, sizing, leaving the hall: every frame, asleep or not */
+{const _u=update;update=window.update=function(dt){const r=_u.apply(this,arguments);try{const e=GDN.e;if(!e||camp||over&&!MP.run||!started)return r;if(e.dead||!E.includes(e)){if(e.dead&&!e._gone){e._gone=1;GDN.cast=null;gdClr(e);E.forEach(q=>{if(q.anc)q.dead=1});E=E.filter(q=>!q.anc)}return r}
+ let guest=false;try{guest=mpG()}catch(_){}if(guest){if(GDN.cast)GDN.cast.t+=dt;for(const s of GDN.safe)s.t-=dt;GDN.safe=GDN.safe.filter(s=>s.t>0);if(e._fall>0)e._fall-=dt;return r}
+ if(e._lvs&&!e._gsz){e._gsz=1;/* strength comes from the floor alone, not from the race it wears */
+  const L_=rkMLV(fl),b0=RK.HOMEHITS*rkRefDmg(L_)*RK.HP[3]*RK.BOSSX*(MP.hs||1);e.dm=RK.HOMEDMG/SCALE2.TAKEN*rkRefHP(L_)*RK.DM[3]*RK.BOSSD*(MP.ds||1);const pc=typeof bxPace=='function'?bxPace():0,T=e.gd,hs=MP.hs||1;let H=pc>0?pc*GDN.secs(T)*hs*.85:b0*(.8+.03*T);H=Math.max(b0*.55,Math.min(b0*30,H));e.mh=e.hp=H;e._b0=H;e.dm*=1.05+.035*T}
+ if(!e._in)return r;
+ if(e.st>0){gdStagAdd(e,3+e.st*5);if(GDN.cast&&GDN.cast.k=='doom')e._dmS=(e._dmS||0)+.05+e.st*.06;e.st=0}if(e.rt>0){gdStagAdd(e,4);e.rt=0}e.sl=Math.min(e.sl||0,.4);
+ if(e._ghp!=null&&e.hp<e._ghp&&!(e._fall>0))gdStagAdd(e,(e._ghp-e.hp)/e.mh*170);e._ghp=e.hp;
+ if(e._fall>0){e._fall-=dt;e._stg=Math.max(0,e._fall/6*100);if(e._fall<=0){e._fall=0;e._stg=0;e._gap=1.6;gdSync(1)}}else if(e._stg>=100&&!(e.tr>0)&&!(GDN.cast&&GDM[GDN.cast.k].ans))gdFall(e,6);
+ /* nobody left in the hall: it recovers */
+ let near=0;gdAll(()=>{if(dist(P,e)<1150)near=1});e._far=near?0:(e._far||0)+dt;if(e._far>4&&e.hp<e.mh){e.hp=Math.min(e.mh,e.hp+e.mh*.05*dt)}
+ GDN.sy=(GDN.sy||0)-dt;if(GDN.sy<=0){GDN.sy=.7;gdSync()}}catch(x){if(!GDN.er){GDN.er=x;console.warn('guardian',x)}}return r}}
+/* its plain swings are a steady pressure, not the danger; and no single marked blow takes a full health bar before it goes berserk */
+{const _h=hitP;hitP=window.hitP=function(d){try{const h=HSRC,e=h&&h.e;if(e&&e.gd){if(h.how=='melee'||h.how=='charge')d*=.42;else if(h.how=='zone'&&!e._bz&&!P.ghost){const AK=1.5*(20+7.6*((window.ELV||P.lv)+3));d=Math.min(d,mxh()*(h.pct?.95:.85)*(AK+st().arm)/AK/gdLvK(e))}}}catch(_){}return _h.call(this,d)}}
+/* anchors shield it */
+{const _h=hurtApply;hurtApply=window.hurtApply=function(e,d,c,ty,fc){if(e&&e.gd&&e._anc)d*=.12;return _h.call(this,e,d,c,ty,fc)}}
+/* ---------- party: the host tells the others what is being cast ---------- */
+function gdSync(now){try{const r=MP.run,e=GDN.e;if(!r||!r.host||!e)return;const c=GDN.cast;mpEmit('evt',{k:'gd',n:e.nid,ph:e.ph,sg:Math.round(e._stg||0),fa:+(e._fall||0).toFixed(1),i:e._in?1:0,c:c?[c.k,+c.t.toFixed(2),+c.T.toFixed(2)]:0,s:GDN.safe.map(s=>[Math.round(s.x),Math.round(s.y),s.r,+s.t.toFixed(2),s.T])})}catch(_){}}
+window.GDIN=function(d){try{const e=E.find(q=>q.nid===d.n)||GDN.e;if(!e)return;GDN.e=e;const was=e._in;e.ph=d.ph|0;e._stg=+d.sg||0;e._fall=+d.fa||0;e._in=d.i;if(!was&&d.i)gdIntro(gdDef());const c=Array.isArray(d.c)&&GDM[d.c[0]]?{k:d.c[0],t:+d.c[1]||0,T:+d.c[2]||1}:null;if(c&&(!GDN.cast||GDN.cast.k!=c.k)&&GDM[c.k].ans)toast(GDM[c.k].tip);GDN.cast=c;GDN.safe=(Array.isArray(d.s)?d.s:[]).slice(0,4).map(s=>({x:+s[0],y:+s[1],r:+s[2]||60,t:+s[3]||0,T:+s[4]||5}))}catch(_){}};
+/* ---------- drawing: the light, the anchors ---------- */
+{const _w=window.WORLDDRAW;window.WORLDDRAW=function(vis){if(_w)try{_w(vis)}catch(e){}if(camp||!GDN.e)return;try{const T=performance.now()/1000;for(const s of GDN.safe){const y=window.GHT?GHT(s.x,s.y):0,k=Math.max(0,s.t/s.T),gold=[1,.85,.4];
+   const pts=[];for(let i=0;i<=40;i++){const a=i/40*6.2832;pts.push([s.x+Math.cos(a)*s.r,y+2,s.y+Math.sin(a)*s.r])}FXQ.rib.push({pts,ws:pts.map(()=>4),fd:pts.map(()=>1),c:gold,al:1,wh:.5,done:1,tp:1});
+   for(let j=0;j<10;j++){const a=j/10*6.2832+T*.4,x=s.x+Math.cos(a)*s.r*.92,z=s.y+Math.sin(a)*s.r*.92;FXQ.rib.push({pts:[[x,y,z],[x,y+60,z],[x,y+150,z]],ws:[10,8,2],fd:[.8,.45,0],c:gold,al:.55,wh:.2,done:1,tp:1})}
+   if(Math.random()<.5)pt(s.x+R(-s.r,s.r)*.7,s.y+R(-s.r,s.r)*.7,'#ffe9a0',2.4,.9,R(-8,8),R(-70,-30),0,1)}}catch(e){}}}
+{const _m=enemyMesh;enemyMesh=window.enemyMesh=function(e){if(!e||!e.anc)return _m.apply(this,arguments);try{const K=CHM.K,Q=CHM.P,L=CHM.lof,T=performance.now()/1000,c=K(e.col||'#c8a0ff'),dk=K('#2a2430'),s=e.fl>0?1.05:1,rg=(y,r)=>({c:[0,y,0],rx:r*s,rz:r*s,t:[0,1,0]});CHM.setF(e.x,window.GHT?GHT(e.x,e.y):0,e.y,58,0,0,0,null,.2);
+  L([rg(0,.42),rg(.06,.44),rg(.12,.34),rg(.2,.3),rg(.22,.02)],dk,{seg:8});for(let k=0;k<4;k++){const a=k/4*6.2832+.4;Q(Math.cos(a)*.33,.26,Math.sin(a)*.33,.05,.17,.05,dk,{n:.4,ay:-a,az:Math.cos(a)*.35,ax:-Math.sin(a)*.35})}
+  const y=.85+.04*Math.sin(T*2),em=.7+.3*Math.sin(T*4);L([rg(y-.5,.01),rg(y-.2,.17),rg(y+.2,.2),rg(y+.62,.01)],c,{seg:6,em});for(let k=0;k<3;k++){const a=T*1.2+k*2.094;Q(Math.cos(a)*.34,y+.1*Math.sin(T*2+k),Math.sin(a)*.34,.05,.1,.05,c,{n:.4,em:.6,ay:T})}
+  const b=GDN.e;if(b&&!b.dead){const y0=(window.GHT?GHT(e.x,e.y):0)+50,y1=(window.GHT?GHT(b.x,b.y):0)+b.r*1.4,p=[];for(let i=0;i<=10;i++){const u=i/10;p.push([e.x+(b.x-e.x)*u+Math.sin(T*7+i*2)*5,y0+(y1-y0)*u+Math.sin(u*3.14)*26,e.y+(b.y-e.y)*u+Math.cos(T*6+i*2)*5])}const h=String(e.col||'#c8a0ff');FXQ.rib.push({pts:p,ws:p.map(()=>5),fd:p.map(()=>.8),c:[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255),al:.8,wh:.4,done:1,tp:1})}}catch(x){if(!GDN.ae){GDN.ae=x;console.warn('anchor',x)}}}}
+/* ---------- title card and bar ---------- */
+function gdCss(){if(document.getElementById('gdcss'))return;const s=document.createElement('style');s.id='gdcss';s.textContent=`#gdin{position:fixed;left:0;right:0;top:26%;z-index:60;text-align:center;pointer-events:none;opacity:0;transition:opacity .7s;font-family:Georgia,serif;text-shadow:0 2px 14px #000,0 0 3px #000}
+#gdin.on{opacity:1}#gdin::before{content:'';position:absolute;inset:-26px 0;background:linear-gradient(90deg,#0000,#000c 25%,#000c 75%,#0000);z-index:-1}
+#gdin small{letter-spacing:.42em;font-size:13px;color:#d8c090}#gdin h1{margin:6px 0 0;font-size:clamp(28px,5vw,54px);letter-spacing:.04em;color:var(--c)}#gdin p{margin:2px 0;font-size:18px;color:#efe2c6}#gdin i{color:#c8b894;font-size:14px}
+#gdbar{position:fixed;left:50%;top:10px;transform:translateX(-50%);width:min(620px,calc(100vw - 24px));z-index:31;pointer-events:none;font-family:Georgia,serif;color:#f0e2c4;text-shadow:0 1px 3px #000;display:none}
+#gdbar .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px}#gdbar b{font-size:17px;color:var(--c)}#gdbar .r small{font-size:12px;opacity:.85}
+#gdbar .h{height:15px;margin-top:3px;border:1.5px solid #7a5f38;border-radius:4px;background:#170c0c;position:relative;overflow:hidden;box-shadow:0 3px 12px #000a}#gdbar .h i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#e0402c,#8a1712)}#gdbar .h u{position:absolute;top:0;bottom:0;width:2px;background:#ffe2a0cc}#gdbar .h s{position:absolute;inset:0;text-align:center;font-size:11px;line-height:13px;text-decoration:none;font-family:system-ui}
+#gdbar .g{height:6px;margin-top:3px;border-radius:3px;background:#0b1118;border:1px solid #31475c;overflow:hidden}#gdbar .g i{display:block;height:100%;background:#6ab8ff}
+#gdbar .c{margin-top:6px;display:none}#gdbar .c .n{display:flex;justify-content:space-between;font-size:14px}#gdbar .c .n em{font-style:normal;color:#ffe08a;font-weight:700}#gdbar .c .b{height:9px;margin-top:2px;border-radius:5px;background:#1a120a;border:1px solid #c9893a;overflow:hidden}#gdbar .c .b i{display:block;height:100%;background:linear-gradient(#ffcf6a,#e0701a)}
+#gdbar.ans .c .n em{font-size:18px;color:#fff2b0;animation:gdp .5s infinite alternate}@keyframes gdp{to{color:#ff9a5a}}`;document.head.appendChild(s)}
+function gdIntro(D){gdCss();let el=document.getElementById('gdin');if(!el){el=document.createElement('div');el.id='gdin';document.body.appendChild(el)}el.style.setProperty('--c',D.col);el.innerHTML=`<small>FLOOR ${D.t*10} GUARDIAN</small><h1>${D.nm}</h1><p>${D.ti}</p><i>“${D.hi}”</i>`;requestAnimationFrame(()=>el.classList.add('on'));clearTimeout(GDN.it);GDN.it=setTimeout(()=>el.classList.remove('on'),3800);shake(12)}
+{const _b=bossBar;bossBar=window.bossBar=function(){if(GDN.e&&!GDN.e.dead&&GDN.on)return;return _b.apply(this,arguments)}}
+function gdBar(){requestAnimationFrame(gdBar);let b=GDN.hud;const e=GDN.e,on=!!(e&&!camp&&started&&!e.dead&&e._in&&E.includes(e));if(!on){if(b&&b._on){b.style.display='none';b._on=0}return}
+ if(!b){gdCss();b=GDN.hud=document.createElement('div');b.id='gdbar';b.innerHTML='<div class="r"><b></b><small></small></div><div class="h"><i></i><span></span><s></s></div><div class="g"><i></i></div><div class="c"><div class="n"><span></span><em></em></div><div class="b"><i></i></div></div>';document.body.appendChild(b)}
+ if(!b._on){b._on=1;b.style.display='block'}const D=gdDef(),NP=gdPhases(D.t),Z=q=>b.querySelector(q),f=Math.max(0,e.hp/e.mh);if(b._e!==e){b._e=e;b.style.setProperty('--c',D.col);Z('.r b').textContent=D.nm+', '+D.ti;Z('.h span').innerHTML=Array.from({length:NP-1},(_,i)=>`<u style="left:${(1-(i+1)/NP)*100}%"></u>`).join('')}
+ Z('.r small').textContent='Phase '+((e.ph|0)+1)+' of '+NP+(e._bz?' · BERSERK':'');Z('.h i').style.width=f*100+'%';Z('.h s').textContent=(f*100).toFixed(f<.1?1:0)+'%'+(E.some(q=>q.anc)?' · shielded by its anchors':'');
+ const g=Z('.g i');g.style.width=(e._stg||0)+'%';g.style.background=e._fall>0?'#f2fbff':'#6ab8ff';const c=GDN.cast,M=c&&GDM[c.k],C=Z('.c');C.style.display=M?'block':'none';b.classList.toggle('ans',!!(M&&M.ans));
+ if(M){C.querySelector('.n span').textContent=M.n;C.querySelector('.n em').textContent=M.tip;const broke=c.k=='doom'?1-(e._dmN||0):null;C.querySelector('.b i').style.width=Math.min(100,c.t/c.T*100)+'%';C.querySelector('.b').style.boxShadow=broke!=null?`inset 0 0 0 1px #000,0 6px 0 -2px rgba(106,184,255,${(1-broke).toFixed(2)})`:''}}
+requestAnimationFrame(gdBar);
+/* ---------- the prize: more the first time ---------- */
+{const _d=deathE;deathE=window.deathE=function(e,g){const r=_d.apply(this,arguments);try{if(e&&e.gd&&!camp){const D=gdDef();P.gdk=P.gdk||{};const first=!P.gdk[fl];P.gdk[fl]=(P.gdk[fl]||0)+1;const f0=fl,il=ilv(),L=[];try{fl=Math.max(fl,11);L.push(gear(il+3,2),{k:'mat',t:'core',n:2});if(Math.random()<.35)L.push(gear(il+4,3));
+   if(first){L.push(gear(il+4,3),mkNamed(il+4,P.cls),{k:'mat',t:'ess',n:4});for(let i=0,t=0;i<1&&t<300;t++){const s=setDrop({boss:1},il+2);if(s){L.push(s);i++}}}}finally{fl=f0}
+   const au=(first?3:1)*(1500+260*fl);P.gold+=au;rsGive(L,e);toast((first?'FIRST VICTORY: ':'')+D.nm+' has fallen. '+au.toLocaleString()+' Cinders and its hoard are yours.');for(let k=0;k<4;k++)SCH.push({t:k*.25+.01,fn:()=>gdBoom(e.x+R(-50,50),e.y+R(-40,40),130,k%2?'#fff2b0':D.col)})}}catch(x){console.warn('gd prize',x)}return r}}
+/* no ambushes in a Guardian's hall */
+{const _a=AMBUSH;AMBUSH=window.AMBUSH=function(){if(GDN.on&&!camp&&fl%10==0)return;return _a.apply(this,arguments)}}
+{const _s=spawn;spawn=window.spawn=function(){const r=_s.apply(this,arguments);try{if(GDN.on&&!camp&&fl%10==0)EVT=null}catch(_){}return r}}
 
 
 </script></body></html>
