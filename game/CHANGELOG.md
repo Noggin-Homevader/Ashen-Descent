@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.13.0
+
+The gate now opens onto real places as well as dungeons. About half the floors are open to the sky: the Drowned Mire (a swamp of mangroves, reeds and black water), the Windswept Moor, the Red Dunes and the Frozen Reach, each with its own land, plants, sky, weather and light. Crocodiles now live only in the Mire. Trees you can fell are real trees on every floor. The Abomination's second pair of arms has new hands: they hang open with claws when empty and close properly round a weapon.
+
 ## 3.12.1
 
 A new monster hunts the flooded floors: the Marsh Crocodile, sculpted and painted to the same standard as the new Abomination. It lies still, lunges in a straight line, and if it catches you it goes into a death roll that bites twice more and drags you to a crawl. Step aside and strike its flank. Three elemental variants, a unique (Gulletmaw, the Drowned King) and a floor boss (Sobrekh, Mother of the Black Water). It drops the Crocodile Skull and Drake Scales for Abomination grafts.
