@@ -2,6 +2,16 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.10.0
+
+The Abomination and every elemental have been sculpted again from scratch, with real painted surfaces instead of flat colour.
+
+- **The Abomination** is a heavy, muscled body sewn together from many corpses: mismatched dead skin, bruises, puckered seams with real stitches, flayed muscle, bone breaking through its back, iron cuffs and a torn hide.
+- **Its grafts** match it now: fur, horn, iron, stone, raw meat and wing membrane all have proper surfaces.
+- **Fire** is cracked black rock with lava moving in the cracks, and it burns. **Ice** is cut like crystal. **Stone** is mossy boulders with green light in the joints. **Water** has streams running down it. **Storm** is a thundercloud with lightning crawling over it. **Wind** is carved bands of air with leaves caught in them.
+- Elementals move and fight with real swings, and the floating ones trail a tail that sways behind them.
+- The Abomination now swings its arms when it fights bare-handed.
+
 ## 3.9.0
 
 Every tenth floor is now held by its own Floor Guardian, a named champion with a fight you can learn. Each has a fixed set of attacks, more phases and less mercy the deeper you go, and is stronger than anything before it. Watch the bar at the top: it names each attack and tells you how to answer it. Stand in the light, break the soul anchors, and stagger it out of its Chant of Ruin. Stuns and damage fill its stagger bar; when it falls, give it everything. Take too long and it goes berserk. The first victory over each Guardian pays a much larger hoard.
