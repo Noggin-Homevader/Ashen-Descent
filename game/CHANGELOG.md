@@ -2,6 +2,19 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.11.0
+
+Gathering has been rebuilt from the ground up.
+
+- **The right tool in hand.** You swing a pickaxe at ore, an axe at trees, and sweep a sickle through flowers, each with its own motion and its own look.
+- **Make your own tools** at the new Toolwright's Bench, by the door of the Cinder Forge. Choose a metal head, a wooden handle, a leather grip and, if you like, a gem. Every material gives different strengths, and the work can turn out plain, fine, superior or a masterwork.
+- **Tools have stats.** Rank decides what they can work, Speed how fast, Yield the chance of extra, Find the chance of something rare, and Steady the chance to keep working when you are hit.
+- **Timed strokes.** Press the interact key as the tool lands for a perfect blow. It speeds up the work, and a run of them raises your yield.
+- **Bigger nodes.** Veins, trees and flower patches now hold several harvests, and some are rich. Ore can hide gems, and heartwood can hide essences.
+- **Four skills to level:** Mining, Woodcutting, Herbalism and Toolmaking.
+
+The tools you already had keep their rank.
+
 ## 3.10.0
 
 The Abomination and every elemental have been sculpted again from scratch, with real painted surfaces instead of flat colour.
