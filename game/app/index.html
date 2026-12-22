@@ -24984,4 +24984,61 @@ function cdcNew(lv,s){const b=CDC.B[lv];if(!b||!s.cd||s.cd<=1.2||s.k=='revive')r
 }))}})();
 
 
+/* ==== mod 99zzn_croc.js ==== */
+/* ================= 3.12.1 THE MARSH CROCODILE =================
+   A new monster of the flooded floors, sculpted and painted like the Abomination (cre/beasts.py Croc_, drawn by CREDRAW).
+   Low, armoured and patient. It walks with a slow side-to-side sway that runs down its tail, lies still until you are
+   near, then LUNGES. A lunge that ends on you becomes a DEATH ROLL: it spins, tears twice more and drags you to a crawl
+   (step out of its line, or stun it). It turns slowly: its flanks and tail are the safe place.
+   Drops the Crocodile Skull and Drake Scales for the Abomination. */
+var CCB=[["root",[0,.30,-.34],[0,.32,.22],-1],["chest",[0,.32,.22],[0,.34,.42],0],["neck",[0,.34,.42],[0,.35,.56],1],["head",[0,.35,.56],[0,.33,1.05],2],["jaw",[0,.31,.60],[0,.27,1.02],3],
+["t1",[0,.30,-.34],[0,.27,-.58],0],["t2",[0,.27,-.58],[0,.22,-.82],5],["t3",[0,.22,-.82],[0,.16,-1.06],6],["t4",[0,.16,-1.06],[0,.11,-1.28],7],["t5",[0,.11,-1.28],[0,.08,-1.50],8],
+["FLu",[.15,.30,.30],[.30,.25,.25],1],["FLl",[.30,.25,.25],[.30,.03,.33],10],["FRu",[-.15,.30,.30],[-.30,.25,.25],1],["FRl",[-.30,.25,.25],[-.30,.03,.33],12],
+["BLu",[.15,.29,-.28],[.33,.26,-.20],0],["BLl",[.33,.26,-.20],[.33,.03,-.27],14],["BRu",[-.15,.29,-.28],[-.33,.26,-.20],0],["BRl",[-.33,.26,-.20],[-.33,.03,-.27],16]];
+(function(){
+Object.assign(RD,{croc:{nm:['Marsh Crocodile','Mire Stalker','River Tyrant'],pal:{a:'#5a6038',b:'#2a2e1c',c:'#e8d020'},mod:[1.5,1.25,.8],orb:'#9ab04a',sz:1.25}});
+BEAST.croc=1;if(!RAL.includes('croc'))RAL.push('croc');
+Object.assign(BP,{croc:{cl:'#5a6038',cl2:'#2a2e1c',ey:'#e8d020'}});
+Object.assign(BDESC,{croc:'Low, armoured and patient. Lunges, clamps on and rolls.'});Object.assign(ETY,{croc:'Water'});
+try{Object.assign(BLORE,{croc:{h:'Sunken Grotto, Overgrown Temple',l:'They came up the drowned stairs when the lower halls flooded, and found the hunting good. Delvers learn to count the logs in black water, and to count them again.',b:'Lies still, then lunges in a straight line. If it catches you it rolls: two more bites and a dragging slow. Step aside and strike its flank while it turns.'}})}catch(e){}
+BV.croc=[{id:'ccf',el:'fire',nm:['Cinderjaw','Magma Stalker','Pyre Tyrant'],pal:{a:'#7a3a24',b:'#2e120a',c:'#ff9a2a'}},{id:'cci',el:'ice',nm:['Rimejaw','Glacier Stalker','Frost Tyrant'],pal:{a:'#8ab0c4',b:'#3e6478',c:'#9ae8ff'}},{id:'cch',el:'shadow',nm:['Gloomjaw','Night Stalker','Void Tyrant'],pal:{a:'#3e3650',b:'#17121f',c:'#c070ff'}}];
+for(const v of BV.croc){if(typeof VEL!='undefined'&&VEL[v.el])Object.assign(v,Object.assign({},VEL[v.el],v));v.orb=v.orb||v.pal.c;if(!v.m)v.m=[1.3,1.2,1.05]}
+Object.assign(UQD,{croc:{nm:'Gulletmaw',ti:'the Drowned King',wp:'axe',k:['dash','slam','summon'],mn:['croc','crab','crab'],hp:8,col:'#9ab04a'}});
+HBD.push({race:'croc',nm:'Sobrekh',ti:'Mother of the Black Water',wp:'axe',k:['dash','slam','howl'],mn:['croc','crab','croc'],col:'#9ab04a'});
+Object.assign(RW,{croc:['Lightning','Ice','Blade']});Object.assign(RM,{croc:'tusk'});Object.assign(SGM,{croc:'Water'});Object.assign(RATT,{croc:[4,1,5,0,1]});
+Object.assign(CMN,{croc:'Broodmother'});Object.assign(GRN,{croc:'Crocodile'});Object.assign(CMC,{croc:'#9ab04a'});
+Object.assign(DTIP,{croc:'Crocodiles lunge in a straight line. Step aside: if one catches you, it rolls and drags you to a crawl.'});
+Object.assign(RMIN,{croc:5});Object.assign(RSKL,{croc:['Lunge',5,8]});
+for(const f of[6,8,22,26])if(FLT[f]&&!FLT[f].includes('croc'))FLT[f].push('croc');
+EREACHB.croc=34;EWUB.croc=.42;RH.croc=.62;AIARC.croc='brute';BFAM.croc='brute';
+{const _r=RACEMAT;RACEMAT=window.RACEMAT=r=>r=='croc'?6:_r(r)}
+if(window.RSTY&&RSTY.TR){const T=RSTY.TR;for(const k of['armoured','frenzied'])if(T[k])T[k].like=new RegExp(T[k].like.source+'|croc')}
+try{BEC=null}catch(e){}
+/* ---- lunge and death roll ---- */
+{const _rsk=RSK;RSK=window.RSK=function(e,d,dx,dy,dt){if(e.race!='croc'||e.dead)return _rsk.apply(this,arguments);
+ if(e._roll>0){const r0=e._roll;e._roll-=dt;if(e.st>0){e._roll=0;return false}
+  for(const b of[.75,.35])if(r0>b&&e._roll<=b&&d<e.r+46){try{HSRC=e;hitP(e.dm*.55)}catch(_){}P.slw=Math.max(P.slw||0,1.6);burst(P.x,P.y,8,'#c02a2a',90,.35,2)}
+  return true}
+ if(e.dw>0||e.dsh>0){const was=e.dsh>0,res=_rsk.apply(this,arguments);if(!was&&e.dsh>0)e.dsk=1.4;if(was&&!(e.dsh>0)&&d<e.r+40){e._roll=1.05;FT.push({x:e.x,y:e.y-e.r-14,t:.7,s:'Death Roll!',c:'#ff7a5a'})}return res}
+ e.rcd=(e.rcd??R(1,3))-dt;if(e.rcd>0||(DGG&&!e.los))return false;if(!(d>70&&d<250))return false;
+ e.rcd=R(RSKL.croc[1],RSKL.croc[2]);e.dk='dash';e.dw=.4;FT.push({x:e.x,y:e.y-e.r-14,t:.6,s:'Lunge!',c:'#ffb070'});return true}}
+})();
+/* ---- drawing ---- */
+var CRTINT=(cl,d)=>{const a=CHM.K(cl),b=CHM.K(d);return a.slice(0,3).map((v,i)=>Math.max(.35,Math.min(2.4,(v+.04)/(b[i]+.04))))};
+(function hook(){if(typeof CRIG=='undefined'||!window.BEAST3D||!BEAST3D.bear){setTimeout(hook,300);return}const I=CRIG.idx(CCB);
+BEAST3D.croc=function(o,st){const T=(st.t||Date.now())/1000,mv=st.mv||0,ph=st.ph||0,id=st.id||0,at=Math.min(1,st.gat||0),dead=st.dead,hu=st.hurt||0,e=window.CURE,al=dead===undefined,
+  bite=al?Math.sin(at*Math.PI):0,roll=al&&e&&e._roll>0&&e.race=='croc'?1-e._roll/1.05:0,lung=al&&e&&e.race=='croc'?(e.dsh>0?1:e.dw>0?-.8:0):0,P_=CCB.map(()=>[0,0,0,1]),sw=Math.sin(ph)*mv;
+ /* the walk: the spine bends to and fro and the bend runs down the tail; opposite legs swing together */
+ const bz=(k,a)=>Math.sin(ph-k*.75)*mv*a+Math.sin(T*.9+id-k*.6)*(1-mv)*a*.35;
+ P_[0][0]=sw*.07;P_[I.chest][0]=-sw*.10;P_[I.neck][0]=-sw*.06+Math.sin(T*.37+id)*.12*(1-mv);P_[I.head][0]=-sw*.05;
+ ['t1','t2','t3','t4','t5'].forEach((b,k)=>{P_[I[b]][0]=-bz(k+1,.13+.05*k)+(roll?Math.sin(roll*20-k)*.25:0)+bite*Math.sin(k*1.1+1)*.12;P_[I[b]][1]=-.012*k*(1-mv)});
+ for(const[u,l,off,q]of[['FLu','FLl',0,1],['FRu','FRl',Math.PI,-1],['BLu','BLl',Math.PI,1],['BRu','BRl',0,-1]]){const s=Math.sin(ph+off),lift=Math.max(0,Math.cos(ph+off))*mv;P_[I[u]][0]=q*-s*mv*.42;P_[I[u]][2]=q*lift*.32;P_[I[l]][2]=-q*lift*.15;
+  if(lung>0){P_[I[u]][0]=q*(u[0]=='F'?.7:-.5);P_[I[u]][2]=q*.25}}
+ const br=Math.sin(T*1.3+id)*.012;P_[I.head][1]=-br*2-bite*.30-(lung<0?.12:0)-(lung>0?.22:0);P_[I.neck][1]=-bite*.18;P_[I.jaw][1]=-.10+Math.max(0,Math.sin(T*.5+id*1.7)-.8)*.7+bite*.62+(lung?.45:0)+(roll?.05:0);
+ P_[0][1]=-hu*.05-(lung>0?.10:0);let ty=br*.4+Math.abs(sw)*.01-(lung<0?.05:0),rz=0;
+ if(roll){rz=roll*Math.PI*4;ty+=.02}if(!al){const d=Math.min(1,dead*1.4);rz=d*Math.PI*.93;ty=.10*d*(1-d)*4+.03*d;P_[I.jaw][1]=.4*d;for(const n of['FLu','FRu','BLu','BRu']){P_[I[n]][0]=0;P_[I[n]][2]=(n[1]=='L'?1:-1)*.5*d}for(const k of['t1','t2','t3'])P_[I[k]][0]=.22*d}
+ P_[0][2]=sw*.04+rz;const B=CRIG.pose(CCB,P_,[0,ty,-hu*.04+(lung>0?.06:0)]).map(M=>M.map(v=>v*.64));/* a long body: two thirds of a bear's scale keeps its back at a hero's waist */st._B=B;st._BN=CCB;st._K=[1,1,1,0];
+ const far=CHM.fr().hq<0,ey=CHM.K(o.ey||'#e8d020');if(!CREDRAW('m_croc',B,ey,null,4.3,far,{tint:CRTINT(o.cl||'#5a6038','#5a6038')})){const g=CREP_pk('m_croc'),c=CHM.K(o.cl||'#5a6038'),p=[];for(let i=0;i<16;i++)p.push([c[0],c[1],c[2],4.3]);CHM.skE(far?g.lo:g.hi,B,p,CRIG.SHOW,CRIG.SHOW,1,1,1,0)}}})();
+
+
 </script></body></html>
