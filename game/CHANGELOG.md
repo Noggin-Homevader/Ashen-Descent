@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.7.0
+
+Your basic attack now runs by itself, on the move too, at the speed of the weapon you hold and your Attack Speed. Slow weapons hit harder, quick ones softer. A weapon no longer makes your skills recover faster or slower. Skills of the same family share a short cooldown; dodging, guarding and healing never block your attacks. A key pressed a moment early is remembered. In a party, heroes above the host sync down to the host's level. Every hero carries one Last Ember, a unique trinket that brings you back where you fell when you have no Phoenix Feather. Another can only be made at the new Rekindling Table in the Apothecary of Mirefen, the floor 60 town.
+
 ## 3.6.35
 
 Cultists wear proper hoods and mantles, with painted faces or bone masks and a glowing brand. Goblins wear scavenged rags, sewn patches, teeth necklaces and a scrap of armour on one shoulder. Orcs wear fur collars, crossed harness, tusks, a hide loincloth and a spiked shoulder plate. Colours and pieces vary from one monster to the next. The hip flaps on leather jerkins now lie flat, on heroes too. The newer weapon styles have names.

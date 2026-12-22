@@ -347,7 +347,7 @@ body.tc.edit #dg{outline:2px dashed #ffd23a;outline-offset:3px;touch-action:none
 <p><small>Move the cursor freely; hold right mouse to look around, or press Tab for action camera (mouse always looks, Tab again for the cursor). WASD moves relative to the camera, left click attacks what is under the cursor, 1-6 cast skills toward it, F interacts (talk, open chests, pick up, take the stairs), R toggles auto-attack, Shift rolls, Q/E potions, wheel zooms, I bag, L level up.</small></p></div>
 <div id="gal" hidden><div id="gh"><b>Armory of Ash</b><span id="gm" class="gr"></span><button id="gx">Close</button></div><div id="gp"></div></div>
 <div class="pg" id="ov" hidden><div id="ovc"></div></div>
-<div class="pg" id="dth" hidden></div><style>#st>div>h1,#st>div>p,#sg{display:none}#mboot{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at 50% 45%,#2a160c 0,#0d0806 60%,#050302 100%);transition:opacity .6s}#mboot.gone{opacity:0;pointer-events:none}#mboot i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff2c0 0,#ffb347 30%,#e0561a 62%,#3a1406 100%);box-shadow:0 0 18px #ff7a2a,0 0 44px #ff5a1a88;animation:mbp 1.6s ease-in-out infinite}#mboot b{font:700 13px Almendra,Georgia,serif;letter-spacing:.5em;text-transform:uppercase;color:#a8865a;text-indent:.5em}@keyframes mbp{50%{transform:scale(.7);box-shadow:0 0 8px #ff7a2a,0 0 20px #ff5a1a55}}</style><div id="mboot"><i></i><b>Kindling</b></div><div class="pg" id="st"><div><h1>Ashen Descent</h1><p>Descend dungeon after dungeon. Loot gear, kindle your ember, find tomes to learn new skills, and keep a Phoenix Feather in your bag: without one, death is final.</p><button id="sg" style="float:right;min-height:34px">Gallery</button><div id="stc"></div>
+<div class="pg" id="dth" hidden></div><style>#st>div>h1,#st>div>p,#sg{display:none}#mboot{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at 50% 45%,#2a160c 0,#0d0806 60%,#050302 100%);transition:opacity .6s}#mboot.gone{opacity:0;pointer-events:none}#mboot i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff2c0 0,#ffb347 30%,#e0561a 62%,#3a1406 100%);box-shadow:0 0 18px #ff7a2a,0 0 44px #ff5a1a88;animation:mbp 1.6s ease-in-out infinite}#mboot b{font:700 13px Almendra,Georgia,serif;letter-spacing:.5em;text-transform:uppercase;color:#a8865a;text-indent:.5em}@keyframes mbp{50%{transform:scale(.7);box-shadow:0 0 8px #ff7a2a,0 0 20px #ff5a1a55}}</style><div id="mboot"><i></i><b>Kindling</b></div><div class="pg" id="st"><div><h1>Ashen Descent</h1><p>Descend dungeon after dungeon. Loot gear, kindle your ember, find tomes to learn new skills, and mind your Last Ember: it brings you back from death once. After that only a Phoenix Feather can.</p><button id="sg" style="float:right;min-height:34px">Gallery</button><div id="stc"></div>
 <div id="cls"></div></div></div>
 <script>
 /* ================= KEY BINDS =================
@@ -439,10 +439,10 @@ if(k=='str')d.arm+=.35*v;else if(k=='dex'){d.spd+=.35*v}else if(k=='ene'){d.mp+=
 function attrOf(k){if(!P)return 0;let v=GROWA()[AT.indexOf(k)];if(P.eq)for(const i of Object.values(P.eq))v+=(i.st&&i.st[k])||0;return v}
 const luckB=()=>{try{return P&&P.eq?attrOf('lck')*.002:0}catch(e){return 0}};
 
-const st=()=>{let s={blk:0,dmg:0,hp:0,mp:0,crit:1,arm:0,spd:0,cdr:0,str:0,dex:0,vit:0,ene:0,lck:0};const sm=P.sub&&P.sub.mod;if(sm)for(const k in sm)s[k]+=sm[k];for(const i of Object.values(P.eq))for(const k in i.st)s[k]+=i.st[k]*GKF(k);{const sx=SX();for(const k in sx.st)s[k]+=sx.st[k]}const A={};{const GA=GROWA();AT.forEach((k,i)=>A[k]=GA[i]+s[k])}const dv=DERIV2(A,MAINA[P.cls]);for(const k in dv)s[k]+=dv[k];for(const k of['dmg','arm','crit','spd','cdr'])s[k]=Math.round(s[k]*10)/10;const sh=P.eq.Offhand&&P.eq.Offhand.ot=='shield';s.blk=sh?Math.min(55,Math.round((8+s.blk+A.str*.15)*10)/10):0;s.A=A;return s};
+const st=()=>{let s={blk:0,dmg:0,hp:0,mp:0,crit:1,arm:0,spd:0,cdr:0,str:0,dex:0,vit:0,ene:0,lck:0};const sm=P.sub&&P.sub.mod;if(sm)for(const k in sm)s[k]+=sm[k];for(const i of Object.values(P.eq))for(const k in i.st)s[k]+=i.st[k]*GKF(k)*(window.SYGEAR?SYGEAR(i,k):1);{const sx=SX();for(const k in sx.st)s[k]+=sx.st[k]}const A={};{const GA=GROWA();AT.forEach((k,i)=>A[k]=GA[i]+s[k])}const dv=DERIV2(A,MAINA[P.cls]);for(const k in dv)s[k]+=dv[k];for(const k of['dmg','arm','crit','spd','cdr'])s[k]=Math.round(s[k]*10)/10;const sh=P.eq.Offhand&&P.eq.Offhand.ot=='shield';s.blk=sh?Math.min(55,Math.round((8+s.blk+A.str*.15)*10)/10):0;s.A=A;return s};
 function ilv(b){const r=Math.random();const d=r<.6?0:r<.85?-1:1;return Math.max(1,Math.min(P.lv+1,P.lv+d+(b||0)))}
 function xpGain(e){const rk=e.rank=='trp'?.8:e.ldr?1.15:1;const gap=Math.max(.5,Math.min(2.2,1+(fl*3+2-P.lv)*.12));return Math.max(1,Math.round(e.xp*(1+fl*.25)*gap*rk))}
-const mxh=()=>Math.round((SCALE2.HPB[P.cls]||70)+P.lv*SCALE2.HPL+st().hp),mxm=()=>CL[P.cls].mp+P.lv*4+st().mp,need=()=>Math.round(30*P.lv**1.7+15*P.lv);
+const mxh=()=>Math.round((SCALE2.HPB[P.cls]||70)+(window.SYLV?SYLV():P.lv)*SCALE2.HPL+st().hp),mxm=()=>CL[P.cls].mp+(window.SYLV?SYLV():P.lv)*4+st().mp,need=()=>Math.round(30*P.lv**1.7+15*P.lv);
 const LB={dmg:' Dmg',hp:' HP',mp:' MP',crit:'% Crit',arm:' Armor',blk:'% Block',spd:'% Speed',cdr:'% CDR',str:' Strength',dex:' Dexterity',vit:' Vitality',ene:' Energy',lck:' Luck'};
 const sstr=s=>Object.entries(s).map(([k,v])=>'+'+GKV(k,v)+LB[k]).join(', ');
 function iname(i){if(i.k=='gear')return`<b style="color:${RC[i.r]}">${i.n}</b> <small>${RN[i.r]} ${SLN[i.slot]}${TH(i)?', two-handed':''} ${i.cl?'('+i.cl+')':'(any class)'}, item lvl ${i.il}, needs L${lrq(i)}<br>${sstr(i.st)}${i.set?setLine(i):''}</small>`;
@@ -1741,10 +1741,10 @@ h+=`</div><h3>Last hits</h3><div class="dth-l">`;
 for(const x of HLOG.slice(-7).reverse()){const a=atkName(x);h+=`<div><span class="t">-${((now-x.t)/1000).toFixed(1)}s</span><span>${esc_(x.e?x.e.nm:'Unknown')}</span><span style="color:${tcol(a[1])}">${esc_(a[0])}</span><b>${x.d}</b></div>`}
 h+=`</div><div class="dth-s"><div><b>${fl}</b><small>Floor</small></div><div><b>${P.lv}</b><small>Level</small></div><div><b>${RUNK}</b><small>Foes slain</small></div><div><b>${P.gold||0}</b><small>Cinders</small></div><div><b>${tms}</b><small>Time</small></div></div>`;
 if(ke&&DTIP[ke.race])h+=`<p class="dth-tip"><b>Tip:</b> ${DTIP[ke.race]}</p>`;
-h+=`<p class="dth-fe">No Phoenix Feather was in your bag.</p><button class="pri" id="dthb">Return to title</button></div>`;
+h+=`<p class="dth-fe">You had no Phoenix Feather, and your Last Ember was already spent.</p><button class="pri" id="dthb">Return to title</button></div>`;
 const d=$('dth');d.innerHTML=h;d.hidden=false;$('dthb').onclick=()=>{d.hidden=true;title();$('st').hidden=false}}
 function refreshP(f){P.hp=Math.max(P.hp,mxh()*(f||1));P.mp=mxm();P.cd={};P.pcd=0;P.slw=0;P.dot=0;P.dtk=0;P.at=0;P.ct=0;P.mv=null;P.iv=Math.max(P.iv||0,2);PR=PR.filter(p=>p.f=='p'&&!p.g);try{buildBar();buildBelt()}catch(e){}}
-function die(){if(relUse('fe')){refreshP(1);{const st_=DGG&&DGX&&DGX.start?DGX.start:{x:W/2,y:H-120};let ix=0;try{if(MP.run&&MP.run.go&&Array.isArray(MP.run.go.pp))ix=Math.max(0,MP.run.go.pp.indexOf(MP.myPeer))}catch(e){}P.x=st_.x+(ix-1.5)*24;P.y=st_.y+((ix%2)?18:0);P.mv=null;P.tgt=null;P.iv=3;for(let q=0;q<22;q++)pt(P.x,P.y,q%2?'#ffb347':'#ff6a2a',3,.9,R(-80,80),R(-150,-20),0,1);try{fx(P.x,P.y,90,'#ffb347')}catch(e){}}toast('The Phoenix Feather burns up. You rise again at the start of the floor, fully restored.');return}
+function die(){if(relUse('fe')){refreshP(1);{const st_=DGG&&DGX&&DGX.start?DGX.start:{x:W/2,y:H-120};let ix=0;try{if(MP.run&&MP.run.go&&Array.isArray(MP.run.go.pp))ix=Math.max(0,MP.run.go.pp.indexOf(MP.myPeer))}catch(e){}P.x=st_.x+(ix-1.5)*24;P.y=st_.y+((ix%2)?18:0);P.mv=null;P.tgt=null;P.iv=3;for(let q=0;q<22;q++)pt(P.x,P.y,q%2?'#ffb347':'#ff6a2a',3,.9,R(-80,80),R(-150,-20),0,1);try{fx(P.x,P.y,90,'#ffb347')}catch(e){}}toast('The Phoenix Feather burns up. You rise again at the start of the floor, fully restored.');return}if(window.TRKREV&&TRKREV())return;
 if(MP.run){mpDown();return}over=true;svErase();showDeath()}
 const near=()=>{let b=null,bd=300;for(const e of E){const d=dist(P,e);if(d<bd&&(!DGG||los(P,e))){bd=d;b=e}}return b};
 const rangeOf=id=>S[id].k=='proj'?(S[id].rg||190):(S[id].r||50)*.9;
@@ -1764,7 +1764,7 @@ try{DP.min=localStorage.getItem('ad_dpsmin')=='1'}catch(e){}
 let AUK='';const AUTOD={Warrior:{k:'arc',d:.7,r:58,cone:.6,cd:.85,tg:3},Paladin:{k:'arc',d:1.0,r:56,cone:.35,cd:1.15,tg:2},Rogue:{k:'arc',d:.4,r:44,cone:.3,cd:.42,tg:1},Mage:{k:'proj',d:.62,cnt:1,spd:400,cd:.9,rg:210},Ranger:{k:'proj',d:.55,cnt:1,spd:600,cd:.62,rg:270},Necromancer:{k:'proj',d:.85,cnt:1,spd:300,cd:1.1,rg:180},Shaman:{k:'proj',d:.6,cnt:1,spd:380,cd:.9,rg:210}};
 function autoSet(){const k=P.cls+(P.sub?P.sub.n:'');if(AUK==k)return;AUK=k;const el=(P.sub&&P.sub.el)||['Arcane'],A=AUTOD[P.cls]||AUTOD.Mage,mel=A.k=='arc';S.auto=Object.assign({n:'Auto-Attack',mp:0,noaff:1},A,{t:mel?(P.cls=='Paladin'?'Holy':P.cls=='Rogue'?'Shadow':'Blade'):P.cls=='Ranger'?(el.includes('Nature')?'Nature':el.includes('Wind')?'Wind':el[0]):el[0]})}
 const fanK=(i,n)=>{const k=i?(i&1?-((i+1)>>1):(i>>1)):0;return k*(n>6?.1:n>3?.14:.2)};
-function cast(id){autoSet();const s=S[id];if(!s||over||!started||(P.cd[id]||0)>0||P.mp<mc(id))return;const n=(id=='auto'&&!TPV)?near():aim();P.mp-=mc(id);try{AUD.cast(s)}catch(_e){}BS=id=='auto'||id==bs();const bsf=BS;P.am=atkCat(s);P.cmb=!P.cmb;const ct=P.am=='melee'?.09:P.am=='range'?.08:[.1,.22,.45][skTier(s)-1];P.ad=Math.max(ATD[P.am],ct+.15);P.at=P.ad;P.ct=ct+(P.am=='magic'?0:.05);P.ac=(EC2[s.t]||[TC[s.t]])[0];CK=s;CK.id=id;OX=P.x;OY=P.y;P.cd[id]=s.cd*(1-Math.min(.6,.02*ml(P.uses[id]||0)+st().cdr/100))*((s.k=='arc'||s.k=='proj')&&P.eq.Weapon?(WSP[P.eq.Weapon.wt]||1):1);(P.cdt=P.cdt||{})[id]=P.cd[id];
+function cast(id){autoSet();const s=S[id];if(!s||over||!started||(P.cd[id]||0)>0||P.mp<mc(id))return;const n=(id=='auto'&&!TPV)?near():aim();P.mp-=mc(id);try{AUD.cast(s)}catch(_e){}BS=id=='auto'||id==bs();const bsf=BS;P.am=atkCat(s);P.cmb=!P.cmb;const ct=P.am=='melee'?.09:P.am=='range'?.08:[.1,.22,.45][skTier(s)-1];P.ad=Math.max(ATD[P.am],ct+.15);P.at=P.ad;P.ct=ct+(P.am=='magic'?0:.05);P.ac=(EC2[s.t]||[TC[s.t]])[0];CK=s;CK.id=id;OX=P.x;OY=P.y;P.cd[id]=id=='auto'?s.cd:s.cd*(1-Math.min(.6,.02*ml(P.uses[id]||0)+st().cdr/100));(P.cdt=P.cdt||{})[id]=P.cd[id];
 let f=P.face;if(n){const d=dist(P,n)||1;f=P.face={x:(n.x-P.x)/d,y:(n.y-P.y)/d}}const m=AFF(s)*mult(id)*(P.buff>0?(P.bm||1.2):1),c=TC[s.t];
 const run=()=>{const n=(id=='auto'&&!TPV)?near():aim();let f=P.face;if(n){const d=dist(P,n)||1;f=P.face={x:(n.x-P.x)/d,y:(n.y-P.y)/d}}const col=(EC2[s.t]||[c])[0],at=(x,y,r,fil,o)=>{let L=E.filter(e=>dist({x,y},e)<r*(1+.02*ml(P.uses[id]||0))+e.r&&(!fil||fil(e)));if(s.tg)L=L.sort((a,b)=>dist(P,a)-dist(P,b)).slice(0,s.tg);L.forEach(e=>hitE(e,s,id,m,o||{x:P.x,y:P.y},s.d*m));return L},rp=fn=>{fn();for(let i=1;i<(s.rep||1);i++)SCH.push({t:i*(s.rd||.25),fn:()=>{CK=s;BS=bsf;fn()}})};
 if(s.k=='arc'){const cn=s.cone??-1,of=s.off||0;at(P.x+f.x*(20+of),P.y+f.y*(20+of),s.r,e=>{const d=dist(P,e)||1;return(e.x-P.x)/d*f.x+(e.y-P.y)/d*f.y>=cn});fx(P.x+f.x*25,P.y+f.y*25,s.r+of,c);if(of&&s.t=='Fire'){const a0=Math.atan2(f.y,f.x);for(let i=0;i<26;i++){const a=a0+R(-.45,.45),v=R(160,380);pt(P.x+f.x*20,P.y+f.y*20,pick(['#ffe27a','#ff9a3a','#ff6a2a','#ffffff']),R(2.5,5),R(.3,.55),Math.cos(a)*v,Math.sin(a)*v,0,1)}}if(s.t=='Wind'){const a0=Math.atan2(f.y,f.x);for(let i=0;i<18;i++){const a=a0+R(-.5,.5),v=R(150,330);pt(P.x+f.x*18,P.y+f.y*18,pick(['#ffffff','#e8fff6','#bfeee0','#8fe3c8']),R(2,3.6),R(.25,.5),Math.cos(a)*v,Math.sin(a)*v,0,1)}}}
@@ -1979,8 +1979,8 @@ function esel(k){ES=ES==k?null:k;showOv()}
 function eqCell(k){const x=P.eq[k],sel=ES==k;if(!x)return`<button class="pc emp" disabled><small>${SLN[k]}</small></button>`;const n=tpAdd(itemTip(x,1));return`<button class="pc${sel?' sel':''}${x.set?' set':''}" style="border-color:${RC[x.r]}${x.set&&SETD[sidOf(x)]?';box-shadow:0 0 0 2px '+(SETD[sidOf(x)].ac||RC[4])+',0 0 10px '+(SETD[sidOf(x)].ac||RC[4])+'88':''}" onclick="esel('${k}')" onmouseenter="hovr(${n})" onmouseleave="hovr(-1)"><img class="ic" src="${ico(x)}" alt=""><small>${SLS[k]}</small><i style="background:${RC[x.r]}"></i></button>`}
 function eqHtml(){let def='<small>Hover or tap a slot to inspect it. Tap an item in your bag to equip it.</small>';const k=ES,x=k&&P.eq[k];if(x)def=itemTip(x,1)+`<div class="ac"><button class="pri" onclick="unequip('${k}');ES=null">Unequip</button><button onclick="esel('${k}')">Close</button></div>`;
 const im='',L=['Helm','Shoulder','Armor','Hands','Cape'],Rr=['Amulet','Ring','Ring2','Legs'],B=['Weapon','Feet','Offhand'];
-const[sbBody,sbDef]=skBarParts();if(!x&&SKS&&P.sk.includes(SKS))def=sbDef;const sx=st(),mA=MAINA[P.cls],side=`<div class="gs"><h2>Stats <small style="font-weight:400">hover or tap for details</small></h2><div class="sl">${[['Health',Math.round(P.hp)+' / '+mxh(),'Your life total. Max health = class base + 12 per level + 10 per Vitality + gear. Passive regeneration is slow, so potions (40%, 7s cooldown) and Phoenix Feathers matter. At 0 you die; only a Phoenix Feather in your bag brings you back.'],['Mana',Math.round(P.mp)+' / '+mxm(),'Fuel for skills. Every skill costs at least 3. Max mana = class base + 4 per level + 5 per Energy + gear. Regenerates about '+(2+P.lv*.15).toFixed(1)+' per second. Skill mastery lowers costs, down to the 3 MP floor.'],['Damage',Math.round(PDMG(sx)),'Your base hit power, before each skill multiplier and elemental weakness. = 4 + 2.5 per level + flat damage from gear and attributes. Strength, Dexterity and Energy add 0.5 each per point; your main attribute adds 2 per point.'],['Crit',sx.crit+'%','Chance for a hit to crit for 1.8x damage (plus any crit-damage bonuses). Crits also briefly stagger non-boss enemies. Comes from Luck (0.35% per point) and gear. Dexterity no longer adds crit.'],['Block',sx.blk>0?sx.blk+'%':'No shield','Needs a shield in your off hand. Each incoming hit has this chance to be blocked, cutting that hit by 65% with a spark and a BLOCK flash. Base 8% with a shield, plus the shield\'s own Block roll, plus 0.15% per Strength. Capped at 55%. Two-handed weapons cannot be paired with a shield.'],['Armor',sx.arm+' ('+Math.round((1-100/(100+3*sx.arm))*100)+'%)','Cuts all incoming damage: damage taken = damage x 100 / (100 + 3 x armor). Right now that cuts '+Math.round((1-100/(100+3*sx.arm))*100)+'%. Gains: Strength 0.35 per point, Vitality 0.8 per point, plus armor on gear.'],['Attack Speed','+'+(window.cbAS?cbAS():0)+'%','Shortens the swing and cooldown of your basic attack and every instant non-magic skill. Comes from your Speed: Dexterity 0.35% per point plus Speed on gear (spellcasters get a third of it here). Soft cap 30%.'],['Casting Speed','+'+(window.cbCS?cbCS():0)+'%','Shortens cast times, and the cooldown of instant spell fillers. Comes from your Speed: Dexterity 0.35% per point plus Speed on gear (Mages, Necromancers and Shamans get all of it here, others a third). Soft cap 30%.'],['Move Speed','+'+sx.spd+'%','Movement speed bonus, unchanged: Dexterity 0.35% per point, Speed on boots and some gear. Speed Tonics add a temporary 40%.'],['Cooldown',sx.cdr+'%','Shortens skill cooldowns by this percent. Energy gives 0.2% per point; rings and amulets can roll more.'],['Cinders',P.gold,'Spend it at the merchant in camp: potions, gear, tomes and crafting. Luck adds 1% more Cinders from kills per point.']].map(([n,v,t])=>`<div tabindex="0" class="st-${n}" ${n=='Health'?`style="--f:${Math.max(0,Math.min(100,P.hp/mxh()*100))}%"`:n=='Mana'?`style="--f:${Math.max(0,Math.min(100,P.mp/mxm()*100))}%"`:''} data-tip="${t.replace(/"/g,'&quot;')}"><span>${n} <i class="ti">i</i></span><b>${v}</b></div>`).join('')}</div><h2>Attributes${P.pts?' <small style="color:#b8860b">'+P.pts+' pts</small>':''}</h2><div class="sl">${AT.map((k,i)=>`<div tabindex="0" data-tip="${(ATN[k]+': '+ATDS[k]+(k==mA?'. This is your main attribute: it also adds +2 damage per point and grows by 1 every level.':'. Spend points here, or find it on gear.')).replace(/"/g,'&quot;')}" class="${k==mA?'mn':''}"><span>${ATN[k]}${k==mA?' \u2605':''} <i class="ti">i</i></span><b>${sx.A[k]}</b>${P.pts>0?`<button class="pl pls" style="--c:${ATC[k]||'#d9a83a'}" onclick="P.pts--;P.sa[${i}]=(P.sa[${i}]||0)+1;showOv()">+</button>`:''}</div>`).join('')}</div><small>\u2605 main attribute: +2 damage per point.</small></div>`;
-return`<div class="gw"><div class="gl"><div class="chh"><b>${P.sub.n}</b><small>${P.cls} \u00b7 Level ${P.lv}</small></div><div class="wow"><div class="wl">${['Helm','Shoulder','Amulet','Cape','Armor'].map(eqCell).join('')}</div><div class="wc"><div class="wcr">${({T:'Tank',D:'Damage',H:'Support'})[P.sub.role]||''}</div><div class="wce">${(P.sub.el||[]).map((e,k)=>`<i style="color:${TC[e]};border-color:${TC[e]}88">${k?'Sub':'Main'}: ${e}</i>`).join('')}</div>${P.sub.rec?`<div class="wcb">Build<br><b>${ATN[P.sub.rec[0]]}</b><br><b>${ATN[P.sub.rec[1]]}</b></div>`:''}<div class="wcl">Lvl ${P.lv}</div></div><div class="wr">${['Hands','Ring','Ring2','Legs','Feet'].map(eqCell).join('')}</div><div class="wb">${['Weapon','Offhand','Pack'].map(eqCell).join('')}</div></div>${beltHtml()}</div>${side}</div>`+hpanel(def)+sbBody}
+const[sbBody,sbDef]=skBarParts();if(!x&&SKS&&P.sk.includes(SKS))def=sbDef;const sx=st(),mA=MAINA[P.cls],side=`<div class="gs"><h2>Stats <small style="font-weight:400">hover or tap for details</small></h2><div class="sl">${[['Health',Math.round(P.hp)+' / '+mxh(),'Your life total. Max health = class base + 12 per level + 10 per Vitality + gear. Passive regeneration is slow, so potions (40%, 7s cooldown) and Phoenix Feathers matter. At 0 you die; a Phoenix Feather, or your one Last Ember, brings you back.'],['Mana',Math.round(P.mp)+' / '+mxm(),'Fuel for skills. Every skill costs at least 3. Max mana = class base + 4 per level + 5 per Energy + gear. Regenerates about '+(2+P.lv*.15).toFixed(1)+' per second. Skill mastery lowers costs, down to the 3 MP floor.'],['Damage',Math.round(PDMG(sx)),'Your base hit power, before each skill multiplier and elemental weakness. = 4 + 2.5 per level + flat damage from gear and attributes. Strength, Dexterity and Energy add 0.5 each per point; your main attribute adds 2 per point.'],['Crit',sx.crit+'%','Chance for a hit to crit for 1.8x damage (plus any crit-damage bonuses). Crits also briefly stagger non-boss enemies. Comes from Luck (0.35% per point) and gear. Dexterity no longer adds crit.'],['Block',sx.blk>0?sx.blk+'%':'No shield','Needs a shield in your off hand. Each incoming hit has this chance to be blocked, cutting that hit by 65% with a spark and a BLOCK flash. Base 8% with a shield, plus the shield\'s own Block roll, plus 0.15% per Strength. Capped at 55%. Two-handed weapons cannot be paired with a shield.'],['Armor',sx.arm+' ('+Math.round((1-100/(100+3*sx.arm))*100)+'%)','Cuts all incoming damage: damage taken = damage x 100 / (100 + 3 x armor). Right now that cuts '+Math.round((1-100/(100+3*sx.arm))*100)+'%. Gains: Strength 0.35 per point, Vitality 0.8 per point, plus armor on gear.'],['Attack Speed','+'+(window.cbAS?cbAS():0)+'%','Shortens the swing and cooldown of your basic attack and every instant non-magic skill. Comes from your Speed: Dexterity 0.35% per point plus Speed on gear (spellcasters get a third of it here). Soft cap 30%.'],['Casting Speed','+'+(window.cbCS?cbCS():0)+'%','Shortens cast times, and the cooldown of instant spell fillers. Comes from your Speed: Dexterity 0.35% per point plus Speed on gear (Mages, Necromancers and Shamans get all of it here, others a third). Soft cap 30%.'],['Move Speed','+'+sx.spd+'%','Movement speed bonus, unchanged: Dexterity 0.35% per point, Speed on boots and some gear. Speed Tonics add a temporary 40%.'],['Cooldown',sx.cdr+'%','Shortens skill cooldowns by this percent. Energy gives 0.2% per point; rings and amulets can roll more.'],['Cinders',P.gold,'Spend it at the merchant in camp: potions, gear, tomes and crafting. Luck adds 1% more Cinders from kills per point.']].map(([n,v,t])=>`<div tabindex="0" class="st-${n}" ${n=='Health'?`style="--f:${Math.max(0,Math.min(100,P.hp/mxh()*100))}%"`:n=='Mana'?`style="--f:${Math.max(0,Math.min(100,P.mp/mxm()*100))}%"`:''} data-tip="${t.replace(/"/g,'&quot;')}"><span>${n} <i class="ti">i</i></span><b>${v}</b></div>`).join('')}</div><h2>Attributes${P.pts?' <small style="color:#b8860b">'+P.pts+' pts</small>':''}</h2><div class="sl">${AT.map((k,i)=>`<div tabindex="0" data-tip="${(ATN[k]+': '+ATDS[k]+(k==mA?'. This is your main attribute: it also adds +2 damage per point and grows by 1 every level.':'. Spend points here, or find it on gear.')).replace(/"/g,'&quot;')}" class="${k==mA?'mn':''}"><span>${ATN[k]}${k==mA?' \u2605':''} <i class="ti">i</i></span><b>${sx.A[k]}</b>${P.pts>0?`<button class="pl pls" style="--c:${ATC[k]||'#d9a83a'}" onclick="P.pts--;P.sa[${i}]=(P.sa[${i}]||0)+1;showOv()">+</button>`:''}</div>`).join('')}</div><small>\u2605 main attribute: +2 damage per point.</small></div>`;
+return`<div class="gw"><div class="gl"><div class="chh"><b>${P.sub.n}</b><small>${P.cls} \u00b7 Level ${P.lv}</small></div><div class="wow"><div class="wl">${['Helm','Shoulder','Amulet','Cape','Armor'].map(eqCell).join('')}</div><div class="wc"><div class="wcr">${({T:'Tank',D:'Damage',H:'Support'})[P.sub.role]||''}</div><div class="wce">${(P.sub.el||[]).map((e,k)=>`<i style="color:${TC[e]};border-color:${TC[e]}88">${k?'Sub':'Main'}: ${e}</i>`).join('')}</div>${P.sub.rec?`<div class="wcb">Build<br><b>${ATN[P.sub.rec[0]]}</b><br><b>${ATN[P.sub.rec[1]]}</b></div>`:''}<div class="wcl">Lvl ${P.lv}</div></div><div class="wr">${['Hands','Ring','Ring2','Legs','Feet'].map(eqCell).join('')}</div><div class="wb">${['Weapon','Offhand','Pack'].map(eqCell).join('')+(window.TRKCELL?TRKCELL():'')}</div></div>${beltHtml()}</div>${side}</div>`+hpanel(def)+sbBody}
 
 /*SUBCLASS LOOKS*/
 const SBX={
@@ -6113,6 +6113,7 @@ var HERO3D=(()=>{
    else if(GL.sh=='skirt'){const sw3=-sw*.04;[.6,.5,.4,.3].forEach((y,i)=>LOWD.push([y,(.078+i*.026)*B+Math.abs(sw3*i*.3)]));LOWD.push([.27,.16*B]);LF([.6,.5,.4,.3].map((y,i)=>({c:add(U([0,y,0]),[0,0,sw3*i*.3]),rx:(.11+i*.03)*B,rz:(.078+i*.026)*B})),lgC,{seg:14});const yb=.3;LF([{c:add(U([0,yb+.012,0]),[0,0,sw3*.9]),rx:.204*B,rz:.16*B},{c:add(U([0,yb,0]),[0,0,sw3*.9]),rx:.204*B,rz:.16*B}],lgA,{open:1,seg:14,em:.08})}
    else if(GL.sh=='legging'&&GL.gw=='c')UB(0,.47,.1,.04,.1,.006,lgA,{lo:1,ax:lean-.1-sw*.05})}
   if(o.mws&&window.MWEAR)try{MWEAR(o,{UB,LF,UR,lean,t,id,sw})}catch(_e){window.MWERR=_e}
+  if(window.TRKON&&!o.race&&window.TRKWEAR)try{TRKWEAR(o,{UB,lean,t,sw,ws:st.ws||1})}catch(_e){window.MWERR=_e}
   /* studs and runes */
   if(o.studs&&!plate)for(let k=0;k<6;k++){const an=-.8+k*.32;UB(Math.sin(an)*.12,.7,Math.cos(an)*.085,.006,.006,.006,tr,{em:.2})}
   if(o.rune){const rn=col(o.rune);for(const sd of[-1,1]){UB(sd*.05,.74,.104,.012,.016,.004,rn,{em:1,n:2});UB(sd*.05,.74,.106,.005,.007,.003,dk(rn,.4),{em:.3,n:2})}}
@@ -15522,7 +15523,7 @@ function HPREF(L){L=Math.max(1,L);return 120+12*L+.03*L*L}
 /* ---- hero damage: the level base plus gear and attributes (gear and attributes already counted in st()) ---- */
 function PDMG(s){try{s=s||st();return 3+1.1*P.lv+(s.dmg||0)}catch(e){return 10}}
 /* ---- heal power: what an expected heal of fraction f is worth for this caster ---- */
-function HREF(){try{const L=P.lv,pr=Math.max(.5,Math.min(2.5,PDMG()/CORE(L)));return HPREF(L)*pr}catch(e){try{return mxh()}catch(_){return 100}}}
+function HREF(){try{const L=window.SYLV?SYLV():P.lv,pr=Math.max(.5,Math.min(2.5,PDMG()/CORE(L)));return HPREF(L)*pr}catch(e){try{return mxh()}catch(_){return 100}}}
 /* gear stat rates: raw item numbers stay as they are on the item, and count at these rates */
 function GKF(k){return SCALE2.GK[k]||1}
 function GKV(k,v){const f=SCALE2.GK[k];return f?Math.max(1,Math.round(v*f)):v}
@@ -15554,7 +15555,7 @@ function GROWL(L){const sd=P._gsd||(P._gsd=grwSeed()),key=P.cls+'|'+(P.sub&&P.su
  for(let l=2;l<=L;l++){const g={};for(const k of pl.sure)g[k]=1;for(const k in pl.ch)if(r()<pl.ch[k])g[k]=(g[k]||0)+1;
   for(const k in g)A[AT.indexOf(k)]+=g[k];by[l]=g}
  GRWC={k:key,A,by};return GRWC}
-function GROWA(){try{return GROWL(P.lv).A}catch(e){return AT.map(k=>attrBase(P.cls,k)+(k==MAINA[P.cls]?P.lv-1:0))}}
+function GROWA(){try{return GROWL(window.SYLV?SYLV():P.lv).A}catch(e){return AT.map(k=>attrBase(P.cls,k)+(k==MAINA[P.cls]?P.lv-1:0))}}
 /* stat points are gone: fold any old or newly granted ones away, and announce each level's growth */
 var GRW_LV=0;
 var GRW_P=null;
@@ -15834,11 +15835,11 @@ DERIV2=function(A,m){const d={dmg:0,hp:0,mp:0,crit:0,arm:0,spd:0,cdr:0};const v=
  d.arm+=.4*v('str')+.3*v('vit');d.hp+=2*v('str')+6*v('vit');d.spd+=.2*v('dex');d.mp+=4*v('ene');d.cdr+=.1*v('ene');d.crit+=.25*v('lck');
  d.cdr=Math.min(d.cdr,25);d.spd=Math.min(d.spd,40);return d};
 /* hero base hit: the level curve, set where a hero who builds normally into a skill's stat lands; gear adds on top */
-PDMG=function(s){try{s=s||st();return 3+1.1*P.lv+.4*(P.lv+2)+(s.dmg||0)}catch(e){return 10}};
+PDMG=function(s){try{s=s||st();const L_=window.SYLV?SYLV():P.lv;return 3+1.1*L_+.4*(L_+2)+(s.dmg||0)}catch(e){return 10}};
 var ATTRC={t:0,A:null};
 function attrNow(){const t=performance.now();if(!ATTRC.A||t-ATTRC.t>300){try{ATTRC.A=st().A;ATTRC.t=t}catch(e){}}return ATTRC.A||{}}
 function skStatVal(id){const s=S[id];if(!s||!s.ss)return null;const A=attrNow(),ks=s.ss.split('+');return ks.reduce((a,k)=>a+(A[k]||0),0)/ks.length}
-function SKSTM(id){try{const v=skStatVal(id);if(v==null)return 1;const E=P.lv*2+3;return Math.pow((1+v/100)/(1+E/100),.7)}catch(e){return 1}}
+function SKSTM(id){try{const v=skStatVal(id);if(v==null)return 1;const E=(window.SYLV?SYLV():P.lv)*2+3;return Math.pow((1+v/100)/(1+E/100),.7)}catch(e){return 1}}
 {const _hr=HREF;HREF=function(){const r=_hr.apply(this,arguments);try{if(typeof CK!='undefined'&&CK&&CK.id&&S[CK.id]&&S[CK.id].ss)return r*SKSTM(CK.id)}catch(e){}return r}}
 /* dodge from Dexterity */
 function DODGE(){try{return Math.min(20,(attrNow().dex||0)*.1)}catch(e){return 0}}
@@ -20848,7 +20849,7 @@ function abPanel(){const W=600,H=420,K=2;let c=ROOMS.bpc;if(!c){c=ROOMS.bpc=docu
    home rank, some below, a few above. Health doubles per rank, damage grows 1.35x per rank. A home-rank monster takes
    20 to 25 s to kill solo for a hero with level and gear for that floor.
    The hero against the floor:
-   - Level sync: a hero more than 6 levels above the floor fights at floor level + 6.
+   - Level sync: in a party, heroes above the host fight at the host's level (99z_combat2.js). Alone there is none.
    - Power surplus is square-rooted: when the hero's plain hit is r times the floor's reference hit, it lands as
      sqrt(r) times instead (being stronger still helps, but cannot trivialise a floor).
    - Level gap: monsters above you take less and hit harder (square root of the gap); below you, you take a little
@@ -20870,8 +20871,8 @@ function rkMLV(f){return Math.max(1,3*Math.max(1,f|0)-1)}
 function rkHome(f){let b=0;for(const[s,r]of RK.BAND)if((f|0)>=s)b=r;return b}
 function rkGauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)}
 function rkVar(r){const sd=r>=6?.03:r>=4?.05:.07;return 1+Math.max(-2*sd,Math.min(2*sd,rkGauss()*sd))}
-/* the hero's level for this floor (synced down when far above it) */
-function rkHeroLv(){try{return Math.min(P.lv||1,rkMLV(fl)+RK.SYNC)}catch(e){return 1}}
+/* the hero's level in the fight: their own, or the host's when synced down in a party (3.7.0) */
+function rkHeroLv(){try{return window.SYLV?SYLV():P.lv||1}catch(e){return 1}}
 /* roll a rank for a fresh monster */
 function rkRoll(e){if(e.trk!=null)return e.trk;const home=rkHome(fl);let k;
  if(e.boss)k=2;else if(e.hb)k=3;else{let t=Math.random()*RK.OFF.reduce((a,b)=>a+b[1],0);k=0;for(const[o,w]of RK.OFF){if(t<w){k=o;break}t-=w}
@@ -20908,7 +20909,7 @@ function rkDealt(e){try{if(!e||e.ally||camp||!RK.on)return 1;const L=rkMLV(fl),r
   const gap=rkHeroLv()-(e._lv||eLv(e));if(gap<0)f*=Math.max(.6,1-.08*Math.sqrt(-gap));return f}catch(_){return 1}}
 {const _h=hurt;hurt=window.hurt=function(e,k,ty,fc){return _h.call(this,e,(k||0)*rkDealt(e),ty,fc)}}
 /* damage the hero takes: a monster above your level hits harder, one below a little softer */
-{const _hp=hitP;hitP=window.hitP=function(d){try{const e=HSRC&&HSRC.e;if(e&&!e.ally&&RK.on&&!camp){const gap=rkHeroLv()-(e._lv||eLv(e));d*=gap>0?Math.max(.6,1-.08*Math.sqrt(gap)):Math.min(1.6,1+.1*Math.sqrt(-gap))}}catch(_){}return _hp.call(this,d)}}
+{const _hp=hitP;hitP=window.hitP=function(d){try{const e=HSRC&&HSRC.e;if(e&&!e.ally&&RK.on&&!camp){const gap=rkHeroLv()-(e._lv||eLv(e));d*=gap>0?Math.max(.8,1-.08*Math.sqrt(gap)):Math.min(1.6,1+.1*Math.sqrt(-gap))}}catch(_){}return _hp.call(this,d)}}
 /* XP: more for higher ranks, falling away on floors far below you (rank 2 above home and up are exempt) */
 {const _x=xpGain;xpGain=window.xpGain=function(e){let r=_x.apply(this,arguments);try{if(e&&e.rkk!=null){r*=RK.XP[e.rkk]||1;const over=(P.lv||1)-rkMLV(fl)-10;if(over>0&&e.rkk<2)r*=Math.max(.2,1-.06*over)}}catch(_){}return Math.max(1,Math.round(r))}}
 /* the level the floor is entered at: the synced level */
@@ -24166,6 +24167,165 @@ window.HANDPK={"m": {"b": "fAHcAgYA5zQkBy8JMTK0Df4E9jfxCwkYEDH/Cs0P/CrzCXsILC28C
  /* names for the newer weapon styles, which showed no style name on the item */
  Object.assign(WSTN,{sw10:'Falchion',sw11:"Duellist's",sw12:'Sabre',sw13:'Sawback',ss5:'Kopis',ss6:'Wakizashi',hb3:'Wingguard',gs6:'Colossal',gs7:'Great Sabre',mc5:'Sprinkler',mc6:"Bishop's",mc7:'Skull',sp4:'Boar',sp5:'Ranseur',sp6:'Trident',sp7:'Corseque',hl4:'Guisarme',hl5:'Corbin',hl6:'Naginata',hl7:'Voulge',st9:'Serpent',st10:'Runic',st11:'Storm',st12:'Wyrm',st13:'Moon',dg7:'Baselard',dg8:'Bollock',dg9:'Quillon',sb3:'Sylvan',lb3:"Warden's",lb4:'Sunstrung',wb2:'Siege'});
 })();
+
+
+/* ==== mod 99z_combat2.js ==== */
+/* ================= COMBAT STAGE 2 (3.7.0): AUTO-ATTACKS, SHARED COOLDOWNS, HOST LEVEL SYNC, THE LAST EMBER =================
+   AUTO-ATTACK: a plain blow with the weapon in hand, on the weapon's own timer. Weapon speed (seconds per blow) and your
+     Attack Speed set how often it lands; nothing else does (no cooldown reduction, no skill level). Slow weapons hit
+     harder, quick ones softer, for the same damage over time. The weapon no longer changes how fast SKILLS recover.
+     It runs by itself, on the move too, against the target you picked or anything already fighting you. It pauses
+     while you cast. Space and click still work.
+   SHARED COOLDOWNS: skills of the same family share a short cooldown, so they can't all go off in the same instant.
+     Attacks up to 1 s (quick skills less), Heals 1 s, Guards (wards, barriers) 3 s, Movement 1 s, Boosts 1 s,
+     Summons 2 s. Families don't block each other: you can always dodge, guard or heal between attacks. Attack or
+     Casting Speed shortens it; time spent casting counts towards it. A press up to 0.4 s early is remembered.
+   LEVEL SYNC: in a party, heroes above the host fight at the host's level (attributes, health, mana, damage and gear).
+     Heroes below the host stay at their own level. Alone there is no sync.
+   THE LAST EMBER: every hero carries one, in a Trinket slot. When you fall with no Phoenix Feather left it burns out and
+     you rise where you fell. The only way to get another is the Rekindling Table in the Apothecary of floor 60's town. */
+
+/* ---------- weapon speed ---------- */
+var WSPD={dagger:.6,wand:.8,shortbow:.8,sword:.9,spear:1,axe:1.1,staff:1.1,longbow:1.2,mace:1.2,scythe:1.3,crossbow:1.6,greatsword:1.6};
+var WDPS={dagger:1.05,wand:.8,shortbow:.9,sword:.95,spear:.93,axe:.95,staff:.8,longbow:.9,mace:.95,scythe:.88,crossbow:.9,greatsword:.92};
+for(const k in WSPD)if(AUTOW[k]){AUTOW[k].cd=WSPD[k];AUTOW[k].d=Math.round(WDPS[k]*WSPD[k]*100)/100}
+try{AUK=null}catch(e){}
+function wspOf(x){return x&&x.wt&&WSPD[x.wt]||0}
+function wspWord(v){return v<=.65?'Very fast':v<=.85?'Fast':v<=1.05?'Normal':v<=1.25?'Slow':'Very slow'}
+{const _t=itemTip;itemTip=window.itemTip=function(x){let r=_t.apply(this,arguments);try{const v=x&&x.slot=='Weapon'&&wspOf(x);if(v)r+=`<br><small style="color:#e8c070">Weapon speed ${v.toFixed(1)} s</small> <small style="opacity:.75">${wspWord(v)}: basic attack only</small>`}catch(_){}return r}}
+
+/* ---------- auto-attack ---------- */
+var AUT={tg:null,un:0,q:null,on:0};
+/* it is part of the basics now: switched on once for everyone (the Auto button still turns it off) */
+try{if(!localStorage.getItem('ad_aa37')){localStorage.setItem('ad_aa37','1');AUTO=true;localStorage.setItem('ad_auto','1');uiAA()}}catch(e){}
+function autEng(e){return !!(e&&!e.ally&&!e.dead&&e.hp>0&&(e.ag||e.hp<e.mh-.5||e.boss&&e.vs>0))}
+function autIn(e){return !!e&&dist(P,e)<rangeOf('auto')+(e.r||10)*.6&&(!DGG||los(P,e))}
+function autTarget(){if(P.tgt&&E.includes(P.tgt)&&autIn(P.tgt))return P.tgt;const c=typeof TPX!='undefined'&&TPX.tg;if(c&&E.includes(c)&&autEng(c)&&autIn(c))return c;
+ let b=null,bd=1e9;for(const e of E){if(!autEng(e))continue;const d=dist(P,e);if(d<bd&&autIn(e)){bd=d;b=e}}return b}
+{const _a=aim;aim=window.aim=function(){const t=AUT.tg;if(t){if(performance.now()<AUT.un&&t.hp>0)return t;AUT.tg=null}return _a.apply(this,arguments)}}
+
+/* ---------- shared cooldowns ---------- */
+var SHG={attack:{n:'Attack',t:1},heal:{n:'Heal',t:1},guard:{n:'Guard',t:3},move:{n:'Movement',t:1},boost:{n:'Boost',t:1},summon:{n:'Summon',t:2}};
+function shgOf(id){const s=S[id];if(!s||id=='auto')return null;const k=s.k;
+ if(k=='dash')return'move';if(k=='ward'||k=='bar')return'guard';if(k=='heal'||k=='regen'||k=='revive')return'heal';
+ if(k=='summon')return'summon';if(k=='buff'||k=='haste'||k=='mana'||k=='lust')return s.sh&&!s.d?'guard':'boost';return'attack'}
+function shgT(id){const s=S[id],g=shgOf(id);if(!g)return 0;let t=SHG[g].t;if(g=='attack')t=Math.max(.5,Math.min(t,s.cd||t));
+ if(g=='attack'||g=='heal')t/=1+(atkCat(s)=='magic'||g=='heal'?cbCS():cbAS())/100;return t}
+function shgGo(id,done){const g=shgOf(id);if(!g)return;const t=shgT(id)-(done||0);if(t<=.05)return;P.cdt=P.cdt||{};
+ for(const o of new Set([...(P.bar||[]),...(P.sk||[])])){if(!o||o==id||shgOf(o)!=g)continue;if((P.cd[o]||0)<t){P.cd[o]=t;P.cdt[o]=t}}}
+{const _c=cast;cast=window.cast=function(id){if(!P||!S[id])return _c.apply(this,arguments);
+ if(id=='auto'){if((P.cd.auto||0)>0||CB.cur||over||!started)return;autoSet();
+  const own=TPV&&typeof TPX!='undefined'&&TPX.lmb&&TPX.tg;if(!own){const t=autTarget()||near();if(t&&autIn(t)){AUT.tg=t;AUT.un=performance.now()+260}}
+  AUT.on=1;let r;try{r=_c.apply(this,arguments)}finally{AUT.on=0}
+  /* heavy weapons swing slower */
+  try{if(P.cd.auto>0&&S.auto.cat=='melee'){const k=Math.max(.9,Math.min(1.5,.55+.5*S.auto.cd));P.ad*=k;P.at=P.ad}}catch(_){}
+  return r}
+ const cd0=P.cd[id]||0;
+ /* a press just before the skill (or the cast in progress) is ready is remembered */
+ if(!CB.pass){const w=CB.cur?CB.cur.T-CB.cur.t:cd0;if(w>0&&w<=.4&&(!CB.cur||S[id].k!='dash')&&P.mp>=mc(id)){AUT.q={id,t:.6};return}}
+ AUT.tg=null;const pass=CB.pass,T=pass?castT(id):0,r=_c.apply(this,arguments);
+ if((P.cd[id]||0)>cd0+1e-6){shgGo(id,T);AUT.q=null}return r}}
+/* the job gauge fills by time spent swinging, not by how quick the weapon is */
+if(typeof jgAdd=='function'){const _j=window.JGHOOK;window.JGHOOK=function(kind,step){if(!AUT.on)return _j.apply(this,arguments);jgAdd((kind=='finisher'?22:8)*Math.max(.5,Math.min(1.8,S.auto.cd||1)))}}
+{const _u=update;update=window.update=function(dt){const r=_u.apply(this,arguments);try{if(P&&started&&!over){
+  const q=AUT.q;if(q){q.t-=dt;if(q.t<=0)AUT.q=null;else if(!CB.cur&&(P.cd[q.id]||0)<=0){AUT.q=null;cast(q.id)}}
+  if(AUTO&&!camp&&!CB.cur&&!(P.cd.auto>0)&&!(P.stn>0)&&!(P.rl&&P.rl.t>0)&&!(P.ct>0)){autoSet();const t=autTarget();if(t)cast('auto')}}}catch(e){if(!AUT.er){AUT.er=1;console.warn('auto',e)}}return r}}
+function shgTip(id){const g=shgOf(id);if(!g)return'';return`<br><small style="color:#9ab8e0">Shares a ${shgT(id).toFixed(1)} s cooldown with your other ${SHG[g].n} skills</small>`}
+if(typeof skTip=='function'){const _t=skTip;skTip=window.skTip=function(id){return _t.apply(this,arguments)+shgTip(id)}}
+if(typeof skTipHtml=='function'){const _t=skTipHtml;skTipHtml=window.skTipHtml=function(id){return _t.apply(this,arguments)+shgTip(id)}}
+
+/* ---------- level sync to the host ---------- */
+function syHost(){try{const r=MP.run;if(!r||r.host||!r.go)return 0;return Math.max(0,+r.go.lv||0)}catch(e){return 0}}
+function SYLV(){const L=(P&&P.lv)||1,h=syHost();return h>0&&h<L?h:L}
+function SYON(){return !!P&&SYLV()<P.lv}
+/* gear made for a higher level counts as if it were made for the synced one; percentages stay */
+const SYPC={crit:1,spd:1,cdr:1,lck:1,blk:1};
+function SYGEAR(i,k){const h=syHost();if(!(h>0&&h<P.lv)||SYPC[k])return 1;const il=i.il||1,c=h+2;return il>c?c/il:1}
+{const _b=mpBeginFloor;mpBeginFloor=window.mpBeginFloor=function(){const was=SYLV(),f=P?P.hp/Math.max(1,mxh()):1,m=P?P.mp/Math.max(1,mxm()):1,r=_b.apply(this,arguments);
+ try{const now=SYLV();if(now!=was){P.hp=Math.max(1,Math.round(mxh()*Math.min(1,f)));P.mp=mxm()*Math.min(1,m);if(SYON())toast('Level sync: you fight at level '+now+', the host\'s level. Your own level is untouched.')}}catch(e){console.warn('sync',e)}syHud();return r}}
+function syHud(){let el=document.getElementById('sychip');const on=SYON()&&!camp;if(!on){if(el)el.style.display='none';return}
+ if(!el){el=document.createElement('div');el.id='sychip';el.style.cssText='position:fixed;left:50%;bottom:196px;transform:translateX(-50%);z-index:30;pointer-events:none;font:600 12px Georgia,serif;color:#cfe4ff;text-shadow:0 1px 2px #000;background:#0f1a2ad0;border:1px solid #5a86c0;border-radius:9px;padding:2px 10px';document.body.appendChild(el)}
+ el.style.display='block';el.textContent='Synced to level '+SYLV()}
+setInterval(()=>{try{syHud()}catch(e){}},700);
+
+/* ---------- the Last Ember ---------- */
+var TRK={n:'The Last Ember',town:3,cost:{gold:150000,fe:1,core:3,ess:6,heartbloom:15,starlily:15,starmetal:3}};
+function trkHas(){return !!(P&&P.trk)}
+/* one for every hero, once */
+setInterval(()=>{try{if(P&&started&&!P.trkg){P.trkg=1;P.trk=1;toast('You carry The Last Ember. It will bring you back from death once.')}}catch(e){}},1500);
+/* the saved file learns that it is spent, so closing the game does not bring it back */
+function trkBurnSave(){try{if(!(ACC.cur>=0))return;const k=svKey(ACC.cur),o=JSON.parse(localStorage.getItem(k)||'null');if(!o||!o.p)return;const str=typeof o.p=='string',p=str?JSON.parse(o.p):o.p;p.trk=0;p.trkg=1;o.p=str?JSON.stringify(p):p;localStorage.setItem(k,JSON.stringify(o))}catch(e){console.warn('ember save',e)}}
+window.TRKREV=function(){if(!trkHas())return false;P.trk=0;P.trkg=1;trkBurnSave();try{CB.cur&&cbCancel('')}catch(e){}refreshP(1);P.iv=4;P.mv=null;P.tgt=null;P.dot=0;P.stn=0;
+ try{for(let q=0;q<40;q++)pt(P.x,P.y,['#ffe9a0','#ffb347','#ff6a2a'][q%3],R(2.5,5),R(.7,1.3),R(-110,110),R(-190,-20),0,1);
+  FX.push({x:P.x,y:P.y,r:150,t:.6,T:.6,c:'#ffb347',k:'nova',sc:1});fx(P.x,P.y,120,'#ffb347');shake&&shake(6)}catch(e){}
+ /* the blast of heat throws nearby foes back */
+ try{for(const e of E){const d=dist(P,e);if(!e.ally&&d<150&&!e.boss){e.st=Math.max(e.st>0?e.st:0,1.2);const nx=e.x+(e.x-P.x)/(d||1)*40,ny=e.y+(e.y-P.y)/(d||1)*40;if(!DGG||DGG[Math.floor(ny/CSZ)*DGW+Math.floor(nx/CSZ)]==1){e.x=nx;e.y=ny}}}}catch(e){}
+ toast('The Last Ember burns out, and you rise where you fell. Only the Rekindling Table in '+TTH[TRK.town].n+' can light another.');return true};
+/* its icon: a coal held in an iron cage */
+function trkIcon(lit){const k=lit?'l':'d';if(TRK[k])return TRK[k];const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');
+ g.fillStyle='#1a1410';g.fillRect(0,0,96,96);if(lit){const h=g.createRadialGradient(48,54,4,48,54,46);h.addColorStop(0,'#ff9a3acc');h.addColorStop(1,'#ff5a1a00');g.fillStyle=h;g.fillRect(0,0,96,96)}
+ g.strokeStyle='#8a8074';g.lineWidth=3;for(let i=0;i<3;i++){g.beginPath();g.ellipse(48,8+i*7,3.4,4.6,0,0,7);g.stroke()}
+ const b=g.createRadialGradient(44,48,2,48,54,20);if(lit){b.addColorStop(0,'#fff6c8');b.addColorStop(.35,'#ffc04a');b.addColorStop(.75,'#f0501a');b.addColorStop(1,'#5a140a')}else{b.addColorStop(0,'#5a544e');b.addColorStop(1,'#221e1a')}
+ g.fillStyle=b;g.beginPath();[[48,33],[60,40],[66,54],[59,69],[46,73],[33,66],[30,51],[37,38]].forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();
+ g.strokeStyle=lit?'#ffe9a0aa':'#00000066';g.lineWidth=1.5;g.beginPath();g.moveTo(48,33);g.lineTo(45,50);g.lineTo(33,66);g.moveTo(45,50);g.lineTo(66,54);g.stroke();
+ g.lineCap='round';for(const[w,s]of[[7,'#17130f'],[4,'#6e665c'],[1.4,'#b8ae9e']]){g.strokeStyle=s;g.lineWidth=w;for(const x of[-25,-9,9,25]){g.beginPath();g.moveTo(48+x*.35,28);g.quadraticCurveTo(48+x*1.12,54,48+x*.35,82);g.stroke()}
+  g.beginPath();g.ellipse(48,28,11,4,0,0,7);g.stroke();g.beginPath();g.ellipse(48,82,11,4,0,0,7);g.stroke();g.beginPath();g.ellipse(48,55,25,6,0,0,3.14);g.stroke()}
+ return TRK[k]=c.toDataURL()}
+function trkTip(){const on=trkHas();return`<b style="color:${on?'#ffb347':'#9a9086'}">${TRK.n}${on?'':' (burnt out)'}</b><br><small>Unique · Trinket</small><br><small>${on?'When you fall with no Phoenix Feather left, it burns out and you rise where you fell, fully restored.':'It has been spent. Without it or a Phoenix Feather, death is final.'}</small><br><small>You can only carry one. Another can only be made at the Rekindling Table, in the Apothecary of ${TTH[TRK.town].n} (floor 60).</small>`}
+window.TRKCELL=function(){if(!P)return'';const on=trkHas(),n=tpAdd(trkTip());return`<button class="pc" style="border-color:${on?'#ff9a3a':'#4a4038'};${on?'box-shadow:0 0 10px #ff7a2a88':'filter:grayscale(.6)'}" onmouseenter="hovr(${n})" onmouseleave="hovr(-1)" onclick="toast('${on?'The Last Ember is lit: it will bring you back once.':'The Last Ember is burnt out. Rekindle one in '+TTH[TRK.town].n+'.'}')"><img class="ic" src="${trkIcon(on)}" alt=""><small>Trinket</small></button>`};
+
+/* ---------- the Rekindling Table ---------- */
+function rkTown(){return townIdx()%TTH.length==TRK.town}
+function rkSpot(){return{x:SRW-140,z:172}}
+{const _sd=shopDisp;shopDisp=window.shopDisp=function(){const r=_sd.apply(this,arguments);try{if(SHOPIN&&SHOPIN.id=='sup'&&rkTown()){const s=rkSpot();r.push({k:'emb',x:s.x,z:s.z,h:44,r:48,cr:32,bd:1,tab:'ember'})}}catch(e){}return r}}
+BENCHN.ember=['Rekindling','the Rekindling Table'];BENCHI.ember='\u{1F525}';BENCHSAY.emb=['Use the Rekindling Table','Light a new Last Ember'];
+BENCHTIP.emb='<b>The Rekindling Table</b><br><small>The one place a Last Ember can be lit again after it has brought you back.</small>';
+{const _tb=shopTabs;shopTabs=window.shopTabs=function(){if(SHT=='ember'&&SHOPIN&&SHOPIN.id=='sup')return['ember'];return _tb.apply(this,arguments)}}
+function rkNeed(){const c=TRK.cost,m=P.mats||{},h=P.hb||{},q=P.cm||{};return[['Phoenix Feather',relN('fe'),c.fe],['Boss Core',m.core||0,c.core],['Mutant Essence',m.ess||0,c.ess],['Heartbloom',h.heartbloom||0,c.heartbloom],['Starlily',h.starlily||0,c.starlily],['Starmetal Ingot',q.starmetal||0,c.starmetal],['Cinders',P.gold||0,c.gold]]}
+function rkCraft(){if(!rkTown())return;if(trkHas())return toast('You already carry The Last Ember. You can only have one.');if(rkNeed().some(q=>q[1]<q[2]))return toast('You don\'t have everything the table asks for yet.');
+ const c=TRK.cost;for(let i=0;i<c.fe;i++)relUse('fe');P.mats.core-=c.core;P.mats.ess-=c.ess;P.hb.heartbloom-=c.heartbloom;P.hb.starlily-=c.starlily;P.cm.starmetal-=c.starmetal;P.gold-=c.gold;P.trk=1;P.trkg=1;
+ try{const s=rkSpot();for(let q=0;q<30;q++)pt(s.x,s.z,['#ffe9a0','#ffb347','#ff6a2a'][q%3],3,R(.6,1.2),R(-60,60),R(-150,-30),0,1);AUD.ui()}catch(e){}toast('The Last Ember is lit again.');try{saveGame(1)}catch(e){}showShop()}
+function rkHtml(){const L=rkNeed(),on=trkHas(),ok=!on&&L.every(q=>q[1]>=q[2]);
+ return`<h2>The Rekindling Table</h2><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start"><div style="flex:0 0 auto;text-align:center"><img src="${trkIcon(on||ok)}" alt="" style="width:112px;height:112px;border-radius:12px;border:2px solid ${on?'#ff9a3a':'#6a5434'};box-shadow:0 0 18px ${on||ok?'#ff7a2a88':'#0008'}"><br><b style="color:#ffb347">${TRK.n}</b><br><small>Unique trinket</small></div>
+ <div style="flex:1 1 260px"><p style="margin-top:0"><small>When you fall with no Phoenix Feather left, it burns out and you rise where you fell. You can carry one, and it can only be lit here.</small></p>
+ <div style="display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:8px 12px;border:1px solid #c9a24a44;border-radius:9px;background:#0004">${L.map(q=>`<span>${q[0]}</span><b style="color:${q[1]>=q[2]?'#9be39b':'#ff8a7a'}">${Number(q[1]).toLocaleString()} / ${q[2].toLocaleString()}</b>`).join('')}</div>
+ <p><button class="pri" ${ok?'':'disabled'} onclick="rkCraft()">${on?'You already carry one':'Light the ember'}</button></p></div></div>`}
+{const _st=shopTiles;shopTiles=window.shopTiles=function(){if(SHT=='ember')return rkHtml();return _st.apply(this,arguments)}}
+/* the table itself: a round bog-oak table on a twisted root foot, bound in iron, with a brazier bowl, a caged coal above
+   it on three chains, and the makings laid out round the rim */
+{const _w=window.WORLDDRAW;window.WORLDDRAW=function(vis){if(_w)try{_w(vis)}catch(e){}if(!SHOPIN||!started||SHOPIN.id!='sup'||!rkTown())return;try{const s=rkSpot();CHM.hq(true);TABLE3D(s.x,s.z,performance.now()/1000)}catch(e){if(!TRK.e){TRK.e=e;console.warn('ember table',e)}}}}
+function TABLE3D(x,z,T){const K=CHM.K,Q=CHM.P,L=CHM.lof,wd=K('#4a3626'),wd2=K('#34261b'),ir=K('#3a3632'),irl=K('#6a6258'),bz=K('#6a4420'),tau=6.2832;
+ CHM.setF(x,0,z,54,0,0,0,null,.2);
+ const rg=(y,r,cx,cz)=>({c:[cx||0,y,cz||0],rx:r,rz:r,t:[0,1,0]});
+ /* foot: roots that spread on the floor and wind up the post */
+ L([rg(.02,.2),rg(.08,.15),rg(.2,.1),rg(.38,.085),rg(.52,.11),rg(.6,.18)],wd2,{seg:14});
+ for(let k=0;k<6;k++){const a=k/6*tau,pts=[];for(let i=0;i<=9;i++){const u=i/9,r=.5*Math.pow(1-u,1.7)+.1,an=a+u*2.1;pts.push({c:[Math.cos(an)*r,.03+u*.52+.03*Math.sin(u*9+k),Math.sin(an)*r],rx:.045*(1-u*.45),rz:.045*(1-u*.45),t:[Math.cos(an+1.9)*(1-u),.25+u,Math.sin(an+1.9)*(1-u)]})}L(pts,k%2?wd:wd2,{seg:8})}
+ /* top: planks edge, iron band with rivets, a carved ring with runes */
+ L([rg(.6,.2),rg(.62,.52),rg(.64,.56),rg(.69,.56),rg(.7,.545),rg(.701,.02)],wd,{seg:28});L([rg(.632,.566),rg(.64,.572),rg(.675,.572),rg(.683,.566)],ir,{seg:28,open:1});
+ for(let k=0;k<14;k++){const a=k/14*tau;Q(Math.cos(a)*.574,.657,Math.sin(a)*.574,.011,.011,.011,irl,{lo:1,n:1})}
+ for(let k=0;k<7;k++){const a=(k+.5)/7*tau;Q(Math.cos(a)*.27,.7025,Math.sin(a)*.27,.17,.0015,.003,wd2,{lo:1,ay:-a})}
+ const pu=.6+.25*Math.sin(T*2.1);for(let k=0;k<12;k++){const a=k/12*tau+T*.06;Q(Math.cos(a)*.31,.7045,Math.sin(a)*.31,.006,.002,.028,K('#ff8a3a'),{lo:1,em:pu,ay:-a});if(k%2)Q(Math.cos(a+.07)*.31,.7045,Math.sin(a+.07)*.31,.014,.002,.006,K('#ff8a3a'),{lo:1,em:pu,ay:-a+.6})}
+ /* brazier bowl and coals */
+ L([rg(.702,.09),rg(.72,.06),rg(.75,.05),rg(.78,.1),rg(.83,.175),rg(.86,.195),rg(.872,.19),rg(.85,.16),rg(.82,.06)],bz,{seg:20});
+ for(let k=0;k<13;k++){const a=k*2.4,r=.13*Math.sqrt(k/13),g=.7+.5*Math.sin(T*3+k*1.9);Q(Math.cos(a)*r,.848+.008*(k%3),Math.sin(a)*r,.03,.02,.026,k%4==3?K('#2a1a14'):K('#ff6a2a'),{lo:1,n:.7,em:k%4==3?0:g,ay:k})}
+ /* three posts, a crown ring, chains and the caged coal */
+ for(let k=0;k<3;k++){const a=k/3*tau+.52,cx=Math.cos(a)*.47,cz=Math.sin(a)*.47;L([rg(.7,.026,cx,cz),rg(.74,.018,cx,cz),rg(1.2,.014,cx*.97,cz*.97),rg(1.42,.013,cx*.8,cz*.8),rg(1.52,.012,cx*.5,cz*.5)],ir,{seg:8});Q(cx*.99,1.0,cz*.99,.02,.012,.02,irl,{lo:1,n:.9});
+  for(let i=0;i<7;i++){const u=(i+.5)/7;Q(cx*.5*(1-u*.72),1.52-u*.2-.03*Math.sin(u*3.14),cz*.5*(1-u*.72),.006,.018,.004,irl,{lo:1,ay:i%2?1.57:0,n:.9})}}
+ L([...Array(13)].map((_,i)=>{const a=i/12*tau;return{c:[Math.cos(a)*.24,1.52,Math.sin(a)*.24],rx:.012,rz:.012,t:[-Math.sin(a),0,Math.cos(a)]}}),bz,{seg:6});
+ const by=1.2+.012*Math.sin(T*1.4),lit=!trkHas();{const c=lit?K('#ff8a3a'):K('#3a302a'),em=lit?1.1+.35*Math.sin(T*3.3):.12;Q(0,by,0,.058,.066,.056,c,{n:.8,em,ay:T*.3});Q(.018,by+.022,.02,.034,.036,.034,lit?K('#ffd070'):K('#4a3e36'),{n:.75,em:em*1.1,ay:T*.3+.8});
+  for(let k=0;k<6;k++){const a=k/6*tau;L([-1,-.6,0,.6,1].map(v=>({c:[Math.cos(a)*(.03+.062*(1-v*v)),by+v*.105,Math.sin(a)*(.03+.062*(1-v*v))],rx:.0065,rz:.0065,t:[-v*.5*Math.cos(a),1,-v*.5*Math.sin(a)]})),ir,{seg:5})}Q(0,by+.108,0,.036,.01,.036,irl,{n:.9});Q(0,by-.108,0,.036,.01,.036,irl,{n:.9})}
+ /* on the rim: a flower dish, ingots, a feather, a mortar */
+ const at=(a,r)=>[Math.cos(a)*r,Math.sin(a)*r];{let p=at(2.2,.43);L([rg(.702,.05,p[0],p[1]),rg(.715,.075,p[0],p[1]),rg(.718,.07,p[0],p[1]),rg(.71,.02,p[0],p[1])],K('#6a6a5a'),{seg:12});for(let k=0;k<7;k++){const a=k*2.4;Q(p[0]+Math.cos(a)*.035,.728,p[1]+Math.sin(a)*.035,.016,.01,.016,k%2?K('#ff3060'):K('#b8a0ff'),{lo:1,n:1,em:.15})}
+  p=at(1.1,.44);for(const[dx,dy,dz]of[[-.035,0,0],[.035,0,.005],[0,.026,0]])Q(p[0]+dx,.716+dy,p[1]+dz,.03,.012,.016,K('#a8c8ff'),{n:.35,ay:.3});
+  p=at(3.3,.42);for(let k=0;k<9;k++){const u=k/8;Q(p[0]-.09+u*.18,.712+.02*Math.sin(u*3.14),p[1]+.03*Math.sin(u*2),.014,.004,.03*Math.sin(.3+u*2.6),k>5?K('#ffd070'):K('#e0561a'),{lo:1,n:.9,em:.25})}
+  p=at(-.9,.43);L([rg(.702,.03,p[0],p[1]),rg(.72,.045,p[0],p[1]),rg(.765,.055,p[0],p[1]),rg(.765,.045,p[0],p[1]),rg(.73,.02,p[0],p[1])],K('#8a867c'),{seg:12});L([{c:[p[0],.74,p[1]],rx:.012,rz:.012,t:[.3,1,.1]},{c:[p[0]+.04,.82,p[1]+.015],rx:.009,rz:.009,t:[.3,1,.1]}],irl,{seg:8})}
+ try{if(Math.random()<.25)SPFX.add({t:0,x:x+(Math.random()-.5)*12,y:48+Math.random()*4,z:z+(Math.random()-.5)*12,vx:0,vy:14+Math.random()*12,vz:0,life:.7+Math.random()*.5,sz:2.2,c:'#ff9a4a'})}catch(e){}}
+/* worn: the caged ember hangs from the belt */
+window.TRKWEAR=function(o,c){const {UB,lean,t,sw}=c,s=c.ws||1,ir=CHM.K('#4e4842'),x=s*.052,z=.108,y0=.575-.0,sy=Math.sin(t*1.6)*.003-sw*.02;
+ for(let k=0;k<3;k++)UB(x,y0-k*.011,z+.003,.0028,.0065,.0026,ir,{lo:1,ay:k%2?1.57:0});const y=y0-.055;
+ UB(x,y,z+.006+sy,.0125,.0145,.012,CHM.K('#ff8a3a'),{lo:1,n:.85,em:.9+.3*Math.sin(t*3)});UB(x+.003,y+.004,z+.012+sy,.007,.008,.007,CHM.K('#ffd98a'),{lo:1,n:.9,em:1});
+ for(const q of[-1,0,1])UB(x+q*.0115,y,z+.018-Math.abs(q)*.009+sy,.0018,.0185,.0018,ir,{lo:1,n:.6});for(const q of[-1,1])UB(x,y+q*.0185,z+.006+sy,.0105,.003,.0105,ir,{lo:1,n:.8})};
+{const _p=playerMesh;playerMesh=window.playerMesh=function(){window.TRKON=trkHas()?1:0;try{return _p.apply(this,arguments)}finally{window.TRKON=0}}}
 
 
 </script></body></html>
