@@ -3234,7 +3234,7 @@ if(false){
  
  }
 let mc=null;if(DG_){mc=MB();const _mr=Math.random;if(window.DGLAST&&window.dgRng)Math.random=dgRng((DGLAST.seed^0x9E3779B9)>>>0);try{if(window.DGLV_gen)DGLV_gen(bk);buildDG(m,bk,mc)}finally{Math.random=_mr}try{if(window.DGK_build)DGK_build()}catch(e){console.warn('dgk',e)}}else{try{if(window.DGK){DGK.ck=[];DGK.pend=true;DGK.st={inst:0,chunks:0}}window.DGCAND=[];window.DGGAL=[]}catch(e){}}if(bk=='camp'){mc=MB();if(window.TIERBUILD)TIERBUILD(buildTown,m,mc);else buildTown(m,mc)}else if(bk=='shop'){mc=MB();buildShop(m,mc);try{if(window.shopTheme)shopTheme(m)}catch(e){console.warn(e)}}
-if(bS){if(bS.ck)for(const c of bS.ck)gl.deleteBuffer(c.b);else if(bS.b)gl.deleteBuffer(bS.b)}bS=meshCK(m);window.R3ST={sv:m.v.length/10,cv:mc?mc.v.length/10:0,bk,ck:bS.ck?bS.ck.length:1};if(bCe){gl.deleteBuffer(bCe.b);bCe=null}if(mc&&mc.v.length)bCe=mesh(mc);
+if(bS){if(bS.ck)for(const c of bS.ck)gl.deleteBuffer(c.b);else if(bS.b)gl.deleteBuffer(bS.b)}bS=meshCK(m);window.R3ST={sv:m.v.length/10,cv:mc?mc.v.length/10:0,bk,ck:bS.ck?bS.ck.length:1};if(bCe){gl.deleteBuffer(bCe.b);bCe=null}if(bk=='camp'&&window.WILDSKY)mc=null;/* the town stands under the open sky */if(mc&&mc.v.length)bCe=mesh(mc);
 /* gate meshes are built per dungeon type: see gateMesh */
 /* ground texture */
 const x=gtC.getContext('2d');x.clearRect(0,0,2048,2048);x.drawImage(bg,0,0,2048,2048);if(gtex)gl.deleteTexture(gtex);gtex=tex(gtC,true);env=((bk=='camp'||bk=='shop')&&window.TOWNENV)?TOWNENV(bk):(ENV[bk]||ENV.grass);if(DG_){const e0=env,dk=(h,k)=>'#'+hc(h).map(v=>Math.round(Math.min(1,v*k)*255).toString(16).padStart(2,'0')).join('');const f0=hc(e0.fog),gy=(f0[0]+f0[1]+f0[2])/3,nf='#'+f0.map((v,i)=>Math.round(Math.min(1,(v*.12+gy*.25)*.5+[.05,.038,.03][i])*255).toString(16).padStart(2,'0')).join('');env={...e0,gr:GRD[e0.fog],fog:nf,ou:'#050404',amb:e0.amb.map((v,i)=>v*.4*[.95,.97,1.1][i]),sun:e0.sun.map(v=>v*.16),fr:[e0.fr[0]*.8,e0.fr[1]*1.15]};if(window.DGLPF)try{env=DGLPF(env,bk)}catch(e){}if(window.WILDS&&WILDS[bk])env=WILDENV(bk)}}
@@ -3262,7 +3262,7 @@ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,c3.width,c3.height);gl.u
 function useQ(){gl.useProgram(PQ);gl.bindBuffer(gl.ARRAY_BUFFER,bQ);for(let i=1;i<4;i++)gl.disableVertexAttribArray(i);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);const u=PQ.u;gl.uniformMatrix4fv(u.uVP,false,VPm);gl.uniform3fv(u.uEye,eyeP);gl.uniform3fv(u.uFog,hc(env.fog));gl.uniform2fv(u.uFR,env.fr);gl.uniform1i(u.uTex,0);gl.activeTexture(gl.TEXTURE0);upL(PQ);upS(PQ)}
 function quad(t,pos,R,U,sx,sy,tint,fog,lit){const u=PQ.u;gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform3fv(u.uPos,pos);gl.uniform3fv(u.uR,R);gl.uniform3fv(u.uU,U);gl.uniform2f(u.uS,sx,sy);gl.uniform4fv(u.uTint,tint||[1,1,1,1]);gl.uniform1f(u.uF,fog?1:0);gl.uniform1f(u.uLit,lit?1:0);gl.drawArrays(gl.TRIANGLES,0,6)}
 const GR_R=[1,0,0],GR_U=[0,0,-1];
-function ground(){if(DGF&&env.wild&&window.WILDSKY&&WILDSKY(gl,env))return;useQ();gl.depthMask(true);if(DGF){quad(wt,[W/2,-40,H/2],GR_R,GR_U,6000,6000,[...hc(env.ou),1],true);return}quad(wt,[W/2,-1.5,H/2],GR_R,GR_U,6000,6000,[...hc(env.ou),1],true);quad(gtex,[W/2,0,H/2],GR_R,GR_U,W,H,[1,1,1,1],true,true)}
+function ground(){if(env.wild&&window.WILDSKY&&WILDSKY(gl,env)&&DGF)return;useQ();gl.depthMask(true);if(DGF){quad(wt,[W/2,-40,H/2],GR_R,GR_U,6000,6000,[...hc(env.ou),1],true);return}quad(wt,[W/2,-1.5,H/2],GR_R,GR_U,6000,6000,[...hc(env.ou),1],true);quad(gtex,[W/2,0,H/2],GR_R,GR_U,W,H,[1,1,1,1],true,true)}
 const bGts={},GPL={ember:['#1b1618','#30262a','#8a8480','#ff7a2a','#ffd890','#d83a14'],grass:['#2e3a28','#4e5c42','#9a9c84','#9be86a','#f4ffd0','#3a9a3a'],cave:['#1a1828','#322e4c','#7c789a','#8a6aff','#d8ccff','#4a2ad0'],forest:['#2a1c10','#4a3220','#6c5c40','#5be0a0','#e0ffd0','#1a8a5a'],water:['#34444e','#566874','#a8bcc8','#5ad0ff','#e0f8ff','#1a7ac8'],crypt:['#222426','#464a46','#a8aa9a','#6af0b0','#e0fff0','#1aa070'],boss:['#120a0e','#2a1016','#6a5050','#ff3a3a','#ffd890','#a01020']};
 function gateMesh(ty){if(bGts[ty])return bGts[ty];const PL=GPL[ty]||GPL.ember,H_=hc,g2=MB(),OB1=H_(PL[0]),OB2=H_(PL[1]),AS_=H_(PL[2]),EM1=H_(PL[3]),EM2=H_(PL[4]),EM3=H_(PL[5]);
 g2.cyl(0,0,0,60,3,22,AS_);g2.cyl(0,3,0,52,3,22,OB2);g2.cyl(0,6,0,46,2,22,OB1);g2.cyl(0,8,0,37,1.2,22,EM3,1);g2.cyl(0,9.2,0,27,1,20,EM1,1);g2.cyl(0,10.2,0,14,1,16,EM2,1);
@@ -4464,10 +4464,10 @@ function cam3(){if(window.CONVCAM&&CONVCAM())return;if(!C3.tp){C3.tp=1;C3.yaw=C3
 const px=P.x,py=P.y,fresh=C3.k!==BG;if(fresh){C3.k=BG;C3.sx=px;C3.sy=py;C3.so=22}else{C3.sx+=(px-C3.sx)*.45;C3.sy+=(py-C3.sy)*.45}
 const th=C3.yaw,fx=Math.sin(th),fy=-Math.cos(th),rx=Math.cos(th),ry=Math.sin(th);
 let so=22;if(DGG){for(let q=22;q>=0;q-=4){if(cellAt(C3.sx+rx*(q+16),C3.sy+ry*(q+16))!=1&&cellAt(C3.sx-rx*12,C3.sy-ry*12)!=1){so=q;break}so=0}}C3.so+=(so-C3.so)*.25;
-const T=[C3.sx+rx*C3.so,(window.CAMTY||44)+((camp||DGG)&&window.GHT?GHT(C3.sx,C3.sy):0),C3.sy+ry*C3.so];
+const T=[C3.sx+rx*C3.so,(window.CAMTY||44)*(window.TWK?TWK():1)+((camp||DGG)&&window.GHT?GHT(C3.sx,C3.sy):0),C3.sy+ry*C3.so];
 const WH=(x,y)=>{if(!DGG){const m=camp?20:0;if(x<m||x>W-m||y<m||y>H-m)return camp?600:80;if(camp&&window.TOWNR)for(const r of TOWNR)if(x>r[0]&&x<r[2]&&y>r[1]&&y<r[3])return r.h?GHT(x,y)+12:600;return -1}const i=Math.floor(x/CSZ),j=Math.floor(y/CSZ),g=(a,b)=>a<0||b<0||a>=DGW||b>=DGH?1:DGG[b*DGW+a];if(g(i,j)!=1)return-1;if(g(i,j-1)!=1||g(i,j-2)!=1||g(i,j-3)!=1)return 40;return(BK=='cave'||BK=='ember')?112:BK=='mount'?155:72};
 const blk=(p,D)=>{const c=Math.cos(p),s=Math.sin(p);for(let d=8;d<=D;d+=5){const w=WH(T[0]-fx*c*d,T[2]-fy*c*d);if(w>=0&&T[1]+s*d<w+8)return d}return 0};
-let pe=C3.pt,D=C3.dst;
+let pe=C3.pt,D=C3.dst*(window.TWK?TWK():1);
 if(DGG){const CHg=window.DGCH,c=Math.cos(pe),s=Math.sin(pe),D0=D;const col=pr=>{for(let d=6;d<=D0;d+=4){const x=T[0]-fx*c*d,z=T[2]-fy*c*d,y=T[1]+s*d,i=Math.floor(x/CSZ),j=Math.floor(z/CSZ);let b=i<0||j<0||i>=DGW||j>=DGH||DGG[j*DGW+i]==1;if(!b&&CHg&&y>CHg[j*DGW+i]-12)b=true;if(!b)for(let q=0;q<4;q++){const ox=x+(q&1?pr:-pr),oz=z+(q&2?pr:-pr),ii=Math.floor(ox/CSZ),jj=Math.floor(oz/CSZ);if(ii<0||jj<0||ii>=DGW||jj>=DGH||DGG[jj*DGW+ii]==1){b=true;break}}if(!b)for(const o of OB){if(o.sm)continue;if((o.x-x)**2+(o.y-z)**2<(o.r+10)**2){b=true;break}}if(b)return Math.max(18,d-(pr>8?10:6))}return D0};
 /* tight corridors and doorways: the wide probe pins the camera to the back of the head, so fall back to a slim probe that still keeps the lens off the walls */
 D=col(11);if(D<70)D=Math.max(D,col(6))}
@@ -25180,7 +25180,7 @@ var WILDPIL=(m,bk,o)=>!!WILDS[bk]||WILDON();
 /* ---------- light, sky and weather ---------- */
 function WILDENV(bk){window.DGLT=null;window.DGLK=0;const e=WILDS[bk].env;return{...e,amb:e.amb.slice(),sun:e.sun.slice(),fr:e.fr.slice(),wild:bk}}
 var WSKY={};
-function WILDSKY(gl,env,wide){const w=WILDS[env.wild];if(!w||!C3||!C3.f)return false;let p=WSKY.p;if(WSKY.err)return false;if(!p){try{const pf='#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n',mk=(t,s)=>{const q=gl.createShader(t);gl.shaderSource(q,s);gl.compileShader(q);if(!gl.getShaderParameter(q,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(q));return q};p=gl.createProgram();
+function WILDSKY(gl,env,wide){const w=env.wild=='_town'?window.TWSKY:WILDS[env.wild];if(!w||!w.sky||!C3||!C3.f)return false;let p=WSKY.p;if(WSKY.err)return false;if(!p){try{const pf='#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n',mk=(t,s)=>{const q=gl.createShader(t);gl.shaderSource(q,s);gl.compileShader(q);if(!gl.getShaderParameter(q,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(q));return q};p=gl.createProgram();
   gl.attachShader(p,mk(gl.VERTEX_SHADER,'attribute vec2 aP;varying vec2 v;void main(){v=aP;gl_Position=vec4(aP,.99999,1.);}'));
   gl.attachShader(p,mk(gl.FRAGMENT_SHADER,pf+'varying vec2 v;uniform vec3 uF,uR,uU,uA,uB,uFg,uFar,uSC,uS;uniform vec2 uTn;uniform vec4 uK;'+
    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){return n(p)*.5+n(p*2.03+7.)*.27+n(p*4.1+3.)*.14+n(p*8.3)*.09;}'+
@@ -25188,7 +25188,7 @@ function WILDSKY(gl,env,wide){const w=WILDS[env.wild];if(!w||!C3||!C3.f)return f
    'void main(){vec3 d=normalize(uF+uR*v.x*uTn.x+uU*v.y*uTn.y);float e=d.y;vec3 c=mix(uFg,uB,smoothstep(-.01,.10,e));c=mix(c,uA,smoothstep(.06,.62,e));float sd=max(dot(d,uS),0.);c+=uSC*(pow(sd,9.)*.22+pow(sd,90.)*.45);c=mix(c,uSC*1.15,smoothstep(.9988,.9993,sd)*(1.-uK.x*.6));'+
    'if(e>.015){vec2 q=d.xz/(e+.16)*1.5+vec2(uK.w*.006,0.);float f=fb(q);float m=smoothstep(.74-uK.x*.36,.95-uK.x*.18,f)*smoothstep(.015,.16,e);vec3 lit=mix(uB*1.10,vec3(1.),.30)+uSC*pow(sd,4.)*.25;c=mix(c,mix(lit,uB*.72,smoothstep(.5,.95,fb(q*1.3+4.))),m*.85);}'+
    /* three lines of far country, each paler than the one before it */
-   'float a=atan(d.x,d.z);for(int i=0;i<3;i++){float k=float(i),s=uK.z>2.5?3.2:uK.z>1.5?2.4:uK.z>.5?9.:2.;float r=ridge(a+3.2,s+k*1.3,k+1.);if(uK.z>1.5&&uK.z<2.5)r=smoothstep(.40,.52,r)*.75+r*.12;else if(uK.z>.5&&uK.z<1.5)r=.35+r*.35+.30*n(vec2(a*70.,k*3.))*n(vec2(a*23.,k));else if(uK.z>2.5)r=abs(r*2.-1.)*1.1+.2;float y=uK.y*(1.25-k*.38)*r;vec3 fc=mix(uFar,uFg,.62-k*.17);if(uK.z>2.5)fc=mix(fc,vec3(.93,.96,1.),.45*smoothstep(y*.45,y*.9,e+n(vec2(a*60.,e*90.))*.01));c=mix(c,fc,smoothstep(.0035,-.0015,e-y));}'+
+   'if(uA.r+uA.b<.34&&e>.04){vec2 q=d.xz/(e+.35)*120.;vec2 id=floor(q);float s=h(id);if(s>.985)c+=vec3(.85,.9,1.)*smoothstep(.32,.0,length(fract(q)-.5))*(s-.985)*60.*(.7+.3*sin(uK.w*2.+s*900.))*smoothstep(.04,.3,e);}'+'float a=atan(d.x,d.z);for(int i=0;i<3;i++){float k=float(i),s=uK.z>2.5?3.2:uK.z>1.5?2.4:uK.z>.5?9.:2.;float r=ridge(a+3.2,s+k*1.3,k+1.);if(uK.z>1.5&&uK.z<2.5)r=smoothstep(.40,.52,r)*.75+r*.12;else if(uK.z>.5&&uK.z<1.5)r=.35+r*.35+.30*n(vec2(a*70.,k*3.))*n(vec2(a*23.,k));else if(uK.z>2.5)r=abs(r*2.-1.)*1.1+.2;float y=uK.y*(1.25-k*.38)*r;vec3 fc=mix(uFar,uFg,.62-k*.17);if(uK.z>2.5)fc=mix(fc,vec3(.93,.96,1.),.45*smoothstep(y*.45,y*.9,e+n(vec2(a*60.,e*90.))*.01));c=mix(c,fc,smoothstep(.0035,-.0015,e-y));}'+
    'c=mix(c,uFg,smoothstep(.012,-.02,e));gl_FragColor=vec4(c,1.);}'));gl.bindAttribLocation(p,0,'aP');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));p.u={};for(const k of['uF','uR','uU','uA','uB','uFg','uFar','uSC','uS','uTn','uK'])p.u[k]=gl.getUniformLocation(p,k);WSKY.b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,WSKY.b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);WSKY.p=p}catch(e){WSKY.err=String(e);console.warn('wild sky',e);return false}}
  const hc=TGXO.hc,u=p.u,F=C3.f,Rr=C3.r||[1,0,0],U=[Rr[1]*F[2]-Rr[2]*F[1],Rr[2]*F[0]-Rr[0]*F[2],Rr[0]*F[1]-Rr[1]*F[0]],up=U[1]<0?U.map(x=>-x):U,t=Math.tan(C3.fov/2),az=w.sun[1]*6.2832,sy=w.sun[0],ch=Math.sqrt(1-sy*sy);
  gl.useProgram(p);for(let i=1;i<8;i++)gl.disableVertexAttribArray(i);gl.enableVertexAttribArray(0);gl.bindBuffer(gl.ARRAY_BUFFER,WSKY.b);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.uniform3fv(u.uF,F);gl.uniform3fv(u.uR,Rr);gl.uniform3fv(u.uU,up);gl.uniform2f(u.uTn,t*VW/VH,t);gl.uniform3fv(u.uA,hc(w.sky[0]));gl.uniform3fv(u.uB,hc(w.sky[1]));gl.uniform3fv(u.uFg,hc(env.fog));gl.uniform3fv(u.uFar,hc(w.far));gl.uniform3fv(u.uSC,hc(w.sc));gl.uniform3f(u.uS,Math.sin(az)*ch,sy,Math.cos(az)*ch);gl.uniform4f(u.uK,w.cl,w.hz,w.saw,(performance.now()/1000)%4000);
@@ -25202,6 +25202,27 @@ function WILDSKY(gl,env,wide){const w=WILDS[env.wild];if(!w||!C3||!C3.f)return f
 /* timber you can fell is a real tree now, of the same growth as the ones around it (all floors) */
 var WTREE={ash:['wd_oak_b',.60,['#6f9a48','#7fae52','#a89c84']],oak:['wd_oak_a',.66,['#4e7a30','#5c8a38','#6a4a30']],yew:['wd_pine_b',.62,['#2e5236','#4a6e42','#6a3626']],ironwood:['wd_oak_b',.64,['#3c6a68','#5a9090','#4a535c']],emberwood:['wd_oak_a',.62,['#b84818','#ff9a3a','#241c1a']]};
 function WILDTREE(n){WILDS_grow();const w=WTREE[n.mat]||WTREE.oak,g=WPKM[w[0]];if(!g)return null;if(!w.p){const K=CHM.K,a=K(w[2][0]),b=K(w[2][1]),c=K(w[2][2]),em=n.mat=='emberwood'?.35:0;w.p=[];for(let i=0;i<6;i++){const k=i/5,v=.72+.10*i;w.p.push([(a[0]+(b[0]-a[0])*k)*v,(a[1]+(b[1]-a[1])*k)*v,(a[2]+(b[2]-a[2])*k)*v,em*k])}w.p.push([c[0]*.7,c[1]*.7,c[2]*.7,0],n.mat=='yew'?w.p[4]:[c[0],c[1],c[2],n.mat=='ironwood'?-.4:0]);while(w.p.length<16)w.p.push(w.p[0])}return{g,s:w[1]*WDS*.9,p:w.p}}
+
+
+/* ==== mod 99zzp_townscale.js ==== */
+/* ================= 3.13.1 THE TOWN AT THE RIGHT SIZE =================
+   The town's buildings, fences and furniture were drawn for people about two thirds as tall as ours, so a hero looked over
+   roofs' eaves and stood knee-deep in a picket fence. In the open town everyone (heroes, party, townsfolk, shopkeepers,
+   companions) is now drawn at TWP.k, and the camera sits lower and closer by the same amount: a fence post comes to the
+   hip, a garden wall to the chest, a door stands a head and a half above you. Shops inside keep their own scale.
+   Above the roofs there is now an evening sky (WILDSKY) with stars, cloud and far hills in the town's own colours. */
+var TWP={k:.70,d:0};
+function TWK(){return typeof camp!='undefined'&&camp&&!(typeof SHOPIN!='undefined'&&SHOPIN)&&!(typeof GAL!='undefined'&&GAL.on)&&typeof started!='undefined'&&started?TWP.k:1}
+(function hook(){if(typeof CHM=='undefined'||!CHM.wsc||!window.HERO3D||!window.COMP3D||!window.WILDSKY){setTimeout(hook,300);return}if(TWP.on)return;TWP.on=1;
+ const W=f=>{const g=function(){const k=TWP.d?1:TWK();if(k==1||!TWP.w)return f.apply(this,arguments);TWP.d++;CHM.wsc(k);try{return f.apply(this,arguments)}finally{CHM.wsc(1/k);TWP.d--}};for(const p in f)g[p]=f[p];return g};
+ window.HERO3D=W(window.HERO3D);CHM.human=W(CHM.human);for(const k in COMP3D)if(typeof COMP3D[k]=='function')COMP3D[k]=W(COMP3D[k]);
+ /* only what stands in the world is scaled, never a portrait or a menu figure */
+ const _c=window.chars3||chars3;chars3=window.chars3=function(){TWP.w=1;try{return _c.apply(this,arguments)}finally{TWP.w=0}}})();
+/* the evening sky over each town, from that town's own light */
+var TWSKY={};
+{const _t=TOWNENV;TOWNENV=window.TOWNENV=function(bk){const e=_t.apply(this,arguments);if(bk=='shop'||!window.WILDSKY)return e;const px=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),hx=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join(''),f=px(e.fog),m=Math.max(...f,.01),u=f.map(v=>v/m);
+ TWSKY={sky:[hx([.045+u[0]*.03,.06+u[1]*.03,.14+u[2]*.05]),hx(u.map((v,i)=>v*.40+[.10,.06,.07][i]))],sun:[.10,.62],sc:hx(u.map((v,i)=>v*.45+[.30,.16,.08][i])),cl:.5,far:hx(u.map(v=>v*.13+.03)),hz:.10,saw:0};
+ return{...e,wild:'_town',fog:hx(u.map(v=>v*.20+.045)),fr:[e.fr[0]*1.15,e.fr[1]*1.5],amb:e.amb.map((v,i)=>v*1.28+[0,.01,.05][i]),sun:e.sun.map(v=>v*1.25)}}}
 
 
 </script></body></html>
