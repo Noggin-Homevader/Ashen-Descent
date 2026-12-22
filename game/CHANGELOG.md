@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.34
+
+Crossbows are carried across the body with both hands under the stock, and sling beside the quiver. Wands and orbs hang on the front of the belt instead of inside the sleeve. Party members and enemy casters use the new casting gestures. Armed followers wind up before they strike. Male and female faces are more distinct. War bear claws sit on the paws. Caltrops, spikes, bone and razor fields are solid and easy to see. The eclipse is a crisp black disc. No more gap between knee guards and boots.
+
 ## 3.6.33
 
 Elementals are now solid sculpted bodies (broad shoulders, chest, arms with fists, a head with brow and jaw, rising out of a vortex; stone ones stand on legs) with their element flowing over them every frame: lava veins crawling up cracked obsidian on fire elementals, water streaming down in bands, ice facets with a glowing cold core, a storm body that roils and lights up with lightning, wind spiralling round itself, rough stone with moss and pulsing green cracks. Their flame crowns, shards, whirlpools and drifting motes stay. Ice Barrier's wireframe cage is now a ring of ice crystals growing round the bubble. Hands have two more grip sizes, so thick staff and polearm hafts are properly wrapped. Lesser potion icons are no longer blank. The Guild Store's Materials tab now matches the shop ledger: search, category chips, one row per item with price and Buy / x5 / x10.
