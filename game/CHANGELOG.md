@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.12.1
+
+A new monster hunts the flooded floors: the Marsh Crocodile, sculpted and painted to the same standard as the new Abomination. It lies still, lunges in a straight line, and if it catches you it goes into a death roll that bites twice more and drags you to a crawl. Step aside and strike its flank. Three elemental variants, a unique (Gulletmaw, the Drowned King) and a floor boss (Sobrekh, Mother of the Black Water). It drops the Crocodile Skull and Drake Scales for Abomination grafts.
+
 ## 3.12.0
 
 The Abomination has been sculpted again from scratch as one solid, sewn-together body: a real face, thick forearms, boots and scars that hold every graft on. Fifteen new grafts (boar, crocodile and twin heads, pincers, hammers, tentacles, tanks, headstone, scales, boiler plates, fungus and more) and a new Legs slot. The Second Pair of Arms now grows from its back, reaches round to the front and can hold two more one-handed weapons (Gear tab at the Charnel House). Cooldowns now follow the level a skill is learned at: early skills come back in 2 to 10 seconds, deep skills take longer and hit harder, ultimates longest.
