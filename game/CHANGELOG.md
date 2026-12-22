@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.6.35
+
+Cultists wear proper hoods and mantles, with painted faces or bone masks and a glowing brand. Goblins wear scavenged rags, sewn patches, teeth necklaces and a scrap of armour on one shoulder. Orcs wear fur collars, crossed harness, tusks, a hide loincloth and a spiked shoulder plate. Colours and pieces vary from one monster to the next. The hip flaps on leather jerkins now lie flat, on heroes too. The newer weapon styles have names.
+
 ## 3.6.34
 
 Crossbows are carried across the body with both hands under the stock, and sling beside the quiver. Wands and orbs hang on the front of the belt instead of inside the sleeve. Party members and enemy casters use the new casting gestures. Armed followers wind up before they strike. Male and female faces are more distinct. War bear claws sit on the paws. Caltrops, spikes, bone and razor fields are solid and easy to see. The eclipse is a crisp black disc. No more gap between knee guards and boots.
