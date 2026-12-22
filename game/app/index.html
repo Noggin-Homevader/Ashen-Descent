@@ -1155,7 +1155,7 @@ else if(s.k=='ward')t=`Absorbs ${r((20+H*.3)*(s.wm||1))} damage for ${s.dur||10}
 else if(s.k=='buff'&&s.bx)t='Grants for '+Object.keys(s.bx).map(k=>`${s.bx[k]}s ${BXN[k]||k}`).join(', ')
 else if(s.k=='buff')t=`+${r(((s.bm||1.2)-1)*100)}% damage for ${s.dur||8}s`
 else if(s.k=='haste')t='Faster movement for 10s'
-else if(s.k=='mana')t=`Restores ${r(mxm()*.4)} MP (40%)`
+else if(s.k=='mana')t=`Restores ${r(mxm()*(s.mf||.4))} MP (${r((s.mf||.4)*100)}%)`
 else if(s.k=='bar'&&s.red)t=`Reduces damage taken ${r(s.red*100)}%`
 if(s.heal&&s.k=='zone')t+=(t?'. ':'')+`Heals ${r(H*s.heal*2)} HP/s (${r(s.heal*100)}% max HP per tick) to those inside`;
 if(s.ft)t+=(t?'. ':'')+s.ft;
@@ -6331,6 +6331,7 @@ var HERO3D=(()=>{
   if(window.CGHANDS)try{CGHANDS(J)}catch(_){}
   /* mining: both hands on a pickaxe, rear hand at the butt and lead hand up the haft; it is raised overhead and brought down
      into the vein in front, a beat every .64s (the chips fly on the strike) */
+  if(o.abh&&window.A8&&A8.push&&dead===undefined&&!a)A8.push(J,IK,U,B,!!wt&&twoH&&!offFree&&shd<=0,ws);
   let PICKD=null;if(window.GTM&&window.GTOOLPOSE&&dead===undefined&&GTOOLPOSE({J,IK,U,ws,B})){}else
   if(window.__PMINE&&dead===undefined&&window.WPKM&&WPKM.tl_pick){const s=ws||1,sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x),b=(performance.now()/1000%.64)/.64,
     up=sm(b/.55),dn=b<.55?0:sm((b-.55)/.17),th=b<.55?2.45-3*up:-.55+3*dn,
@@ -18508,8 +18509,11 @@ const ABMELEE=['sword','greatsword','axe','mace','spear','dagger','scythe'];
 const abTH=i=>!!i&&(typeof TH=='function'?TH(i):['greatsword','spear','scythe'].includes(i.wt));
 const abCanMain=i=>!!i&&i.k=='gear'&&i.slot=='Weapon'&&ABMELEE.includes(i.wt);
 const abCanOff=i=>!!i&&i.k=='gear'&&i.slot=='Offhand'&&(i.ot=='shield'||!i.ot||['dagger','sword','axe','mace'].includes(i.wt));
-function abGearStat(k){const A=abInit();let n=0;for(const s of['main','off']){const g=A.eq[s];if(g&&g.st&&g.st[k])n+=g.st[k]}return n}
-function abEquip(i){const A=abInit(),x=P.inv[i];if(!x)return;let sl=abCanMain(x)?'main':abCanOff(x)?'off':null;if(!sl)return toast('Your Abomination can only carry melee weapons and off-hands.');
+/* a second pair of arms (graft on the back) carries two more one-handed weapons */
+const abFour=()=>(abInit().gr||{}).back=='four';
+function abGearStat(k){const A=abInit();let n=0;for(const s of(abFour()?['main','off','x1','x2']:['main','off'])){const g=A.eq[s];if(g&&g.st&&g.st[k])n+=g.st[k]}return n}
+function abEquip(i,to){const A=abInit(),x=P.inv[i];if(!x)return;let sl=abCanMain(x)?'main':abCanOff(x)?'off':null;
+ if(to){if(!abFour())return;if(!abCanMain(x)||abTH(x))return toast('Its upper hands take one-handed weapons only.');sl=to}if(!sl)return toast('Your Abomination can only carry melee weapons and off-hands.');
  if(lrq(x)>(A.lv||1)+5)return toast('Too heavy for it yet: needs it to be within 5 levels of L'+lrq(x)+'.');
  if(sl=='off'&&abTH(A.eq.main))return toast('It is holding a two-handed weapon. Take that off first.');
  P.inv.splice(i,1);const back=[];if(A.eq[sl])back.push(A.eq[sl]);if(sl=='main'&&abTH(x)&&A.eq.off){back.push(A.eq.off);delete A.eq.off}A.eq[sl]=x;
@@ -18521,9 +18525,10 @@ const abRespecCost=()=>Math.round(100*(1+(abInit().lv||1)/4));
 /* ---- the numbers ---- */
 function abStats(){const A=abInit(),L=Math.max(1,P.lv||1),al=A.lv||1,lo=Math.max(0,1-(L-1)/14),B=(P.cbond&&P.cbond.abom)||{lv:0},fed=((P.cfed||{}).abom||0)>Date.now();
  const STR=10+A.str+abGearStat('str'),VIT=10+A.vit+abGearStat('vit'),w=A.eq.main,o=A.eq.off,rq=g=>1+.1*(g.r||0);
+ const xw=abFour()?['x1','x2'].reduce((n,s)=>{const g=A.eq[s];return n+(g?.09+.007*(g.il||1)*rq(g):0)},0):0;
  const wd=w?(abTH(w)?.32:.16)+.012*(w.il||1)*rq(w):0,od=o&&o.ot!='shield'?.06+.005*(o.il||1)*rq(o):0,sh=o&&o.ot=='shield'?.08+.0025*(o.il||1)*rq(o):0;
- const hp=(1+.05*(al-1))*(1+.035*(VIT-10))*(1+.04*B.lv)*(1+.6*lo)*(fed?1.1:1),dm=(1+.04*(al-1))*(1+.03*(STR-10))*(1+wd+od)*(1+.03*B.lv)*(fed?1.1:1),
-  ar=.1+.003*(VIT-10)+sh+.008*B.lv+.2*lo+abGearStat('arm')*.002;return{hp,dm,ar,sp:1,fed,lo,STR,VIT,wd,sh}}
+ const hp=(1+.05*(al-1))*(1+.035*(VIT-10))*(1+.04*B.lv)*(1+.6*lo)*(fed?1.1:1),dm=(1+.04*(al-1))*(1+.03*(STR-10))*(1+wd+od+xw)*(1+.03*B.lv)*(fed?1.1:1),
+  ar=.1+.003*(VIT-10)+sh+.008*B.lv+.2*lo+abGearStat('arm')*.002;return{hp,dm,ar,sp:1,fed,lo,STR,VIT,wd,sh,xw}}
 {const _s=compStatsFor;compStatsFor=function(k){if(k=='abom')return abStats();return _s.apply(this,arguments)}}
 /* ---- the model: a hulking stitched brute carrying its gear ---- */
 COMP3D.cabom=(o,st)=>{try{const A=abInit()||{eq:{}},w=A.eq.main,sh=A.eq.off,ex=(typeof townTh=='function'?townTh().ex:'')||'';
@@ -18558,8 +18563,8 @@ function abDraw(){if(!ABM.on)return;cInit();const A=abInit(),nec=P.cls=='Necroma
    <div class="abcol"><div class="kst"><span>Health <b>×${S.hp.toFixed(2)}</b></span><span>Damage <b>×${S.dm.toFixed(2)}</b></span><span>Armour <b>${p(Math.min(.75,.25+S.ar))}%</b></span>${S.fed?'<span class="fed">Well Fed</span>':''}</div>
    <p class="kn"><small>It takes 60% of the experience from every kill and grows up to your level. Below level 15 it is extra hardy.</small></p></div></div>`}
  else if(ABM.tab=='gear'){const inv=P.inv.map((x,i)=>({x,i})).filter(({x})=>abCanMain(x)||abCanOff(x));
-  body=`<div class="abg">${slot('main','Main hand')}${slot('off','Off hand')}</div><p class="kn">A two-handed weapon hits hardest (+32% base); a one-handed weapon with a shield trades damage for armour. Gear can be up to 5 levels above it. Strength and Vitality on the gear count too.</p>
-   <h3 class="kh">From your bag</h3>`+(inv.length?`<div class="kgrid">`+inv.map(({x,i})=>`<div class="kc"><div>${iname(x)}</div><div class="kb"><button class="pri" onclick="abEquip(${i})" ${lrq(x)>(A.lv||1)+5?'disabled':''}>Give it ${abCanMain(x)?(abTH(x)?'(two-handed)':'(main hand)'):'(off hand)'}</button></div></div>`).join('')+'</div>':'<p class="abn">No melee weapons, shields or off-hands in your bag.</p>')}
+  body=`<div class="abg">${slot('main','Main hand')}${slot('off','Off hand')}${abFour()?slot('x1','Upper left hand')+slot('x2','Upper right hand'):''}</div><p class="kn">A two-handed weapon hits hardest (+32% base); a one-handed weapon with a shield trades damage for armour. Gear can be up to 5 levels above it. Strength and Vitality on the gear count too.</p>
+   <h3 class="kh">From your bag</h3>`+(inv.length?`<div class="kgrid">`+inv.map(({x,i})=>`<div class="kc"><div>${iname(x)}</div><div class="kb"><button class="pri" onclick="abEquip(${i})" ${lrq(x)>(A.lv||1)+5?'disabled':''}>Give it ${abCanMain(x)?(abTH(x)?'(two-handed)':'(main hand)'):'(off hand)'}</button>${abFour()&&abCanMain(x)&&!abTH(x)?`<button onclick="abEquip(${i},'x1')" ${lrq(x)>(A.lv||1)+5?'disabled':''}>Upper left</button><button onclick="abEquip(${i},'x2')" ${lrq(x)>(A.lv||1)+5?'disabled':''}>Upper right</button>`:''}</div></div>`).join('')+'</div>':'<p class="abn">No melee weapons, shields or off-hands in your bag.</p>')}
  if(ABM.tab=='guide')body=`<div class="kbook"><div class="kpg"><h2>The Bonewright's Notes</h2><p><i>by Sister Morrow</i></p>
   <h3>I. What it is</h3><p>Flesh from many, held by thread and will. It walks where you walk and takes the blows meant for you. If it falls, it pulls itself together in 25 seconds, or at once when you call it.</p>
   <h3>II. Growing it</h3><p>It feeds on the deaths around it: 60% of every kill's experience, up to your own level. Each level it grows stronger and tougher on its own: two Strength, two Vitality.</p>
@@ -19949,10 +19954,10 @@ var GEMS=(function(){
    P2=p=>{const q=F(p),v=vp,x=v[0]*q[0]+v[4]*q[1]+v[8]*q[2]+v[12],y=v[1]*q[0]+v[5]*q[1]+v[9]*q[2]+v[13],w_=v[3]*q[0]+v[7]*q[1]+v[11]*q[2]+v[15];
     const px=(x/w_*.5+.5)*full.cw,py=(1-(y/w_*.5+.5))*full.ch;return[(px-full.sx)/full.sw*W,(py-full.sy)/full.sh*H]};
   const T0=B[0]||[1,0,0,0,1,0,0,0,1,0,0,0],T1=B[1]||T0;
-  BP.pts={head:P2(app(T1,[0,1.1,.16])),back:P2(app(T0,[.05,.95,-.2])),arms:P2(app(B[9]||T0,[.36,.5,.12])),hide:P2(app(T0,[-.06,.74,.2])),wpn:P2(app(B[9]||T0,[.37,.5,.4]))};
+  BP.pts={head:P2(app(T1,[0,1.1,.16])),back:P2(app(T0,[.05,.95,-.2])),arms:P2(app(B[9]||T0,[.36,.5,.12])),hide:P2(app(T0,[-.06,.74,.2])),legs:P2(app(T0,[.11,.16,.06])),wpn:P2(app(B[9]||T0,[.37,.5,.4]))};
   if(!nopv)labels();return true}
  function labels(){const sv=BP.sv;if(!sv||!BP.pts)return;const A=abInit(),gr=A.gr||{},pv=ABM.pv||{},w=A.eq.main,gl='#ffd27a',sel=ABM.sel||'head';
-  const rows=[['head','HEAD',70],['back','BACK',140],['arms','ARMS',210],['hide','HIDE',280],['wpn','WEAPON',350]];let h='';
+  const rows=[['head','HEAD',62],['back','BACK',120],['arms','ARMS',178],['hide','HIDE',236],['legs','LEGS',294],['wpn','WEAPON',352]];let h='';
   for(const[s,lab,y]of rows){const p=BP.pts[s];if(!p)continue;const k=pv[s]||gr[s],G=GRAFT[k],prev=!!pv[s],val=s=='wpn'?(w?w.n:''):(G?G.n:''),sub=s=='wpn'?(w?(abTH(w)?'two-handed':'one-handed'):''):(G?G.d:'');
    h+=`<g class="abcall${sel==s?' on':''}" onclick="ABM.sel='${s}';abDraw()" style="cursor:pointer"><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="${prev?'#7affc8':gl}" stroke="#0d2a52"/><path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)} L370 ${y+4} L388 ${y+4}" fill="none" stroke="${prev?'#7affc8':gl}" stroke-width="1"/>
     <text x="392" y="${y}" fill="#fff" font-size="12" font-weight="700" letter-spacing="1.5">${lab}${prev?' · PREVIEW':''}</text><text x="392" y="${y+16}" fill="${val?'#ffe9a8':'#9fb8d8'}" font-size="12">${val||'(empty)'}</text>${sub?`<text x="392" y="${y+30}" fill="#bcd2ee" font-size="10.5">${sub}</text>`:''}</g>`}
@@ -20831,7 +20836,7 @@ function abPanel(){const W=600,H=420,K=2;let c=ROOMS.bpc;if(!c){c=ROOMS.bpc=docu
  T('STATS',X,42,'bold 20px Georgia,serif','#fff');
  [['Health','×'+S.hp.toFixed(2)],['Damage','×'+S.dm.toFixed(2)],['Armour',p(Math.min(.75,.25+S.ar))+'%'],['Strength',S.STR],['Vitality',S.VIT]].forEach(([a,b],i)=>row(a,b,70+i*26));
  T('GRAFTS',X,210,'bold 20px Georgia,serif','#fff');
- [['head','Head'],['back','Back'],['arms','Arms'],['hide','Hide']].forEach(([s_,l],i)=>{const G=gr[s_]&&GRAFT[gr[s_]];row(l,G?String(G.n).slice(0,15):'—',238+i*26,G?'#ffd27a':'#8fa8c8')});
+ [['head','Head'],['back','Back'],['arms','Arms'],['hide','Hide'],['legs','Legs']].forEach(([s_,l],i)=>{const G=gr[s_]&&GRAFT[gr[s_]];row(l,G?String(G.n).slice(0,15):'—',234+i*23,G?'#ffd27a':'#8fa8c8')});
  T('WEAPON',X,352,'bold 20px Georgia,serif','#fff');T(w?String(w.n).slice(0,20):'(none)',X,378,'bold 18px Georgia,serif',w?'#ffe9a8':'#8fa8c8');
  if(S.fed)T('Well Fed',RW,352,'bold 17px Georgia,serif','#9be39b','right');g.shadowBlur=0;c._v++}
 {const _u=window.update;window.update=update=function(dt){const r=_u.apply(this,arguments);try{if(SHOPIN&&SHOPIN.id=='charnel'&&started){const t=performance.now();if(t-ROOMS.bpt>2500){ROOMS.bpt=t;abPanel()}}}catch(e){console.warn('rooms panel',e)}return r}}
@@ -22196,6 +22201,8 @@ function abhSt(st){const A=abInit()||{eq:{}},w=st.nowpn?null:A.eq.main,off=st.no
  if(ls)for(const k of['wt','wc','wtr','wth','wb','wgc','wsty','off','ws','wsub','wcls'])if(ls[k]!==undefined)st[k]=ls[k];
  if(w&&!st.wt){st.wt=w.wt;st.wb=w.wb;st.wtr=Math.min(4,w.r||0)}
  st.wgc=st.wgc||(EC2[abElem()]||['#ffffff'])[0];return st}
+/* the hands that close round a haft: big, and in the colour of each arm's own flesh */
+const ABHHC={'1':[.31,.255,.19],'-1':[.235,.262,.285]};
 const ABHLOOK={race:'abom',abh:1,bare:1,hero:0,sex:'m',sk:'#6c6b60',gl:'#6c6b60',glm:'#6c6b60',cl:'#3e2a1c',cl2:'#2e2018',ey:'#7aff9a'};
 COMP3D.cabom=function(o,st){try{if(!ABH.on||!window.SKABH||!window.HERO3D)throw 0;
  const q=Object.assign({},ABHLOOK,{bulk:ABH.bulk,hunch:ABH.hunch});abhSt(st);
@@ -22205,8 +22212,8 @@ COMP3D.cabom=function(o,st){try{if(!ABH.on||!window.SKABH||!window.HERO3D)throw 
  else st.atk=null;
  if(st.abcast>0)st.cast=1;
  /* bare hands: the same swings, with nothing drawn in them */
- const nw=!st.wt&&st.atk;if(nw){st.wt='mace';q.nw=1}
- CHM.wsc(ABH.k);try{HERO3D(q,st)}finally{if(nw)st.wt=null;CHM.wsc(1/ABH.k);WTRL.k=null}}
+ const nw=!st.wt&&st.atk;if(nw){st.wt='mace';q.nw=1}if(window.A8&&A8.noHand()){q.nw=1;if(!st.atk){st.wt=null;st.off=null}}/* a blade, hammer or claw for a hand: that is the weapon you see */
+ CHM.wsc(ABH.k);if(window.A8)A8.st=st;try{if(window.A8&&A8.has('hide','plain')){window.HANDK=1.5;window.HANDC=ABHHC}HERO3D(q,st);window.HANDK=0;if(window.A8)A8.carry()}finally{window.HANDK=0;if(nw)st.wt=null;CHM.wsc(1/ABH.k);WTRL.k=null}}
  catch(e){if(e!==0&&!ABH._e2){ABH._e2=1;console.warn('abh draw',e)}try{BEAST3D.minotaur({abom:1,cl:'#9aa48c',cl2:'#4a3a2e',ey:(EC2[abElem()]||['#9aff7a'])[0]},st)}catch(_){}}};
 
 
@@ -23737,18 +23744,19 @@ window.HANDPK={"m": {"b": "fAHcAgYA5zQkBy8JMTK0Df4E9jfxCwkYEDH/Cs0P/CrzCXsILC28C
  const nz=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
  let PT=null,NR=null;window.HSEX='m';
  window.HANDDRAW=function(Wr,Hd,sd,c,grip,met,C,a,rh,mt,limb){try{if(typeof CHM=='undefined'||!CHM.msh)return false;const M=dec(window.HSEX=='f'?'f':'m');
-  let O,d,l,n,pi=0;
+  const HK=window.HANDK||1;if(HK!=1&&window.HANDC)c=HANDC[sd]||c;let O,d,l,n,pi=0;
   if(C&&a){/* round a haft: pick the grip for its thickness, line the handle up through the fist */
    let best=1,bd=1e9;for(let k=1;k<M.info.length;k++){const e=Math.abs(M.info[k].r-rh);if(e<bd){bd=e;best=k}}pi=best;const G=M.info[pi],c0=G.c;
    l=nz(a);const v=[C[0]-Wr[0],C[1]-Wr[1],C[2]-Wr[2]],t=dt(v,l),u=window.HUDIR||nz([v[0]-l[0]*t,v[1]-l[1]*t,v[2]-l[2]*t]),N0=cr(u,l).map(x=>x*sd);
    const th=Math.atan2(c0[2],c0[0]),ct=Math.cos(th),st=Math.sin(th);d=[u[0]*ct-N0[0]*st,u[1]*ct-N0[1]*st,u[2]*ct-N0[2]*st];n=[u[0]*st+N0[0]*ct,u[1]*st+N0[1]*ct,u[2]*st+N0[2]*ct];
    O=[C[0]-(d[0]*c0[0]+l[0]*c0[1]+n[0]*c0[2]),C[1]-(d[1]*c0[0]+l[1]*c0[1]+n[1]*c0[2]),C[2]-(d[2]*c0[0]+l[2]*c0[1]+n[2]*c0[2])];
    /* the wrist reaches to where the hand sits */
-   const gap=Math.hypot(O[0]-Wr[0],O[1]-Wr[1],O[2]-Wr[2]);if(gap>.006&&limb)limb(Wr,O,[[0,.021,.017],[1,.02,.016]],c,1,{seg:8})}
+   const gap=Math.hypot(O[0]-Wr[0],O[1]-Wr[1],O[2]-Wr[2]);if(gap>.006&&limb)limb(Wr,O,[[0,.021*HK,.017*HK],[1,.02*HK,.016*HK]],c,1,{seg:8})}
   else{d=nz([Hd[0]-Wr[0],Hd[1]-Wr[1],Hd[2]-Wr[2]]);const f0=[0,.25,1],k=dt(f0,d);l=nz([f0[0]-d[0]*k,f0[1]-d[1]*k,f0[2]-d[2]*k]);n=cr(d,l).map(x=>x*sd);O=Wr;pi=grip?1:0}
   const S=M.P[pi],nv=M.nv;if(!PT||PT.length<nv*3){PT=new Float32Array(nv*3);NR=new Float32Array(nv*3)}
   for(let i=0;i<nv;i++){const x=S.p[i*3],y=S.p[i*3+1],z=S.p[i*3+2];PT[i*3]=O[0]+d[0]*x+l[0]*y+n[0]*z;PT[i*3+1]=O[1]+d[1]*x+l[1]*y+n[1]*z;PT[i*3+2]=O[2]+d[2]*x+l[2]*y+n[2]*z;
    const a_=S.nr[i*3],b_=S.nr[i*3+1],c_=S.nr[i*3+2];NR[i*3]=d[0]*a_+l[0]*b_+n[0]*c_;NR[i*3+1]=d[1]*a_+l[1]*b_+n[1]*c_;NR[i*3+2]=d[2]*a_+l[2]*b_+n[2]*c_}
+  if(HK!=1){const p=C&&a?C:O;for(let i=0;i<nv*3;i+=3)for(let j=0;j<3;j++)PT[i+j]=p[j]+(PT[i+j]-p[j])*HK}
   CHM.msh(PT,NR,sd>0?M.ix:M.ixr,c,mt?{mt}:{});if(window.HANDLOG)try{HANDLOG.push({w:CHM.wpt([PT[0],PT[1],PT[2]]),c:CHM.wpt([O[0]+d[0]*.05,O[1]+d[1]*.05,O[2]+d[2]*.05]),g:!!(C&&a),pi,sd})}catch(_){}
   /* gauntlets: a plated knuckle guard over the fist */
   if(met&&limb){const k0=[O[0]+d[0]*.058+n[0]*-.004,O[1]+d[1]*.058+n[1]*-.004,O[2]+d[2]*.058+n[2]*-.004];limb([k0[0]-l[0]*.024,k0[1]-l[1]*.024,k0[2]-l[2]*.024],[k0[0]+l[0]*.022,k0[1]+l[1]*.022,k0[2]+l[2]*.022],[[0,.0085,.007],[.5,.0105,.0085],[1,.0085,.007]],c,1,{seg:6})}
@@ -24882,6 +24890,98 @@ toolsHtml=function(){gtInit();return`<h2>Gathering tools <small>made at the Tool
 .gto{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;font-size:11px}.gto b{display:block;font-size:13px}
 .gti{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}.gti>div{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #5a4830;border-radius:10px;background:#0004}.gti>div.on{border-color:#c9a24a}.gti>div.nw{box-shadow:0 0 0 1px #ffb347,0 0 14px #ffb34755}.gti img{width:58px;height:58px;flex:0 0 auto}.gti>div>span:not(.bt){flex:1;min-width:0}.gti b,.gti small{display:block}.gti small{opacity:.7;font-size:11.5px;margin-bottom:4px}.gti em{font-style:normal;color:#ffd27a;font-size:12px}.gti .gtst em{font-size:11px}.gti .bt{display:flex;flex-direction:column;gap:4px}.gti .bt button{font-size:12px!important;padding:4px 8px!important}`;document.head.appendChild(s)})();
 try{if(typeof BENCHWHERE!='undefined'&&typeof BENCHWHERE.smi=='string')BENCHWHERE.smi=BENCHWHERE.smi.replace(/"\s*$/,' And by the door you will find the Toolwright’s Bench, if you want a pickaxe, an axe or a sickle of your own making."')}catch(e){}
+
+
+/* ==== mod 99zzl_abom8.js ==== */
+/* ================= 3.12.0 THE ABOMINATION, SEWN TOGETHER =================
+   Sculpted again from nothing (cre/*.py). He is now made of five parts that share the same scars: head (neck), arms
+   (upper arm), hide (the body itself), back (an oval between the shoulder blades) and legs (under the wrap). A graft is
+   no longer laid on top of him: it replaces its whole part, sculpted out of his own flesh and stitched along the scar,
+   so any mix of grafts fits. New: a Legs place, boots of his own, and 18 more grafts.
+   Packs: CREPK.a8_<place>_<graft>, drawn by CREDRAW. In a body pack, group 1 is the patch of back under a back graft;
+   in an arms pack, group 2 is his own hands (put away when a weapon brings its own). */
+var A8={PATCH:{wings:1,legs:1,spikes:1,tentacles:1,four:1},NOH:{blades:1,golem:1,pincers:1,hammers:1},DEF:{head:'own',arms:'none',back:null,hide:'plain',legs:'boots'},SG:{}};
+Object.assign(GRAFT.claws,{n:'Dire Claws'});Object.assign(GRAFT.blades,{n:'Scythe and Cleaver'});
+Object.assign(GRAFT,{
+ boar:{s:'head',g:16,n:'Boar Head',p:'btusk',m:{tusk:35,hide:20},fx:{dm:.06,hp:.08},d:'+6% damage, +8% health'},
+ croc:{s:'head',g:17,n:'Crocodile Head',p:'cskull',m:{hide:35,bone:20},fx:{dm:.09,ar:.05},d:'+9% damage, +5% armour'},
+ twins:{s:'head',g:18,n:'Twin Heads',p:'thead',m:{bone:30,ecto:15},fx:{dm:.05,sp:.05,hp:.05},d:'+5% damage, speed and health'},
+ pincers:{s:'arms',g:19,n:'Crab Pincers',p:'pincer',m:{tusk:25,gel:15},fx:{dm:.09,ar:.07},d:'+9% damage, +7% armour'},
+ hammers:{s:'arms',g:20,n:'Iron Hammers',p:'maul',m:{iron:40,bone:10},fx:{dm:.16},d:'+16% damage'},
+ four:{s:'back',g:21,n:'Second Pair of Arms',p:'xarm',m:{hide:30,silk:15},fx:{dm:.04,sp:.04},d:'holds 2 more weapons, +4% damage, +4% speed'},
+ tentacles:{s:'back',g:22,n:'Deep Tentacles',p:'tent',m:{gel:35,ecto:15},fx:{hp:.08,dm:.06},d:'+8% health, +6% damage'},
+ tanks:{s:'back',g:23,n:"Alchemist's Tanks",p:'vat',m:{iron:25,gel:25},fx:{rg:.006,hp:.05},d:'regenerates 0.6% health a second, +5% health'},
+ tomb:{s:'back',g:24,n:'Chained Headstone',p:'gstone',m:{rune:25,iron:25},fx:{ar:.1,hp:.05},d:'+10% armour, +5% health'},
+ scales:{s:'hide',g:25,n:'Drake Scales',p:'dscale',m:{hide:40,tusk:15},fx:{ar:.1,hp:.05},d:'+10% armour, +5% health'},
+ plates:{s:'hide',g:26,n:'Riveted Iron',p:'bplate',m:{iron:45},fx:{ar:.14},d:'+14% armour'},
+ fungus:{s:'hide',g:27,n:'Fungal Bloom',p:'spore',m:{gel:25,silk:20},fx:{rg:.006,hp:.08},d:'regenerates 0.6% health a second, +8% health'},
+ hooves:{s:'legs',g:28,n:'Goat Hooves',p:'hoof',m:{hide:30,tusk:10},fx:{sp:.08,dm:.04},d:'+8% speed, +4% damage'},
+ paws:{s:'legs',g:29,n:'Beast Legs',p:'bpaw',m:{pelt:35,bone:10},fx:{sp:.12},d:'+12% speed'},
+ talons:{s:'legs',g:30,n:'Raptor Talons',p:'talon',m:{wing:25,tusk:15},fx:{dm:.08,sp:.03},d:'+8% damage, +3% speed'}});
+Object.assign(ABPART,{btusk:{n:'Great Tusk',r:['orc','gobtaur'],ic:'\u{1F417}'},cskull:{n:'Crocodile Skull',r:['croc','dragon'],ic:'\u{1F40A}'},thead:{n:'Second Head',r:['goblin','cultist'],ic:'\u{1F465}'},
+ pincer:{n:'Giant Pincer',r:['crab'],ic:'\u{1F980}'},maul:{n:'Broken Maul',r:['orc','golem'],ic:'\u{1F528}'},xarm:{n:'Severed Arms',r:['orc','goblin'],ic:'\u{1F4AA}'},
+ tent:{n:'Living Tentacle',r:['slime','wraith'],ic:'\u{1F419}'},vat:{n:"Alchemist's Vat",r:['cultist','goblin'],ic:'\u{1F9EA}'},gstone:{n:'Cursed Headstone',r:['skeleton','wraith'],ic:'\u{1FAA6}'},
+ dscale:{n:'Drake Scales',r:['dragon','croc'],ic:'\u{1F409}'},bplate:{n:'Boiler Plate',r:['golem','minotaur'],ic:'\u{1F6E1}'},spore:{n:'Spore Cluster',r:['slime','spider'],ic:'\u{1F344}'},
+ hoof:{n:'Cloven Hoof',r:['minotaur','gobtaur'],ic:'\u{1F410}'},bpaw:{n:'Dire Paw',r:['bear','wolf','lynx'],ic:'\u{1F43B}'},talon:{n:'Great Talon',r:['bat','imp','dragon'],ic:'\u{1F985}'}});
+GSLOT.legs='Legs';
+A8.has=(s,k)=>!!CREPK['a8_'+s+'_'+k];
+/* ---- the second pair of arms: two bones of their own (14 left, 15 right), hung from the torso at the shoulder ---- */
+A8.X={sh:[.170,.852,-.205],H:[.372,.872,.182],a:[0,.9404,.3401],f:null};
+A8.arms=function(Bm){const M=Bm[0],st=A8.st||{},t=(st.t||Date.now())/1000,id=st.id||0,au=st.abu,mv=st.mv||0,R=p=>[p[0]/1.5,p[1]-.011,p[2]/1.5],ap=(M,p)=>[M[0]*p[0]+M[1]*p[1]+M[2]*p[2]+M[9],M[3]*p[0]+M[4]*p[1]+M[5]*p[2]+M[10],M[6]*p[0]+M[7]*p[1]+M[8]*p[2]+M[11]];
+ A8.G=[];for(const q of[1,-1]){let k=Math.sin(t*1.3+id+q)*.05+Math.sin((st.ph||0)+q)*mv*.10;if(au>=0&&au<1){const u=Math.max(0,Math.min(1,(au-(q>0?0:.10))/.9));k+=u<.35?-.75*(u/.35):u<.62?-.75+1.75*((u-.35)/.27):1.0*(1-(u-.62)/.38)}
+  const p=ap(M,R([q*A8.X.sh[0],A8.X.sh[1],A8.X.sh[2]])),c=Math.cos(k),s=Math.sin(k),N=new Array(12);/* turn about the x axis through the shoulder: the fists come over and down */
+  for(let j=0;j<3;j++){N[j]=M[j];N[3+j]=c*M[3+j]-s*M[6+j];N[6+j]=s*M[3+j]+c*M[6+j]}const d=[M[9]-p[0],M[10]-p[1],M[11]-p[2]];N[9]=p[0]+d[0];N[10]=p[1]+c*d[1]-s*d[2];N[11]=p[2]+s*d[1]+c*d[2];
+  Bm[q>0?14:15]=N;const h=[q*A8.X.H[0],A8.X.H[1],A8.X.H[2]],n3=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},P0=ap(N,R(h)),P1=ap(N,R([h[0],h[1]+A8.X.a[1]*.05,h[2]+A8.X.a[2]*.05])),P2=ap(N,R([h[0],h[1]-A8.X.a[2]*.05,h[2]+A8.X.a[1]*.05]));
+  A8.G.push({q,p:P0,a:n3([P1[0]-P0[0],P1[1]-P0[1],P1[2]-P0[2]]),u:n3([P2[0]-P0[0],P2[1]-P0[1],P2[2]-P0[2]])})}};
+/* what those fists hold, drawn after the body */
+A8.carry=function(){const G=A8.G;A8.G=null;if(!G||window.ABSGO)return;const A=abInit()||{},_w=window.WABS;for(const g of G){const w=(A.eq||{})[g.q>0?'x1':'x2'];if(!w||!w.wt)continue;const K=.80,gc=(typeof RC!='undefined'&&RC[w.r])||'#ffffff';CHM.skip(0);try{STFSUB=null;WTHM='f'}catch(_){}
+  CHM.wsc(K);window.WABS=WABS=abgEuler(g.a,g.u);try{CHM.weapon(w.wt,typeof tMetal=='function'?tMetal(Math.min(4,w.r||0)):'#c8ccd2',[g.p[0]/K,g.p[1]/K,g.p[2]/K],0,null,g.q,Math.min(4,w.r||0),typeof wbOf=='function'?wbOf(w):w.wb,gc)}finally{window.WABS=WABS=_w;CHM.wsc(1/K)}}};
+/* cutting those arms away gives back what they held */
+A8.drop=function(){const A=abInit();if(!A||!A.eq||abFour())return;for(const s of['x1','x2'])if(A.eq[s]){P.inv.push(A.eq[s]);delete A.eq[s]}};
+{const _g=abGraft,_u=abUngraft;abGraft=window.abGraft=function(){const r=_g.apply(this,arguments);A8.drop();return r};abUngraft=window.abUngraft=function(){const r=_u.apply(this,arguments);A8.drop();try{saveGame()}catch(e){}return r}}
+/* what he is wearing, place by place; anything without a pack falls back to his own */
+A8.parts=function(gr){const o={};for(const s in A8.DEF){const k=gr&&gr[s];o[s]=k&&A8.has(s,k)?k:A8.DEF[s]}if(window.ABHTEST)for(const k of ABHTEST){const G=GRAFT[k];if(G&&A8.has(G.s,k))o[G.s]=k}return o};
+A8.noHand=function(){if(!A8.has('hide','plain'))return false;return!!A8.NOH[A8.parts((abInit()||{}).gr).arms]};
+{const _o=window.ABHDRAW,FL=new Array(16).fill([.42,.40,.34,4.3]),W1=new Array(16).fill([1,1,1]),ONE=new Array(16).fill(1);
+window.ABHDRAW=function(o,Bm){if(o.cre||!A8.has('hide','plain'))return _o.apply(this,arguments);try{const A=abInit()||{},pt=A8.parts(A.gr);if(pt.back=='four'){Bm=Bm.slice();A8.arms(Bm)}
+ if(window.ABSGO){/* the blueprint's gold highlight: only the picked part, in white */let s=null;if(ABSGO[1])s='head';else for(const q in pt){const G=GRAFT[pt[q]];if(G&&ABSGO[G.g]&&G.s==q){s=q;break}}
+  if(s&&pt[s])CHM.skE(CREP_pk('a8_'+s+'_'+pt[s]).hi,Bm,W1,ONE,ONE,1,1,1,0);return}
+ const c=CHM.K((EC2[abElem()]||['#9aff7a'])[0]),far=CHM.fr().hq<0,arm=(A.eq&&A.eq.main)&&!A8.noHand();
+ for(const s in pt){const k=pt[s];if(!k)continue;const nm='a8_'+s+'_'+k,SG=A8.SG[s]||(A8.SG[s]=new Array(16).fill(1));if(s=='hide')SG[1]=A8.PATCH[pt.back]?0:1;if(s=='arms')SG[2]=arm?0:1;
+  if(!CREDRAW(nm,Bm,c,SG,4.3,far,A8.opt)){const g=CREP_pk(nm);CHM.skE(far?g.lo:g.hi,Bm,FL,SG,ONE,1,1,1,0)}}}
+ catch(e){if(!A8.e){A8.e=1;console.warn('a8',e)}}}}
+/* standing with a weapon in both hands: bring the hands forward, off his belly, as far as his arms reach */
+A8.push=function(J,IK,U,B,two,ws){const O=U([0,0,0]),F=U([0,0,1]),f=[F[0]-O[0],F[1]-O[1],F[2]-O[2]],D=U([0,-1,0]),dn=[D[0]-O[0],D[1]-O[1],D[2]-O[2]],X=U([1,0,0]),x=[X[0]-O[0],X[1]-O[1],X[2]-O[2]];let k=1,L=[];
+ for(const sd of[-1,1]){const S=U([sd*.138*B,.795,-.004]),H=J[sd].Hd,d=[H[0]-S[0],H[1]-S[1],H[2]-S[2]],inn=-sd*(d[0]*x[0]+d[1]*x[1]+d[2]*x[2]);if(two||inn>.03)L.push([sd,S,H])}
+ if(!L.length)return;const at=(H,q)=>[0,1,2].map(i=>H[i]+f[i]*.10*q+dn[i]*.035*q);
+ for(;k>.05;k-=.1)if(L.every(([sd,S,H])=>{const p=at(H,k);return Math.hypot(p[0]-S[0],p[1]-S[1],p[2]-S[2])<.372}))break;
+ for(const[sd,S,H]of L)J[sd]=IK(sd,at(H,k),[sd*1.2,-.7,-.1])};
+
+
+/* ==== mod 99zzm_cdcurve.js ==== */
+/* ================= COOLDOWNS BY LEVEL (3.12.0) =================
+   A skill's cooldown now follows the level it is learned at: early skills come back quickly, deep skills take longer,
+   ultimates longest. Within a level the kind of skill still decides (an attack is quicker than a ward). What a skill
+   does moves with its wait: a skill that comes back sooner does a little less each time, one that takes longer hits
+   harder, lasts longer or absorbs more, and costs more mana. Basic attacks and revives keep their own timing. */
+var CDC={B:{1:[2,8],2:[2.5,9],3:[3,10],8:[4.5,13],10:[5,14],12:[6,15],18:[8,18],20:[9,20],24:[12,26],35:[45,70]},log:{}};
+function cdcNew(lv,s){const b=CDC.B[lv];if(!b||!s.cd||s.cd<=1.2||s.k=='revive')return s.cd;if(lv==35)return Math.max(b[0],s.cd);if(s.k=='ensn')return b[1];
+ const u=Math.pow(Math.min(1,Math.max(0,(s.cd-2)/20)),.75),c=b[0]+(b[1]-b[0])*u;const n=Math.round(c*2)/2;return lv>=18?Math.max(n,s.cd):n}
+(function(){for(const sb in SK3){const C=SK3[sb];for(const tab of['m','s','d'])C[tab].forEach(col=>col.forEach((q,r)=>{const s=S[q.id],lv=SK3LV[tab][r];if(!s||s._cdc)return;s._cdc=1;
+ const c0=s.cd,c1=cdcNew(lv,s);if(!c1||c1===c0)return;const x=c1/c0,up=x>1,f3=v=>+v.toFixed(3);CDC.log[q.id]=[lv,c0,c1];s.cd=c1;
+ if(s.mp)s.mp=Math.max(3,Math.min(Math.max(30,s.mp),Math.round(s.mp*Math.pow(x,up?.6:.7))));
+ if(s.d)s.d=f3(s.d*Math.pow(x,up?.85:.7));
+ if(s.k=='zone'){if(!up&&s.dur)s.dur=Math.max(3,Math.round(s.dur*Math.pow(x,.4)))}
+ if(s.heal&&s.heal<1)s.heal=f3(s.heal*Math.pow(x,.6));
+ const p=Math.pow(x,up?.55:.75);
+ if(s.k=='heal')s.f=f3(Math.min(.7,(s.f||.3)*p));
+ if(s.k=='regen')s.hp=f3((s.hp||.06)*p);
+ if(s.k=='ward')s.wm=f3((s.wm||1)*p),s.dur=Math.max(5,Math.round((s.dur||10)*Math.min(1,p)));
+ if(s.k=='mana')s.mf=f3(.4*Math.pow(x,.9));
+ if(s.k=='bar'||s.k=='wall'||s.k=='lust')s.dur=Math.max(3,Math.round((s.dur||8)*p));
+ if(s.k=='buff'){const g=Math.pow(x,up?.6:.85);if(s.bx){const o={};for(const k in s.bx)o[k]=Math.max(3,Math.min(20,Math.round(s.bx[k]*g)));s.bx=o}if(s.dur)s.dur=Math.max(3,Math.min(20,Math.round(s.dur*g)))}
+ if(s.k=='summon'&&s.life)s.life=Math.max(8,Math.round(s.life*Math.pow(x,up?.3:.55)));
+}))}})();
 
 
 </script></body></html>
