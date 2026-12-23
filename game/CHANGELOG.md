@@ -2,6 +2,15 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.24.0
+
+- **Raids.** Groups of up to ten can now march on a boss of its own size, on an open-air floor. Study the War Table by the town gate to begin.
+- **Skarnhald, the Walking Hill.** The first raid boss: a stone giant with a ruined watchtower on its back, fought inside a ring of standing stones on the Broken Moor. Hide behind the stones it throws, share the blow of the falling tower, put out the lamps of its watch and outrun the landslide.
+- **Relics.** Thirteen named pieces found only on Skarnhald: Cairnbreaker, the Hill-King's Fist, the Last Watch, the shield Barrowgate and the nine pieces of the Regalia of the Walking Hill. The first victory always gives one, and Hillstones from later victories buy the one you want. Any class can use them.
+- **Groups.** Press Find a group to be matched, open your group to anyone, invite heroes in town or share your code.
+- **Scouting.** One or two heroes can go in to learn the fight against a weaker Skarnhald. Falling in a raid costs only the attempt, never the hero.
+- The target bar no longer covers a boss bar, and the interaction prompt goes away when you leave.
+
 ## 3.23.0
 
 The new town quarters now have something to do. Buy from the Lantern Market stalls, whose stock changes with every town. Fish from the harbour pier, with eleven kinds of fish and a best length to beat for each. Sell your catch or have Hob cook it into longer-lasting meals. Hand over materials for the harbour's cargo orders to earn Cinders and rarer goods.
