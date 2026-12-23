@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.15.1
+
+Town runs lighter: townspeople and painted creatures are now posed on the graphics card. Slimes are back to their classic look, bigger, with new Lash, Slam and Spit attacks. Wolves and bats are bigger and meaner, with natural coats, a pack Howl, bleeding pounces, a Shriek and a draining swoop. Abominations can hold weapons in Dire Claws and Golem Fists.
+
 ## 3.15.0
 
 - **Wolves** are resculpted from scratch: starved ribs, mange, old claw scars, a heavy mane and a full set of teeth.
