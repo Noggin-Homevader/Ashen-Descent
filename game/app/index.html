@@ -5798,8 +5798,8 @@ HUMSK=(()=>{const al=(p0,p1,q0,q1)=>{let ux=p1[0]-p0[0],uy=p1[1]-p0[1],uz=p1[2]-
   for(const L of c.legs){const o=L.sd>0?8:11;Bm[o]=al(HUB[o][1],HUB[o][2],L.H,L.Kn);Bm[o+1]=al(HUB[o+1][1],HUB[o+1][2],L.Kn,L.An);Bm[o+2]=al(HUB[o+2][1],HUB[o+2][2],L.An,L.toe)}
   if(c.ab&&window.ABHDRAW){ABHDRAW(c.ab,Bm);return}const G=new Array(16).fill(1);G[0]=c.show.head?1:0;G[4]=c.show.legs?1:0;G[5]=0;
   const sk=c.pal[0],pal=c.pal.slice();pal[9]=mixc(sk,[.62,.2,.2],fem?.5:.36);pal[11]=[.03,.025,.025];pal[12]=dk(sk,.5);pal[13]=dk(sk,.36);pal[14]=[1,1,1];pal[15]=dk(sk,.84);
-  {const SC2=SC.slice();if(window.HIDET)SC2[1]=0;window.HIDET=false;CHM.skE(g,Bm,pal,G,SC2,1,1,1,0)}
-  if(c.hair&&c.show.head){const gi=HAIRG[c.hair];if(gi!==undefined){HG.fill(0);HG[gi]=1;const h=c.hc||[.3,.2,.12];
+  const HP_=window.HERPNT?HERPNT(c,Bm,T1,!!window.HIDET):false;if(HP_)window.HIDET=false;else{const SC2=SC.slice();if(window.HIDET)SC2[1]=0;window.HIDET=false;CHM.skE(g,Bm,pal,G,SC2,1,1,1,0)}
+  if(!HP_&&c.hair&&c.show.head){const gi=HAIRG[c.hair];if(gi!==undefined){HG.fill(0);HG[gi]=1;const h=c.hc||[.3,.2,.12];
    CHM.skE(CHM.skL(SKHAIR,'hair'),[T1,Bm[1]],[h,dk(h,.62),mixc(h,[1,1,1],.26),h,h,h,h,h,h,h,h,h,h,h,h,h],HG,SC,1,1,1,0)}}
   if(c.gear&&c.gear.length&&window.SKGEAR){const gm=CHM.skL(SKGEAR,'gear');for(const q of c.gear){HG.fill(0);HG[q.g]=1;SKFIT=q.pk?null:(q.fit||null);const pk=q.pk=='fh'&&window.SKFHELM?CHM.skL(SKFHELM,'fhelm'):q.pk=='rh'&&window.SKRHEAD?CHM.skL(SKRHEAD,'rhead'):gm;try{CHM.skE(pk,[T1,Bm[1],T],q.pal,HG,SC,1,1,1,0)}finally{SKFIT=null}}}}})();
 var KSEX='m';
@@ -6524,7 +6524,7 @@ var HERO3D=(()=>{
    else if((hd=='rhood'||hd=='hoodface'||hd=='plague')&&!GEARH){HP(0,hy-.07,.06,.05,.008,.02,a,{em:.06});HP(0,hy-.075,.075,.011,.011,.006,GHm.th.gem?a:m,{em:.3});if(glw)for(const sd of[-1,1])HP(sd*.023,hy+.006,.068,.007,.005,.003,glw,{em:1})}}
   if(o.mot&&window.MOTD)try{MOTD(o,{U,UP,UPn,HP,lean,t,hy,B,mv})}catch(_e){}
   if(HSK){try{const tl=-(o.hunch||0)*.9+(a?-.06:0)+Math.sin(t*.8+id)*.03,hc_=HUL.hc||sk,bareT=bare,skc=sk;
-   HUMSK({ab:o.abh?o:null,nh:o.abh?0:1,B,cL,sL,Yh,OY,ct:Math.cos(tl),st:Math.sin(tl),arms:HUL.arms,legs:o.float?[]:legs.map(L=>{const An=sh(L.An);return{sd:L.sd,H:sh(L.H),Kn:sh(L.Kn),An,toe:add(add(An,[L.sd*.004,-.034,0]),[0,0,.088])}}),
+   HUMSK({o,ab:o.abh?o:null,nh:o.abh?0:1,B,cL,sL,Yh,OY,ct:Math.cos(tl),st:Math.sin(tl),arms:HUL.arms,legs:o.float?[]:legs.map(L=>{const An=sh(L.An);return{sd:L.sd,H:sh(L.H),Kn:sh(L.Kn),An,toe:add(add(An,[L.sd*.004,-.034,0]),[0,0,.088])}}),
     pal:[skc,bareT?skc:cl,bareT?skc:slv,lgC,bt,hc_,kc('#ece6dc'),col(o.irs)||kc('#5a7aa0'),dk(hr,.75),mixc(skc,kc('#9a3a32'),.45),HUL.ls&&!bareT?slv:skc,skc,skc,skc,skc,skc],
     show:{head:!fullHelm&&(!o.race||o.mface)&&!o.mannequin,legs:!o.float},sex:o.race?'m':o.sex,hair:(hidesHair||o.race||o.mannequin||!window.hairFor)?null:hairFor(o.hairs||'short',o.sex),hc:hr,gear:(FITP&&GRL.forEach(q=>q.fit=FITP),GRL)})}catch(_e){}}
   /* ---- weapon and off-hand, scaled to the new frame ---- */if(o.abh&&!o.nw)CHM.skip(0);
@@ -24662,7 +24662,7 @@ function CREP_init(){if(CREP.ok||CREP.err||!window.TGXO)return CREP.ok;const o=T
   'vec3 n0=normalize(vN);vec3 dp1=dFdx(vW),dp2=dFdy(vW);vec2 du1=dFdx(vU),du2=dFdy(vU);vec3 dp2p=cross(dp2,n0),dp1p=cross(n0,dp1);vec3 T=dp2p*du1.x+dp1p*du2.x;vec3 B=dp2p*du1.y+dp1p*du2.y;float im=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-14));'+
   'vec2 txy=nm.xy*2.-1.;vec3 tn=vec3(txy*1.15,sqrt(max(1.-dot(txy,txy),.04)));vec3 n=normalize(T*im*tn.x+B*im*tn.y+n0*tn.z);');
  const fs='#extension GL_OES_standard_derivatives : enable\n#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n'+head+
-  'uniform sampler2D uCM;uniform sampler2D uNM;uniform float uT;uniform vec3 uTI;uniform vec4 uFL;uniform float uKD;varying vec2 vU;void main(){vec4 nm=texture2D(uNM,vU);float gw=smoothstep(.06,.9,nm.z);vec3 cm=texture2D(uCM,vU).rgb;if(uKD>4.5){/* dragon: the red scales take the colour of the bloodline; horn, tooth and belly keep their own */float m5=smoothstep(.30,.52,(cm.r-cm.g)/max(cm.r,.02)),l5=dot(cm,vec3(.45,.35,.2));cm=mix(cm,l5*uTI,m5);}else if(uKD>3.5){/* gel: the green of the painting becomes the colour of the slime; wet, and bright where light comes through an edge */float gd=smoothstep(.0,.10,cm.g-cm.r*1.04),l=cm.g;vec3 gn=normalize(vN),vv=normalize(uEye-vW);float fr_=pow(1.-abs(dot(gn,vv)),2.5),sp_=pow(max(dot(gn,normalize(vv+normalize(vec3(-.35,.9,.3)))),0.),150.);vec3 mid_=mix(uTI*uTI,uTI,.55),gc_=mix(mid_*.07,mid_*.44,smoothstep(.12,.62,l));gc_=mix(gc_,mix(uTI,vec3(1.),.30)*.88,smoothstep(.55,.95,l)*.85);gc_+=uTI*fr_*.22+vec3(.75)*sp_;cm=mix(cm,gc_,gd);gw*=1.-.88*gd;}else cm*=uTI;'+
+  'uniform sampler2D uCM;uniform sampler2D uNM;uniform float uT;uniform vec3 uTI;uniform vec4 uFL;uniform float uKD;uniform vec3 uHR;varying vec2 vU;void main(){vec4 nm=texture2D(uNM,vU);float gw=smoothstep(.06,.9,nm.z);vec3 cm=texture2D(uCM,vU).rgb;if(uKD>5.5){/* people: the glow map says what a point is: skin, hair, left as painted, iris */float z6=nm.z,l6=dot(cm,vec3(.4,.4,.2)),a6=smoothstep(.13,.20,z6),b6=smoothstep(.46,.53,z6),c6=smoothstep(.80,.87,z6);cm=mix(mix(mix(cm*uTI,uHR*l6*1.15,a6),cm,b6),vC*l6*1.05,c6);gw=0.;}else if(uKD>4.5){/* dragon: the red scales take the colour of the bloodline; horn, tooth and belly keep their own */float m5=smoothstep(.30,.52,(cm.r-cm.g)/max(cm.r,.02)),l5=dot(cm,vec3(.45,.35,.2));cm=mix(cm,l5*uTI,m5);}else if(uKD>3.5){/* gel: the green of the painting becomes the colour of the slime; wet, and bright where light comes through an edge */float gd=smoothstep(.0,.10,cm.g-cm.r*1.04),l=cm.g;vec3 gn=normalize(vN),vv=normalize(uEye-vW);float fr_=pow(1.-abs(dot(gn,vv)),2.5),sp_=pow(max(dot(gn,normalize(vv+normalize(vec3(-.35,.9,.3)))),0.),150.);vec3 mid_=mix(uTI*uTI,uTI,.55),gc_=mix(mid_*.07,mid_*.44,smoothstep(.12,.62,l));gc_=mix(gc_,mix(uTI,vec3(1.),.30)*.88,smoothstep(.55,.95,l)*.85);gc_+=uTI*fr_*.22+vec3(.75)*sp_;cm=mix(cm,gc_,gd);gw*=1.-.88*gd;}else cm*=uTI;'+
   /* embers breathe and run upward */
   'float pu=.78+.16*sin(uT*2.1+vW.y*.16+vU.x*9.)+.06*sin(uT*6.7+vU.y*31.);vec3 hot=vC*(.35+.65*max(cm.r,max(cm.g,cm.b)))+cm*cm*.35;if(uKD>.5&&uKD<1.5){/* water: bright bands run down the body and catch the light */float w1=sin(vW.y*.42+uT*5.2+sin(vW.x*.33+uT*1.3)*1.7+vU.x*7.),w2=sin(vW.y*.9+uT*8.1+vW.z*.3+w1*1.4);float ca=smoothstep(.55,1.,w1*.6+w2*.45);cm+=vec3(.16,.30,.34)*ca;gw=max(gw,ca*.22);nm.xy+=vec2(w2,w1)*.045;}   else if(uKD>1.5&&uKD<2.5){/* storm: the lightning in it flickers, then flares */float f0=fract(sin(floor(uT*9.)*12.9898)*43758.5);pu=f0>.80?1.35:.42+.3*f0;gw*=pu>.8?1.:.75;}   else if(uKD>2.5&&uKD<3.5){/* wind: pale gusts wind round it */float w1=sin(vW.y*.30-uT*4.6+atan(vN.x,vN.z)*2.);cm*=1.+.22*smoothstep(.3,1.,w1);gw=max(gw,.16*smoothstep(.75,1.,w1));}   vec3 vCd=mix(cm,hot*pu,gw);vCd=mix(vCd,uFL.rgb,uFL.a);float vEd=gw>.1?gw*.92*pu:vE;'+body;
  const mkS=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s};
@@ -24696,17 +24696,17 @@ const CREONE=new Array(16).fill(1);
 /* draw a painted creature on a set of bones: SG = which of its groups show, gc = its glow colour, mc = surface code. False: not ready */
 function CREDRAW(name,Bm,gc,SG,mc,far,opt){if(!CREPK[name]||!CREP_init()||!CHM.trunc)return false;const tx=CREP_tex(name);if(!tx)return false;const G=CREP_pk(name),g=far?G.lo:G.hi;SG=SG||CREONE;
  if(CREP.S&&!window.CREOFF&&Bm.length<=CRENB&&!window.SKFIT){const V=CREP_vb(g);if(V.mb<Bm.length){const F=CHM.fr();opt=opt||{};const B=new Float32Array(CRENB*12);for(let i=0;i<Bm.length;i++){const m=Bm[i],o=i*12;for(let r=0;r<3;r++){B[o+r*4]=m[r*3];B[o+r*4+1]=m[r*3+1];B[o+r*4+2]=m[r*3+2];B[o+r*4+3]=m[9+r]}}
-  const fl=Math.min(.75,F.fl||0),tk=Math.min(.8,F.tk||0);(CREP.sk||(CREP.sk=[])).push({S:{V,B,O:[F.ox,F.oy,F.oz,F.s],R:[F.cy,F.sy,F.ys==null?1:F.ys,F.pt||0],K:[F.rl||0,F.pl||0],SG:SG.slice()},Q:{name,ti:opt.tint||[1,1,1],kd:opt.kind|0,fk:fl>tk?[1,1,1,fl]:tk>0?[F.tc[0],F.tc[1],F.tc[2],tk]:[1,1,1,0]},g:[gc[0],gc[1],gc[2],Math.max((F.em||0)*.5,mc||4.3)]});CREP.st+=g.nt;return true}}
+  const fl=Math.min(.75,F.fl||0),tk=Math.min(.8,F.tk||0);(CREP.sk||(CREP.sk=[])).push({S:{V,B,O:[F.ox,F.oy,F.oz,F.s],R:[F.cy,F.sy,F.ys==null?1:F.ys,F.pt||0],K:[F.rl||0,F.pl||0],SG:SG.slice()},Q:{name,ti:opt.tint||[1,1,1],kd:opt.kind|0,hr:opt.hr||null,fk:fl>tk?[1,1,1,fl]:tk>0?[F.tc[0],F.tc[1],F.tc[2],tk]:[1,1,1,0]},g:[gc[0],gc[1],gc[2],Math.max((F.em||0)*.5,mc||4.3)]});CREP.st+=g.nt;return true}}
  const pal=[];for(let i=0;i<16;i++)pal.push([gc[0],gc[1],gc[2],mc||4.3]);
  const n0=CHM.n;CHM.skE(g,Bm,pal,SG,CREONE,1,1,1,0);const n1=CHM.n,cnt=n1-n0;if(cnt<=0)return true;
  opt=opt||{};const F=CHM.fr(),ti=opt.tint||[1,1,1],fl=Math.min(.75,F.fl||0),tk=Math.min(.8,F.tk||0),fk=fl>tk?[1,1,1,fl]:tk>0?[F.tc[0],F.tc[1],F.tc[2],tk]:[1,1,1,0],key=name+'|'+(opt.kind|0)+'|'+ti.map(v=>v.toFixed(2))+'|'+fk.map(v=>v.toFixed(1));
- let Q=CREP.q[key];if(!Q){Q=CREP.q[key]={a:CREP.pool.pop()||new Float32Array(12*54000),n:0,name,ti,fk,kd:opt.kind|0}}Q.seen=CREP.fr;if((Q.n+cnt)*12>Q.a.length){const b=new Float32Array(Math.ceil((Q.n+cnt)*12*1.5));b.set(Q.a);Q.a=b}
+ let Q=CREP.q[key];if(!Q){Q=CREP.q[key]={hr:opt.hr||null,a:CREP.pool.pop()||new Float32Array(12*54000),n:0,name,ti,fk,kd:opt.kind|0}}Q.seen=CREP.fr;if((Q.n+cnt)*12>Q.a.length){const b=new Float32Array(Math.ceil((Q.n+cnt)*12*1.5));b.set(Q.a);Q.a=b}
  const b=CHM.dbg(),o=Q.a,uv=g.cuv,ix=g.ix,mt=g.mt;let q=Q.n*12,s=n0*10,w=0;
  for(let i=0;i<g.nt*3&&w<cnt;i+=3){if(!SG[mt[ix[i]]>>4])continue;for(let k=0;k<3;k++){const v=ix[i+k];for(let j=0;j<10;j++)o[q+j]=b[s+j];o[q+10]=uv[v*2];o[q+11]=uv[v*2+1];q+=12;s+=10;w++}}
  Q.n+=cnt;CREP.st+=cnt/3;CHM.trunc(n0);return true}
 function CREP_flush(dfr){if(!CREP.ok)return;if(CREP.sk&&CREP.sk.length){const L=CREP.sk;CREP.sk=[];for(const e of L)if(dfr)CREP.pend.push(e);else CREP_draw(e)}const gl=CREP.gl;for(const k in CREP.q){const Q=CREP.q[k];if(!Q.n)continue;const n=Q.n;Q.n=0;CREP.ri=(CREP.ri+1)%24;let r=CREP.ring[CREP.ri];if(!r)r=CREP.ring[CREP.ri]={b:gl.createBuffer(),cap:0};gl.bindBuffer(gl.ARRAY_BUFFER,r.b);if(r.cap<n*48){r.cap=Math.ceil(n*48*1.3/65536)*65536;gl.bufferData(gl.ARRAY_BUFFER,r.cap,gl.DYNAMIC_DRAW)}gl.bufferSubData(gl.ARRAY_BUFFER,0,Q.a.subarray(0,n*12));const e={b:r.b,n,Q};if(dfr)CREP.pend.push(e);else CREP_draw(e)}}
 function CREP_draw(q){if(q.cr)return CROWDRAW(q);const gl=CREP.gl,o=TGXO,p=q.S?CREP.S.P:CREP.P,u=p.u,G=o.get(),t=CREP.tx[q.Q.name];if(!t||!t.c)return;gl.useProgram(p);gl.uniformMatrix4fv(u.uVP,false,G.VPm);gl.uniform3fv(u.uEye,G.eyeP);gl.uniform3fv(u.uFog,o.hc(G.env.fog));gl.uniform2fv(u.uFR,G.env.fr);gl.uniform3fv(u.uAmb,G.env.amb);gl.uniform3fv(u.uSun,G.env.sun);gl.uniform3fv(u.uLD,G.sunD);o.upL(p);o.upS(p);
- gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,t.c);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,t.n);gl.activeTexture(gl.TEXTURE0);gl.uniform1i(u.uCM,3);gl.uniform1i(u.uNM,4);gl.uniform3fv(u.uTI,q.Q.ti);gl.uniform4fv(u.uFL,q.Q.fk);gl.uniform1f(u.uKD,q.Q.kd);gl.uniform1f(u.uT,(performance.now()/1000)%628.318);
+ gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,t.c);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,t.n);gl.activeTexture(gl.TEXTURE0);gl.uniform1i(u.uCM,3);gl.uniform1i(u.uNM,4);gl.uniform3fv(u.uTI,q.Q.ti);gl.uniform4fv(u.uFL,q.Q.fk);gl.uniform1f(u.uKD,q.Q.kd);if(q.Q.hr)gl.uniform3fv(u.uHR,q.Q.hr);gl.uniform1f(u.uT,(performance.now()/1000)%628.318);
  if(q.S){gl.uniform4fv(u.uG,q.g);gl.depthMask(true);gl.disable(gl.BLEND);CREP_skin(q,p);return}
  TGX_bind(q.b,true);gl.depthMask(true);gl.disable(gl.BLEND);gl.drawArrays(gl.TRIANGLES,0,q.n);gl.disableVertexAttribArray(4)}
 {const _f=TGX_flush,_p=TGX_drawPending,_s=TGX_shadow,_b=TGX_begin;
@@ -25616,7 +25616,7 @@ function CROWSHADOW(L,M){const gl=CRW.gl;let k=0;for(const q of L){if(!q.cr||!q.
 (function hook(){if(!window.HERO3D||typeof CHM=='undefined'||!window.CREP||!window.TWP||!TWP.on||!window.COMP3D){setTimeout(hook,400);return}const H=HERO3D;
  window.HERO3D=HERO3D=function(o,st){if(!CRW.act||!CRW.on||o.hero===1&&o===window.PLOOK||!st||st.dead!==undefined||!CROWINIT()||!CREP.ok&&!CREP_init())return H.apply(this,arguments);
   const F=CHM.fr();let e=CRW.m.get(o);if(!e)CRW.m.set(o,e={n:0,t:-1e9,b:CRW.gl.createBuffer(),cap:0});e.fr=CRW.fr;e.o=o;e.a=arguments[2];e.sv=Object.assign({},st);e.s=F.s;e.ys=F.ys;e.mc=F.mc;e.M=[F.ox,F.oz,F.cy,F.sy];e.y=F.oy;e.d=P?Math.hypot(F.ox-P.x,F.oz-P.y):0;CRW.L.push(e)};
- const pose=(e,now)=>{const F=CHM.fr(),k={};for(const x of['ox','oy','oz','cy','sy','s','ys','fl','tk','em','pt','pl','rl','hq'])k[x]=F[x];CHM.mc(0);const hq=e.d<190?1:e.d<430?0:-1,n0=CHM.n;Object.assign(F,{ox:0,oy:0,oz:0,cy:1,sy:0,s:e.s,ys:e.ys,fl:0,tk:0,em:0,pt:0,pl:0,rl:0,hq});if(e.mc)CHM.mc(e.mc);try{H.call(window,e.o,e.sv,e.a)}finally{CHM.mc(0);Object.assign(F,k)}
+ const pose=(e,now)=>{const F=CHM.fr(),k={};for(const x of['ox','oy','oz','cy','sy','s','ys','fl','tk','em','pt','pl','rl','hq'])k[x]=F[x];CHM.mc(0);const hq=e.d<190?1:e.d<430?0:-1,n0=CHM.n;Object.assign(F,{ox:0,oy:0,oz:0,cy:1,sy:0,s:e.s,ys:e.ys,fl:0,tk:0,em:0,pt:0,pl:0,rl:0,hq});if(e.mc)CHM.mc(e.mc);CRW.ps=1;try{H.call(window,e.o,e.sv,e.a)}finally{CRW.ps=0;CHM.mc(0);Object.assign(F,k)}
   const n=CHM.n-n0;if(n>0){const gl=CRW.gl,by=n*40;gl.bindBuffer(gl.ARRAY_BUFFER,e.b);if(e.cap<by||e.cap>by*2.5){e.cap=Math.ceil(by*1.06);gl.bufferData(gl.ARRAY_BUFFER,e.cap,gl.DYNAMIC_DRAW)}gl.bufferSubData(gl.ARRAY_BUFFER,0,CHM.dbg().subarray(n0*10,CHM.n*10));e.n=n;CHM.trunc(n0)}e.t=now;e.ph=hq;CRW.st.pose++};
  const run=()=>{const L=CRW.L;if(!L.length)return;CRW.L=[];const now=performance.now();CRW.st.pose=0;CRW.st.draw=L.length;
   for(const e of L){const mv=e.sv.mv>.05,iv=e.d<130?(mv?30:45):e.d<260?(mv?55:90):e.d<520?(mv?90:170):(mv?150:320);e.w=e.n?(now-e.t)/iv:1e6-e.d}
@@ -25987,6 +25987,34 @@ var F2M={
   gobtaur:{on:d=>d<310,cd:[7,11],w:.4,s:'Bolas!',c:'#e0c088',hit(e,d,dx,dy){const v=LV(e,d,270);PR.push({x:e.x+dx*e.r*.7,y:e.y+dy*e.r*.7,vx:v.vx,vy:v.vy,f:'e',src:e,k:e.dm*.4,life:1.7,ef:'web',ek:'web',ty:'Nature',sz:6.5,c:'#c8a878'})}},
   dragon:{on:d=>d<125,cd:[9,13],w:.6,s:'Tail sweep!',c:'#ffb070',go(e){ZN.push({x:e.x,y:e.y,t:.6,r:e.r+50,src:e,t0:Date.now(),dm:e.dm*1.1})},hit(e){shake(3);mpEach(()=>{const q=dist(e,P);if(q<e.r+60&&q>1){for(let i=0;i<10;i++){const x=P.x+(P.x-e.x)/q*6,y=P.y+(P.y-e.y)/q*6;if(DGG&&cellAt(x,y)!=0)break;P.x=x;P.y=y}}})}}});
 })();
+
+
+/* ==== mod 99zzz_hero.js ==== */
+/* ================= 3.20.0 THE HEROES, REMADE =================
+   Bodies, twelve faces, ten heads of hair, five beards and the first clothes, sculpted and painted in Blender
+   (cre/hero.py) and drawn on the bones the heroes always had, so every piece of armour still fits. The game dyes them:
+   skin, hair and eye colour come from the hero, cloth from what is worn. While a pack loads the old model stands in. */
+var HERP={on:1,MY:[0,0,.0024,-.0019,-.0052,-.0004,-.0023],
+ HAIR:{short:'kshort',long:'klong',pony:'kpony',braid:'kbraid',bob:'kbob',longf:'klong',ponyf:'kpony',crop:'kcrop',curls:'kcurls',knot:'kknot',hawk:'khawk',swept:'kswept'},
+ BEARD:{full:'kbfull',short:'kbshort',braid:'kbbraid',goat:'kbgoat',must:'kbmust'},
+ SK:[1.02,.80,.655],CL:[.74,.725,.70],BT:[.64,.62,.59],HR:[.70,.70,.70],
+ rat:(c,r,k)=>[Math.min(2.4,c[0]/r[0])*(k||1),Math.min(2.4,c[1]/r[1])*(k||1),Math.min(2.4,c[2]/r[2])*(k||1)],
+ has:n=>!!(CREPK['m_'+n]&&CREP_init()&&CREP_tex('m_'+n)),G:(...a)=>{const g=new Array(16).fill(0);for(const i of a)g[i]=1;return g}};
+/* which face a hero wears when none was chosen: always the same one for the same class */
+function HERFACE(o){let f=o.face|0;if(f>0&&f<7)return f;const s=String(o.hcls||o.sk||'');let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return 1+h%6}
+window.HERPNT=function(c,Bm,T1,hideT){const o=c.o;if(!HERP.on||!o||o.hero!==1&&!o.pnt||o.race||o.mannequin||o.abh||(window.CRW&&CRW.ps)||CREP.err)return false;
+ const fem=c.sex=='f',f=HERFACE(o),hd='h'+(fem?'f':'m')+f,bd=fem?'hbf':'hbm',cl=fem?'hcf':'hcm',head=c.show.head;
+ let hk=null,uc=0;if(c.hair&&head&&o.hairs!='bald'){hk=HERP.HAIR[o.hairs&&o.lk?o.hairs:c.hair]||'kshort';uc=hk=='khawk'||hk=='kswept'}
+ const br=!fem&&head&&o.beard&&HERP.BEARD[o.beard]||null,need=[bd,cl];if(head)need.push(hd);if(hk)need.push(hk);if(uc)need.push('kcrop');if(br)need.push(br);
+ let ok=true;for(const n of need)if(!HERP.has(n))ok=false;if(!ok)return false;
+ const far=CHM.fr().hq<0,p=c.pal,sk=p[0],hc=c.hc||[.3,.2,.12],ir=p[7],G=HERP.G,R=HERP.rat,D=(n,g,t,mc,B)=>CREDRAW('m_'+n,B||Bm,ir,g,mc,far,{kind:6,tint:t,hr:hc}),st=R(sk,HERP.SK),bare=p[1]===p[0]||p[1]===c.pal[11],slv=p[10]!==p[0]&&!bare;
+ if(head)D(hd,null,st,4.3);
+ if(bare)D(bd,G(...(hideT?[]:[1]),2,3),st,4.3);else{if(!slv)D(bd,G(3),st,4.3);if(!hideT)D(cl,G(1),R(p[1],HERP.CL),4.3);D(cl,slv?G(2,3):G(2),R(p[2],HERP.CL),4.3)}
+ if(c.show.legs){D(cl,G(4),R(p[3],HERP.CL),4.3);D(cl,G(5),R(p[4],HERP.BT),4.3)}
+ const H2=[T1,Bm[1]],ht=R(hc,HERP.HR);
+ if(hk)D(hk,null,ht,4.3,H2);if(uc)D('kcrop',null,R(hc,HERP.HR,.72),4.3,H2);
+ if(br){const M=Bm[1].slice(),d=HERP.MY[f];M[9]+=M[1]*d;M[10]+=M[4]*d;M[11]+=M[7]*d;D(br,null,ht,4.3,[T1,M])}
+ return true};
 
 
 </script></body></html>
