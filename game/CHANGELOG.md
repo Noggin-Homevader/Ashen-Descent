@@ -2,6 +2,18 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.30.0
+
+**A new raid: Ashkaroth, the Sun-Eater.** A scorpion the size of a temple, with the swallowed sun burning in its tail. Open it at the War Table once you have beaten the Floor 20 Guardian.
+
+- Its own floor: the Red Dunes under an eclipse, ringed by the broken pillars of the temple that fed it.
+- The Last Light: the day goes out. Stand in the pools of light and stay in as they shrink.
+- It Goes Under: it dives into the sand and hunts footsteps, then erupts where it stops. Weapons barely reach it down there.
+- Its Young: kill the brood before it eats them and heals. They burst where they fall.
+- Sea of Glass and Sinking Sands: burning stripes to step across, and ground that runs toward it.
+- Relics found nowhere else: Noon (spear), Widow of Kings (dagger), Horizon (longbow), Dusk Falls (shield), and the nine-piece Regalia of the Swallowed Sun.
+- In a group, everyone now sees every marked patch of ground, not only the first twenty.
+
 ## 3.29.0
 
 **Helms, hoods, hats and capes, remade.** The last of the worn armor now matches the new bodies and monsters.
