@@ -25928,4 +25928,35 @@ var FOLK={on:1,cur:0,
 {const N={wolf:['m_wolf'],bat:['m_bat'],croc:['m_croc'],spider:['m_spider'],goblin:['m_goblin','m_goblinm'],skeleton:['m_skel','m_skelm']};window.CREPRE=N;const _s=spawn;spawn=window.spawn=function(){const r=_s.apply(this,arguments);try{if(!camp&&window.CREPK&&CREP_init())for(const k of new Set(E.map(e=>e.race)))for(const n of N[k]||[])if(CREPK[n])CREP_tex(n)}catch(e){}return r}}
 
 
+/* ==== mod 99zzx_folk2.js ==== */
+/* ================= 3.18.0 ORCS, THE CULT, WRAITHS, CRABS, BEARS AND IMPS REMADE =================
+   Third batch (cre/folk2.py). The two-legged ones ride the hero's bones like the goblins. The beasts keep every movement
+   they already had: BSWAP hands the painted body the very bones the old one was about to be drawn with. */
+var BSWAP={cur:null,T:{bear:{nm:'m_bear',rest:'#5a4030',ey:'#ffb040',mc:4.2,k:1.14,nat:[[1,1,1],[.62,.58,.6],[1.35,1.1,.85]]},crab:{nm:'m_crab',rest:'#a0503a',ey:'#ffd27a',mc:4.4,k:1.12,nat:[[1,1,1],[.72,.9,1.15],[1.05,.8,.62]]},imp:{nm:'m_imp',rest:'#b0302a',ey:'#ffd23a',mc:4.3,k:1.12,nat:[[1,1,1],[.85,.55,.6],[1.15,1.05,.85]]}}};
+(function hook(){if(typeof FOLK=='undefined'||typeof CEL=='undefined'||!CEL.k.goblin||!window.BEAST3D||!BEAST3D.crab||!BEAST3D.imp||!BEAST3D.bear){setTimeout(hook,350);return}
+ Object.assign(FOLK.K,{orc:{nm:'m_orc',gc:'#ffa040',mc:4.2,hv:0,bulk:1.14,sc:1.1,legs:1,kd:0,hunch:.09},orcm:{nm:'m_orcm',gc:'#8aff6a',mc:4.2,hv:0,bulk:1.12,sc:1.1,legs:1,kd:0,hunch:.08},
+  cult:{nm:'m_cult',gc:'#ff6a2a',mc:4.2,hv:0,bulk:1,sc:1.1,legs:1,kd:0,hunch:.06},wraith:{nm:'m_wraith',gc:'#8ae8ff',mc:4.2,hv:.11,bulk:1.05,sc:1.14,legs:0,kd:0,hunch:.10}});Object.assign(CEL.k,FOLK.K);
+ Object.assign(FOLK.T,{orc:[[1,1,1],[.85,.92,1.0],[1.15,1.0,.86],[.72,.72,.74]],orcm:[[1,1,1],[.85,.92,1.0]],cult:[[1,1,1],[.66,.66,.7],[.85,.82,.85]],wraith:[[1,1,1],[.75,.70,.95],[.8,1.0,.88]]});
+ {const m=MON3D;window.MON3D=MON3D=function(o,st,e){const r=o&&o.rsg;if((r=='orc'||r=='cultist'||r=='wraith')&&!o.crown)try{const k=r=='orc'?(o.robe?'orcm':'orc'):r=='wraith'?'wraith':'cult';if(FOLK.draw(k,r=='wraith'||r=='cultist'?Object.assign({},o,{bone:1,bd:1}):o,st,e))return true}catch(x){if(!FOLK.e2){FOLK.e2=1;console.warn('folk2',x)}}return m.apply(this,arguments)}}
+ {const E0=CHM.skE;CHM.skE=function(g,B){const S=BSWAP.cur;if(S){for(const m of B)if(m&&!m._k){for(let i=0;i<12;i++)m[i]*=S.k;m._k=1}const e=window.CURE,o=S.o,h=FOLK.hash(e),t=e&&e.vr||o.vel?CRTINT(o.cl||S.rest,S.rest):S.nat[Math.floor(h*S.nat.length)%S.nat.length];if(CREDRAW(S.nm,B,CHM.K(o.ey||S.ey),null,S.mc,CHM.fr().hq<0,{tint:t})!==false)return}return E0.apply(this,arguments)}}
+ for(const r of['bear','crab','imp']){const f=BEAST3D[r],S=BSWAP.T[r];BEAST3D[r]=function(o,st){const e=window.CURE;if(o.pk||e&&e.vr&&e.vr.id=='brt'||!FOLK.on||!FOLK.has(S.nm))return f.apply(this,arguments);S.o=o;BSWAP.cur=S;try{return f.apply(this,arguments)}finally{BSWAP.cur=null}}}
+ if(window.CRCROWN){const c=CRCROWN;window.CRCROWN=CRCROWN=function(el,K,Q,t,id,dy){if(BSWAP.cur){if(!el)return;dy=(dy||0)-.02}return c.call(this,el,K,Q,t,id,dy)}}
+ if(window.CREPRE)Object.assign(CREPRE,{orc:['m_orc','m_orcm'],cultist:['m_cult'],wraith:['m_wraith'],crab:['m_crab'],bear:['m_bear'],imp:['m_imp']});
+})();
+/* ---- meaner: one signature move each, always shown before it lands ---- */
+var F2M={
+ orc:{on:d=>d<120,cd:[8,12],w:.75,s:'Ground pound!',c:'#ffb070',go(e){ZN.push({x:e.x,y:e.y,t:.75,r:e.r+62,src:e,t0:Date.now(),dm:e.dm*1.25})},hit(e){shake(4);burst(e.x,e.y,20,'#b8a080',190,.45,3)}},
+ cultist:{on:d=>d>60&&d<330,cd:[9,13],w:.6,s:'Blood sigils!',c:'#ff5a4a',go(e){for(let k=0;k<3;k++){const a=k*2.094+R(0,1),q=k?52:0;ZN.push({x:P.x+Math.cos(a)*q,y:P.y+Math.sin(a)*q,t:.95+k*.28,r:38,src:e,t0:Date.now(),dm:e.dm*.85})}burst(e.x,e.y,8,'#ff3a2a',80,.4,2)}},
+ wraith:{on:d=>d<300,cd:[8,12],w:.55,s:'Fades...',c:'#8ae8ff',go(e){burst(e.x,e.y,12,'#8ae8ff',90,.5,2)},hit(e,d,dx,dy){for(const a of[0,.7,-.7,1.4,-1.4]){const c=Math.cos(a),s=Math.sin(a),x=P.x+(dx*c-dy*s)*52,y=P.y+(dx*s+dy*c)*52;if(!DGG||cellAt(x,y)==0){e.x=x;e.y=y;break}}burst(e.x,e.y,14,'#8ae8ff',110,.4,2);ZN.push({x:P.x,y:P.y,t:.5,r:40,src:e,t0:Date.now(),dm:e.dm*1.1});if(dist(e,P)<80)P.slw=Math.max(P.slw||0,1.2)}},
+ crab:{on:d=>d>50&&d<230,cd:[7,11],w:.4,s:'Brine spray!',c:'#8ad8ff',hit(e,d,dx,dy){for(const a of[-.5,-.25,0,.25,.5]){const v=LV(e,d,190),c=Math.cos(a),s=Math.sin(a);PR.push({x:e.x+dx*e.r*.7,y:e.y+dy*e.r*.7,vx:v.vx*c-v.vy*s,vy:v.vx*s+v.vy*c,f:'e',src:e,k:e.dm*.4,life:1.5,ek:'acid',ef:'web',ty:'Water',sz:5.5,c:'#9adcff'})}}},
+ bear:{on:d=>d<190,cd:[10,14],w:.7,s:'Roar!',c:'#ffb070',go(e){e._roar=.7},hit(e){shake(3.5);burst(e.x,e.y,16,'#d8b890',220,.4,2);mpEach(()=>{if(dist(e,P)<200)P.slw=Math.max(P.slw||0,1.6)});if(!(e._gu>0)){e.sp*=1.15;e._gu=5}}},
+ imp:{on:d=>d<280,cd:[5,8],w:.3,s:'Hellfire!',c:'#ff8a3a',hit(e,d,dx,dy){for(const a of[-.14,.14]){const v=LV(e,d,260),c=Math.cos(a),s=Math.sin(a);PR.push({x:e.x+dx*e.r*.6,y:e.y+dy*e.r*.6,vx:v.vx*c-v.vy*s,vy:v.vx*s+v.vy*c,f:'e',src:e,k:e.dm*.5,life:1.8,ty:'Fire',sz:5,c:'#ff8a2a'})}}}};
+{const _r=RSK;RSK=window.RSK=function(e,d,dx,dy,dt){const M=F2M[e.race];if(!M||e.dead||e.boss)return _r.apply(this,arguments);
+ if(e._gu>0){e._gu-=dt;if(e._gu<=0)e.sp/=1.15}
+ if(e._m2){e._m2.t+=dt;if(e.st>0){e._m2=null;return false}if(e._m2.t>=M.w){e._m2=null;if(M.hit)M.hit(e,d,dx,dy)}return true}
+ if(e.wu>0||e.st>0||e.dsh>0||e.dw>0||e.tn>0||e.at>0)return _r.apply(this,arguments);
+ e._xc=(e._xc==null?R(2.5,8):e._xc)-dt;if(e._xc>0||(DGG&&!e.los)||!M.on(d))return _r.apply(this,arguments);
+ e._xc=R(M.cd[0],M.cd[1]);e._m2={t:0};if(M.go)M.go(e);FT.push({x:e.x,y:e.y-e.r-16,t:.8,s:M.s,c:M.c});return true}}
+
+
 </script></body></html>
