@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.20.0
+
+Every hero has a newly sculpted and painted face, body, hair and starting clothes, up to the same detail as the Abomination: six faces for men and six for women, real skin, eyes, brows and hair. All your armour still fits.
+
 ## 3.19.0
 
 The last four monsters have new detailed bodies: golems, minotaurs, gobtaurs and dragons. Dragons take the colour of their bloodline. New moves: golem stone spikes, minotaur axe storm, gobtaur bolas, dragon tail sweep.
