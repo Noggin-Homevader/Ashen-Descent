@@ -44,7 +44,7 @@ jobs:
           fi
       - name: Launcher tests
         if: steps.v.outputs.skip != 'true'
-        run: node --test "launcher/test/*.test.js"
+        run: node --test --test-timeout=120000 --test-force-exit "launcher/test/*.test.js"
       - name: Package the game and write the manifest
         if: steps.v.outputs.skip != 'true'
         run: node tools/package-game.js --tag "v${{ steps.v.outputs.version }}" --out dist/game
