@@ -5586,6 +5586,7 @@ function TPmv(){const ix=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1
   if(window.SHOPIN&&window.STNOF){for(const d of shopDisp()){const L=STNOF(d);if(!L)continue;const dd=Math.hypot(P.x-d.x,P.y-d.z)-(d.k=='bench'?40:d.k=='qbd'||d.k=='mbd'?50:16);if(dd<70)off(dd*.9,{k:'stn',d,t:L[0],s:L[1]})}}
   if(camp&&!window.SHOPIN&&window.FOUNT&&FOUNT.built){const d=Math.hypot(P.x-FOUNT.x,P.y-FOUNT.z)-FOUNT.R;if(d<60)off(d+10,{k:'ftn',t:'Drink',s:'Healing Fountain'})}
   if(camp&&!window.SHOPIN&&window.COMP&&COMP.m&&window.compOk&&compOk()){const d=dist(P,COMP.m);if(d<75)off(d+400,{k:'comp',t:'Tend '+compName(),s:'Your companion'})}
+  if(camp&&!window.SHOPIN&&window.DQNEAR)for(const q of DQNEAR())off(q.d,{k:'dq',id:q.id,t:q.t,s:q.s});
   if(portal){const d=dist(P,portal);if(d<IR)off(d,{k:'go',x:portal.x,y:portal.y,t:camp?'Leave camp':'Descend',s:camp?'Into the dungeon':'Floor '+(fl+1)})}
   for(const c of CH){if(c.open||c.vault)continue;if(DGG&&!EXP[Math.floor(c.y/CSZ)*DGW+Math.floor(c.x/CSZ)])continue;const d=dist(P,c);if(d<IR)off(d,{k:'go',x:c.x,y:c.y,t:'Open chest',s:(CHT[c.tier]||{}).n||''})}
   for(const c of CH){if(!c.vault)continue;const d=dist(P,c);if(d<IR)off(d,{k:'vault',t:'Open stash',s:'Account stash'})}
@@ -5599,6 +5600,7 @@ function TPmv(){const ix=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1
   if(a.k=='stn'){unlock();window.SHBENCH=1;dispAct(a.d);return}
   if(a.k=='vault'){unlock();try{vaultGo()}catch(e){}return}
   if(a.k=='ftn'){try{FTNDRINK()}catch(e){}return}
+  if(a.k=='dq'){if(!DQF.on)unlock();DQGO(a.id);return}
   if(a.k=='comp'){try{compTend()}catch(e){}return}
   if(a.k=='gath'){if(window.gathStart)gathStart(a.n);return}
   if(a.k=='full'){toast('Your bag is full. Make room to pick up '+a.s);return}
@@ -26173,6 +26175,85 @@ function ELRUN(){if(typeof SK3=='undefined'||typeof S=='undefined'||!SK3.Berserk
  if(S.sc_gm_spores){S.sc_gm_spores.t='Nature';S.sc_gm_spores.tx='A drifting cloud of spores: foes within 115 are blinded for 5 s (half their attacks miss).'}if(S.sc_hk_flare){S.sc_hk_flare.t='Fire';S.sc_hk_flare.tx='A flare of hearth fire from you: foes within 120 are blinded for 5 s.'}
  if(P&&P.sub&&ELR[P.sub.n])P.sub.el=ELR[P.sub.n].el.slice();return true}
 ELRUN();setTimeout(ELRUN,900);
+
+
+/* ==== mod 99zzzd_quarter.js ==== */
+/* ================= 3.23.0 WORK AND TRADE BY THE WATER =================
+   - The Lantern Market sells: each of the eight stalls keeps its own small stock, new in every town.
+   - The harbour fishes: cast from the fishing pier, strike when the float goes under, then hold the line in the slack.
+     Eleven kinds of fish, each with a best length to beat. The fishmonger buys them; Hob cooks them into better meals.
+   - The harbour notices ask for cargo: hand over materials for Cinders and rarer goods, three orders a town. */
+var DQF={on:0,st:0,t:0},DQFISH={
+ bream:{n:'Ash Bream',r:0,v:5,l:[18,38],c:'#b0a890'},eel:{n:'Lantern Eel',r:0,v:6,l:[40,85],c:'#6a7a4a'},perch:{n:'Cinder Perch',r:0,v:5,l:[14,32],c:'#c86a3a'},herring:{n:'Grey Herring',r:0,v:4,l:[16,30],c:'#9ab0bc'},
+ pike:{n:'Mire Pike',r:1,v:13,l:[55,110],c:'#6a8a4a'},ray:{n:'Slate Ray',r:1,v:15,l:[45,95],c:'#5a6478'},crab:{n:'Quay Crab',r:1,v:12,l:[10,24],c:'#b04a3a'},
+ salmon:{n:'Frostfin Salmon',r:2,v:32,l:[60,120],c:'#8ac8e8'},angler:{n:'Deep Angler',r:2,v:36,l:[35,80],c:'#4a3a6a'},
+ sturgeon:{n:'King Sturgeon',r:3,v:95,l:[140,290],c:'#8a94a4'},drake:{n:'Tide Drake',r:3,v:130,l:[90,210],c:'#3aa0a8'}},DQRN=['Common','Uncommon','Rare','Wondrous'],DQRC=['#d8c8a8','#7dd08a','#6aa8ff','#ffb347'];
+(function(){
+ const near=(k,r)=>{const a=DIST.at[k];if(!a)return null;const d=Math.hypot(P.x-a.x,P.y-a.z);return d<r?d:null},money=()=>1+P.lv*.14;
+ const ST_={bread:['Baker','Warm bread, and what goes with it'],cheese:['Cheesemonger','Keeps through any winter'],fruit:['Fruit seller','Sweet things for tired heads'],cloth:['Weaver','Cloth by the bolt'],spice:['Spice trader','Motes, ground and sealed in wax'],pots:['Potter','Jars of useful, unpleasant things'],curios:['Curio dealer','One of each. No questions'],fish:['Fishmonger','Buys your catch, sells tackle']};
+ window.DQNEAR=function(){const o=[];if(!DIST.on||!P)return o;if(DQF.on)return[{id:'pull',d:-200,t:DQF.st==1?'Wait for it':DQF.st==2?'Strike!':'Hold the line',s:'Fishing'}];for(const k in ST_){const d=near('stall_'+k,62);if(d!=null)o.push({id:'stall_'+k,d,t:'Trade with the '+ST_[k][0].toLowerCase(),s:ST_[k][1]})}
+  let d=near('fishingPier',95);if(d!=null)o.push({id:'fish',d,t:'Cast a line',s:'The fishing pier'});d=near('harbourBoard',70);if(d!=null)o.push({id:'cargo',d,t:'Read the harbour notices',s:'Cargo wanted'});d=near('harbourmaster',70);if(d!=null)o.push({id:'cargo',d,t:'Speak to the harbourmaster',s:'Cargo wanted'});return o};
+ window.DQGO=function(id){if(id=='pull')return pull();if(id=='fish')return cast();if(id=='cargo')return cargo();if(id.slice(0,6)=='stall_')return stall(id.slice(6))};
+ /* ---- stock: the same all visit long, new with each town ---- */
+ const key=()=>'f'+fl,rnd=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);h^=h>>>16;return(h>>>0)/4294967296}};
+ const D=()=>{const k=key();if(!P.dq||P.dq.k!=k)P.dq={k,b:{},c:{},cu:null};return P.dq},tier=()=>Math.max(1,Math.min(5,1+Math.floor(P.lv/12))),mt=()=>Math.max(1,Math.min(3,1+Math.floor(P.lv/18)));
+ function stock(k){const r=rnd(k+fl),g=n=>Math.max(1,Math.round(n*money())),out=[],mat=(b,n)=>{const t=mkT(b,mt());out.push({id:'m'+t,n:MN[t]+' \u00D7'+n,c:g(MVAL[t]*n*2.6/ (1+P.lv*.06)),lim:3,go(){put({k:'mat',t,n})}})},cm=(q,n,m)=>{const x=CMAT[q];if(x)out.push({id:'c'+q,n:x.n+' \u00D7'+n,c:g(m*x.t*n),lim:2,go(){cmInit();P.cm[q]=(P.cm[q]||0)+n}})},pot=(t,q,n,c)=>out.push({id:t+q,n:QL[q].n+(t=='hp'?' Health Potion':' Mana Potion')+' \u00D7'+n,c:g(c),lim:3,go(){put({k:'pot',t,n,q})}}),pk=(A,n)=>{A=A.slice();const o=[];while(n--&&A.length)o.push(A.splice(Math.floor(r()*A.length),1)[0]);return o},by=(A)=>A.filter(q=>CMAT[q]&&CMAT[q].t<=tier()+0).slice(-3);
+  if(k=='bread'){pot('hp',1,2,16);pot('hp',2,1,26)}
+  else if(k=='fruit'){pot('mp',1,2,16);pot('mp',2,1,26)}
+  else if(k=='cheese'){pot('hp',2,2,46);pot('mp',2,2,46)}
+  else if(k=='cloth'){for(const q of by(['linen','wool','silk','spellweave','starsilk']))cm(q,2,9);for(const b of pk(['silk','pelt','hide'],1))mat(b,6)}
+  else if(k=='spice'){for(const q of pk(Object.keys(CMAT).filter(q=>/^m_/.test(q)),4))cm(q,2,16)}
+  else if(k=='pots'){for(const b of pk(['gel','bone','tusk','ecto','wing'],3))mat(b,6);cm('dust',3,7)}
+  return out}
+ /* ---- the panel ---- */
+ function panel(t,s,h){let R=document.getElementById('dq');if(!R){R=document.createElement('div');R.id='dq';document.body.appendChild(R);R.addEventListener('click',e=>{if(e.target===R||e.target.closest('[data-x]')){shut();return}const b=e.target.closest('[data-i]');if(b&&DQF.act)DQF.act(b.dataset.i)});R.addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Escape')shut()})}const y=R.querySelector('.dq-l');const sc=y?y.scrollTop:0,f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.i:null;
+  R.innerHTML=`<div class="dq-b" role="dialog" aria-modal="true" aria-label="${t}"><header><h2>${t}</h2><p>${s}</p><span>${P.gold} Cinders</span></header><div class="dq-l">${h}</div><footer><button data-x="1">Done</button></footer></div>`;R.querySelector('.dq-l').scrollTop=sc;const b=(f&&R.querySelector(`[data-i="${f}"]:not(:disabled)`))||R.querySelector('[data-x]');b.focus({preventScroll:true})}
+ function shut(){const R=document.getElementById('dq');if(R)R.remove();DQF.act=null}
+ const row=(i,n,s,b,off,c)=>`<div class="dq-r"><div><b${c?` style="color:${c}"`:''}>${n}</b><small>${s}</small></div><button data-i="${i}" ${off?'disabled':''}>${b}</button></div>`;
+ const pay=c=>{if(P.gold<c){toast('That costs '+c+' Cinders.');return false}P.gold-=c;try{AUD.gold?AUD.gold():0}catch(e){}return true};
+ function stall(k){const d=D(),[n,s]=ST_[k];
+  if(k=='fish'){const F=P.fish||(P.fish={}),L=Object.keys(DQFISH).filter(q=>F[q]>0),v=q=>Math.round(DQFISH[q].v*money()),all=L.reduce((a,q)=>a+v(q)*F[q],0);
+   panel('Fishmonger',L.length?'"Let me see. Oh, that one I will take."':'"Bring me something wet from the end of the fishing pier."',(L.length?row('all','The whole catch',L.reduce((a,q)=>a+F[q],0)+' fish','Sell for '+all,0):'')+L.map(q=>row(q,DQFISH[q].n+' \u00D7'+F[q],DQRN[DQFISH[q].r]+' \u00B7 best '+((P.fishB||{})[q]||0)+' cm','Sell one for '+v(q),0,DQRC[DQFISH[q].r])).join(''));
+   DQF.act=i=>{if(i=='all'){for(const q of L){P.gold+=v(q)*F[q];F[q]=0}}else if(F[i]>0){F[i]--;P.gold+=v(i)}stall('fish')};return}
+  if(k=='curios'){if(!d.cu){const S_=['Ring','Amulet','Cape','Offhand','Weapon','Helm'];let g=null;for(let t=0;t<40&&!g;t++){const q=gear(P.lv+1,fl<=10?1:2,P.cls,S_[Math.floor(rnd('cu'+fl+t)()*S_.length)]);if(q&&q.slot)g=q}d.cu=g||0}const g=d.cu,c=Math.round(150*money()*(g?1+g.r*.8:1));
+   panel('Curio dealer','"It hums at night. That is a feature."',g?row('g',INAME(g),['Common','Magic','Rare','Epic','Legendary'][g.r]+' '+g.slot+' \u00B7 item level '+g.il,'Buy for '+c,0,RC[g.r]):'<p class="dq-n">"Sold it. Come back in another town."</p>');
+   DQF.act=()=>{if(!d.cu)return;if(!room(d.cu))return toast('Your bag is full.');if(pay(c)){put(d.cu);d.cu=0;toast('Bought.');stall('curios')}};return}
+  const L=stock(k);panel(n,'"'+s+'."',L.map((x,i)=>{const left=x.lim-(d.b[k+x.id]||0);return row(i,x.n,left>0?left+' left':'Sold out',left>0?'Buy for '+x.c:'Sold out',left<=0||P.gold<x.c)}).join(''));
+  DQF.act=i=>{const x=L[+i];if(!x||(d.b[k+x.id]||0)>=x.lim)return;if(pay(x.c)){d.b[k+x.id]=(d.b[k+x.id]||0)+1;x.go();stall(k)}}}
+ /* ---- cargo wanted ---- */
+ function orders(){const r=rnd('cargo'+fl),A=['hide','pelt','wing','silk','gel','bone','tusk','ecto','sigil','rune','iron'],o=[];for(let i=0;i<3;i++){const b=A.splice(Math.floor(r()*A.length),1)[0],t=mkT(b,Math.max(1,mt()-(i==0&&mt()>1?1:0))),n=8+i*5,mote=Object.keys(CMAT).filter(q=>/^m_/.test(q));o.push({id:i,t,n,g:Math.round(MVAL[t]*n*2.2+25*money()),x:i==1?[mote[Math.floor(r()*mote.length)],3]:i==2?['ess',1]:null,ship:['the cog Marrowlight','the dredger Old Patience','the packet Seven Bells'][i]})}return o}
+ function cargo(){const d=D(),L=orders();panel('Harbour notices','Cargo wanted before the tide. New notices go up in every town.',L.map(o=>{const h=P.mats[o.t]||0,done=d.c[o.id];return row(o.id,o.n+' '+MN[o.t],(done?'Loaded aboard ':'For ')+o.ship+(done?'':' \u00B7 you have '+h+' \u00B7 pays '+o.g+' Cinders'+(o.x?' and '+o.x[1]+' '+(o.x[0]=='ess'?MN.ess:CMAT[o.x[0]].n):'')),done?'Done':'Hand over',done||h<o.n)}).join(''));
+  DQF.act=i=>{const o=L[+i];if(!o||d.c[o.id]||(P.mats[o.t]||0)<o.n)return;P.mats[o.t]-=o.n;P.gold+=o.g;d.c[o.id]=1;if(o.x){if(o.x[0]=='ess')put({k:'mat',t:'ess',n:1});else{cmInit();P.cm[o.x[0]]=(P.cm[o.x[0]]||0)+o.x[1]}}toast('Loaded aboard. '+o.g+' Cinders.');cargo()}}
+ /* ---- fishing ---- */
+ let B=null;const bar=()=>{if(!B){B=document.createElement('div');B.id='dqf';B.innerHTML='<b></b><div><i></i><u></u></div><small></small>';B.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();pull();DQF.hold=1});addEventListener('pointerup',()=>DQF.hold=0);document.body.appendChild(B)}return B},end=m=>{DQF.on=0;DQF.st=0;DQF.hold=0;if(B){B.remove();B=null}if(m)toast(m)};
+ function cast(){if(DQF.on)return;Object.assign(DQF,{on:1,st:1,t:0,w:2+Math.random()*4.5,x:P.x,y:P.y,hold:0,hp:P.hp});const a=DIST.at.fishingPier;P.mv=null;DQF.fx=a.x-70-Math.random()*30;DQF.fz=a.z+Math.random()*40-10;bar().className='s1';B.querySelector('b').textContent='The line is out';B.querySelector('small').textContent='Strike when the float goes under. Walk away to stop.'}
+ function pull(){const F=DQF;if(!F.on)return;if(F.st==1&&F.t<.7)return;if(F.st==1)return end('Too soon. Nothing on the hook.');if(F.st==2){const r=Math.random(),lk=Math.min(.10,(P.fishN||0)*.0006),ra=r<.03+lk*.4?3:r<.15+lk?2:r<.42+lk?1:0,ks=Object.keys(DQFISH).filter(k=>DQFISH[k].r==ra);Object.assign(F,{st:3,k:ks[Math.floor(Math.random()*ks.length)],p:.32,pos:.35,v:0,z:.5,zt:0,t:0,q:Math.random()*9});F.lift=performance.now();bar().className='s3';B.querySelector('b').textContent='Something '+['small','lively','heavy','enormous'][ra];B.querySelector('small').textContent='Hold the interact key or press here to reel in. Let go to give line. Keep the hook in the light.'}else F.lift=performance.now()}
+ window.DQF_TICK=function(dt){const F=DQF;if(!F.on)return;if(!P||!camp||SHOPIN||P.hp<F.hp-1||Math.hypot(P.x-F.x,P.y-F.y)>26)return end();F.t+=dt;
+  if(F.st==1&&F.t>F.w){F.st=2;F.t=0;bar().className='s2';B.querySelector('b').textContent='A bite!';try{AUD.hit()}catch(e){}try{burst(F.fx,F.fz,8,'#bfe4f0',60,.5,2)}catch(e){}}
+  else if(F.st==2&&F.t>1.05)end('It took the bait and left.');
+  else if(F.st==3){const R=DQFISH[F.k].r,up=F.hold||performance.now()-(F.lift||0)<230;F.v+=(up?2.3:-2.0)*dt;F.v*=Math.pow(.18,dt);F.pos+=F.v*dt;if(F.pos<0){F.pos=0;F.v=Math.max(0,F.v)}if(F.pos>1){F.pos=1;F.v=Math.min(0,F.v)}const w=.15-R*.017,sp=.55+R*.30;F.z=.5+.36*Math.sin(F.t*sp+F.q)*Math.cos(F.t*sp*.43+F.q*2);const ok=Math.abs(F.pos-F.z)<w;F.p+=(ok?.26-R*.02:-.17-R*.025)*dt;
+   const i=B.querySelector('i'),u=B.querySelector('u');i.style.left=(F.z-w)*100+'%';i.style.width=w*200+'%';u.style.left=F.pos*100+'%';B.style.setProperty('--p',Math.max(0,Math.min(1,F.p)));B.classList.toggle('ok',ok);
+   if(F.p<=0)return end('The line went slack. It got away.');if(F.p>=1){const f=DQFISH[F.k],len=Math.round(f.l[0]+(f.l[1]-f.l[0])*Math.pow(Math.random(),1.6));P.fish=P.fish||{};P.fishB=P.fishB||{};P.fish[F.k]=(P.fish[F.k]||0)+1;P.fishN=(P.fishN||0)+1;const nw=len>(P.fishB[F.k]||0);if(nw)P.fishB[F.k]=len;try{burst(P.x,P.y,16,DQRC[f.r],130,.5,2.4,-20)}catch(e){}end(f.n+', '+len+' cm'+(nw?'. Your best yet.':'.'))}}};
+ {const _u=update;update=window.update=function(dt){const r=_u.apply(this,arguments);try{if(DQF.on)DQF_TICK(Math.min(.05,dt||0))}catch(e){if(!DQF.er){DQF.er=1;console.warn('fishing',e)}}return r}}
+ addEventListener('keydown',e=>{if(DQF.on&&DQF.st==3&&!e.repeat)DQF.kd=e.code},true);addEventListener('keyup',e=>{if(DQF.kd==e.code){DQF.kd=null;DQF.hold=0}},true);
+ {const _g=window.DQGO;window.DQGO=function(id){if(id=='pull'&&DQF.st==3&&DQF.kd)DQF.hold=1;return _g(id)}}
+ /* the float and the line */
+ {const _w=window.WORLDDRAW;WORLDDRAW=window.WORLDDRAW=function(){const r=_w.apply(this,arguments);try{const F=DQF;if(F.on&&camp){const t=performance.now()/1000,K=CHM.K,dy=F.st==2?-3.2:F.st==3?Math.sin(t*9)*1.6-1:Math.sin(t*2)*.5,y=DIST.sea+2+dy;CHM.setF(0,0,0,1,0,0,0,null,0);CHM.P(F.fx,y,F.fz,2,2.4,2,K('#d8422e'),{n:1});CHM.P(F.fx,y+2.6,F.fz,1.1,1.4,1.1,K('#f0e8d8'),{n:1});const n=16,ax=P.x+(F.fx-P.x)*.22,az=P.y+(F.fz-P.y)*.22,ay=44;for(let i=0;i<n;i++){const u=i/n;CHM.P(ax+(F.fx-ax)*u,ay+(y+3-ay)*u-Math.sin(u*3.14)*(F.st==3?1:7),az+(F.fz-az)*u,.35,.35,.35,K('#e8e4d8'),{lo:1})}}}catch(e){}return r}}
+ /* ---- Hob cooks what you catch ---- */
+ {const _m=tavMeal;tavMeal=function(){const F=P.fish||{},L=Object.keys(DQFISH).filter(k=>F[k]>0);if(!L.length)return _m.apply(this,arguments);const c=30+P.lv*6;
+   panel('The Drowned Lantern','"You caught those? Sit. I will do them justice."',row('m','Mutton, black bread, small beer','+8% health for 3 floors',P.meal>=3?'You have eaten':'Order for '+c,P.meal>=3||P.gold<c)+L.map(k=>{const r=DQFISH[k].r,n=3+r*2;return row(k,DQFISH[k].n+', '+['fried','smoked','in butter','at the high table'][r],'+8% health for '+n+' floors \u00B7 you have '+F[k],P.meal>=n?'You have eaten':'Have it cooked',P.meal>=n,DQRC[r])}).join(''));
+   DQF.act=k=>{if(k=='m'){shut();return _m()}if(!(F[k]>0))return;const n=3+DQFISH[k].r*2;F[k]--;P.meal=n;P._mf=null;P.hp=mxh();P.mp=mxm();shut();toast(DQFISH[k].n+', cooked to the bone. +8% health for '+n+' floors.')}}}
+ const css=document.createElement('style');css.textContent=`
+#dq{position:fixed;inset:0;z-index:55;display:grid;place-items:center;background:#0008;font:14px/1.45 system-ui,sans-serif;color:#e9dcc2}
+#dq .dq-b{width:min(560px,94vw);max-height:86vh;display:grid;grid-template-rows:auto 1fr auto;background:linear-gradient(#24170e,#150d08);border:1px solid #7a5830;border-radius:6px;box-shadow:0 24px 60px #000c}
+#dq header{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:16px 20px 12px;border-bottom:1px solid #4e3722}#dq h2{margin:0;font:700 26px/1.1 Almendra,Georgia,serif;color:#f4dca6}#dq header p{grid-column:1/3;margin:0;color:#b9a27c}#dq header span{grid-row:1;grid-column:2;color:#ffcf70;align-self:center}
+#dq .dq-l{overflow:auto;padding:6px 20px}#dq .dq-r{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #35251780}#dq .dq-r:last-child{border:0}#dq .dq-r b{display:block;font-size:15px;color:#f6e4bc}#dq .dq-r small{color:#ab9670}#dq .dq-n{padding:14px 0;color:#b9a27c}
+#dq button{font:inherit;min-height:40px;padding:8px 16px;margin:0;border-radius:4px;border:1px solid #a87a3a;background:#4a2e14;color:#ffeccb;cursor:pointer;white-space:nowrap}#dq button:hover:not(:disabled){background:#6a4520}#dq button:disabled{opacity:.45;cursor:default}#dq button:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
+#dq footer{padding:12px 20px 16px;border-top:1px solid #4e3722;text-align:right}
+#dqf{position:fixed;left:50%;bottom:24%;transform:translateX(-50%);z-index:40;width:min(360px,86vw);padding:12px 16px;border:1px solid #6a8a94;border-radius:6px;background:#0c1418e6;color:#e4eef0;font:13px/1.4 system-ui,sans-serif;text-align:center;cursor:pointer;user-select:none;touch-action:none}
+#dqf b{font:700 20px Almendra,Georgia,serif}#dqf small{color:#a4b8bc}#dqf div{display:none;position:relative;height:26px;margin:8px 0;border-radius:4px;overflow:hidden;background:linear-gradient(90deg,#2a5058 calc(var(--p,.3)*100%),#14242a 0)}#dqf.s3 div{display:block}
+#dqf i{position:absolute;top:0;bottom:0;background:#ffe39a55;border:solid #ffe39a;border-width:0 1px}#dqf.ok i{background:#ffe39aa0}#dqf u{position:absolute;top:3px;bottom:3px;width:6px;margin-left:-3px;border-radius:3px;background:#fff}
+#dqf.s2{border-color:#ffd070;background:#3a2410f0}#dqf.s2 b{color:#ffd98a;font-size:26px}`;document.head.appendChild(css)})();
 
 
 </script></body></html>
