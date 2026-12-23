@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.13.1
+
+People in town are now the right size for it: a fence post comes to your hip, a garden wall to your waist, doors stand well above you, and the camera sits closer to match. The old cavern roof is gone. Every town stands under its own evening sky, with stars, cloud and far hills, and is better lit.
+
 ## 3.13.0
 
 The gate now opens onto real places as well as dungeons. About half the floors are open to the sky: the Drowned Mire (a swamp of mangroves, reeds and black water), the Windswept Moor, the Red Dunes and the Frozen Reach, each with its own land, plants, sky, weather and light. Crocodiles now live only in the Mire. Trees you can fell are real trees on every floor. The Abomination's second pair of arms has new hands: they hang open with claws when empty and close properly round a weapon.
