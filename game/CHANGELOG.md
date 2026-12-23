@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.17.0
+
+Goblins, skeletons and spiders have new detailed bodies and hold real weapons. Casters have their own robed forms. New moves: goblins rally and lob fire pots, skeletons throw bone shards, spiders pounce with venom.
+
 ## 3.16.0
 
 Every town has new, detailed trees of its own species, planted in beds and lined up along the avenue, streets, terraces and canal. The Beast Pen is now a full stable yard with its gate on the main avenue. The Charnel House stands across from it behind iron railings and a lich gate, in an old graveyard.
