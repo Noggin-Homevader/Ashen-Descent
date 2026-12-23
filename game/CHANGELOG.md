@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.27.0
+
+- **Bodies re-sculpted.** Heroes now have real anatomy, built muscle by muscle: chest, abs, ribs, shoulders, back and arms, with veins, scars and skin that changes tone. Men and women both.
+- **New bare-chest gear.** Berserkers and other bare-chested fighters wear fitted leather straps, a studded belt and a fur-trimmed hide instead of a string of beads and a metal flap.
+- **Cleaner starting look.** With nothing equipped, your hero wears a laced shirt, trousers and worn boots. The boxy paneled shirt and tube boots are gone.
+- Eyes stay clear at a distance, and the grey shadows around them are now warm skin tones.
+
 ## 3.26.0
 
 - **Hair, beards and moustaches are made of strands now.** All ten hairstyles and five beards were rebuilt. They grow out of the skin and thin out at the hairline instead of sitting on top like clay, and light runs along the hair.
