@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.21.0
+
+Creating a hero is new from start to finish: shape the face, hair, beard, skin, eyes and build on a live 3D figure, then choose a class from cards that show your own hero in its outfit. Other players see your look, and you can change it any time in town under Options, Appearance.
+
 ## 3.20.0
 
 Every hero has a newly sculpted and painted face, body, hair and starting clothes, up to the same detail as the Abomination: six faces for men and six for women, real skin, eyes, brows and hair. All your armour still fits.
