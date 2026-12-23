@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.14.0
+
+- **The Drowned Lantern**: a tavern on the west side of the plaza. Walk in for a hot meal (+8% health for 3 floors) or rest by the hearth to restore health and mana.
+- **The Lantern Market**: eight covered stalls on the east side of the plaza, each with its own trader, under strings of lamps.
+- **The Harbour**: walk through the new Sea Gate in the south wall to a quay with three piers, a moored ship, fishing boats, warehouses, a crane, the harbourmaster's hut and a lighthouse.
+- All three are in every town and take on its climate.
+
 ## 3.13.1
 
 People in town are now the right size for it: a fence post comes to your hip, a garden wall to your waist, doors stand well above you, and the camera sits closer to match. The old cavern roof is gone. Every town stands under its own evening sky, with stars, cloud and far hills, and is better lit.
