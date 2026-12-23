@@ -2,6 +2,16 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.28.0
+
+**Your armor, remade.** Every piece a hero can wear on body, shoulders, hands, legs and feet was sculpted again on the new bodies, at the same detail as the monsters.
+
+- Body armor: knight plate with overlapping lames, riveted chainmail, laced leather jerkins, layered mage robes with wide sleeves, buttoned long coats, and trimmed surcoats.
+- Shoulders: domed pauldrons, spaulders, fringed epaulets, mantles, two-tier shawls, tusked hides, leather guards and leaf mantles.
+- Gauntlets, laced bracers, linen wraps, turned-back gloves; greaves, full leg plate, padded leggings, slashed breeches, paneled skirts; lamed sabatons, strapped boots, thong-bound treads, curled slippers and strapped sandals with real feet in them.
+- Metal, cloth, leather and trim are each dyed from the item, so rarity and theme colors still show, and metal shines like metal.
+- Everything bends with the body: robes follow the legs, cuffs follow the arms.
+
 ## 3.27.0
 
 - **Bodies re-sculpted.** Heroes now have real anatomy, built muscle by muscle: chest, abs, ribs, shoulders, back and arms, with veins, scars and skin that changes tone. Men and women both.

@@ -350,6 +350,7 @@ body.tc.edit #dg{outline:2px dashed #ffd23a;outline-offset:3px;touch-action:none
 <div class="pg" id="dth" hidden></div><style>#st>div>h1,#st>div>p,#sg{display:none}#mboot{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at 50% 45%,#2a160c 0,#0d0806 60%,#050302 100%);transition:opacity .6s}#mboot.gone{opacity:0;pointer-events:none}#mboot i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff2c0 0,#ffb347 30%,#e0561a 62%,#3a1406 100%);box-shadow:0 0 18px #ff7a2a,0 0 44px #ff5a1a88;animation:mbp 1.6s ease-in-out infinite}#mboot b{font:700 13px Almendra,Georgia,serif;letter-spacing:.5em;text-transform:uppercase;color:#a8865a;text-indent:.5em}@keyframes mbp{50%{transform:scale(.7);box-shadow:0 0 8px #ff7a2a,0 0 20px #ff5a1a55}}</style><div id="mboot"><i></i><b>Kindling</b></div><div class="pg" id="st"><div><h1>Ashen Descent</h1><p>Descend dungeon after dungeon. Loot gear, kindle your ember, find tomes to learn new skills, and mind your Last Ember: it brings you back from death once. After that only a Phoenix Feather can.</p><button id="sg" style="float:right;min-height:34px">Gallery</button><div id="stc"></div>
 <div id="cls"></div></div></div>
 <script src="creatures.js"></script>
+<script src="creatures2.js"></script>
 <script>
 /* ================= KEY BINDS =================
    Every keyboard action can be moved to another key in Options > Key binds. This layer runs before any other key
@@ -5800,7 +5801,7 @@ HUMSK=(()=>{const al=(p0,p1,q0,q1)=>{let ux=p1[0]-p0[0],uy=p1[1]-p0[1],uz=p1[2]-
   for(const L of c.legs){const o=L.sd>0?8:11;Bm[o]=al(HUB[o][1],HUB[o][2],L.H,L.Kn);Bm[o+1]=al(HUB[o+1][1],HUB[o+1][2],L.Kn,L.An);Bm[o+2]=al(HUB[o+2][1],HUB[o+2][2],L.An,L.toe)}
   if(c.ab&&window.ABHDRAW){ABHDRAW(c.ab,Bm);return}const G=new Array(16).fill(1);G[0]=c.show.head?1:0;G[4]=c.show.legs?1:0;G[5]=0;
   const sk=c.pal[0],pal=c.pal.slice();pal[9]=mixc(sk,[.62,.2,.2],fem?.5:.36);pal[11]=[.03,.025,.025];pal[12]=dk(sk,.5);pal[13]=dk(sk,.36);pal[14]=[1,1,1];pal[15]=dk(sk,.84);
-  const HP_=window.HERPNT?HERPNT(c,Bm,T1,!!window.HIDET):false;if(HP_)window.HIDET=false;else{const SC2=SC.slice();if(window.HIDET)SC2[1]=0;window.HIDET=false;CHM.skE(g,Bm,pal,G,SC2,1,1,1,0)}
+  if(window.GEARDRW)GEARDRW(c,Bm);const HP_=window.HERPNT?HERPNT(c,Bm,T1,!!window.HIDET):false;if(HP_)window.HIDET=false;else{const SC2=SC.slice();if(window.HIDET)SC2[1]=0;window.HIDET=false;CHM.skE(g,Bm,pal,G,SC2,1,1,1,0)}
   if(!HP_&&c.hair&&c.show.head){const gi=HAIRG[c.hair];if(gi!==undefined){HG.fill(0);HG[gi]=1;const h=c.hc||[.3,.2,.12];
    CHM.skE(CHM.skL(SKHAIR,'hair'),[T1,Bm[1]],[h,dk(h,.62),mixc(h,[1,1,1],.26),h,h,h,h,h,h,h,h,h,h,h,h,h],HG,SC,1,1,1,0)}}
   if(c.gear&&c.gear.length&&window.SKGEAR){const gm=CHM.skL(SKGEAR,'gear');for(const q of c.gear){HG.fill(0);HG[q.g]=1;SKFIT=q.pk?null:(q.fit||null);const pk=q.pk=='fh'&&window.SKFHELM?CHM.skL(SKFHELM,'fhelm'):q.pk=='rh'&&window.SKRHEAD?CHM.skL(SKRHEAD,'rhead'):gm;try{CHM.skE(pk,[T1,Bm[1],T],q.pal,HG,SC,1,1,1,0)}finally{SKFIT=null}}}}})();
@@ -5831,7 +5832,7 @@ var HERO3D=(()=>{
   const sm=A=>{const o=new Float32Array(FN);for(let i=0;i<FN;i++){let m=A[i];for(let d=-2;d<=2;d++){const j=i+d;if(j>=0&&j<FN&&on[j])m=Math.max(m,A[j]*(1-Math.abs(d)*.03))}o[i]=m}return o};
   return{RX:sm(RX),RF:sm(RF),RB:sm(RB),on,y0:FY0,dy:FDY,n:FN,m:.05}};
  const MTS=new WeakSet(),MTV=new WeakMap(),mtl=(c,v)=>{if(!c)return c;/* forged metal is a deeper tone than paint, so its highlights read */const r=[c[0]*.7,c[1]*.7,c[2]*.72];MTS.add(r);MTV.set(r,v||.8);return r},
-  PP=(x,y,z,a,b,c_,co,o)=>CHM.P(x,y,z,a,b,c_,co,co&&MTS.has(co)?Object.assign({},o,{mt:MTV.get(co)}):o),K=CHM.K,LF=(R,co,o)=>{if(FITR&&R&&R.length&&R[0]._f)FITR.l.push(R.map(q=>q._f));return CHM.lof(R,co,co&&MTS.has(co)?Object.assign({},o,{mt:MTV.get(co)}):o)};
+  PP=(x,y,z,a,b,c_,co,o)=>window.MUT?0:CHM.P(x,y,z,a,b,c_,co,co&&MTS.has(co)?Object.assign({},o,{mt:MTV.get(co)}):o),K=CHM.K,LF=(R,co,o)=>{if(FITR&&R&&R.length&&R[0]._f)FITR.l.push(R.map(q=>q._f));return window.MUT?0:CHM.lof(R,co,co&&MTS.has(co)?Object.assign({},o,{mt:MTV.get(co)}):o)};
  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
  const dirOf=(ax,az)=>{const y=-Math.cos(ax),z=-Math.sin(ax);return[-y*Math.sin(az),y*Math.cos(az),z]};
  const KC={};const kc=h=>KC[h]||(KC[h]=K(h));
@@ -5910,7 +5911,7 @@ var HERO3D=(()=>{
   const HSK=!!window.HUMSK&&!o.nohu,HUL={arms:{},hc:null,ls:true};
   const GEAR=!!(window.SKGEAR&&HSK&&(!o.race||o.mface||(o.mws&&o.mant))),GRL=[];
   const G=o.gx||{},gc=(g,k)=>{const v=col(g.th[k])||(k=='m'?pm:k=='a'?tr:k=='l'?lth:k=='g'?tr:cl);return k=='m'?mtl(v,.85):k=='a'?mtl(v,.6):v};
-  const PNTD=!!(o.hero&&!o.race&&!o.mannequin&&!o.abh&&window.HERP&&HERP.on&&!CREP.err&&HERP.has(o.sex=='f'?'hcf':'hcm')&&HERP.has(o.sex=='f'?'hbf':'hbm'));const plate=o.plate||0,robe=!!o.robe,coat=!!o.coat,bare=!!o.bare,mail=!!o.mail,heavy=plate>=1;
+  const PNTD=!!(o.hero&&!o.race&&!o.mannequin&&!o.abh&&window.HERP&&HERP.on&&!CREP.err&&HERP.has(o.sex=='f'?'hcf':'hcm')&&HERP.has(o.sex=='f'?'hbf':'hbm'));window.MUT=0;const plate=o.plate||0,robe=!!o.robe,coat=!!o.coat,bare=!!o.bare,mail=!!o.mail,heavy=plate>=1,NGR=PNTD&&window.GEARN?GEARN(o,G,{plate,robe,coat,bare,mail}):null,NA=NGR&&NGR.armor;
   /* ---- pose ---- */
   let lean=.04+(o.hunch||0)+mv*.1+(a?Math.max(-.25,Math.min(.3,(a.sw||0)*.1)):0)-hu*.3+(window.CGLEAN?CGLEAN(st):(st.cast?-.05:0))+Math.sin(t*1.2+id)*.012;
   let drop=0;if(dead!==undefined){const ez=1-Math.pow(1-Math.min(1,dead*1.6),3);lean-=1.1*ez;drop=.36*ez}
@@ -5931,7 +5932,7 @@ var HERO3D=(()=>{
   /* ---- legs: pants, boots, plate ---- */
   const longRobe=robe&&!(o.rl&&o.rl<.8);
   const GL=G.Legs,GF=G.Feet,lgM=GL?gc(GL,'m'):pm,lgA=GL?gc(GL,'a'):tr,ftM=GF?gc(GF,'m'):pm,ftA=GF?gc(GF,'a'):tr,ftL=GF?gc(GF,'l'):bt;
-  if(!o.float)for(const L of legs){LB=HSK?(window.LEGB||.88):1;let TGRV_=false;const sd=L.sd,H=sh(L.H),Kn=sh(L.Kn),An=sh(L.An),toe=add(add(An,[sd*.004,-.034,0]),mul([0,0,1],.088)),heel=add(An,[0,-.038,-.018]);
+  if(!o.float)for(const L of legs){LB=HSK?(window.LEGB||.88):1;let TGRV_=false;window.MUT=NGR&&NGR.legs?1:0;const sd=L.sd,H=sh(L.H),Kn=sh(L.Kn),An=sh(L.An),toe=add(add(An,[sd*.004,-.034,0]),mul([0,0,1],.088)),heel=add(An,[0,-.038,-.018]);
    const ls=GL&&GL.sh,fs=GF&&GF.sh;
    if(ls=='breech'){limb(H,Kn,[[-.08,.074,.078],[.25,.084,.088],[.6,.08,.082],[.9,.056,.058],[1.02,.046,.047]],lgC);limb(Kn,An,SHIN,dk(lgC,.85));
     for(let k=0;k<3;k++){const a_=(k-1)*.9;const p=lerp(H,Kn,.45);PP(p[0]+Math.sin(a_)*.07,p[1],p[2]+Math.cos(a_)*.07,.008,.07,.004,lgA,{lo:1,az:Math.sin(a_)*.2})}
@@ -5952,7 +5953,7 @@ var HERO3D=(()=>{
    else if(ls=='legging'){const Lc=gc(GL,'l');if(GL.gw=='c'){limb(lerp(Kn,An,.05),lerp(Kn,An,.12),[[0,.05],[1,.05]],lgA,1.06,{open:1,em:.08})}
     else{PP(kf[0],kf[1],kf[2],.036,.04,.022,Lc,{lo:1});PP(kf[0],kf[1],kf[2]+.016,.01,.01,.008,lgA,{lo:1});for(const yy of[.35,.7])limb(lerp(H,Kn,yy),lerp(H,Kn,yy+.05),[[0,.07],[1,.064]],Lc,1.06,{open:1});
      const hp=lerp(H,Kn,.42);PP(hp[0]+sd*.05,hp[1],hp[2]+.03,.03,.04,.022,Lc,{lo:1})}}
-   /* ---- footwear ---- */
+   window.MUT=NGR&&NGR.feet?1:0;/* ---- footwear ---- */
    const fc=GF?(fs=='sabaton'?ftM:fs=='slipper'||fs=='sandal'?gc(GF,'c'):ftL):bt,fc2=dk(fc,.72);
    if(PNTD&&!GF){}else if(fs=='sandal'){LF([{c:heel,rx:.027,rz:.02,t:[0,0,-1]},{c:add(An,[0,-.026,.012]),rx:.03,rz:.028,t:[0,0,-1]},{c:add(An,[sd*.002,-.03,.055]),rx:.03,rz:.022,t:[0,0,-1]},{c:toe,rx:.024,rz:.016,t:[0,0,-1]}],sk);
     PP(An[0],An[1]-.05,An[2]+.025,.034,.006,.07,ftL,{lo:1});for(let k=0;k<5;k++){const p=lerp(An,Kn,k*.12);limb(add(p,[0,-.004,0]),add(p,[0,.012,0]),[[0,.034+k*.003],[1,.034+k*.003]],k%2?ftA:ftL,1.12,{open:1})}}
@@ -5977,9 +5978,10 @@ var HERO3D=(()=>{
      wmxT('tg_cuff',add(fp,[0,.004,0]),[1,0,0],[0,1,0],[0,0,1],[[fk[0],fk[1],fk[2],0],(q=>[q[0],q[1],q[2],0])(dk(fk,.6))],0,null)}
     else if(GF&&GF.th.fur&&fs!='slipper'){const fp=lerp(Kn,An,top);limb(add(fp,[0,-.01,0]),add(fp,[0,.02,0]),[[0,.06],[.5,.066],[1,.055]],kc(GF.th.fur),1.05,{seg:9})}
     if(GF&&GF.th.spk&&(fs=='sabaton'||fs=='boot'))PP(heel[0],heel[1]+.01,heel[2]-.024,.006,.006,.024,ftA,{lo:1,n:1.8})}}
-  /* hip joints blend */
+  window.MUT=0;/* hip joints blend */
   LB=1;if(!o.float&&!HSK)for(const L of legs){const H=sh(L.H);PP(H[0],H[1]+.01,H[2],.068,.06,.07,longRobe?cl:lgC,{lo:1})}
   /* ---- torso ---- */
+   window.MUT=NA?1:0;
   /* everything worn on the chest is recorded so shoulder pieces and hoods can be fitted over it */
   const SGM0=GEAR&&!o.race&&!!((G.Shoulder&&['mantle','shawl','smantle','sguard','leaf'].includes(G.Shoulder.sh))||(o.mant&&!(G.Shoulder&&G.Shoulder.sh)));FITR=GEAR?{l:[],b:[]}:null;
   const TB=[[.47,.088,.072,0],[.52,.118,.08,-.004],[.58,.106,.072,0],[.625,.1,.068,.004],[.68,.116,.078,.01],[.74,.128+breathe,.086+breathe,.012],[.785,.132,.076,0],[.812,.11,.064,-.008],[.835,.062,.05,-.008],[.852,.041,.04,0]];
@@ -6112,16 +6114,16 @@ var HERO3D=(()=>{
    if(GA.th.rust||GA.th.pat){const rc=kc(GA.th.rust?'#7a3a1a':'#4f9a80');for(let k=0;k<5;k++){const a_=(GA.s>>k)%7*.5-1.5;UB(Math.sin(a_)*.11,.66+((GA.s>>(k+2))%5)*.03,Math.cos(a_)*.09,.014,.01,.004,rc,{lo:1})}}
    if(GA.v%3==0){UB(-.09,.57,.06,.022,.026,.016,lc,{lo:1});UB(-.09,.585,.075,.023,.006,.004,ac,{lo:1})}
    if(GA.th.bone)for(let k=0;k<3;k++)UB(.03+k*.03,.565,.088,.008,.014,.008,kc('#e0d4b8'),{lo:1})}
-  /* leg pieces worn at the waist */
+  window.MUT=NGR&&NGR.legs?1:0;/* leg pieces worn at the waist */
   if(GL&&!o.float){if(GL.sh=='legplate')for(const sd of[-1,1])for(let k=0;k<2;k++)UB(sd*.075,.53-k*.045,.085+k*.006,.05,.03,.008,k%2?dk(lgM,.8):lgM,{lo:1,az:sd*.12,ax:lean-.18-k*.06});
    else if(GL.sh=='skirt'){const sw3=-sw*.04;[.6,.5,.4,.3].forEach((y,i)=>LOWD.push([y,(.078+i*.026)*B+Math.abs(sw3*i*.3)]));LOWD.push([.27,.16*B]);LF([.6,.5,.4,.3].map((y,i)=>({c:add(U([0,y,0]),[0,0,sw3*i*.3]),rx:(.11+i*.03)*B,rz:(.078+i*.026)*B})),lgC,{seg:14});const yb=.3;LF([{c:add(U([0,yb+.012,0]),[0,0,sw3*.9]),rx:.204*B,rz:.16*B},{c:add(U([0,yb,0]),[0,0,sw3*.9]),rx:.204*B,rz:.16*B}],lgA,{open:1,seg:14,em:.08})}
    else if(GL.sh=='legging'&&GL.gw=='c')UB(0,.47,.1,.04,.1,.006,lgA,{lo:1,ax:lean-.1-sw*.05})}
-  if(o.mws&&window.MWEAR)try{MWEAR(o,{UB,LF,UR,lean,t,id,sw})}catch(_e){window.MWERR=_e}
+  window.MUT=0;if(o.mws&&window.MWEAR)try{MWEAR(o,{UB,LF,UR,lean,t,id,sw})}catch(_e){window.MWERR=_e}
   if(window.TRKON&&!o.race&&window.TRKWEAR)try{TRKWEAR(o,{UB,lean,t,sw,ws:st.ws||1})}catch(_e){window.MWERR=_e}
-  /* studs and runes */
+  window.MUT=NA||PNTD&&bare?1:0;/* studs and runes */
   if(o.studs&&!plate)for(let k=0;k<6;k++){const an=-.8+k*.32;UB(Math.sin(an)*.12,.7,Math.cos(an)*.085,.006,.006,.006,tr,{em:.2})}
   if(o.rune){const rn=col(o.rune);for(const sd of[-1,1]){UB(sd*.05,.74,.104,.012,.016,.004,rn,{em:1,n:2});UB(sd*.05,.74,.106,.005,.007,.003,dk(rn,.4),{em:.3,n:2})}}
-  const TGF=o.fur&&(!o.race||o.mws)&&typeof wmxT=='function'&&window.TGX&&TGX.ok&&TGX.ready&&window.TGKD&&TGKD.tg_furcol;
+  window.MUT=0;const TGF=o.fur&&(!o.race||o.mws)&&typeof wmxT=='function'&&window.TGX&&TGX.ok&&TGX.ready&&window.TGKD&&TGKD.tg_furcol;
   if(TGF){const fc=col(o.fur)||kc('#6a5a48'),fz=(plate?1:.86)*(G.Shoulder&&!SGM0?.64:1),fy=(plate?0:-.012)+(G.Shoulder&&!SGM0?.016:0),O0=U([0,fy,0]),Uv=v=>{const a_=U(v),b_=U([0,0,0]);return[a_[0]-b_[0],a_[1]-b_[1],a_[2]-b_[2]]};
    /* the sculpted fur ruff (texgear.js): long baked fur with hanging locks, in the trim's colour */
    wmxT('tg_furcol',O0,Uv([B*fz,0,0]),Uv([0,1,0]),Uv([0,0,B*fz]),[[fc[0],fc[1],fc[2],0],(q=>[q[0],q[1],q[2],0])(dk(fc,.6))],0,null);
@@ -6132,10 +6134,10 @@ var HERO3D=(()=>{
     for(let k=0;k<22;k++){const an=(k+hs(k)*.6)/22*6.2832,ca=Math.cos(an),sa=Math.sin(an),s=.75+hs(k+7)*.5;UB(ca*(.112+hs(k+3)*.02)*fz,.826+fy+hs(k+5)*.014,sa*(.086+hs(k+3)*.014)*fz,.03*s*fz,.022*s,.028*s*fz,k%3==0?f2:k%3==1?fc:mixc(fc,f3,.5),{n:1.05,ax:-sa*(.3+hs(k)*.3),az:ca*(.3+hs(k+1)*.3)})}
     for(let r=0;r<2;r++)for(let k=0;k<26;k++){const an=(k+.5+r*.5+hs(k+r*40)*.4)/26*6.2832,ca=Math.cos(an),sa=Math.sin(an),L=.014+hs(k*3+r)*.016+(r?0:.006);
      UB(ca*(.136+r*.008)*fz,.8+fy-L*.4-r*.008,sa*(.103+r*.006)*fz,(.012-r*.002)*fz,L,.009*fz,r?mixc(fc,f3,.45):hs(k)>.5?fc:mixc(fc,f2,.5),{n:1.45,ax:-sa*(.45+hs(k+9)*.35),az:ca*(.45+hs(k+11)*.35)})}}}
-  if(o.coll&&!plate)LF([UR(.84,.07,.058,-.004),UR(.865,.064,.054,-.006)],dk(cl,.8),{seg:12});
+  if(o.coll&&!plate&&!NA)LF([UR(.84,.07,.058,-.004),UR(.865,.064,.054,-.006)],dk(cl,.8),{seg:12});
   if(o.mant&&GEAR&&!(G.Shoulder&&G.Shoulder.sh)){const mc=col(o.mant)||cl;GRL.push({g:o.robe?8:7,pal:[mc,dk(mc,.45),tr,pm,kc('#e0d4b8'),tr,dk(mc,.6),mc,mc,mc,mc,mc,mc,mc,mc,mc]})}
   else if(o.mant&&!(G.Shoulder&&G.Shoulder.sh)){const mc=col(o.mant)||cl;LF([UR(.84,.08,.065),UR(.8,.16,.11),UR(.75,.172,.118)],mc,{seg:16})}
-  const FITP=FITR?fitEnv(FITR):null;FITR=null;
+  const FITP=FITR?fitEnv(FITR):null;FITR=null;window.MUT=NA?1:0;
   /* ---- armour detail pass: shapes taken from the measured outline of what is worn (FITP), so details sit on the
      surface instead of sinking into it or floating off it ---- */
   if(GA&&!bare){const nm=GA.nm||'',ac=gc(GA,'a'),lc=gc(GA,'l'),hi=c=>c.map(v=>Math.min(1,v*1.25+.06));
@@ -6168,7 +6170,7 @@ var HERO3D=(()=>{
   if(!HSK)LF([UR(.84,.04,.04,-.004),UR(.87,.036,.037,.0),UR(.9,.036,.036,.006)],sk);
   /* ---- cape ---- */
   /* cape and cloak are drawn once the arms are placed, so they can tuck under a shield or weapon carried on the back */
-  const CAPEF=(lim,y0,y1)=>{const cz=(y,zl)=>lim!=null&&y>y0&&y<y1?Math.max(zl,lim):zl,SHS=(st.off&&st.off.ot=='shield'&&!offAway&&window.SHKEY&&!(st.wt&&st.bow))?-(ws||1):0;
+  window.MUT=0;const CAPEF=(lim,y0,y1)=>{const cz=(y,zl)=>lim!=null&&y>y0&&y<y1?Math.max(zl,lim):zl,SHS=(st.off&&st.off.ot=='shield'&&!offAway&&window.SHKEY&&!(st.wt&&st.bow))?-(ws||1):0;
   /* the cape hangs as five overlapping panels that follow the curve of the back, so it reads as cloth with folds.
      Depth comes from the measured outline of whatever is worn on the chest (FITP), so it always sits outside the armour,
      with extra room under shoulder gear; below the shoulder blades it falls free. It ripples with a travelling wave and
@@ -6217,7 +6219,7 @@ var HERO3D=(()=>{
   let BELTF=null;
   if(window.WPKM&&WPKM.bt_belt){const sgS=wt=='sword'?-(ws||1):(st.off&&st.off.dwt=='sword'?(ws||1):0),O0=U([0,0,0]),Uv=v=>{const a=U(v);return[a[0]-O0[0],a[1]-O0[1],a[2]-O0[2]]},
     rx=.119*B,rz=.084*B,O=U([0,.583,0]),X=Uv([rx,-sgS*.024,0]),Y=Uv([0,.15,0]),Z=Uv([0,-.014,rz]),bc=col(o.sash)||lth,bm=kc('#b4a382');
-   if(!(bare&&PNTD&&!plate))CHM.wmx(WPKM.bt_belt,O,X,Y,Z,[bc,dk(bc,.55),[bm[0],bm[1],bm[2],-.5],dk(bm,.62),tr],4);
+   if(!(bare&&PNTD&&!plate)&&!NA)CHM.wmx(WPKM.bt_belt,O,X,Y,Z,[bc,dk(bc,.55),[bm[0],bm[1],bm[2],-.5],dk(bm,.62),tr],4);
    BELTF={ring:(sd,back)=>{const a=sd*(back?2.1:1.05),px=Math.sin(a)*1.07,pz=Math.cos(a)*1.07,py=-.19;return[O[0]+X[0]*px+Y[0]*py+Z[0]*pz,O[1]+X[1]*px+Y[1]*py+Z[1]*pz,O[2]+X[2]*px+Y[2]*py+Z[2]*pz]}}}
   const KIND=!wt?null:wt=='crossbow'?'xbow':st.bow?'bow':wt=='greatsword'||((wt=='axe'||wt=='mace')&&!offH&&!o.shield)?'2h':(wt=='spear'||wt=='scythe'||(wt=='staff'&&!offH))?'pole':'1h';
   const OFFY={greatsword:-.12,axe:-.17,mace:-.15,spear:.3,scythe:-.3,staff:.26,crossbow:.17};
@@ -6343,7 +6345,7 @@ var HERO3D=(()=>{
    PICKD={O:U(bt),X:XV.map(v=>v*k),Y:YV.map(v=>v*k),Z:ZV.map(v=>v*k)};window.__PSTRIKE=b>.7&&b<.8}
   if(PICKD){const wd=kc('#8a6038'),ir=kc('#6a6c70');CHM.wmx(WPKM.tl_pick,PICKD.O,PICKD.X,PICKD.Y,PICKD.Z,[wd,kc('#3a2416'),[ir[0],ir[1],ir[2],-.5],dk(ir,.6),[.85,.88,.92,-.7]],4)}
   for(const sd of[-1,1]){const {S,E,Wr,Hd,FA,FZ}=J[sd],az=FZ,isW=sd==ws&&wt;
-   /* deltoid */
+   window.MUT=NA||NGR&&NGR.arms?1:0;/* deltoid */
    const shoulderC=heavy?pm:(bare?sk:slv);if(!HSK||heavy)PP(S[0],S[1],S[2],.054*B,.05*B,.056*B,shoulderC,{lo:1});
    const longSleeve=!bare&&(robe||coat||o.shirt||mail||o.slv||!o.studs);
    if(!HSK){limb(S,E,UARM,bare?sk:slv);limb(E,Wr,FARM,longSleeve?slv:sk)}HUL.ls=longSleeve;
@@ -6358,7 +6360,7 @@ var HERO3D=(()=>{
     if(!robe&&!(G.Hands&&G.Hands.sh)&&LIMBT('tg_gaunt',E,Wr,.158,sd,[q4(pm),q4(dk(pm,.82)),q4(dk(pm,.42)),q4(mixc(pm,kc('#ffffff'),.22)),q4(dk(pm,.42)),q4(kc('#3a2616'))])){}
     else if(!robe&&!(G.Hands&&G.Hands.sh)){limb(lerp(E,Wr,.16),lerp(E,Wr,.9),[[0,.039],[.45,.0375],[1,.032]],pm,1.15,{pad:.003});for(const q of[.17,.88])limb(lerp(E,Wr,q-.02),lerp(E,Wr,q+.02),[[0,.041-q*.008],[1,.041-q*.008]],mixc(pm,kc('#ffffff'),.18),1.15,{open:1,pad:.004});
      for(const q of[.35,.65]){const r=lerp(E,Wr,q);PP(r[0]+sd*.036,r[1],r[2],.0045,.0045,.0045,pmD,{lo:1})}}}
-   const GH=G.Hands,hs_=GH&&GH.sh;let hc=o.gnt?pm:(GH||o.race||o.glm||!window.HANDDRAW?gl:sk);
+   window.MUT=NGR&&NGR.hands?1:0;const GH=G.Hands,hs_=GH&&GH.sh;let hc=o.gnt?pm:(GH||o.race||o.glm||!window.HANDDRAW?gl:sk);
    if(GH){const hm_=gc(GH,'m'),ha=gc(GH,'a'),hl=gc(GH,'l'),hcc=gc(GH,'c');
     const PGa=[q4(hm_),q4(dk(hm_,.82)),q4(dk(hm_,.42)),q4(mixc(hm_,kc('#ffffff'),.22)),q4(ha),q4(kc('#3a2616'))],PBr=[q4(hl),q4(mixc(hl,kc('#ffffff'),.12)),q4(dk(hl,.45)),q4(dk(hl,.3)),q4(ha),q4(dk(hl,.6))];
     if(hs_=='gaunt'&&LIMBT('tg_gaunt',E,Wr,.158,sd,PGa)){limb(lerp(E,Wr,.16),lerp(E,Wr,.22),[[0,.05,.048],[1,.044,.042]],ha,1.15,{open:1,em:.08});hc=hm_;if(GH.th.spk)PP(...lerp(E,Wr,.5),.006,.03,.006,ha,{pv:lerp(E,Wr,.5),ax:FA-1.2,az:FZ+sd*1.2,lo:1,n:1.8})}
@@ -6370,7 +6372,7 @@ var HERO3D=(()=>{
     else{const cuffC=GH.gw=='h'?hm_:GH.gw=='c'?ha:hl;limb(lerp(E,Wr,GH.gw=='c'?.45:.62),lerp(E,Wr,.95),[[0,GH.gw=='c'?.037:.032,GH.gw=='c'?.035:.029],[1,.028,.025]],cuffC,1.08,{pad:.003});hc=GH.gw=='c'?hcc:hl}}
    else if(o.gnt||plate>=2){limb(lerp(E,Wr,.3),Wr,[[0,.034,.032],[.7,.03,.027],[1,.036,.033]],pm,1.2,{pad:.004})}
    else if(PNTD){if(o.gx)hc=sk}else{const bc=col(o.cuff)||lth;limb(lerp(E,Wr,.55),lerp(E,Wr,.95),[[0,.031,.028],[1,.026,.022]],bc,1.12,{pad:.003});if(o.gx)hc=sk}
-   /* hand */HUL.hc=hc;HUL.arms[sd]={S,E,Wr,Hd};{const hold=(isW&&wOn&&wOn!='away'&&shd<.5)||(!isW&&((st.off&&!offAway)||(twoH&&wOn&&wOn!='away'&&shd<.5)||(o.shield&&!(st.wt&&st.bow)))),met_=hs_=='gaunt'||(!GH&&(o.gnt||plate>=2));if(hold&&wOn&&wOn!='away'&&shd<.5&&(isW||twoH||(DUAL&&DPZ&&!offAway&&shd<=0)))HDEF.push([Wr,Hd,sd,hc,met_]);else if(!isW&&st.off&&!offAway&&st.off.ot=='shield'&&window.SHHOLD){HUL.shc=hc;HUL.smet=met_}else if(!isW&&st.off&&!offAway&&/Grimoire|Tome|Book/.test(st.off.ob||'')&&!st.off.dwt&&window.GRHOLD&&shd<.25){window.HANDF=[sd,.12,.15];try{HAND5(Wr,Hd,sd,hc,false,met_)}finally{window.HANDF=null}}else HAND5(Wr,Hd,sd,hc,hold,met_)}
+   window.MUT=0;/* hand */HUL.hc=hc;HUL.arms[sd]={S,E,Wr,Hd};{const hold=(isW&&wOn&&wOn!='away'&&shd<.5)||(!isW&&((st.off&&!offAway)||(twoH&&wOn&&wOn!='away'&&shd<.5)||(o.shield&&!(st.wt&&st.bow)))),met_=hs_=='gaunt'||(!GH&&(o.gnt||plate>=2));if(hold&&wOn&&wOn!='away'&&shd<.5&&(isW||twoH||(DUAL&&DPZ&&!offAway&&shd<=0)))HDEF.push([Wr,Hd,sd,hc,met_]);else if(!isW&&st.off&&!offAway&&st.off.ot=='shield'&&window.SHHOLD){HUL.shc=hc;HUL.smet=met_}else if(!isW&&st.off&&!offAway&&/Grimoire|Tome|Book/.test(st.off.ob||'')&&!st.off.dwt&&window.GRHOLD&&shd<.25){window.HANDF=[sd,.12,.15];try{HAND5(Wr,Hd,sd,hc,false,met_)}finally{window.HANDF=null}}else HAND5(Wr,Hd,sd,hc,hold,met_)}
    if(isW)handW=XBO||Hd;else if(st.off)handO=[Hd[0],Hd[1],Hd[2],sd];else if(o.shield&&!(st.wt&&st.bow))SHLD(o,offAway?U([0,.7,-.12]):Hd,sd)}
   if(wOn=='away'||(wt&&shd>=.5))handW=ANW;
   /* scabbards and carrying straps stay on the body whether the weapon is out or not */
@@ -6413,10 +6415,10 @@ var HERO3D=(()=>{
      if(SHC){hook(add(SHC.A0,mul(ax_,.05*SK_)),SHC.hw*1.12,SHC.ht*1.3);hook(add(SHC.A0,mul(ax_,SHC.len*.36)),SHC.hw*1.1,SHC.ht*1.28)}
      else if(wt&&ANW&&handW===ANW){hook(add(ANW,mul(ax_,.04*SK_)),.022*SK_,.022*SK_);hook(add(ANW,mul(ax_,.2*SK_)),.02*SK_,.02*SK_)}}
     for(const k of[1,3,7,9]){const q=PTS[k];UP(q[0]*B+q[5]*.004,q[1],q[2]*B+q[5]*.006,.004,.004,.003,mt,{lo:1})}const bq=PTS[8];UP(bq[0]*B,bq[1],bq[2]*B+.008,.014,.016,.004,mt,{lo:1,n:.5});UP(bq[0]*B,bq[1],bq[2]*B+.011,.008,.01,.003,lc,{lo:1,n:.5})}}
-  /* pauldrons */
+  window.MUT=NGR&&NGR.shoulder?1:0;/* pauldrons */
   const GS=G.Shoulder;
   const SGM=GEAR&&GS&&GS.sh&&['mantle','shawl','smantle','sguard','leaf'].includes(GS.sh);
-  if(SGM){const m=gc(GS,'m'),a=gc(GS,'a'),c=gc(GS,'c'),l=gc(GS,'l'),glw=col(GS.th.g),s_=GS.sh,base=s_=='sguard'||s_=='mantle'&&GS.gw!='c'?l:c;GRL.push({g:{mantle:7,shawl:8,smantle:9,sguard:10,leaf:11}[s_],pal:[base,dk(base,.45),a,m,kc('#e0d4b8'),glw||a,dk(l,.7),base,base,base,base,base,base,base,base,base]})}
+  if(SGM&&!(NGR&&NGR.shoulder)){const m=gc(GS,'m'),a=gc(GS,'a'),c=gc(GS,'c'),l=gc(GS,'l'),glw=col(GS.th.g),s_=GS.sh,base=s_=='sguard'||s_=='mantle'&&GS.gw!='c'?l:c;GRL.push({g:{mantle:7,shawl:8,smantle:9,sguard:10,leaf:11}[s_],pal:[base,dk(base,.45),a,m,kc('#e0d4b8'),glw||a,dk(l,.7),base,base,base,base,base,base,base,base,base]})}
   if(GS&&GS.sh&&!SGM){const m=gc(GS,'m'),m2=dk(m,.72),a=gc(GS,'a'),c=gc(GS,'c'),l=gc(GS,'l'),s_=GS.sh,spk=GS.th.spk||s_=='smantle',fur=GS.th.fur,glw=col(GS.th.g);
    if(s_=='mantle'||s_=='shawl'||s_=='smantle'){const lng=s_=='shawl'?.2:.1;LF([UR(.86,.07,.06),UR(.83,.15,.1),UR(.79,.19,.13),UR(.8-lng,.2+lng*.15,.14+lng*.1)],c,{seg:16});LF([UR(.8-lng+.008,.202+lng*.15,.142+lng*.1),UR(.8-lng,.202+lng*.15,.142+lng*.1)],a,{open:1,seg:16,em:.08});
     if(s_=='shawl')for(const sd of[-1,1])UP(sd*.05,.66,.1,.024,.1,.006,c,{lo:1,ax:lean-.1});UP(0,.83,.074,.012,.012,.008,a,{lo:1,em:.3})}
@@ -6434,17 +6436,17 @@ var HERO3D=(()=>{
     else if(s_=='leaf'){for(let k=0;k<3;k++){const an=(k-1)*.45;PP(S[0]+sd*.02,S[1]+.02-Math.abs(k-1)*.01,S[2]+Math.sin(an)*.04,.022,.008,.06,k==1?c:mixc(c,kc('#6a8a3a'),.4),{lo:1,az:-sd*(.5+k*.15),ax:an,n:.7})}PP(S[0],S[1]+.01,S[2],.04,.03,.04,l,{lo:1})}
     else if(s_=='mantle'||s_=='shawl'||s_=='smantle'){PP(S[0],S[1]+.004,S[2],.05,.034,.05,c,{lo:1})}
     const TGOK=typeof wmxT=='function'&&window.TGX&&TGX.ok&&TGX.ready&&window.TGKD,O0_=U([0,0,0]),Uv_=v=>{const a_=U(v);return[a_[0]-O0_[0],a_[1]-O0_[1],a_[2]-O0_[2]]};
-    /* sculpted spikes and fur pelts (texgear.js) where the textures are loaded; the old lumps otherwise */
+    if(NGR&&NGR.shoulder)window.MUT=0;/* sculpted spikes and fur pelts (texgear.js) where the textures are loaded; the old lumps otherwise */
     if(spk)for(let k=0;k<(s_=='smantle'?3:2);k++){const sc=GS.th.bone?kc('#e0d4b8'):a,cx=S[0]+sd*(.02+k*.016),cy=S[1]+.05-k*.012,cz=S[2]+(k-1)*.03,az=-sd*(.45+k*.2);
      if(TGOK&&TGKD.tg_spike){const ca=Math.cos(az),sa=Math.sin(az);wmxT('tg_spike',[cx,cy,cz],Uv_([ca,sa,0]),Uv_([-sa,ca,0]),Uv_([0,0,1]),[[sc[0],sc[1],sc[2],0],(q=>[q[0],q[1],q[2],0])(dk(sc,.7))],0,null)}
      else PP(cx,cy,cz,.009,.04,.009,sc,{az,n:1.7,lo:1})}
     if(fur&&TGOK&&TGKD.tg_shfur){const fk=kc(fur);wmxT(sd<0&&TGKD.tg_shfur_m?'tg_shfur_m':'tg_shfur',[S[0]-sd*.014,S[1]+.002,S[2]],Uv_([sd<0&&TGKD.tg_shfur_m?1:sd,0,0]),Uv_([0,1,0]),Uv_([0,0,1]),[[fk[0],fk[1],fk[2],0],(q=>[q[0],q[1],q[2],0])(dk(fk,.6))],0,null)}
     else if(fur){const fk=kc(fur),fd_=dk(fk,.7),fl_=mixc(fk,kc('#f4ecdc'),.2);PP(S[0]-sd*.02,S[1]+.022,S[2],.058,.02,.058,fd_,{n:.9,lo:1});for(let k=0;k<7;k++){const an=k/7*6.2832;PP(S[0]-sd*.02+Math.cos(an)*.04,S[1]+.03+(k%2)*.006,S[2]+Math.sin(an)*.042,.024,.016,.022,k%2?fk:fl_,{n:1.1,lo:1,az:Math.cos(an)*.5,ax:-Math.sin(an)*.5})}}
-    if(GS.r>=2&&GS.th.gem)PP(S[0]+sd*.03,S[1]+.03,S[2]+.05,.01,.01,.006,a,{lo:1,em:.7});
+    if(NGR&&NGR.shoulder)window.MUT=1;if(GS.r>=2&&GS.th.gem)PP(S[0]+sd*.03,S[1]+.03,S[2]+.05,.01,.01,.006,a,{lo:1,em:.7});
     if(glw&&GS.r>=1&&GS.th.rune)PP(S[0]+sd*.05,S[1]-.01,S[2]+.03,.003,.03,.003,glw,{lo:1,em:1,az:-sd*.5})}}
   /* a class's own shoulder pads only show when no shoulder gear is worn: they used to sit inside modelled mantles and guards */
   else if(o.ps&&!SGM){const pc=col(o.pad)||pm;for(const sd of o.padsd?[o.padsd]:[-1,1]){const S=U([sd*.142*B,.81,-.004]);if(o.ps==3){/* boiled-leather spaulders: lames stepping down the arm, each lapping the next over a shadowed edge, riveted */const pD=dk(pc,.55),pM=dk(pc,.82);for(let k=0;k<3;k++){const x=S[0]+sd*(.006+k*.018),y=S[1]+.008-k*.022,az=-sd*(.3+k*.2);PP(x,y,S[2],.058-k*.005,.017,.056-k*.005,k%2?pM:pc,{lo:1,n:.85,az});PP(x+sd*.004,y-.012,S[2],.059-k*.005,.004,.057-k*.005,pD,{lo:1,n:.9,az})}PP(S[0]+sd*.012,S[1]+.016,S[2]+.034,.005,.005,.005,tr,{lo:1});PP(S[0]+sd*.012,S[1]+.016,S[2]-.034,.005,.005,.005,tr,{lo:1})}else if(o.ps==4){PP(S[0],S[1],S[2],.064,.04,.062,kc('#e0d6bc'),{lo:1});PP(S[0]+sd*.02,S[1]+.05,S[2],.012,.04,.012,kc('#e0d6bc'),{az:-sd*.4,n:1.6})}else{PP(S[0],S[1]+.004,S[2],.062,.04,.06,pc,{lo:1,n:.85});PP(S[0]+sd*.01,S[1]-.026,S[2],.058,.018,.056,dk(pc,.85),{lo:1});PP(S[0]+sd*.008,S[1]-.004,S[2],.064,.005,.062,tr,{lo:1,em:.1});if(o.ps==2&&o.spk)PP(S[0]+sd*.03,S[1]+.06,S[2],.01,.04,.01,col(o.spk)||pm,{az:-sd*.5,n:1.7})}}}
-  /* ---- head ---- */
+  window.MUT=0;/* ---- head ---- */
   const tilt=-(o.hunch||0)*.9+(a?-.06:0)+Math.sin(t*.8+id)*.03,hy=.945,HA=lean+tilt;
   const HP=(x,y,z,rx,ry,rz,c,op)=>{const y0=y-.9,z0=z,ct=Math.cos(tilt),stt=Math.sin(tilt);UPn(x,.9+y0*ct-z0*stt,y0*stt+z0*ct,rx,ry,rz,c,Object.assign({ax:HA},op||{}))};
   const PL0=o.race?null:o.hd=='pelt'?o.hv:(o.hd=='hoodface'&&o.hv=='antler')?'stag':null,PELT=PL0&&window.WPKM&&WPKM['hm_'+PL0]&&CHM.wmx?PL0:null,hd=PELT?'pelt':o.hd=='pelt'?'hoodface':o.hd,hv=PELT?PL0:o.hd=='pelt'?'antler':o.hv,GEARH=GEAR&&((hd=='rhood'||hd=='plague'||hd=='hoodface')||(hd=='hat'&&(hv=='point'||hv=='wide'||hv=='crook'||hv=='mitre'||hv=='star')))?(hd=='plague'?'plague':hd=='rhood'?(hv=='cowl'?'cowl':'rhood'):hd=='hoodface'?(hv=='cap'?'cap':'hoodface'):hv):null;
@@ -6538,7 +6540,7 @@ var HERO3D=(()=>{
   for(const[Wr,Hd,sd,hc,met]of HDEF){const G_=WG2&&sd!=ws?WG2:WGRIP;let done=false;if(G_){const ga=G_.a,t=(Hd[0]-G_.o[0])*ga[0]+(Hd[1]-G_.o[1])*ga[1]+(Hd[2]-G_.o[2])*ga[2],Cp=add(G_.o,mul(ga,t)),dd=Math.hypot(Hd[0]-Cp[0],Hd[1]-Cp[1],Hd[2]-Cp[2]);if(XBO){const q=XBU(ga,sd),tr=sd==ws,C_=[0,1,2].map(i=>G_.o[i]+ga[i]*(tr?0:.17)+q.u[i]*(tr?-.03:-.022)),k_=tr?.55:.1,m_=[0,1,2].map(i=>q.c[i]+q.u[i]*k_),l_=Math.hypot(m_[0],m_[1],m_[2]);window.HUDIR=m_.map(v=>v/l_);try{if(tr&&window.XBGRIP)XBGRIP({G:G_,ga,q,LF,kc,Wr,Hd,sd,hc,met,H5:HAND5G,B});else HAND5G(Wr,Hd,sd,hc,met,C_,ga,tr?.0138:.0169)}finally{window.HUDIR=null}done=true}else if(dd<.08){HAND5G(Wr,Hd,sd,hc,met,Cp,ga,G_.r);done=true}}if(!done)HAND5(Wr,Hd,sd,hc,true,met)}
   if(st.off&&handO){const shl=st.off.ot=='shield',ob_=st.off.ob||'',K_=shl?(window.shScale?shScale(ob_):1.25):WK;
    if(offAway&&shl){const bp=U([0,.64,(-.135-(CAPED?.035:0)+.105*K_)*B]);CHM.ry(Math.PI);CHM.wsc(K_);CHM.offhand(st.off,[-bp[0]/K_,bp[1]/K_,-bp[2]/K_],1,st.off.mc||'#aab4be',st.off.gc);CHM.wsc(1/K_);CHM.ry(-Math.PI)}
-   else if(shl&&!offAway&&window.SHHOLD&&HUL.arms[handO[3]]&&SHHOLD({A:HUL.arms[handO[3]],sd:handO[3],B,K:K_,off:st.off,ob:ob_,U,LF,PP,kc,H5:HAND5G,hc:HUL.shc,met:HUL.smet})){}
+   else if(shl&&!offAway&&window.SHHOLD&&HUL.arms[handO[3]]&&SHHOLD({A:HUL.arms[handO[3]],sd:handO[3],B,K:K_,off:st.off,ob:ob_,U,LF,PP,kc,H5:HAND5G,hc:HUL.shc||HUL.hc,met:HUL.smet})){}
     else if(!shl&&window.GRHOLD&&/Grimoire|Tome|Book/.test(ob_)&&!st.off.dwt&&GRHOLD({away:offAway,shd,hd:handO,ws,B,U,LF,PP,kc,t,off:st.off,act:!!(a||st.cast),o,K:SK_})){}
     else if(shl&&!offAway&&window.SHKEY&&CHM.wmx&&CHM.wmPal&&HUL.arms[handO[3]]){/* strapped on: the forearm lies across the back of the shield, the fist closes on its grip */
     const A_=HUL.arms[handO[3]],E_=A_.E,W_=A_.Wr;const sd_=handO[3];let ya=.48*sd_,tl=-.1,X=[Math.cos(ya),0,-Math.sin(ya)],Z=[Math.sin(ya)*Math.cos(tl),Math.sin(tl),Math.cos(ya)*Math.cos(tl)],Y_=[-Math.sin(ya)*Math.sin(tl),Math.cos(tl),-Math.cos(ya)*Math.sin(tl)];{/* the shield follows the forearm: the arm lies across its back, the shield upright and facing away from the body */const d0=[W_[0]-E_[0],W_[1]-E_[1],W_[2]-E_[2]],dl=Math.hypot(d0[0],d0[1],d0[2])||1,d=[d0[0]/dl,d0[1]/dl,d0[2]/dl],z0=[-d[2],0,d[0]],zl=Math.hypot(z0[0],z0[2]);if(zl>.35){let z=[z0[0]/zl,0,z0[2]/zl];const C=U([0,.62,0]),m=[(E_[0]+W_[0])*.5-C[0],0,(E_[2]+W_[2])*.5-C[2]];if(z[0]*m[0]+z[2]*m[2]<0)z=[-z[0],0,-z[2]];const ct=Math.cos(.08),st=Math.sin(.08);Z=[z[0]*ct,st,z[2]*ct];Y_=[-z[0]*st,ct,-z[2]*st];X=[Y_[1]*Z[2]-Y_[2]*Z[1],Y_[2]*Z[0]-Y_[0]*Z[2],Y_[0]*Z[1]-Y_[1]*Z[0]]}}
@@ -24666,9 +24668,9 @@ function CREP_init(){if(CREP.ok||CREP.err||!window.TGXO)return CREP.ok;const o=T
   'vec3 n0=normalize(vN);vec3 dp1=dFdx(vW),dp2=dFdy(vW);vec2 du1=dFdx(vU),du2=dFdy(vU);vec3 dp2p=cross(dp2,n0),dp1p=cross(n0,dp1);vec3 T=dp2p*du1.x+dp1p*du2.x;vec3 B=dp2p*du1.y+dp1p*du2.y;float im=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-14));'+
   'vec2 txy=nm.xy*2.-1.;vec3 tn=vec3(txy*1.15,sqrt(max(1.-dot(txy,txy),.04)));vec3 n=normalize(T*im*tn.x+B*im*tn.y+n0*tn.z);');
  const fs='#extension GL_OES_standard_derivatives : enable\n#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n'+head+
-  'uniform sampler2D uCM;uniform sampler2D uNM;uniform float uT;uniform vec3 uTI;uniform vec4 uFL;uniform float uKD;uniform vec3 uHR;varying vec2 vU;void main(){vec4 nm=texture2D(uNM,vU);float gw=smoothstep(.06,.9,nm.z);vec3 cm=texture2D(uCM,vU).rgb;if(uKD>6.5){/* hair: the third channel is the cut-out; the light runs along the strand */float lw=max(length(dFdx(vU)),length(dFdy(vU)))*1024.;if(nm.z<mix(.46,.20,smoothstep(1.,7.,lw)))discard;float lh=cm.g;vec2 q1=dFdx(vU),q2=dFdy(vU);vec3 tg=dFdy(vW)*q1.x-dFdx(vW)*q2.x;tg=normalize(tg*sign(q1.x*q2.y-q2.x*q1.y)+vec3(0.,1e-5,0.));vec3 vv=normalize(uEye-vW),g0=normalize(vN),hh=normalize(vv+normalize(vec3(.25,.95,.35)));tg=normalize(tg+g0*(lh-.45)*.55);float dh=dot(tg,hh),s1=pow(max(1.-dh*dh,0.),46.),dk2=dot(normalize(tg-g0*.22),hh),s2=pow(max(1.-dk2*dk2,0.),13.);float rt=smoothstep(0.,.22,vU.y);cm=(uHR+vec3(.012,.010,.009))*(.05+.92*lh*lh+.10*lh)*mix(.62,1.,rt);cm+=uHR*s2*lh*.34+vec3(.9,.86,.8)*s1*lh*lh*.045;gw=0.;}else if(uKD>5.5){/* people: the glow map says what a point is: skin, hair, left as painted, iris */float z6=texture2D(uNM,vU,-5.).z,l6=dot(cm,vec3(.4,.4,.2)),a6=smoothstep(.13,.20,z6),b6=smoothstep(.46,.53,z6),c6=smoothstep(.80,.87,z6);cm=mix(mix(mix(cm*uTI,uHR*l6*1.15,a6),cm,b6),vC*l6*1.05,c6);gw=0.;}else if(uKD>4.5){/* dragon: the red scales take the colour of the bloodline; horn, tooth and belly keep their own */float m5=smoothstep(.30,.52,(cm.r-cm.g)/max(cm.r,.02)),l5=dot(cm,vec3(.45,.35,.2));cm=mix(cm,l5*uTI,m5);}else if(uKD>3.5){/* gel: the green of the painting becomes the colour of the slime; wet, and bright where light comes through an edge */float gd=smoothstep(.0,.10,cm.g-cm.r*1.04),l=cm.g;vec3 gn=normalize(vN),vv=normalize(uEye-vW);float fr_=pow(1.-abs(dot(gn,vv)),2.5),sp_=pow(max(dot(gn,normalize(vv+normalize(vec3(-.35,.9,.3)))),0.),150.);vec3 mid_=mix(uTI*uTI,uTI,.55),gc_=mix(mid_*.07,mid_*.44,smoothstep(.12,.62,l));gc_=mix(gc_,mix(uTI,vec3(1.),.30)*.88,smoothstep(.55,.95,l)*.85);gc_+=uTI*fr_*.22+vec3(.75)*sp_;cm=mix(cm,gc_,gd);gw*=1.-.88*gd;}else cm*=uTI;'+
+  'uniform sampler2D uCM;uniform sampler2D uNM;uniform float uT;uniform vec3 uTI;uniform vec4 uFL;uniform float uKD;uniform vec3 uHR;uniform sampler2D uKM;uniform vec3 uD0;uniform vec3 uD1;uniform vec3 uD2;varying vec2 vU;void main(){float vE8=vE;vec4 nm=texture2D(uNM,vU);float gw=smoothstep(.06,.9,nm.z);vec3 cm=texture2D(uCM,vU).rgb;if(uKD>7.5){/* armour: a third image says what each point is made of, and each substance takes its own dye */vec3 kk=texture2D(uKM,vU).rgb;float pt=smoothstep(.6,.95,min(kk.r,kk.g));kk.rg*=1.-pt;kk.b*=1.-pt;float me=(1.-pt)*max(0.,1.-kk.r-kk.g-kk.b),mt=me+kk.b;cm*=(uTI*me+uD0*kk.r+uD1*kk.g+uD2*kk.b+vec3(.617)*pt)*1.62;vE8=mt>.5?-(.86*me+.72*kk.b)/mt:kk.g>.5?4.3:4.2;}else if(uKD>6.5){/* hair: the third channel is the cut-out; the light runs along the strand */float lw=max(length(dFdx(vU)),length(dFdy(vU)))*1024.;if(nm.z<mix(.46,.20,smoothstep(1.,7.,lw)))discard;float lh=cm.g;vec2 q1=dFdx(vU),q2=dFdy(vU);vec3 tg=dFdy(vW)*q1.x-dFdx(vW)*q2.x;tg=normalize(tg*sign(q1.x*q2.y-q2.x*q1.y)+vec3(0.,1e-5,0.));vec3 vv=normalize(uEye-vW),g0=normalize(vN),hh=normalize(vv+normalize(vec3(.25,.95,.35)));tg=normalize(tg+g0*(lh-.45)*.55);float dh=dot(tg,hh),s1=pow(max(1.-dh*dh,0.),46.),dk2=dot(normalize(tg-g0*.22),hh),s2=pow(max(1.-dk2*dk2,0.),13.);float rt=smoothstep(0.,.22,vU.y);cm=(uHR+vec3(.012,.010,.009))*(.05+.92*lh*lh+.10*lh)*mix(.62,1.,rt);cm+=uHR*s2*lh*.34+vec3(.9,.86,.8)*s1*lh*lh*.045;gw=0.;}else if(uKD>5.5){/* people: the glow map says what a point is: skin, hair, left as painted, iris */float z6=texture2D(uNM,vU,-5.).z,l6=dot(cm,vec3(.4,.4,.2)),a6=smoothstep(.13,.20,z6),b6=smoothstep(.46,.53,z6),c6=smoothstep(.80,.87,z6);cm=mix(mix(mix(cm*uTI,uHR*l6*1.15,a6),cm,b6),vC*l6*1.05,c6);gw=0.;}else if(uKD>4.5){/* dragon: the red scales take the colour of the bloodline; horn, tooth and belly keep their own */float m5=smoothstep(.30,.52,(cm.r-cm.g)/max(cm.r,.02)),l5=dot(cm,vec3(.45,.35,.2));cm=mix(cm,l5*uTI,m5);}else if(uKD>3.5){/* gel: the green of the painting becomes the colour of the slime; wet, and bright where light comes through an edge */float gd=smoothstep(.0,.10,cm.g-cm.r*1.04),l=cm.g;vec3 gn=normalize(vN),vv=normalize(uEye-vW);float fr_=pow(1.-abs(dot(gn,vv)),2.5),sp_=pow(max(dot(gn,normalize(vv+normalize(vec3(-.35,.9,.3)))),0.),150.);vec3 mid_=mix(uTI*uTI,uTI,.55),gc_=mix(mid_*.07,mid_*.44,smoothstep(.12,.62,l));gc_=mix(gc_,mix(uTI,vec3(1.),.30)*.88,smoothstep(.55,.95,l)*.85);gc_+=uTI*fr_*.22+vec3(.75)*sp_;cm=mix(cm,gc_,gd);gw*=1.-.88*gd;}else cm*=uTI;'+
   /* embers breathe and run upward */
-  'float pu=.78+.16*sin(uT*2.1+vW.y*.16+vU.x*9.)+.06*sin(uT*6.7+vU.y*31.);vec3 hot=vC*(.35+.65*max(cm.r,max(cm.g,cm.b)))+cm*cm*.35;if(uKD>.5&&uKD<1.5){/* water: bright bands run down the body and catch the light */float w1=sin(vW.y*.42+uT*5.2+sin(vW.x*.33+uT*1.3)*1.7+vU.x*7.),w2=sin(vW.y*.9+uT*8.1+vW.z*.3+w1*1.4);float ca=smoothstep(.55,1.,w1*.6+w2*.45);cm+=vec3(.16,.30,.34)*ca;gw=max(gw,ca*.22);nm.xy+=vec2(w2,w1)*.045;}   else if(uKD>1.5&&uKD<2.5){/* storm: the lightning in it flickers, then flares */float f0=fract(sin(floor(uT*9.)*12.9898)*43758.5);pu=f0>.80?1.35:.42+.3*f0;gw*=pu>.8?1.:.75;}   else if(uKD>2.5&&uKD<3.5){/* wind: pale gusts wind round it */float w1=sin(vW.y*.30-uT*4.6+atan(vN.x,vN.z)*2.);cm*=1.+.22*smoothstep(.3,1.,w1);gw=max(gw,.16*smoothstep(.75,1.,w1));}   vec3 vCd=mix(cm,hot*pu,gw);vCd=mix(vCd,uFL.rgb,uFL.a);float vEd=gw>.1?gw*.92*pu:vE;'+body;
+  'float pu=.78+.16*sin(uT*2.1+vW.y*.16+vU.x*9.)+.06*sin(uT*6.7+vU.y*31.);vec3 hot=vC*(.35+.65*max(cm.r,max(cm.g,cm.b)))+cm*cm*.35;if(uKD>.5&&uKD<1.5){/* water: bright bands run down the body and catch the light */float w1=sin(vW.y*.42+uT*5.2+sin(vW.x*.33+uT*1.3)*1.7+vU.x*7.),w2=sin(vW.y*.9+uT*8.1+vW.z*.3+w1*1.4);float ca=smoothstep(.55,1.,w1*.6+w2*.45);cm+=vec3(.16,.30,.34)*ca;gw=max(gw,ca*.22);nm.xy+=vec2(w2,w1)*.045;}   else if(uKD>1.5&&uKD<2.5){/* storm: the lightning in it flickers, then flares */float f0=fract(sin(floor(uT*9.)*12.9898)*43758.5);pu=f0>.80?1.35:.42+.3*f0;gw*=pu>.8?1.:.75;}   else if(uKD>2.5&&uKD<3.5){/* wind: pale gusts wind round it */float w1=sin(vW.y*.30-uT*4.6+atan(vN.x,vN.z)*2.);cm*=1.+.22*smoothstep(.3,1.,w1);gw=max(gw,.16*smoothstep(.75,1.,w1));}   vec3 vCd=mix(cm,hot*pu,gw);vCd=mix(vCd,uFL.rgb,uFL.a);float vEd=gw>.1?gw*.92*pu:vE8;'+body;
  const mkS=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s};
  const p=gl.createProgram();gl.attachShader(p,mkS(gl.VERTEX_SHADER,cv));gl.attachShader(p,mkS(gl.FRAGMENT_SHADER,fs));['aP','aN','aC','aE','aU'].forEach((a,i)=>gl.bindAttribLocation(p,i,a));gl.linkProgram(p);
  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));p.u={};const nu=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<nu;i++){const nm=gl.getActiveUniform(p,i).name;p.u[nm]=gl.getUniformLocation(p,nm)}
@@ -24691,8 +24693,8 @@ function CREP_vb(g){if(g._vb)return g._vb;const gl=CREP.gl,nv=g.nv,b=new ArrayBu
 function CREP_skin(q,p){const gl=CREP.gl,u=p.u,S=q.S,V=S.V;gl.uniform4fv(u.uB,S.B);gl.uniform4fv(u.uO,S.O);gl.uniform4fv(u.uR,S.R);gl.uniform2fv(u.uQ,S.K);gl.bindBuffer(gl.ARRAY_BUFFER,V.vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,V.ib);
  for(const i of[0,1,2,4])gl.enableVertexAttribArray(i);gl.disableVertexAttribArray(3);gl.vertexAttribPointer(0,3,gl.SHORT,false,16,0);gl.vertexAttribPointer(1,3,gl.BYTE,false,16,6);gl.vertexAttribPointer(2,3,gl.UNSIGNED_BYTE,false,16,9);gl.vertexAttribPointer(4,2,gl.UNSIGNED_SHORT,true,16,12);
  let a=-1,n=0;for(const[k,s,c]of V.R){if(S.SG[k]){if(a<0)a=s;n+=c}else if(a>=0){gl.drawElements(gl.TRIANGLES,n,gl.UNSIGNED_SHORT,a*2);a=-1;n=0}}if(a>=0)gl.drawElements(gl.TRIANGLES,n,gl.UNSIGNED_SHORT,a*2);gl.disableVertexAttribArray(4);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null)}
-function CREP_tex(name){if(CREPK[name]&&CREPK[name].tx)name=CREPK[name].tx;let t=CREP.tx[name];if(t)return t.c&&t.n?t:null;t=CREP.tx[name]={};const K=CREPK[name],gl=CREP.gl,an=gl.getExtension('EXT_texture_filter_anisotropic');
- for(const k of['c','n']){const im=new Image();im.onload=()=>{try{const x=gl.createTexture();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,x);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.generateMipmap(gl.TEXTURE_2D);
+function CREP_tex(name){if(CREPK[name]&&CREPK[name].tx)name=CREPK[name].tx;let t=CREP.tx[name];if(t)return t.c&&t.n&&(t.k||!t.nk)?t:null;t=CREP.tx[name]={};const K=CREPK[name],gl=CREP.gl,nk_=t.nk=!!K.k,an=gl.getExtension('EXT_texture_filter_anisotropic');
+ for(const k of nk_?['c','n','k']:['c','n']){const im=new Image();im.onload=()=>{try{const x=gl.createTexture();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,x);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.generateMipmap(gl.TEXTURE_2D);
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,4);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE0);t[k]=x;K[k]=null}catch(e){console.warn('cretex',e)}};im.src='data:image/webp;base64,'+K[k]}
  return null}
 function CREP_pk(name){let g=CREP.g[name];if(g)return g;const K=CREPK[name];g=CREP.g[name]={hi:CHM.skL(K.pk,'cre_'+name)};g.hi.cuv=TGX_uvdec(K.uv);if(K.lo){g.lo=CHM.skL(K.lo,'cre_'+name+'_l');g.lo.cuv=TGX_uvdec(K.uvlo)}else g.lo=g.hi;return g}
@@ -24700,17 +24702,17 @@ const CREONE=new Array(16).fill(1);
 /* draw a painted creature on a set of bones: SG = which of its groups show, gc = its glow colour, mc = surface code. False: not ready */
 function CREDRAW(name,Bm,gc,SG,mc,far,opt){if(!CREPK[name]||!CREP_init()||!CHM.trunc)return false;const tx=CREP_tex(name);if(!tx)return false;const G=CREP_pk(name),g=far?G.lo:G.hi;SG=SG||CREONE;
  if(CREP.S&&!window.CREOFF&&Bm.length<=CRENB&&!window.SKFIT){const V=CREP_vb(g);if(V.mb<Bm.length){const F=CHM.fr();opt=opt||{};const B=new Float32Array(CRENB*12);for(let i=0;i<Bm.length;i++){const m=Bm[i],o=i*12;for(let r=0;r<3;r++){B[o+r*4]=m[r*3];B[o+r*4+1]=m[r*3+1];B[o+r*4+2]=m[r*3+2];B[o+r*4+3]=m[9+r]}}
-  const fl=Math.min(.75,F.fl||0),tk=Math.min(.8,F.tk||0);(CREP.sk||(CREP.sk=[])).push({S:{V,B,O:[F.ox,F.oy,F.oz,F.s],R:[F.cy,F.sy,F.ys==null?1:F.ys,F.pt||0],K:[F.rl||0,F.pl||0],SG:SG.slice()},Q:{name,ti:opt.tint||[1,1,1],kd:opt.kind|0,hr:opt.hr||null,fk:fl>tk?[1,1,1,fl]:tk>0?[F.tc[0],F.tc[1],F.tc[2],tk]:[1,1,1,0]},g:[gc[0],gc[1],gc[2],Math.max((F.em||0)*.5,mc||4.3)]});CREP.st+=g.nt;return true}}
+  const fl=Math.min(.75,F.fl||0),tk=Math.min(.8,F.tk||0);(CREP.sk||(CREP.sk=[])).push({S:{V,B,O:[F.ox,F.oy,F.oz,F.s],R:[F.cy,F.sy,F.ys==null?1:F.ys,F.pt||0],K:[F.rl||0,F.pl||0],SG:SG.slice()},Q:{name,ti:opt.tint||[1,1,1],kd:opt.kind|0,hr:opt.hr||null,dy:opt.dy||null,fk:fl>tk?[1,1,1,fl]:tk>0?[F.tc[0],F.tc[1],F.tc[2],tk]:[1,1,1,0]},g:[gc[0],gc[1],gc[2],Math.max((F.em||0)*.5,mc||4.3)]});CREP.st+=g.nt;return true}}
  const pal=[];for(let i=0;i<16;i++)pal.push([gc[0],gc[1],gc[2],mc||4.3]);
  const n0=CHM.n;CHM.skE(g,Bm,pal,SG,CREONE,1,1,1,0);const n1=CHM.n,cnt=n1-n0;if(cnt<=0)return true;
- opt=opt||{};const F=CHM.fr(),ti=opt.tint||[1,1,1],fl=Math.min(.75,F.fl||0),tk=Math.min(.8,F.tk||0),fk=fl>tk?[1,1,1,fl]:tk>0?[F.tc[0],F.tc[1],F.tc[2],tk]:[1,1,1,0],key=name+'|'+(opt.kind|0)+'|'+ti.map(v=>v.toFixed(2))+'|'+fk.map(v=>v.toFixed(1));
- let Q=CREP.q[key];if(!Q){Q=CREP.q[key]={hr:opt.hr||null,a:CREP.pool.pop()||new Float32Array(12*54000),n:0,name,ti,fk,kd:opt.kind|0}}Q.seen=CREP.fr;if((Q.n+cnt)*12>Q.a.length){const b=new Float32Array(Math.ceil((Q.n+cnt)*12*1.5));b.set(Q.a);Q.a=b}
+ opt=opt||{};const F=CHM.fr(),ti=opt.tint||[1,1,1],fl=Math.min(.75,F.fl||0),tk=Math.min(.8,F.tk||0),fk=fl>tk?[1,1,1,fl]:tk>0?[F.tc[0],F.tc[1],F.tc[2],tk]:[1,1,1,0],key=name+'|'+(opt.kind|0)+'|'+(opt.dy?opt.dy.map(d=>d.map(v=>v.toFixed(2)).join()).join():'')+'|'+ti.map(v=>v.toFixed(2))+'|'+fk.map(v=>v.toFixed(1));
+ let Q=CREP.q[key];if(!Q){Q=CREP.q[key]={hr:opt.hr||null,dy:opt.dy||null,a:CREP.pool.pop()||new Float32Array(12*54000),n:0,name,ti,fk,kd:opt.kind|0}}Q.seen=CREP.fr;if((Q.n+cnt)*12>Q.a.length){const b=new Float32Array(Math.ceil((Q.n+cnt)*12*1.5));b.set(Q.a);Q.a=b}
  const b=CHM.dbg(),o=Q.a,uv=g.cuv,ix=g.ix,mt=g.mt;let q=Q.n*12,s=n0*10,w=0;
  for(let i=0;i<g.nt*3&&w<cnt;i+=3){if(!SG[mt[ix[i]]>>4])continue;for(let k=0;k<3;k++){const v=ix[i+k];for(let j=0;j<10;j++)o[q+j]=b[s+j];o[q+10]=uv[v*2];o[q+11]=uv[v*2+1];q+=12;s+=10;w++}}
  Q.n+=cnt;CREP.st+=cnt/3;CHM.trunc(n0);return true}
 function CREP_flush(dfr){if(!CREP.ok)return;if(CREP.sk&&CREP.sk.length){const L=CREP.sk;CREP.sk=[];for(const e of L)if(dfr)CREP.pend.push(e);else CREP_draw(e)}const gl=CREP.gl;for(const k in CREP.q){const Q=CREP.q[k];if(!Q.n)continue;const n=Q.n;Q.n=0;CREP.ri=(CREP.ri+1)%24;let r=CREP.ring[CREP.ri];if(!r)r=CREP.ring[CREP.ri]={b:gl.createBuffer(),cap:0};gl.bindBuffer(gl.ARRAY_BUFFER,r.b);if(r.cap<n*48){r.cap=Math.ceil(n*48*1.3/65536)*65536;gl.bufferData(gl.ARRAY_BUFFER,r.cap,gl.DYNAMIC_DRAW)}gl.bufferSubData(gl.ARRAY_BUFFER,0,Q.a.subarray(0,n*12));const e={b:r.b,n,Q};if(dfr)CREP.pend.push(e);else CREP_draw(e)}}
 function CREP_draw(q){if(q.cr)return CROWDRAW(q);const gl=CREP.gl,o=TGXO,p=q.S?CREP.S.P:CREP.P,u=p.u,G=o.get(),t=CREP.tx[CREPK[q.Q.name]&&CREPK[q.Q.name].tx||q.Q.name];if(!t||!t.c)return;gl.useProgram(p);gl.uniformMatrix4fv(u.uVP,false,G.VPm);gl.uniform3fv(u.uEye,G.eyeP);gl.uniform3fv(u.uFog,o.hc(G.env.fog));gl.uniform2fv(u.uFR,G.env.fr);gl.uniform3fv(u.uAmb,G.env.amb);gl.uniform3fv(u.uSun,G.env.sun);gl.uniform3fv(u.uLD,G.sunD);o.upL(p);o.upS(p);
- gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,t.c);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,t.n);gl.activeTexture(gl.TEXTURE0);gl.uniform1i(u.uCM,3);gl.uniform1i(u.uNM,4);gl.uniform3fv(u.uTI,q.Q.ti);gl.uniform4fv(u.uFL,q.Q.fk);gl.uniform1f(u.uKD,q.Q.kd);if(q.Q.hr)gl.uniform3fv(u.uHR,q.Q.hr);gl.uniform1f(u.uT,(performance.now()/1000)%628.318);
+ gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,t.c);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,t.n);gl.activeTexture(gl.TEXTURE0);gl.uniform1i(u.uCM,3);gl.uniform1i(u.uNM,4);gl.uniform3fv(u.uTI,q.Q.ti);gl.uniform4fv(u.uFL,q.Q.fk);gl.uniform1f(u.uKD,q.Q.kd);if(q.Q.hr)gl.uniform3fv(u.uHR,q.Q.hr);gl.uniform1i(u.uKM,5);if(q.Q.dy&&t.k){gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,t.k);gl.activeTexture(gl.TEXTURE0);gl.uniform3fv(u.uD0,q.Q.dy[0]);gl.uniform3fv(u.uD1,q.Q.dy[1]);gl.uniform3fv(u.uD2,q.Q.dy[2])}gl.uniform1f(u.uT,(performance.now()/1000)%628.318);
  if(q.S){gl.uniform4fv(u.uG,q.g);gl.depthMask(true);gl.disable(gl.BLEND);CREP_skin(q,p);return}
  TGX_bind(q.b,true);gl.depthMask(true);gl.disable(gl.BLEND);gl.drawArrays(gl.TRIANGLES,0,q.n);gl.disableVertexAttribArray(4)}
 {const _f=TGX_flush,_p=TGX_drawPending,_s=TGX_shadow,_b=TGX_begin;
@@ -26011,10 +26013,11 @@ window.HERPNT=function(c,Bm,T1,hideT){const o=c.o;if(!HERP.on||!o||o.hero!==1&&!
  let hk=null,uc=0;if(c.hair&&head&&o.hairs!='bald'){hk=HERP.HAIR[o.hairs&&o.lk?o.hairs:c.hair]||'kshort';uc=hk=='khawk'||hk=='kswept'}
  const br=!fem&&head&&o.beard&&HERP.BEARD[o.beard]||null,need=[bd,cl];if(head)need.push(hd);if(hk)need.push(hk);if(uc)need.push('kcrop');if(br)need.push(br);
  let ok=true;for(const n of need)if(!HERP.has(n))ok=false;if(!ok)return false;
- const far=CHM.fr().hq<0,p=c.pal,sk=p[0],hc=c.hc||[.3,.2,.12],ir=p[7],G=HERP.G,R=HERP.rat,D=(n,g,t,mc,B)=>CREDRAW('m_'+n,B||Bm,ir,g,mc,far,{kind:n[0]=='k'?7:n[1]=='n'?0:6,tint:t,hr:n[0]=='k'&&t===0?hc.map(v=>v*.72):hc}),st=R(sk,HERP.SK),bare=p[1]===p[0]||p[1]===c.pal[11],slv=p[10]!==p[0]&&!bare;
+ const far=CHM.fr().hq<0,p=c.pal,sk=p[0],hc=c.hc||[.3,.2,.12],ir=p[7],HD_=window.HGR?HGR.hide:[],G=(...a)=>HERP.G(...a.filter(v=>!HD_.includes(v))),R=HERP.rat,D=(n,g,t,mc,B)=>CREDRAW('m_'+n,B||Bm,ir,g,mc,far,{kind:n[0]=='k'?7:n[1]=='n'?0:6,tint:t,hr:n[0]=='k'&&t===0?hc.map(v=>v*.72):hc}),st=R(sk,HERP.SK),bare=p[1]===p[0]||p[1]===c.pal[11],slv=p[10]!==p[0]&&!bare;
  if(head)D(hd,null,st,4.3);
  if(bare)D(bd,G(...(hideT?[]:[1]),2,3,6),st,4.3);else{D(bd,slv?G(6):G(3,6),st,4.3);if(!hideT)D(cl,G(1),R(p[1],HERP.CL),4.3);D(cl,slv?G(2,3):G(2),R(p[2],HERP.CL),4.3)}
  if(bare&&!hideT&&!o.plate){const hn=fem?'hnf':'hnm';if(HERP.has(hn))D(hn,null,[1,1,1],4.4)}
+ if(window.HGR&&HGR.skin.length&&HERP.has('hft'))D('hft',null,st,4.3);
  if(c.show.legs){D(cl,G(4),R(p[3],HERP.CL),4.3);D(cl,G(5),R(p[4],HERP.BT),4.3)}
  const H2=[T1,Bm[1]],ht=R(hc,HERP.HR);
  if(hk)D(hk,null,ht,4.3,H2);if(uc)D('kcrop',null,0,4.3,H2);
@@ -26508,6 +26511,38 @@ window.BOWZ=(wt,wb)=>{if(wt!='shortbow')return .075;try{const k=wpkKey(wt,wb),g=
 /* a crossbow has a grip under its lock for the hand that looses it */
 window.XBGRIP=({G,ga,q,LF,kc,Wr,Hd,sd,hc,met,H5,B})=>{const dn=q.u.map(v=>-v),ax=nz(ad([0,0,0],[dn,1],[ga,-.42])),top=ad(G.o,[q.u,-.012]),at=t=>ad(top,[ax,t]);LF([{c:at(0),rx:.0125,rz:.017,x:q.c},{c:at(.020),rx:.0110,rz:.0145,x:q.c},{c:at(.055),rx:.0115,rz:.0155,x:q.c},{c:at(.082),rx:.0130,rz:.0185,x:q.c},{c:at(.087),rx:.008,rz:.012,x:q.c}],kc('#4a2f1c'),{lo:1,seg:8});window.HUDIR=null;H5(Wr,Hd,sd,hc,met,at(.045),ax.map(v=>-v),.0135)};
 }
+
+
+/* ==== mod 99zzzo_gear.js ==== */
+/* ================= 3.28.0 WORN ARMOUR, REMADE =================
+   Every armour shape sculpted on the heroes' new bodies (cre/armor.py) and bent on their bones. Each point of a piece knows
+   whether it is metal, cloth, leather or trim, and the game dyes those four on their own from the item that is worn, so
+   every material, rarity and theme still shows. Until a piece has loaded, the old one is drawn. */
+var HGR={on:1,L:[],hide:[],
+ has:n=>!!(CREPK['m_'+n]&&HERP.has(n)),
+ v:h=>{h=String(h).replace('#','');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255)},
+ col:(v,d)=>typeof v=='string'&&v[0]=='#'?CHM.K(v):Array.isArray(v)?v:d,
+ mix:(a,b,t)=>[0,1,2].map(i=>a[i]+(b[i]-a[i])*t)};
+/* what this hero wears that has a new piece; the drawing itself waits for the bones (GEARDRW) */
+window.GEARN=function(o,G,f){HGR.L=[];HGR.hide=[];HGR.skin=[];if(!HGR.on||o.float)return null;const s=o.sex=='f'?'f':'m',R={},K=CHM.K,C=HGR.col,
+  pm=C(o.pm,K('#8d939a')),cl=C(o.cl,K('#6a5a48')),tr=C(o.tr,K('#b08a3a')),lth=K('#4a3020'),M8=c=>[c[0]*.78,c[1]*.78,c[2]*.79],dye=g=>{const h=g&&g.th||{};return{m:C(h.m,pm),c:C(h.c,cl),l:C(h.l,lth),a:C(h.a,tr),g:C(h.g,C(h.a,tr))}},
+  put=(n,d,g)=>HGR.L.push({n,d,g});
+ const A=G.Armor,nm=A&&A.nm||'',k=f.plate?'aplate':f.bare?null:f.robe?'arobe':f.coat?'acoat':f.mail?'amail':A?'aleath':null;
+ const sl=k=='arobe'?'arslv':k=='acoat'?'acslv':null;if(sl)HGR.has(sl);if(k&&HGR.has(k+s)&&(!sl||HGR.has(sl))){const d=dye(A);
+  if(k=='aplate'){d.m=pm;const g=[1,2],H=G.Hands&&G.Hands.sh;if(!H||H=='glove'||H=='wrap')g.push(3);d.c=C(A&&A.th.c,cl);put(k+s,d,g);R.armor=1;HGR.hide=g.length>2?[2,3]:[2]}
+  else{if(k=='amail')d.m=HGR.mix(pm,K('#5a5e66'),.35);else d.c=cl;if(k=='arobe'||k=='acoat')d.l=C(o.sash,d.l);put(k+s,d,null);if(sl)put(sl,d,null);R.armor=1;HGR.hide=k=='amail'||k=='aleath'?(k=='amail'?[1,2]:[]):k=='arobe'?[1,2,3,4]:[1,2,3]}
+  if(/Surcoat|Tunic|Mail|Brigandine/.test(nm)&&HGR.has('atab'+s)){const t=dye(A);put('atab'+s,t,null)}}
+ if(f.bare&&!f.plate&&(o.gnt||0)&&HGR.has('aplate'+s)){const d=dye(null);const H=G.Hands&&G.Hands.sh,g=!H||H=='glove'||H=='wrap'?[2,3]:[2];put('aplate'+s,d,g);R.arms=1}
+ /* the smaller slots; a sleeve or a long skirt already covers some of them */
+ const P1=(sl,pre,mp)=>{const g=G[sl];if(!g||!g.sh&&sl!='Hands')return;const n=pre+(mp[g.sh]||mp['*']||g.sh);if(!HGR.has(n))return;put(n,dye(g),null);R[sl.toLowerCase()]=1;return n};
+ P1('Shoulder','as',{});if(f.robe&&R.armor){if(G.Hands)R.hands=1}else P1('Hands','ah',{'*':'glove',gaunt:'gaunt',bracer:'bracer',wrap:'wrap'});if(f.robe&&R.armor)R.legs=1;else P1('Legs','al',{});
+ const ls=G.Legs&&G.Legs.sh;for(const e of HGR.L)if(e.n=='allegging'&&f.coat)e.g=[1];
+ const ft=P1('Feet','af',{'*':'boot',sabaton:'sabaton',boot:'boot',tread:'tread',slipper:'slipper',sandal:'sandal'});if(ft){if(R.legs&&!f.robe&&(ls=='greave'||ls=='legplate')&&(ft=='afboot'||ft=='aftread'))HGR.L[HGR.L.length-1].g=[1];HGR.hide=HGR.hide.concat(5);if(ft=='afsandal'||ft=='afslipper')HGR.skin=[5]}
+ for(const e of HGR.L){const g=e.n.slice(0,2)=='as'?G.Shoulder:e.n.slice(0,2)=='al'?G.Legs:null;/* a mantle of hide or cloth, breeches and skirts of whatever they are cut from */
+  if(g&&(e.n=='asmantle'||e.n=='assmantle')&&g.gw!='c')e.d.c=e.d.l}
+ return R};
+window.GEARDRW=function(c,Bm){const L=HGR.L;if(!L.length)return;HGR.L=[];const far=CHM.fr().hq<0;for(const e of L){const d=e.d;CREDRAW('m_'+e.n,Bm,d.g,e.g?HERP.G(...e.g):null,4.2,far,{kind:8,tint:d.m.map(v=>v*.78),dy:[d.c,d.l,d.a.map(v=>v*.82)]})}};
+{const f=window.wmxT||wmxT;wmxT=function(){return window.MUT?true:f.apply(this,arguments)};window.wmxT=wmxT}
 
 
 </script></body></html>
