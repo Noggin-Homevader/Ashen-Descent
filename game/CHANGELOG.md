@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.15.0
+
+- **Wolves** are resculpted from scratch: starved ribs, mange, old claw scars, a heavy mane and a full set of teeth.
+- **Bats** are leaf-nosed blood bats with big ears, bony fingers and wings that fold and beat joint by joint. They now fly at head height instead of overhead.
+- **Slimes** have been eating well: a skull looks out of the gel, a bony arm reaches for you, and a sword and an arrow still stick out of the back. Each element has its own gel colour.
+- All three have new walk, flight and attack motion, and lighter models than before for wolves.
+
 ## 3.14.0
 
 - **The Drowned Lantern**: a tavern on the west side of the plaza. Walk in for a hot meal (+8% health for 3 floors) or rest by the hearth to restore health and mana.

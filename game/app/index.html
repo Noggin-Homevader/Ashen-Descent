@@ -24661,7 +24661,7 @@ function CREP_init(){if(CREP.ok||CREP.err||!window.TGXO)return CREP.ok;const o=T
   'vec3 n0=normalize(vN);vec3 dp1=dFdx(vW),dp2=dFdy(vW);vec2 du1=dFdx(vU),du2=dFdy(vU);vec3 dp2p=cross(dp2,n0),dp1p=cross(n0,dp1);vec3 T=dp2p*du1.x+dp1p*du2.x;vec3 B=dp2p*du1.y+dp1p*du2.y;float im=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-14));'+
   'vec2 txy=nm.xy*2.-1.;vec3 tn=vec3(txy*1.15,sqrt(max(1.-dot(txy,txy),.04)));vec3 n=normalize(T*im*tn.x+B*im*tn.y+n0*tn.z);');
  const fs='#extension GL_OES_standard_derivatives : enable\n#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n'+head+
-  'uniform sampler2D uCM;uniform sampler2D uNM;uniform float uT;uniform vec3 uTI;uniform vec4 uFL;uniform float uKD;varying vec2 vU;void main(){vec3 cm=texture2D(uCM,vU).rgb*uTI;vec4 nm=texture2D(uNM,vU);float gw=smoothstep(.06,.9,nm.z);'+
+  'uniform sampler2D uCM;uniform sampler2D uNM;uniform float uT;uniform vec3 uTI;uniform vec4 uFL;uniform float uKD;varying vec2 vU;void main(){vec4 nm=texture2D(uNM,vU);float gw=smoothstep(.06,.9,nm.z);vec3 cm=texture2D(uCM,vU).rgb;if(uKD>3.5){/* gel: the green of the painting becomes the colour of the slime; wet, and bright where light comes through an edge */float gd=smoothstep(.0,.10,cm.g-cm.r*1.04),l=cm.g;vec3 gn=normalize(vN),vv=normalize(uEye-vW);float fr_=pow(1.-abs(dot(gn,vv)),2.5),sp_=pow(max(dot(gn,normalize(vv+normalize(vec3(-.35,.9,.3)))),0.),150.);vec3 mid_=mix(uTI*uTI,uTI,.55),gc_=mix(mid_*.07,mid_*.44,smoothstep(.12,.62,l));gc_=mix(gc_,mix(uTI,vec3(1.),.30)*.88,smoothstep(.55,.95,l)*.85);gc_+=uTI*fr_*.22+vec3(.75)*sp_;cm=mix(cm,gc_,gd);gw*=1.-.88*gd;}else cm*=uTI;'+
   /* embers breathe and run upward */
   'float pu=.78+.16*sin(uT*2.1+vW.y*.16+vU.x*9.)+.06*sin(uT*6.7+vU.y*31.);vec3 hot=vC*(.35+.65*max(cm.r,max(cm.g,cm.b)))+cm*cm*.35;if(uKD>.5&&uKD<1.5){/* water: bright bands run down the body and catch the light */float w1=sin(vW.y*.42+uT*5.2+sin(vW.x*.33+uT*1.3)*1.7+vU.x*7.),w2=sin(vW.y*.9+uT*8.1+vW.z*.3+w1*1.4);float ca=smoothstep(.55,1.,w1*.6+w2*.45);cm+=vec3(.16,.30,.34)*ca;gw=max(gw,ca*.22);nm.xy+=vec2(w2,w1)*.045;}   else if(uKD>1.5&&uKD<2.5){/* storm: the lightning in it flickers, then flares */float f0=fract(sin(floor(uT*9.)*12.9898)*43758.5);pu=f0>.80?1.35:.42+.3*f0;gw*=pu>.8?1.:.75;}   else if(uKD>2.5&&uKD<3.5){/* wind: pale gusts wind round it */float w1=sin(vW.y*.30-uT*4.6+atan(vN.x,vN.z)*2.);cm*=1.+.22*smoothstep(.3,1.,w1);gw=max(gw,.16*smoothstep(.75,1.,w1));}   vec3 vCd=mix(cm,hot*pu,gw);vCd=mix(vCd,uFL.rgb,uFL.a);float vEd=gw>.1?gw*.92*pu:vE;'+body;
  const mkS=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s};
@@ -25458,6 +25458,61 @@ function distFolk(){const L=DIST.vendors;for(const v of L)if(!v.lk){const o=Obje
   if(Math.hypot(P.x-tv.cx,P.y-tv.cz)<900)for(let i=n(5);i--;){const k=Math.random()<.5;SPFX.add({t:0,x:tv.cx+(k?-30:-46)+R_(-3,3),y:k?224:216,z:tv.cz+(k?-tv.Wd/2+16:tv.Wd/2-26),vx:R_(4,12),vy:R_(14,24),vz:R_(-4,4),life:R_(2.6,4),s0:5,s1:20,c:[.42,.40,.40],a:.20})}
   if(P.y>2700&&DIST.light&&FXQ.rib&&window.FXON){const L=DIST.light,a=t*.5,h=80+L.y;for(const q of[0,Math.PI]){const dx=Math.cos(a+q),dz=Math.sin(a+q),pts=[],ws=[];for(let i=0;i<=8;i++){const u=i/8*620;pts.push([L.x+dx*u,h-u*.05,L.z+dz*u]);ws.push(3+u*.055)}FXQ.rib.push({pts,ws,fd:pts.map((_,i)=>1-i/8),c:[1,.86,.55],al:.13,wh:.2,done:1,tp:1})}
    for(let k=0;k<6;k++){const r=150+k*46,s=.16+.03*k,x=1500+Math.cos(t*s+k*2.1)*r*2.2,z=3560+Math.sin(t*s*1.1+k)*r,y=80+150+k*16+Math.sin(t*.7+k)*12,d=t*s+k*2.1+1.57,f=Math.sin(t*(5+k*.4)+k)*(.4+.6*Math.max(0,Math.sin(t*.4+k*1.7)))*4,c=Math.cos(d),q=Math.sin(d);FXQ.rib.push({pts:[[x-q*11,y+f,z+c*11],[x-q*5,y+2.4,z+c*5],[x,y,z],[x+q*5,y+2.4,z-c*5],[x+q*11,y+f,z-c*11]],ws:[.3,1.1,1.5,1.1,.3],fd:[1,1,1,1,1],c:[.9,.92,.95],al:.7,wh:.6,done:1,tp:1})}}}}catch(e){}return _fx.apply(this,arguments)}}
+
+
+/* ==== mod 99zzr_beasts1.js ==== */
+/* ================= 3.15.0 WOLF, BAT AND SLIME REMADE =================
+   The first of the common monsters to get the Abomination's treatment (cre/beasts.py, baked in Blender, drawn by CREDRAW):
+   the wolf   a starved dire wolf: ribs, mange, old claw marks, a mane like a collar of knives, a mouth full of teeth
+   the bat    a leaf-nosed blood bat with a bony, four-jointed wing that beats like a real one
+   the slime  a gel that has eaten well: a dead man's skull looks out of it, his arm still reaches, his sword and somebody's arrow
+              stand in its back. Element slimes are the same creature in another gel (kind 4 in the CREDRAW shader). */
+var BT8=(()=>{const B=[['body',[0,.31,-.06],[0,.50,.06],-1],['head',[0,.51,.06],[0,.545,.17],0],['jaw',[0,.495,.085],[0,.480,.15],1]];
+ for(const[q,n]of[[1,'L'],[-1,'R']]){const i=B.length;B.push(['W'+n+'a',[q*.045,.455,-.012],[q*.135,.385,-.034],0],['W'+n+'b',[q*.135,.385,-.034],[q*.235,.525,-.03],i],['W'+n+'h',[q*.235,.525,-.03],[q*.36,.48,-.045],i+1],['W'+n+'f',[q*.365,.49,-.045],[q*.50,.40,-.065],i+2])}
+ for(const[q,n]of[[1,'L'],[-1,'R']])B.push(['E'+n,[q*.036,.59,.075],[q*.088,.752,.036],1]);return B})();
+var SL8=[['base',[0,0,0],[0,.06,0],-1],['mid',[0,.11,0],[0,.22,-.02],0],['top',[0,.28,-.04],[-.05,.45,-.06],1],['skull',[.004,.15,.13],[.004,.27,.16],1],['arm',[.17,.16,.125],[.31,.27,.25],1],['sword',[.075,.30,-.10],[.165,.505,-.215],2]];
+(function hook(){if(typeof CRIG=='undefined'||!window.BEAST3D||!BEAST3D.bear||!BEAST3D.croc||typeof MFEL=='undefined'){setTimeout(hook,300);return}
+ const K=c=>CHM.K(c),far=()=>CHM.fr().hq<0,oldW=BEAST3D.wolf,oldB=BEAST3D.bat,oldS=BEAST3D.slime,has=n=>!!CREPK[n]&&CREP_init()&&!!CREP_tex(n);
+ /* ---- wolf ---- */
+ const W=CRIG.idx(WFB);
+ BEAST3D.wolf=function(o,st){if(o.pk||!has('m_wolf'))return oldW.apply(this,arguments);
+  const T=(st.t||Date.now())/1000,mv=st.mv||0,ph=st.ph||0,id=st.id||0,at=Math.min(1,st.gat||0),dead=st.dead,hu=st.hurt||0,P_=WFB.map(()=>[0,0,0,1]),gal=mv>.7,idl=1-Math.min(1,mv),br=Math.sin(T*2.1+id);
+  const by=Math.abs(Math.sin(ph))*mv*.025+br*.004,flex=gal?Math.sin(ph+.3)*mv:0;
+  P_[0][1]=Math.sin(ph*2)*mv*.04-hu*.1+flex*.07+(at?-.05*Math.sin(at*Math.PI):0);P_[W.chest][1]=-flex*.12;P_[0][0]=Math.sin(ph)*mv*.04;P_[W.chest][0]=-Math.sin(ph)*mv*.06;
+  for(const[u,l,m,off,fr]of[['FLu','FLl',null,0,1],['FRu','FRl',null,gal?.6:Math.PI,1],['BLu','BLl','BLm',Math.PI,0],['BRu','BRl','BRm',gal?Math.PI+.6:0,0]]){
+   const p=ph+off,G_=GAITS(p,gal?.45:.6),s=G_[0],lift=G_[1]*mv;P_[W[u]][1]=s*mv*.6;if(fr)P_[W[l]][1]=lift*.95;else{P_[W[m]][1]=-lift*.55;P_[W[l]][1]=lift*.75}}
+  /* head low and level, watching; the lips never quite close */
+  const sn=Math.max(0,Math.sin(T*.43+id*2.1)-.75)*4*idl;P_[W.neck][1]=.10+Math.sin(ph*2)*mv*.06+at*.32+idl*.06+sn*.12;P_[W.head][1]=-.10-at*.25-sn*.10+Math.sin(T*1.3+id)*.03;P_[W.neck][0]=Math.sin(T*.5+id)*.18*idl;P_[W.head][0]=Math.sin(T*.5+id+.5)*.10*idl;P_[W.head][2]=Math.sin(T*.31+id)*.05*idl;
+  P_[W.jaw][1]=-.24+at*.42+(mv>.5?.08+Math.max(0,Math.sin(T*9))*.10:Math.max(0,br)*.05)+sn*.10;
+  for(let k=0;k<3;k++){const t_=W['t'+(k+1)];P_[t_][0]=Math.sin(T*(mv>.3?4:1.7)+id-k*.6)*(.08+.08*k)*(1-mv*.5);P_[t_][1]=mv*(.34-.08*k)-.06*idl*k+(k?0:.04)+flex*.10}
+  let ty=0;if(dead!==undefined){const d=Math.min(1,dead*1.5);P_[0][2]=d*1.42;ty=-d*.14;P_[W.jaw][1]=.05*d;P_[W.neck][1]=.25*d;for(const n of['FLu','FRu','BLu','BRu'])P_[W[n]][1]=P_[W[n]][1]*(1-d)+(n[0]=='F'?-.35:.25)*d*(n[1]=='L'?1:.4)}
+  const B=CRIG.pose(WFB,P_,[0,by+ty,-hu*.04]);st._B=B;st._BN=WFB;st._K=[1,1,1,0];
+  CREDRAW('m_wolf',B,K(o.ey||'#ffcc33'),null,4.3,far(),{tint:CRTINT(o.cl||'#6a6258','#6a6258')})};
+ /* ---- bat ---- */
+ const I=CRIG.idx(BT8);
+ BEAST3D.bat=function(o,st){if(o.pk||!has('m_bat'))return oldB.apply(this,arguments);
+  const T=(st.t||Date.now())/1000,id=st.id||0,at=Math.min(1,st.gat||0),dead=st.dead,al=dead===undefined,mv=st.mv||0,hu=st.hurt||0,P_=BT8.map(()=>[0,0,0,1]);
+  /* the beat is quicker down than up; elbow, wrist and fingers follow one after the other, and the wing folds as it rises */
+  const w=T*(at?15:9.5)+id*2,beat=q=>{const a=w-q;return Math.sin(a+.35*Math.sin(a))},rise=Math.max(0,Math.cos(w+.35*Math.sin(w))),lean=.62+mv*.22-at*.35-hu*.3;
+  P_[0][1]=lean+beat(0)*.05;P_[0][2]=Math.sin(T*1.1+id)*.08;P_[0][0]=Math.sin(T*.8+id*1.3)*.10;P_[I.head][1]=-lean*.82-at*.12;P_[I.head][0]=Math.sin(T*1.7+id)*.16*(1-at);P_[I.jaw][1]=-.10+at*.55+Math.max(0,Math.sin(T*2.3+id*3)-.8)*1.2;
+  for(const[n,s]of[['L',1],['R',-1]]){if(al){P_[I['W'+n+'a']][0]=s*(.10+beat(0)*.52);P_[I['W'+n+'a']][2]=-s*rise*.18;P_[I['W'+n+'b']][0]=s*(beat(.45)*.26-.04);P_[I['W'+n+'b']][2]=s*rise*.24;P_[I['W'+n+'h']][0]=s*beat(.95)*.38;P_[I['W'+n+'h']][2]=-s*rise*.42;P_[I['W'+n+'f']][0]=s*beat(1.4)*.42;P_[I['W'+n+'f']][2]=-s*rise*.22}
+   P_[I['E'+n]][1]=-.10+at*-.35+Math.max(0,Math.sin(T*2.9+id+s)-.7)*.7;P_[I['E'+n]][0]=s*Math.sin(T*1.9+id+s*2)*.18}
+  let ty=-beat(1.7)*.028*(al?1:0)-(al&&window.CURE&&CURE.race=='bat'?.55:0),/* it hunts at a hero's head, not over it */tz=at*.05;if(!al){const d=Math.min(1,dead*1.5);P_[0][1]=lean*(1-d)+1.45*d;P_[0][2]=d*.35;P_[I.head][1]=-.5*(1-d)+.1*d;for(const[n,s]of[['L',1],['R',-1]]){P_[I['W'+n+'a']][0]=s*.25*d;P_[I['W'+n+'a']][2]=-s*.45*d;P_[I['W'+n+'b']][2]=s*.35*d;P_[I['W'+n+'h']][2]=-s*(n=='L'?.9:.5)*d;P_[I['W'+n+'f']][2]=-s*.5*d}ty=-d*.27}
+  const B=CRIG.pose(BT8,P_,[0,ty,tz]);st._B=B;st._BN=BT8;st._K=[1,1,1,0];
+  CREDRAW('m_bat',B,K(o.ey||'#ff5a5a'),null,4.3,far(),{tint:CRTINT(o.cl||'#5a4a62','#5a4a62')})};
+ /* ---- slime ---- */
+ const S=CRIG.idx(SL8);
+ BEAST3D.slime=function(o,st){if(o.pk||!has('m_slime'))return oldS.apply(this,arguments);
+  const id=st.id||0,T=(st.t||Date.now())/1000+id,t=(st.t||Date.now())/280+id,mv=st.mv||0,at=Math.min(1,st.gat||0),dead=st.dead,hu=st.hurt||0,al=dead===undefined;
+  /* what drifts in and round the gel is still the old one's: only its bodies are left out */
+  {const f=CHM.skE;CHM.skE=()=>{};try{oldS.apply(this,arguments)}catch(e){}finally{CHM.skE=f}}
+  const pu=mv>.3?Math.sin(t*2.2):0;let q=1+Math.sin(t)*.045+pu*.075*mv+at*.12-hu*.12;if(!al)q*=1-Math.min(.86,dead);const w=Math.min(1.45,1/Math.sqrt(q)),P_=SL8.map(()=>[0,0,0,1]);
+  P_[S.mid][1]=Math.sin(t*.7)*.05+(mv>.3?.10+pu*.07:0)+at*.24-hu*.15;P_[S.mid][2]=Math.sin(t*.8+1)*.06;P_[S.mid][0]=Math.sin(t*.55+.7)*.05;P_[S.top][1]=Math.sin(t*.6-.8)*.09-pu*.12+at*.25;P_[S.top][2]=Math.sin(t*.8+.3)*.13;P_[S.top][0]=Math.sin(t*.65+2.1)*.08;
+  P_[S.skull][1]=-.16-P_[S.mid][1]*.8+Math.sin(T*.9)*.07-at*.20;P_[S.skull][0]=Math.sin(T*.6)*.16;P_[S.skull][2]=Math.sin(T*.47+1)*.09;P_[S.skull][3]=1+at*.10;
+  P_[S.arm][1]=Math.sin(T*1.4)*.14+at*.75;P_[S.arm][0]=Math.sin(T*1.1+2)*.16-at*.4;P_[S.arm][2]=Math.sin(T*.8)*.08;P_[S.sword][2]=Math.sin(t*.8-.6)*.07;P_[S.sword][1]=Math.sin(t*.6-1.6)*.05;
+  const B=CRIG.pose(SL8,P_,[0,0,0]).map(m=>[m[0]*w,m[1]*w,m[2]*w,m[3]*q,m[4]*q,m[5]*q,m[6]*w,m[7]*w,m[8]*w,m[9]*w,m[10]*q,m[11]*w]);st._B=B;st._BN=SL8;st._K=[1,1,1,0];
+  const C=MFEL[o.vel]||[o.cl2||'#2a7a3a',o.cl||'#6ad07a',o.ey||'#d8ffb0'],c=mfC(C[1]),mx=Math.max(c[0],c[1],c[2],.05),g=o.vel||(o.cl&&o.cl!='#4ac86a')?c.slice(0,3).map(v=>v/mx):[.48,.86,.30],e=mfC(C[2]);
+  CREDRAW('m_slime',B,[e[0],e[1],e[2]],null,4.3,far(),{tint:g,kind:4})}})();
 
 
 </script></body></html>
