@@ -2,6 +2,15 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.29.0
+
+**Helms, hoods, hats and capes, remade.** The last of the worn armor now matches the new bodies and monsters.
+
+- Helms: great helms, sallets, open helms and bone helms, with horns, wings or crests where the item calls for them.
+- Hoods, cowls, masks and plague beaks have real folds and a shoulder cape that tucks under mantles and shawls.
+- Caps, pointed hats, wide-brimmed hats, circlets and laurels were sculpted again and sit on the hair properly.
+- Capes hang in folds from a yoke at the shoulders and move with you.
+
 ## 3.28.0
 
 **Your armor, remade.** Every piece a hero can wear on body, shoulders, hands, legs and feet was sculpted again on the new bodies, at the same detail as the monsters.
