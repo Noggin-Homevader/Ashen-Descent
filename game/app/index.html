@@ -5985,7 +5985,7 @@ var HERO3D=(()=>{
   const TB=[[.47,.088,.072,0],[.52,.118,.08,-.004],[.58,.106,.072,0],[.625,.1,.068,.004],[.68,.116,.078,.01],[.74,.128+breathe,.086+breathe,.012],[.785,.132,.076,0],[.812,.11,.064,-.008],[.835,.062,.05,-.008],[.852,.041,.04,0]];
   const base=bare?sk:(robe?cl:cl);
   if(!HSK)LF(TB.map(q=>UR(q[0],q[1],q[2],q[3])),base);
-  if(bare){for(const sd of[-1,1]){UP(sd*.052,.745,.068,.055,.04,.024,dk(sk,.97));for(let k=0;k<3;k++)UP(sd*.022,.665-k*.03,.072,.02,.013,.01,dk(sk,.96))}}
+  if(bare&&!(o.hero&&!o.race&&window.HERP&&HERP.on&&HERP.has(o.sex=='f'?'hbf':'hbm'))){for(const sd of[-1,1]){UP(sd*.052,.745,.068,.055,.04,.024,dk(sk,.97));for(let k=0;k<3;k++)UP(sd*.022,.665-k*.03,.072,.02,.013,.01,dk(sk,.96))}}
   /* shirt / jerkin skirt below the belt */
   const jerk=!plate&&!robe&&!coat&&!bare&&!mail;
   if(!robe&&!plate&&!bare&&!jerk){LF([UR(.6,.112,.076,.002),UR(.5,.13,.088),UR(.43,.138,.094)],dk(cl,.92),{open:0})}
@@ -6248,22 +6248,22 @@ var HERO3D=(()=>{
      return{p:[Z.p[0]+hs*.08*B*up-hs*.2*B*cut,Z.p[1]+(.95-Z.p[1])*up-.18*cut*(1-up),Z.p[2]-.04*up+.16*cut],ax:Z.ax+(.05-Z.ax)*up+(2.1-Z.ax)*cut*(1-up),az:Z.az+hs*.35*up-hs*.9*cut}};
     let Mp=M,Op=O;if(pA>=0){Mp=swing(M,s,Math.min(1,pA*1.6),1);Op=swing(O,os_,Math.max(0,pA*1.6-.55),pA>.34?1:0)}
     const bb=[0,br+bob,0];mT=[Mp.p[0],Mp.p[1]+bb[1],Mp.p[2]];oT=[Op.p[0],Op.p[1]+bb[1]*1.3,Op.p[2]];mAx=Mp.ax;mAz=Mp.az;oAx=Op.ax;oAz=Op.az}
-   const HAF=x=>x=='axe'||x=='mace';DPZ={mT:U(mT),oT:U(oT),m:{ax:mAx+lean,az:mAz,tw:HAF(wt)?0:-Math.PI/2},o:{ax:oAx+lean,az:oAz,tw:HAF(st.off&&st.off.dwt)?0:-Math.PI/2}}}
+   const HAF=x=>x=='axe'||x=='mace';if(wt=='dagger')mAx-=a?.35:.80;if(st.off&&st.off.ot=='dagger'&&(!st.off.dwt||st.off.dwt=='dagger'))oAx-=a?.35:.80;DPZ={mT:U(mT),oT:U(oT),m:{ax:mAx+lean,az:mAz,tw:HAF(wt)?0:-Math.PI/2},o:{ax:oAx+lean,az:oAz,tw:HAF(st.off&&st.off.dwt)?0:-Math.PI/2}}}
   /* the spear, held as it was fought with: two hands spread on the shaft, the rear (base) hand at the hip near the butt and the
      lead hand well forward, the point toward the foe at chest-to-face height and angled in across the body. The attack is a
      long strike: a short draw back, then the base hand drives the shaft forward through the lead hand as the point levels,
      spear first and the body after it, then the lead hand slides back to recover. */
   if(wt=='spear'&&!HALB&&!DPZ&&dead===undefined&&!st.cast){const s=ws||1,sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x),br=Math.sin(t*2.1+id)*.006,bob=Math.sin(ph*2)*mv*.012;
    const p=a&&a.p!=null?a.p:-1,back=p<0?0:sm(p/.22)*(1-sm((p-.22)/.12)),ext=p<0?0:sm((p-.2)/.22)*(1-sm((p-.62)/.38)),
-    n3=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]},d=n3([-s*.13,.3-.18*ext,1]),
-    R0=[s*.125*B,.6+br+bob,.07],L0=[R0[0]+d[0]*.36,R0[1]+d[1]*.36,R0[2]+d[2]*.36],
+    n3=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]},d=n3([-s*.13,.58-.46*ext,1]),
+    R0=[s*.125*B,.6+br+bob,.07],L0=[R0[0]+d[0]*.29,R0[1]+d[1]*.29,R0[2]+d[2]*.29],
     Rh=[R0[0]+d[0]*(ext*.3-back*.09),R0[1]+d[1]*(ext*.3-back*.09)+ext*.03,R0[2]+d[2]*(ext*.3-back*.09)+ext*.04],
     Lh=[L0[0]+d[0]*(ext*.1-back*.05),L0[1]+d[1]*(ext*.1-back*.05),L0[2]+d[2]*(ext*.1-back*.05)+ext*.03];
    const uR=U(Rh),uD=U([Rh[0]+d[0],Rh[1]+d[1],Rh[2]+d[2]]),dv=n3([uD[0]-uR[0],uD[1]-uR[1],uD[2]-uR[2]]);
    DPZ={mT:uR,oT:U(Lh),m:{ax:Math.asin(Math.max(-1,Math.min(1,dv[2]))),az:Math.atan2(-dv[0],dv[1]),tw:-Math.PI/2},o:null,spear:1}}
   /* carried stance: main arm [ang,eb,ab] and weapon tilt [forward, across the body] */
-  const STN=KIND=='1h'?(wt=='staff'?[-.2,-.55,.14,0,0]:wt=='dagger'?[-.35,-.85,.12,.7,0]:wt=='wand'?[-.35,-.75,.12,.35,0]:[-.42,-.8,.14,.5,0])
-   :KIND=='2h'?[-.72,-.5,-.34,.25,.6]:wt=='spear'?(HALB?[-.6,-1.05,.3,-.4,.1]:[-.22,-.55,.12,.42,.32]):wt=='scythe'?[-.3,-.66,.16,.02,.2]:KIND=='pole'?[-.48,-.6,-.22,.2,.55]
+  const STN=KIND=='1h'?(wt=='staff'?[-.2,-.55,.14,0,0]:wt=='dagger'?[-.35,-.85,.12,.08,0]:wt=='wand'?[-.35,-.75,.12,.35,0]:[-.42,-.8,.14,.5,0])
+   :KIND=='2h'?[-.72,-.5,-.34,.25,.6]:wt=='spear'?(HALB?[-.6,-1.05,.3,-.4,.1]:[-.22,-.62,.12,-.04,.30]):wt=='scythe'?[-.3,-.66,.16,.02,.2]:KIND=='pole'?[-.48,-.6,-.22,.2,.55]
    :KIND=='xbow'?[-1.05,-.45,-.04,1.15,0]:KIND=='bow'?[-.3,-.32,.16,.18,0]:[-.5,-.7,.16,0,0];
   /* where each weapon rides when put away (torso space, weapon-side = ws) */
   const anchor=()=>{const s=ws,bk=KIND=='2h'||KIND=='pole'||KIND=='bow'||KIND=='xbow'||wt=='staff',pend=Math.sin(ph)*mv;
@@ -6328,7 +6328,7 @@ var HERO3D=(()=>{
      else if(ph<=1)T=lerp(nock,anc,E3((ph-.38)/.62));else{const k=Math.min(1,ph-1),bk=sub(anc,nock),L=Math.hypot(bk[0],bk[1],bk[2])||1,fl=Math.exp(-k*6)*(1-Math.exp(-k*40));T=add(anc,mul(bk,(.09*fl+.03*(1-k))/L))}
      J[sd]=IK(sd,T,st.btw!==undefined?ARCHG(ws).pole:undefined)}else J[sd]=a?FK(sd,-1.4,-.06,-.12):relaxed(sd);continue}
    if(DPZ&&!offAway&&shd<=0&&!st.cast&&dead===undefined){J[sd]=IK(sd,DPZ.oT);continue}
-   if((st.off||o.shield)&&!(st.wt&&st.bow)&&!offAway){/* a shield is strapped along the forearm, carried across the body; other off-hands are held out */J[sd]=(st.off&&st.off.ot=='shield'&&window.SHKEY)?IK(sd,U([sd*.1*B,.665+Math.sin(t*1.6+id)*.006,.27*B])):FK(sd,-.55,-.95,.08);continue}
+   if((st.off||o.shield)&&!(st.wt&&st.bow)&&!offAway){/* a shield is strapped along the forearm, carried across the body; other off-hands are held out */J[sd]=(st.off&&st.off.ot=='shield'&&window.SHKEY)?(window.SHHOLD?IK(sd,U([sd*.015*B,.635+Math.sin(t*1.6+id)*.006,.205*B]),[sd*.95,-.45,-.1]):IK(sd,U([sd*.1*B,.665+Math.sin(t*1.6+id)*.006,.27*B]))):FK(sd,-.55,-.95,.08);continue}
    J[sd]=relaxed(sd)}
   if(window.CGHANDS)try{CGHANDS(J)}catch(_){}
   /* mining: both hands on a pickaxe, rear hand at the butt and lead hand up the haft; it is raised overhead and brought down
@@ -6370,7 +6370,7 @@ var HERO3D=(()=>{
     else{const cuffC=GH.gw=='h'?hm_:GH.gw=='c'?ha:hl;limb(lerp(E,Wr,GH.gw=='c'?.45:.62),lerp(E,Wr,.95),[[0,GH.gw=='c'?.037:.032,GH.gw=='c'?.035:.029],[1,.028,.025]],cuffC,1.08,{pad:.003});hc=GH.gw=='c'?hcc:hl}}
    else if(o.gnt||plate>=2){limb(lerp(E,Wr,.3),Wr,[[0,.034,.032],[.7,.03,.027],[1,.036,.033]],pm,1.2,{pad:.004})}
    else{const bc=col(o.cuff)||lth;limb(lerp(E,Wr,.55),lerp(E,Wr,.95),[[0,.031,.028],[1,.026,.022]],bc,1.12,{pad:.003});if(o.gx)hc=sk}
-   /* hand */HUL.hc=hc;HUL.arms[sd]={S,E,Wr,Hd};{const hold=(isW&&wOn&&wOn!='away'&&shd<.5)||(!isW&&((st.off&&!offAway)||(twoH&&wOn&&wOn!='away'&&shd<.5)||(o.shield&&!(st.wt&&st.bow)))),met_=hs_=='gaunt'||(!GH&&(o.gnt||plate>=2));if(hold&&wOn&&wOn!='away'&&shd<.5&&(isW||twoH||(DUAL&&DPZ&&!offAway&&shd<=0)))HDEF.push([Wr,Hd,sd,hc,met_]);else HAND5(Wr,Hd,sd,hc,hold,met_)}
+   /* hand */HUL.hc=hc;HUL.arms[sd]={S,E,Wr,Hd};{const hold=(isW&&wOn&&wOn!='away'&&shd<.5)||(!isW&&((st.off&&!offAway)||(twoH&&wOn&&wOn!='away'&&shd<.5)||(o.shield&&!(st.wt&&st.bow)))),met_=hs_=='gaunt'||(!GH&&(o.gnt||plate>=2));if(hold&&wOn&&wOn!='away'&&shd<.5&&(isW||twoH||(DUAL&&DPZ&&!offAway&&shd<=0)))HDEF.push([Wr,Hd,sd,hc,met_]);else if(!isW&&st.off&&!offAway&&st.off.ot=='shield'&&window.SHHOLD){HUL.shc=hc;HUL.smet=met_}else if(!isW&&st.off&&!offAway&&/Grimoire|Tome|Book/.test(st.off.ob||'')&&!st.off.dwt&&window.GRHOLD&&shd<.25){window.HANDF=[sd,.12,.15];try{HAND5(Wr,Hd,sd,hc,false,met_)}finally{window.HANDF=null}}else HAND5(Wr,Hd,sd,hc,hold,met_)}
    if(isW)handW=XBO||Hd;else if(st.off)handO=[Hd[0],Hd[1],Hd[2],sd];else if(o.shield&&!(st.wt&&st.bow))SHLD(o,offAway?U([0,.7,-.12]):Hd,sd)}
   if(wOn=='away'||(wt&&shd>=.5))handW=ANW;
   /* scabbards and carrying straps stay on the body whether the weapon is out or not */
@@ -6535,10 +6535,12 @@ var HERO3D=(()=>{
   {const sb=shd>=.5&&st.off&&st.off.ot=='shield',wb_=shd>=.5&&AN&&!AN.hip;CAPEF(sb||wb_?(wb_?-.14:-.125):null,-1,sb&&!wb_?.92:2)}WGRIP=null;if(st.wt&&handW){WSTANCE=wst;WABS=(wOn=='away'||shd>=.5)?{ax:AN.ax,az:AN.az,tw:AN.tw||0}:wabs;try{CHM.weapon(st.wt,st.wc,handW,a&&!WABS?a.sw:0,a&&!WABS?a.wa:null,ws,st.wtr,st.wb,st.wgc)}finally{WSTANCE=null;WABS=null;window.SPSH=0}}
   let WG2=null;if(DUAL&&DPZ&&handO&&!offAway&&shd<=0){const G1=WGRIP;WABS=DPZ.o;try{CHM.weapon(st.off.dwt||'dagger',st.off.mc||'#aab4be',[handO[0],handO[1],handO[2]],0,null,-ws,st.off.tr||0,st.off.dwb||(/Dirk/.test(st.off.ob||'')?'Dagger|S:3':'Stiletto|S:1'),st.off.gc)}finally{WABS=null}WG2=WGRIP;WGRIP=G1}
   /* hands that hold the weapon close round its haft */
-  for(const[Wr,Hd,sd,hc,met]of HDEF){const G_=WG2&&sd!=ws?WG2:WGRIP;let done=false;if(G_){const ga=G_.a,t=(Hd[0]-G_.o[0])*ga[0]+(Hd[1]-G_.o[1])*ga[1]+(Hd[2]-G_.o[2])*ga[2],Cp=add(G_.o,mul(ga,t)),dd=Math.hypot(Hd[0]-Cp[0],Hd[1]-Cp[1],Hd[2]-Cp[2]);if(XBO){const q=XBU(ga,sd),tr=sd==ws,C_=[0,1,2].map(i=>G_.o[i]+ga[i]*(tr?0:.17)+q.u[i]*(tr?-.03:-.022)),k_=tr?.55:.1,m_=[0,1,2].map(i=>q.c[i]+q.u[i]*k_),l_=Math.hypot(m_[0],m_[1],m_[2]);window.HUDIR=m_.map(v=>v/l_);try{HAND5G(Wr,Hd,sd,hc,met,C_,ga,tr?.0138:.0169)}finally{window.HUDIR=null}done=true}else if(dd<.08){HAND5G(Wr,Hd,sd,hc,met,Cp,ga,G_.r);done=true}}if(!done)HAND5(Wr,Hd,sd,hc,true,met)}
+  for(const[Wr,Hd,sd,hc,met]of HDEF){const G_=WG2&&sd!=ws?WG2:WGRIP;let done=false;if(G_){const ga=G_.a,t=(Hd[0]-G_.o[0])*ga[0]+(Hd[1]-G_.o[1])*ga[1]+(Hd[2]-G_.o[2])*ga[2],Cp=add(G_.o,mul(ga,t)),dd=Math.hypot(Hd[0]-Cp[0],Hd[1]-Cp[1],Hd[2]-Cp[2]);if(XBO){const q=XBU(ga,sd),tr=sd==ws,C_=[0,1,2].map(i=>G_.o[i]+ga[i]*(tr?0:.17)+q.u[i]*(tr?-.03:-.022)),k_=tr?.55:.1,m_=[0,1,2].map(i=>q.c[i]+q.u[i]*k_),l_=Math.hypot(m_[0],m_[1],m_[2]);window.HUDIR=m_.map(v=>v/l_);try{if(tr&&window.XBGRIP)XBGRIP({G:G_,ga,q,LF,kc,Wr,Hd,sd,hc,met,H5:HAND5G,B});else HAND5G(Wr,Hd,sd,hc,met,C_,ga,tr?.0138:.0169)}finally{window.HUDIR=null}done=true}else if(dd<.08){HAND5G(Wr,Hd,sd,hc,met,Cp,ga,G_.r);done=true}}if(!done)HAND5(Wr,Hd,sd,hc,true,met)}
   if(st.off&&handO){const shl=st.off.ot=='shield',ob_=st.off.ob||'',K_=shl?(window.shScale?shScale(ob_):1.25):WK;
    if(offAway&&shl){const bp=U([0,.64,(-.135-(CAPED?.035:0)+.105*K_)*B]);CHM.ry(Math.PI);CHM.wsc(K_);CHM.offhand(st.off,[-bp[0]/K_,bp[1]/K_,-bp[2]/K_],1,st.off.mc||'#aab4be',st.off.gc);CHM.wsc(1/K_);CHM.ry(-Math.PI)}
-   else if(shl&&!offAway&&window.SHKEY&&CHM.wmx&&CHM.wmPal&&HUL.arms[handO[3]]){/* strapped on: the forearm lies across the back of the shield, the fist closes on its grip */
+   else if(shl&&!offAway&&window.SHHOLD&&HUL.arms[handO[3]]&&SHHOLD({A:HUL.arms[handO[3]],sd:handO[3],B,K:K_,off:st.off,ob:ob_,U,LF,PP,kc,H5:HAND5G,hc:HUL.shc,met:HUL.smet})){}
+    else if(!shl&&window.GRHOLD&&/Grimoire|Tome|Book/.test(ob_)&&!st.off.dwt&&GRHOLD({away:offAway,shd,hd:handO,ws,B,U,LF,PP,kc,t,off:st.off,act:!!(a||st.cast),o,K:SK_})){}
+    else if(shl&&!offAway&&window.SHKEY&&CHM.wmx&&CHM.wmPal&&HUL.arms[handO[3]]){/* strapped on: the forearm lies across the back of the shield, the fist closes on its grip */
     const A_=HUL.arms[handO[3]],E_=A_.E,W_=A_.Wr;const sd_=handO[3];let ya=.48*sd_,tl=-.1,X=[Math.cos(ya),0,-Math.sin(ya)],Z=[Math.sin(ya)*Math.cos(tl),Math.sin(tl),Math.cos(ya)*Math.cos(tl)],Y_=[-Math.sin(ya)*Math.sin(tl),Math.cos(tl),-Math.cos(ya)*Math.sin(tl)];{/* the shield follows the forearm: the arm lies across its back, the shield upright and facing away from the body */const d0=[W_[0]-E_[0],W_[1]-E_[1],W_[2]-E_[2]],dl=Math.hypot(d0[0],d0[1],d0[2])||1,d=[d0[0]/dl,d0[1]/dl,d0[2]/dl],z0=[-d[2],0,d[0]],zl=Math.hypot(z0[0],z0[2]);if(zl>.35){let z=[z0[0]/zl,0,z0[2]/zl];const C=U([0,.62,0]),m=[(E_[0]+W_[0])*.5-C[0],0,(E_[2]+W_[2])*.5-C[2]];if(z[0]*m[0]+z[2]*m[2]<0)z=[-z[0],0,-z[2]];const ct=Math.cos(.08),st=Math.sin(.08);Z=[z[0]*ct,st,z[2]*ct];Y_=[-z[0]*st,ct,-z[2]*st];X=[Y_[1]*Z[2]-Y_[2]*Z[1],Y_[2]*Z[0]-Y_[0]*Z[2],Y_[0]*Z[1]-Y_[1]*Z[0]]}}
     const k=SHKEY(ob_,st.off);if(window.SHPLOAD)SHPLOAD();const g=CHM.wmLoad()[k];
     if(g){const M=[(E_[0]+W_[0])*.5,(E_[1]+W_[1])*.5,(E_[2]+W_[2])*.5],off=.072*B-.02*K_,O=[M[0]+Z[0]*off,M[1]-.015+Z[1]*off,M[2]+Z[2]*off],tr0=st.off.tr||0,mtc=st.off.mc||'#aab4be',gc=st.off.gc;
@@ -6772,7 +6774,7 @@ var WEAP3D=(()=>{
   const PZ=WPOSEOF(wt,sw,wa,side,h),wax=PZ.ax,waz=PZ.az,hx=PZ.o[0],hy=PZ.o[1],hz=PZ.o[2],pull=wa?wa[3]||0:0,glo=wa?wa[4]||0:0;
   const cA=Math.cos(wax),sA=Math.sin(wax),cZ=Math.cos(waz),sZ=Math.sin(waz);
   const cT=Math.cos(PZ.tw||0),sT=Math.sin(PZ.tw||0);
-  const Wv=p=>{const px=p[0]*cT+p[2]*sT,pz=-p[0]*sT+p[2]*cT,y1=p[1]*cA-pz*sA,z1=p[1]*sA+pz*cA;return[px*cZ-y1*sZ,px*sZ+y1*cZ,z1]},YO_=(wt=='mace'||wt=='axe')?.12:(wt=='greatsword'&&/Greataxe|Maul/.test(wb||''))?.06:0,BZ_=bow?.075:0,W=p=>{const v=Wv([p[0],p[1]+YO_,p[2]-BZ_]);return[hx+v[0],hy+v[1],hz+v[2]]};
+  const Wv=p=>{const px=p[0]*cT+p[2]*sT,pz=-p[0]*sT+p[2]*cT,y1=p[1]*cA-pz*sA,z1=p[1]*sA+pz*cA;return[px*cZ-y1*sZ,px*sZ+y1*cZ,z1]},YO_=(wt=='mace'||wt=='axe')?.12:(wt=='greatsword'&&/Greataxe|Maul/.test(wb||''))?.06:0,BZ_=bow?(window.BOWZ?BOWZ(wt,wb):.075):0,W=p=>{const v=Wv([p[0],p[1]+YO_,p[2]-BZ_]);return[hx+v[0],hy+v[1],hz+v[2]]};
   const XA=Wv([1,0,0]),YA=Wv([0,1,0]);
   /* where the haft is, so the hand can close round it */
   WGRIP={a:YA,o:[hx*SK,hy*SK,hz*SK],r:(wt=='dagger'||wt=='wand'?.012:/Maul|Greataxe/.test(wb)||wt=='staff'||wt=='scythe'||wt=='spear'?.02:bow?.016:.017)*SK,wt};
@@ -6824,7 +6826,7 @@ var WEAP3D=(()=>{
   };
   const U3=p=>W(p);
   {const MK=window.wpkKey&&!window.WPKOFF?wpkKey(wt,wb):null,MG=MK&&WPKM[MK];if(window.WHILT)WHILT.prep(wt,wb,MK);
-   if(MG){(wt=='longbow'&&window.TGKD&&TGKD.tg_longbow&&!/Warbow/.test(wb||'')?(g_,...r_)=>wmxT('tg_longbow',...r_,MG):CHM.wmx)(MG,W([0,(window.WGOF&&!WABS&&SK===1)?WGOF(MK,MG):0,0]),Wv([1,0,0]),Wv([0,1,0]),Wv([0,0,1]),(window.ENCPAL&&EN?ENCPAL(wpkPal({steel,edge,iron,gold,wrap,wood,bone,gem},tr,glo,t),EN,t,wt):wpkPal({steel,edge,iron,gold,wrap,wood,bone,gem},tr,glo,t)),tr,bow?[wt=='shortbow'?.32:.48,pull*.06]:null);
+   if(MG){(wt=='longbow'&&window.TGKD&&TGKD.tg_longbow&&!/Warbow/.test(wb||'')?(g_,...r_)=>wmxT('tg_longbow',...r_,MG):CHM.wmx)(MG,W([window.HAFTC&&!WABS&&!bow?HAFTC(MK,MG,0):0,(window.WGOF&&!WABS&&SK===1)?WGOF(MK,MG):0,window.HAFTC&&!WABS&&!bow?HAFTC(MK,MG,2):0]),Wv([1,0,0]),Wv([0,1,0]),Wv([0,0,1]),(window.ENCPAL&&EN?ENCPAL(wpkPal({steel,edge,iron,gold,wrap,wood,bone,gem},tr,glo,t),EN,t,wt):wpkPal({steel,edge,iron,gold,wrap,wood,bone,gem},tr,glo,t)),tr,bow?[wt=='shortbow'?.32:.48,pull*.06]:null);
     if(bow){const hh=wt=='shortbow'?.32:.48,nz=-.01-pull*.2,tz0=-.05,str=kc('#e8e0d0');if(window.WPLAYER){const q=CHM.wpt(W([0,0,.1]));window.WBOW={x:q.x,y:q.y,z:q.z,t:performance.now()}}L([[-hh,.0018,.0018,0,tz0],[0,.0018,.0018,0,nz]],str,{seg:4,open:1});L([[0,.0018,.0018,0,nz],[hh,.0018,.0018,0,tz0]],str,{seg:4,open:1});
      if(pull>.05){const a0=W([0,0,nz]),a1=W([0,0,nz+.42]);LF([{c:a0,rx:.004,rz:.004},{c:a1,rx:.004,rz:.004}],kc('#7a5a3a'),{seg:4});const tp=W([0,0,nz+.44]);PP(tp[0],tp[1],tp[2],.008,.008,.016,steel,{lo:1});const fl=W([0,0,nz+.03]);PP(fl[0],fl[1],fl[2],.012,.003,.025,gem,{lo:1})}shards(0,.08);if(ENC&&window.ENCHFX)ENCHFX(EN,hh*2,u=>{const yy=u-hh,q=yy/hh;return CHM.wpt(W([0,yy,.07*(1-q*q)]))},t);deco();return}
     if(wt=='crossbow'){if(window.WPLAYER){const q=CHM.wpt(W([0,.3,.022]));window.WBOW={x:q.x,y:q.y,z:q.z,t:performance.now()}}const T_={xb0:[.2,.24,0],xb1:[.22,.25,-.008],xb2:[.18,.24,.005]}[MK]||[.2,.24,0],str=kc('#e8e0d0');for(const sd of[-1,1])L([[T_[1],.0018,.0018,sd*T_[0],T_[2]],[.12,.0018,.0018,0,.016]],str,{seg:4,open:1});Q(0,.2,.022,.004,.1,.004,kc('#7a5a3a'));Q(0,.31,.022,.006,.014,.006,steel);shards(.2,.07);deco();return}
@@ -23755,7 +23757,7 @@ window.HANDPK={"m": {"b": "fAHcAgYA5zQkBy8JMTK0Df4E9jfxCwkYEDH/Cs0P/CrzCXsILC28C
    O=[C[0]-(d[0]*c0[0]+l[0]*c0[1]+n[0]*c0[2]),C[1]-(d[1]*c0[0]+l[1]*c0[1]+n[1]*c0[2]),C[2]-(d[2]*c0[0]+l[2]*c0[1]+n[2]*c0[2])];
    /* the wrist reaches to where the hand sits */
    const gap=Math.hypot(O[0]-Wr[0],O[1]-Wr[1],O[2]-Wr[2]);if(gap>.006&&limb)limb(Wr,O,[[0,.021*HK,.017*HK],[1,.02*HK,.016*HK]],c,1,{seg:8})}
-  else{d=nz([Hd[0]-Wr[0],Hd[1]-Wr[1],Hd[2]-Wr[2]]);const f0=[0,.25,1],k=dt(f0,d);l=nz([f0[0]-d[0]*k,f0[1]-d[1]*k,f0[2]-d[2]*k]);n=cr(d,l).map(x=>x*sd);O=Wr;pi=grip?1:0}
+  else{d=nz([Hd[0]-Wr[0],Hd[1]-Wr[1],Hd[2]-Wr[2]]);const f0=window.HANDF||[0,.25,1],k=dt(f0,d);l=nz([f0[0]-d[0]*k,f0[1]-d[1]*k,f0[2]-d[2]*k]);n=cr(d,l).map(x=>x*sd);O=Wr;pi=grip?1:0}
   const S=M.P[pi],nv=M.nv;if(!PT||PT.length<nv*3){PT=new Float32Array(nv*3);NR=new Float32Array(nv*3)}
   for(let i=0;i<nv;i++){const x=S.p[i*3],y=S.p[i*3+1],z=S.p[i*3+2];PT[i*3]=O[0]+d[0]*x+l[0]*y+n[0]*z;PT[i*3+1]=O[1]+d[1]*x+l[1]*y+n[1]*z;PT[i*3+2]=O[2]+d[2]*x+l[2]*y+n[2]*z;
    const a_=S.nr[i*3],b_=S.nr[i*3+1],c_=S.nr[i*3+2];NR[i*3]=d[0]*a_+l[0]*b_+n[0]*c_;NR[i*3+1]=d[1]*a_+l[1]*b_+n[1]*c_;NR[i*3+2]=d[2]*a_+l[2]*b_+n[2]*c_}
@@ -26436,6 +26438,75 @@ RAID.click=function(e){if(e.target.id=='rdw')return RAID.shut();if(e.target.data
 #rdqb{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:34;padding:7px 16px;border:1px solid #a87a3a;border-radius:4px;background:#1a110bea;color:#ffcf70;font:14px system-ui;cursor:pointer}
 @media(max-width:900px){#rdw .b{height:96vh}#rdw header{flex-wrap:wrap}#rdw nav{order:3;flex-basis:100%;overflow:auto}#rdw .m{display:block;overflow:auto}#rdw .p{height:44vh}#rdw .i,#rdw .g{overflow:visible}}`;document.head.appendChild(c)}
 setInterval(()=>{let b=document.getElementById('rdqb');const on=!!(RAID.q&&P&&started&&camp&&!document.getElementById('rdw'));if(!on){if(b)b.remove();return}if(!b){b=document.createElement('button');b.id='rdqb';b.onclick=()=>RAID.win(RAID.q);document.body.appendChild(b)}b.textContent='Looking for a raid group: '+RAID.L[RAID.q].nm},700);
+
+
+/* ==== mod 99zzzn_hold.js ==== */
+/* ================= 3.25.0 HOW THINGS ARE HELD =================
+   - A shield lies flat on the forearm: a broad leather strap below the elbow, a leather-bound bar in the fist, both riveted
+     to its back. The arm is carried across the body, so the shield covers the chest.
+   - A grimoire hangs shut from the belt. Drawn, it opens over the palm: the writing lights, a circle turns above the pages,
+     letters lift off them, and a leaf turns now and then. Casting makes it blaze and riffle.
+   - A fist follows the haft only as far as a wrist can bend; past that the haft lies aslant in the grip, as it does in life. */
+{const nz=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],ad=(p,...q)=>{const o=p.slice();for(const[v,k]of q)for(let i=0;i<3;i++)o[i]+=v[i]*k;return o};
+/* ---- the shield ---- */
+const BACK={};/* how deep the board's back lies behind the model's own origin, at the middle */
+const back=(k,g)=>{if(k in BACK)return BACK[k];let c=1e9;for(let v=0;v<g.nv;v++){const x=g.pos[v*3]/15000,y=g.pos[v*3+1]/15000;if(Math.abs(x)<.07&&Math.abs(y)<.09)c=Math.min(c,g.pos[v*3+2]/15000)}return BACK[k]=c>1?.05:c};
+window.SHHOLD=function(q){try{const{A,sd,B,K:Ks,off,ob,U,LF,PP,kc}=q,E=A.E,W=A.Wr,H=A.Hd,D0=[W[0]-E[0],W[1]-E[1],W[2]-E[2]],D=nz(D0);
+ /* out: level, square to the forearm, away from the chest */
+ const C=U([0,.62,-.03]),M=ad(E,[D0,.90]);let Z=nz(cr(D,[0,1,0]));if(Z[0]*(M[0]-C[0])+Z[2]*(M[2]-C[2])<0)Z=Z.map(v=>-v);let V=nz(cr(Z,D));if(V[1]<0)V=V.map(v=>-v);
+ /* the board hangs upright, leaning a little with the arm */
+ const up=nz(ad([0,1,0],[V,.35],[Z,.06])),Y=nz(ad(up,[Z,-dt(up,Z)])),X=cr(Y,Z),fr=.043*B,rl=off.rl&&NW[off.rl]&&NW[off.rl].pk;let ok=false,O;
+ if(rl&&CREPK['m_'+rl]&&HERP.has(rl)){const k=1.02;O=ad(M,[Z,fr+.052*k],[Y,.01]);const m=[X[0]*k,Y[0]*k,Z[0]*k,X[1]*k,Y[1]*k,Z[1]*k,X[2]*k,Y[2]*k,Z[2]*k,O[0],O[1],O[2]];ok=CREDRAW('m_'+rl,[m,m],CHM.K(NW[off.rl].ac),null,4.6,false,{})!==false}
+ if(!ok){if(!window.SHKEY||!CHM.wmx)return false;const k=SHKEY(ob,off);if(window.SHPLOAD)SHPLOAD();const g=CHM.wmLoad()[k];if(!g)return false;const b=back(k,g);O=ad(M,[Z,fr-b*Ks+.004],[Y,.005]);let pl=CHM.wmPal(off.tr||0,off.gc,null,null,typeof off.mc=='string'&&off.mc[0]=='#'?off.mc:null);if(window.SHPAL)pl=SHPAL(pl,k,off.gc,off.mc||'#aab4be');const s=v=>v.map(x=>x*Ks);if(!(window.SHTG&&SHTG(k,g,O,s(X),s(Y),s(Z),pl,off.tr||0)))CHM.wmx(g,O,s(X),s(Y),s(Z),pl,off.tr||0,null)}
+ const le=kc('#6a4226'),ld=kc('#3a2414'),ir=kc('#4e4a46'),br=kc('#c09a48'),riv=(p,r)=>PP(p[0],p[1],p[2],r,r,r,ir,{lo:1});
+ /* the arm strap: from the board, round the back of the forearm and home again, with a buckle */
+ {const c=ad(E,[D0,.30]),r=fr*1.06,R=[],w=.0165*B;const pt=(v,n)=>ad(c,[V,v],[Z,n]);R.push(pt(r*1.62,fr+.001),pt(r*1.18,fr*.97),pt(r*1.03,fr*.6));for(let i=0;i<=10;i++){const a=i/10*Math.PI;R.push(pt(Math.cos(a)*r,-Math.sin(a)*r*.98+fr*.10))}R.push(pt(-r*1.03,fr*.6),pt(-r*1.18,fr*.97),pt(-r*1.62,fr+.001));
+  LF(R.map(c=>({c,rx:w,rz:.0030*B,x:D})),le,{lo:1});LF(R.slice(3,14).map(c=>({c:c,rx:w*.62,rz:.0041*B,x:D})),ld,{lo:1});for(const v of[1.45,-1.45])for(const u of[-.5,.5])riv(ad(pt(r*v,fr-.003),[D,w*u]),.0042*B);
+  const a=2.0,p=pt(Math.cos(a)*r*1.05,-Math.sin(a)*r*1.05+fr*.1),n=nz(ad([0,0,0],[V,Math.cos(a)],[Z,-Math.sin(a)])),t=cr(D,n);for(const s of[-1,1]){LF([{c:ad(p,[D,-w*1.15],[t,s*.010*B]),rx:.0022*B,rz:.0022*B},{c:ad(p,[D,w*1.15],[t,s*.010*B]),rx:.0022*B,rz:.0022*B}],br,{lo:1,seg:5});LF([{c:ad(p,[D,s*w*1.15],[t,-.010*B]),rx:.0022*B,rz:.0022*B},{c:ad(p,[D,s*w*1.15],[t,.010*B]),rx:.0022*B,rz:.0022*B}],br,{lo:1,seg:5})}}
+ /* the grip: a bound bar across the palm, bent home to the board at both ends */
+ {const g0=ad(W,[D,.052*B]),h=.050*B,P=(v,n)=>ad(g0,[V,v],[Z,n]),R=[P(h*1.35,fr+.002),P(h*1.22,fr*.72),P(h*1.0,fr*.16),P(h*.62,0),P(-h*.62,0),P(-h*1.0,fr*.16),P(-h*1.22,fr*.72),P(-h*1.35,fr+.002)];LF(R.map((c,i)=>({c,rx:i>2&&i<5?.0105*B:.0085*B,rz:i>2&&i<5?.0105*B:.0062*B,x:D})),ir,{lo:1,seg:7});for(let i=0;i<7;i++){const v=h*(-.60+i*.2);LF([{c:P(v-.0042*B,0),rx:.0122*B,rz:.0122*B,x:D},{c:P(v+.0042*B,0),rx:.0122*B,rz:.0122*B,x:D}],i%2?ld:le,{lo:1,seg:8})}
+  for(const s of[-1,1]){const p=P(s*h*1.42,fr);LF([{c:ad(p,[V,-.011*B]),rx:.014*B,rz:.0035*B,x:D},{c:ad(p,[V,.011*B]),rx:.014*B,rz:.0035*B,x:D}],ir,{lo:1,seg:6});riv(ad(p,[Z,-.004*B]),.0045*B)}
+  let a=V;if(a[1]<0)a=a.map(v=>-v);q.H5(W,H,sd,q.hc,q.met,g0,a,.0125*B)}
+ return true}catch(e){if(!window.SHHERR){window.SHHERR=String(e&&e.stack||e);console.warn('shield hold',e)}return false}};
+/* ---- the grimoire ---- */
+const DES={gm_tome:'arcane',gm_chain:'arcane',gm_bone:'bone',gm_flesh:'flesh',gm_holy:'holy',gm_runic:'runic'};
+window.GRKEY=o=>'gr'+(DES[offKey(o).k]||'arcane');
+/* the book on a frame: F = [x,y,z axes, origin], o = how far it is open */
+const book=(o,F,op,gc,k,far)=>{const n=GRKEY(o);if(!HERP.has(n))return false;const[X,Y,Z,O]=F,m=f=>{const c=Math.cos(f)*k,s=Math.sin(f)*k,A=ad([0,0,0],[X,c],[Y,s]),Bv=ad([0,0,0],[X,-s],[Y,c]);return[A[0],Bv[0],Z[0]*k,A[1],Bv[1],Z[1]*k,A[2],Bv[2],Z[2]*k,O[0],O[1],O[2]]},a=(1-op)*1.5708+.10*op;return CREDRAW('m_'+n,[m(0),m(-a),m(a)],gc,null,4.5,!!far,{})!==false};
+const elc=o=>{try{for(const c in SUB)for(const u of SUB[c])if(u.n==o.sg&&u.el)return ELC[u.el[0]]||null}catch(x){}return null};
+const LET=[[[-1,-1,-1,1],[-1,1,1,.2],[1,.2,-1,-.1]],[[-1,-1,0,1],[0,1,1,-1],[-.5,0,.5,0]],[[0,-1,0,1],[0,1,1,.3],[0,.2,-1,-.4]],[[-1,1,1,1],[1,1,-1,-1],[-1,-1,1,-1]],[[-1,-1,-1,1],[1,-1,1,1],[-1,1,1,-1]],[[0,-1,0,1],[-1,.2,0,1],[1,.2,0,1]]];
+window.GRHOLD=function(q){try{const{hd,ws,B,U,LF,PP,kc,t,off,o}=q,sd=-(ws||1)||-1,gc=off.gc||'#c8a0ff',ec=elc(o)||gc,E=CHM.K(ec),wh=[(E[0]+2)/3,(E[1]+2)/3,(E[2]+2)/3];
+ if(q.away){/* shut, on a strap at the belt */const O=U([sd*.150*B,.505,.045*B]),Z=nz([.06*sd,1,.05]),X=nz(cr([sd,0,.25],Z).map(v=>v)),Y=cr(Z,X);const a=[Y,X,Z];/* spine to the back, cover outward */const Xb=nz([sd,0,.25]),Yb=nz(cr(Z,Xb));if(!book(off,[Xb,Yb,Z,O],0,E,.82))return false;
+  const st=kc('#4a3020');LF([{c:U([sd*.128*B,.600,.05*B]),rx:.008,rz:.003},{c:ad(O,[Z,.066],[Xb,.012]),rx:.008,rz:.003}],st,{lo:1});LF([{c:ad(O,[Z,.030],[Xb,.026],[Yb,-.02]),rx:.007,rz:.002,x:Z},{c:ad(O,[Z,.030],[Xb,.026],[Yb,.085]),rx:.007,rz:.002,x:Z}],st,{lo:1});return true}
+ const s=Math.max(0,Math.min(1,1-(q.shd||0)*4)),op=s*s*(3-2*s),act=q.act?1:0,bob=Math.sin(t*1.5)*.006*op,k=.98;
+ /* over the palm, tipped toward the reader: the head of the page points away from the body */
+ const tp=.42*op+.05,yw=-sd*.16,Zb=[-Math.sin(yw)*Math.cos(tp),-Math.sin(tp),-Math.cos(yw)*Math.cos(tp)],X=[-Math.cos(yw),0,Math.sin(yw)],Y=nz(cr(Zb,X)),O=[hd[0]+sd*.004,hd[1]+.052+.030*op+bob,hd[2]+.030];
+ if(!book(off,[X,Y,Zb,O],op,E,k))return false;if(op<.2)return true;const at=(x,y,z)=>ad(O,[X,x*k],[Y,y*k],[Zb,z*k]);
+ /* a leaf turning */
+ {const T=act?.42:4.6,u=(t%T)/T,w=act?1:.26;if(u<w){const f=u/w,e=f*f*(3-2*f),a0=.12+e*(Math.PI-.24),n=9,PT=new Float32Array(n*2*3),NR=new Float32Array(n*2*3),IX=new Uint16Array((n-1)*12);let x=0,y=.002;const bend=Math.sin(e*Math.PI)*(act?1.5:1.1);for(let i=0;i<n;i++){const v=i/(n-1),a=a0-bend*(1-v)*.6+bend*v*.35;if(i){x+=Math.cos(a)*.099/(n-1);y+=Math.sin(a)*.099/(n-1)}const nn=ad([0,0,0],[X,-Math.sin(a)],[Y,Math.cos(a)]);for(const j of[0,1]){const p=at(x,y,j?.069:-.069),c=(i*2+j)*3;for(let h=0;h<3;h++){PT[c+h]=p[h];NR[c+h]=nn[h]}}}let c=0;for(let i=0;i<n-1;i++){const a=i*2;for(const v of[a,a+1,a+2,a+2,a+1,a+3,a,a+2,a+1,a+2,a+3,a+1])IX[c++]=v}CHM.msh(PT,NR,IX,kc('#d8c8a0'),{})}}
+ const em=.95*op,line=(a,b,r,c)=>LF([{c:a,rx:r,rz:r},{c:b,rx:r,rz:r}],c,{seg:3,lo:1,em});
+ /* a circle of light turning over the pages */
+ {const y=.050+.008*Math.sin(t*1.1),r=.060*(1+.12*act),a0=t*(act?2.2:.55);for(const[R,n,w,g]of[[r,30,.0016,1],[r*.80,24,.0011,-1.4]]){const L=[];for(let i=0;i<=n;i++){const a=a0*g+i/n*6.2832;L.push({c:at(Math.cos(a)*R,y,Math.sin(a)*R),rx:w,rz:w})}LF(L,wh,{seg:3,lo:1,em})}
+  for(let i=0;i<3;i++){const a=a0+i*2.094,b=a+2.094;line(at(Math.cos(a)*r*.8,y,Math.sin(a)*r*.8),at(Math.cos(b)*r*.8,y,Math.sin(b)*r*.8),.0008,E)}
+  for(let i=0;i<8;i++){const a=a0+i*.7854,c=Math.cos(a),n=Math.sin(a),G=LET[i%6],z=.0052;for(const g of G)line(at(c*r*.9+(-n*g[0]+c*g[1])*z,y,n*r*.9+(c*g[0]+n*g[1])*z),at(c*r*.9+(-n*g[2]+c*g[3])*z,y,n*r*.9+(c*g[2]+n*g[3])*z),.0007,wh)}}
+ /* letters lifting off the page */
+ const N=act?22:14;for(let i=0;i<N;i++){const u=(t*(act?.75:.30)+i/N)%1,h=Math.sin(i*12.9+Math.floor(t*(act?.75:.30)+i/N)*3.7),x=(i%2?1:-1)*(.028+.050*Math.abs(Math.sin(i*4.3))),z=.045*Math.sin(i*7.7+h*3),y=.006+u*u*.17+u*.02,kx=x*(1-.45*u),sw=.010*Math.sin(t*2+i),f=Math.sin(Math.PI*Math.min(1,u*1.05)),z0=.0088*(.5+.7*f);if(f<.12)continue;const G=LET[Math.floor(Math.abs(h)*97+i)%6];for(const g of G)line(ad(at(kx+sw,y,z*(1-.4*u)),[X,g[0]*z0],[[0,1,0],g[1]*z0]),ad(at(kx+sw,y,z*(1-.4*u)),[X,g[2]*z0],[[0,1,0],g[3]*z0]),.00135*f+.0003,i%3?E:wh)}
+ for(let i=0;i<(act?20:12);i++){const u=(t*.5+i*.37)%1,a=i*2.4+t,p=at(Math.cos(a)*.07*(1-u*.5),.01+u*.16,Math.sin(a)*.05);PP(p[0],p[1],p[2],.0026*(1-u)+.0006,.0026*(1-u)+.0006,.0026*(1-u)+.0006,wh,{lo:1,em:1})}
+ return true}catch(e){if(!window.GRHERR){window.GRHERR=String(e&&e.stack||e);console.warn('grimoire',e)}return false}};
+/* shown on its own (shop racks, loot on the ground, menus): the new book, shut and standing */
+{const _o=CHM.offhand;CHM.offhand=function(o,hd,sd,mtc,gc){try{if(o&&o.ot!='shield'&&!o.dwt&&/Grimoire|Tome|Book/.test(o.ob||'')&&book(o,[[1,0,0],[0,0,-1],[0,1,0],[hd[0],hd[1]+.05,hd[2]+.06]],0,CHM.K(gc||'#c8a0ff'),1.0))return}catch(e){}return _o.apply(this,arguments)}}
+/* ---- the wrist ---- */
+{const h=HANDDRAW;let G=null;window.HANDDRAW=HANDDRAW=function(Wr,Hd,sd,c,grip,met,C,a,rh,mt,limb){
+  if(C&&a&&!window.HUDIR){const f=nz([Hd[0]-Wr[0],Hd[1]-Wr[1],Hd[2]-Wr[2]]);let l=nz(a),c0=dt(f,l);/* the thumb points up the haft unless the arm could not turn that far */
+   const lim=.42,dev=Math.asin(Math.max(-1,Math.min(1,c0)));window.WRDEV=dev;if(Math.abs(dev)>lim){/* let the haft lie aslant: the fist turns back toward the forearm */const ex=Math.sign(dev)*Math.min(Math.abs(dev)-lim,.50),u=nz(ad(f,[l,-c0])),l2=nz(ad([0,0,0],[l,Math.cos(ex)],[u,-Math.sin(ex)]));a=l2}}
+  return h.call(this,Wr,Hd,sd,c,grip,met,C,a,rh,mt,limb)}}
+/* where the wood really is at the grip: a scythe's snath and a bow's riser curve away from the model's own middle line */
+const HF={};const mid=(k,g,y0,rmax)=>{const id=k+'|'+rmax;if(id in HF)return HF[id];const P=g.pos,Q=1/15000,L=[];for(let v=0;v<g.nv;v++){const y=P[v*3+1]*Q;if(Math.abs(y-y0)<.035){const x=P[v*3]*Q,z=P[v*3+2]*Q;if(Math.hypot(x,z)<rmax)L.push([x,z])}}if(L.length<4)return HF[id]=[0,0];let a=[1e9,1e9],b=[-1e9,-1e9];const md=i=>{const s=L.map(p=>p[i]).sort((x,y)=>x-y);return(s[Math.floor(s.length*.15)]+s[Math.floor(s.length*.85)])/2};return HF[id]=[md(0),md(1)]};
+window.HAFTC=(k,g,i)=>{if(!/^(sc|st|sk|sp|hl)/.test(k||''))return 0;const c=mid(k,g,0,.16);return-c[i?1:0]};
+window.BOWZ=(wt,wb)=>{if(wt!='shortbow')return .075;try{const k=wpkKey(wt,wb),g=k&&WPKM[k];if(!g)return .075;const c=mid(k,g,0,.3);return c[1]||.075}catch(e){return .075}};
+/* a crossbow has a grip under its lock for the hand that looses it */
+window.XBGRIP=({G,ga,q,LF,kc,Wr,Hd,sd,hc,met,H5,B})=>{const dn=q.u.map(v=>-v),ax=nz(ad([0,0,0],[dn,1],[ga,-.42])),top=ad(G.o,[q.u,-.012]),at=t=>ad(top,[ax,t]);LF([{c:at(0),rx:.0125,rz:.017,x:q.c},{c:at(.020),rx:.0110,rz:.0145,x:q.c},{c:at(.055),rx:.0115,rz:.0155,x:q.c},{c:at(.082),rx:.0130,rz:.0185,x:q.c},{c:at(.087),rx:.008,rz:.012,x:q.c}],kc('#4a2f1c'),{lo:1,seg:8});window.HUDIR=null;H5(Wr,Hd,sd,hc,met,at(.045),ax.map(v=>-v),.0135)};
+}
 
 
 </script></body></html>
