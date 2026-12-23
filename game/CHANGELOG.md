@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.16.0
+
+Every town has new, detailed trees of its own species, planted in beds and lined up along the avenue, streets, terraces and canal. The Beast Pen is now a full stable yard with its gate on the main avenue. The Charnel House stands across from it behind iron railings and a lich gate, in an old graveyard.
+
 ## 3.15.1
 
 Town runs lighter: townspeople and painted creatures are now posed on the graphics card. Slimes are back to their classic look, bigger, with new Lash, Slam and Spit attacks. Wolves and bats are bigger and meaner, with natural coats, a pack Howl, bleeding pounces, a Shriek and a draining swoop. Abominations can hold weapons in Dire Claws and Golem Fists.
