@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.18.0
+
+Six more monsters have new detailed bodies. Orc warlocks have their own form. New moves, always shown before they land: orc ground pound, cultist blood sigils, wraith fade and reappear, crab brine spray, bear roar, imp hellfire.
+
 ## 3.17.0
 
 Goblins, skeletons and spiders have new detailed bodies and hold real weapons. Casters have their own robed forms. New moves: goblins rally and lob fire pots, skeletons throw bone shards, spiders pounce with venom.
