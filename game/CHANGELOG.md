@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.25.0
+
+- **Shields are held properly.** A shield now lies flat on the forearm with a leather strap below the elbow and a bound grip bar in the fist, and the arm carries it across the body.
+- **Grimoires open.** Five new books: arcane, bone-bound, holy, runestone, and one bound in hide with an eye that watches. They hang shut at the belt. Drawn, they open over the palm, a circle of light turns above the pages and letters lift off them. Casting makes them blaze and riffle.
+- **Hands.** Every weapon grip was checked. Wrists no longer bend past what a wrist can do, bows and scythes sit in the hand instead of beside it, crossbows have a proper grip for the trigger hand, and spears and daggers have better guards.
+- The lumps on bare-chested heroes are gone.
+
 ## 3.24.0
 
 - **Raids.** Groups of up to ten can now march on a boss of its own size, on an open-air floor. Study the War Table by the town gate to begin.
