@@ -24662,7 +24662,7 @@ function CREP_init(){if(CREP.ok||CREP.err||!window.TGXO)return CREP.ok;const o=T
   'vec3 n0=normalize(vN);vec3 dp1=dFdx(vW),dp2=dFdy(vW);vec2 du1=dFdx(vU),du2=dFdy(vU);vec3 dp2p=cross(dp2,n0),dp1p=cross(n0,dp1);vec3 T=dp2p*du1.x+dp1p*du2.x;vec3 B=dp2p*du1.y+dp1p*du2.y;float im=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-14));'+
   'vec2 txy=nm.xy*2.-1.;vec3 tn=vec3(txy*1.15,sqrt(max(1.-dot(txy,txy),.04)));vec3 n=normalize(T*im*tn.x+B*im*tn.y+n0*tn.z);');
  const fs='#extension GL_OES_standard_derivatives : enable\n#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n'+head+
-  'uniform sampler2D uCM;uniform sampler2D uNM;uniform float uT;uniform vec3 uTI;uniform vec4 uFL;uniform float uKD;varying vec2 vU;void main(){vec4 nm=texture2D(uNM,vU);float gw=smoothstep(.06,.9,nm.z);vec3 cm=texture2D(uCM,vU).rgb;if(uKD>3.5){/* gel: the green of the painting becomes the colour of the slime; wet, and bright where light comes through an edge */float gd=smoothstep(.0,.10,cm.g-cm.r*1.04),l=cm.g;vec3 gn=normalize(vN),vv=normalize(uEye-vW);float fr_=pow(1.-abs(dot(gn,vv)),2.5),sp_=pow(max(dot(gn,normalize(vv+normalize(vec3(-.35,.9,.3)))),0.),150.);vec3 mid_=mix(uTI*uTI,uTI,.55),gc_=mix(mid_*.07,mid_*.44,smoothstep(.12,.62,l));gc_=mix(gc_,mix(uTI,vec3(1.),.30)*.88,smoothstep(.55,.95,l)*.85);gc_+=uTI*fr_*.22+vec3(.75)*sp_;cm=mix(cm,gc_,gd);gw*=1.-.88*gd;}else cm*=uTI;'+
+  'uniform sampler2D uCM;uniform sampler2D uNM;uniform float uT;uniform vec3 uTI;uniform vec4 uFL;uniform float uKD;varying vec2 vU;void main(){vec4 nm=texture2D(uNM,vU);float gw=smoothstep(.06,.9,nm.z);vec3 cm=texture2D(uCM,vU).rgb;if(uKD>4.5){/* dragon: the red scales take the colour of the bloodline; horn, tooth and belly keep their own */float m5=smoothstep(.30,.52,(cm.r-cm.g)/max(cm.r,.02)),l5=dot(cm,vec3(.45,.35,.2));cm=mix(cm,l5*uTI,m5);}else if(uKD>3.5){/* gel: the green of the painting becomes the colour of the slime; wet, and bright where light comes through an edge */float gd=smoothstep(.0,.10,cm.g-cm.r*1.04),l=cm.g;vec3 gn=normalize(vN),vv=normalize(uEye-vW);float fr_=pow(1.-abs(dot(gn,vv)),2.5),sp_=pow(max(dot(gn,normalize(vv+normalize(vec3(-.35,.9,.3)))),0.),150.);vec3 mid_=mix(uTI*uTI,uTI,.55),gc_=mix(mid_*.07,mid_*.44,smoothstep(.12,.62,l));gc_=mix(gc_,mix(uTI,vec3(1.),.30)*.88,smoothstep(.55,.95,l)*.85);gc_+=uTI*fr_*.22+vec3(.75)*sp_;cm=mix(cm,gc_,gd);gw*=1.-.88*gd;}else cm*=uTI;'+
   /* embers breathe and run upward */
   'float pu=.78+.16*sin(uT*2.1+vW.y*.16+vU.x*9.)+.06*sin(uT*6.7+vU.y*31.);vec3 hot=vC*(.35+.65*max(cm.r,max(cm.g,cm.b)))+cm*cm*.35;if(uKD>.5&&uKD<1.5){/* water: bright bands run down the body and catch the light */float w1=sin(vW.y*.42+uT*5.2+sin(vW.x*.33+uT*1.3)*1.7+vU.x*7.),w2=sin(vW.y*.9+uT*8.1+vW.z*.3+w1*1.4);float ca=smoothstep(.55,1.,w1*.6+w2*.45);cm+=vec3(.16,.30,.34)*ca;gw=max(gw,ca*.22);nm.xy+=vec2(w2,w1)*.045;}   else if(uKD>1.5&&uKD<2.5){/* storm: the lightning in it flickers, then flares */float f0=fract(sin(floor(uT*9.)*12.9898)*43758.5);pu=f0>.80?1.35:.42+.3*f0;gw*=pu>.8?1.:.75;}   else if(uKD>2.5&&uKD<3.5){/* wind: pale gusts wind round it */float w1=sin(vW.y*.30-uT*4.6+atan(vN.x,vN.z)*2.);cm*=1.+.22*smoothstep(.3,1.,w1);gw=max(gw,.16*smoothstep(.75,1.,w1));}   vec3 vCd=mix(cm,hot*pu,gw);vCd=mix(vCd,uFL.rgb,uFL.a);float vEd=gw>.1?gw*.92*pu:vE;'+body;
  const mkS=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s};
@@ -25957,6 +25957,36 @@ var F2M={
  if(e.wu>0||e.st>0||e.dsh>0||e.dw>0||e.tn>0||e.at>0)return _r.apply(this,arguments);
  e._xc=(e._xc==null?R(2.5,8):e._xc)-dt;if(e._xc>0||(DGG&&!e.los)||!M.on(d))return _r.apply(this,arguments);
  e._xc=R(M.cd[0],M.cd[1]);e._m2={t:0};if(M.go)M.go(e);FT.push({x:e.x,y:e.y-e.r-16,t:.8,s:M.s,c:M.c});return true}}
+
+
+/* ==== mod 99zzy_giants.js ==== */
+/* ================= 3.19.0 THE GIANTS REMADE =================
+   Golem, minotaur, gobtaur and every kind of dragon (cre/folk3.py), on the movements they already had. A dragon's scales
+   are painted near grey and take the colour of its bloodline; kinds without wings have them folded away to nothing. The
+   gobtaur's rider is the new goblin, sewn on at the withers. */
+(function hook(){if(typeof BSWAP=='undefined'||!CEL.k.orc||!window.BEAST3D||!BEAST3D.minotaur||!BEAST3D.gobtaur||!BEAST3D.dragon||!window.GOLDRAW){setTimeout(hook,350);return}
+ Object.assign(BSWAP.T,{minotaur:{nm:'m_mino',rest:'#6a4630',ey:'#ff4a2a',mc:4.2,k:1.06,nat:[[1,1,1],[.6,.58,.62],[1.35,1.2,1.05]]},gobtaur:{nm:'m_taur',rest:'#7a4a2a',ey:'#ffd23a',mc:4.2,k:1.06,nat:[[1,1,1],[.62,.6,.64],[1.3,1.2,1.1]]},dragon:{nm:'m_dragon',ey:'#ffd23a',mc:4.4,k:1.06,drg:1},golem:{nm:'m_golem',rest:'#8a8478',ey:'#ffb040',mc:4.7,k:1.04,stone:1}});
+ const cl=(x,a,b)=>x<a?a:x>b?b:x,E1=CHM.skE;
+ CHM.skE=function(g,B,pal,G,SH,sx){const S=BSWAP.cur;if(!S)return E1.apply(this,arguments);if(!S.drg&&!S.stone){const r=E1.apply(this,arguments);BSWAP.cur=null;return r}
+  const K=CHM.K,far=CHM.fr().hq<0,k=S.k*(S.drg?sx||1:1),M=B.map(m=>m.slice());let t,gc;
+  if(S.drg){if(G&&!G[3])for(const i of[19,20,21,22]){const p=DRB[i][1],m=M[i],x=m[0]*p[0]+m[1]*p[1]+m[2]*p[2]+m[9],y=m[3]*p[0]+m[4]*p[1]+m[5]*p[2]+m[10],z=m[6]*p[0]+m[7]*p[1]+m[8]*p[2]+m[11];for(let q=0;q<9;q++)m[q]*=.01;m[9]=x*.55;m[10]=y-.10;m[11]=z}
+   const a=pal[0],l=(a[0]+a[1]+a[2])/3;t=[0,1,2].map(i=>cl((a[i]*.78+l*.22)*3.3+.08,.18,2.6));gc=[pal[4][0],pal[4][1],pal[4][2]]}
+  else{const a=pal[0],b=K(S.rest);t=[0,1,2].map(i=>cl(a[i]/Math.max(.04,b[i]),.35,2.1));gc=[pal[3][0],pal[3][1],pal[3][2]]}
+  for(const m of M){if(S.drg)m[10]+=.062;for(let i=0;i<12;i++)m[i]*=k}BSWAP.cur=null;if(CREDRAW(S.nm,M,gc,null,S.mc,far,{tint:t,kind:S.drg?5:0})===false)return E1.apply(this,arguments)};
+ const wrap=(r,skip)=>{const f=BEAST3D[r],S=BSWAP.T[r];BEAST3D[r]=function(o,st){if(o.pk||skip&&skip(o)||!FOLK.on||!FOLK.has(S.nm))return f.apply(this,arguments);S.o=o;BSWAP.cur=S;try{return f.apply(this,arguments)}finally{BSWAP.cur=null}}};
+ wrap('minotaur',o=>o.abom||o.gsk);wrap('dragon');
+ {const f=GOLDRAW,S=BSWAP.T.golem;window.GOLDRAW=GOLDRAW=function(B,o,st){if(o.crown||!FOLK.on||!FOLK.has('m_golem'))return f.apply(this,arguments);S.o=o;BSWAP.cur=S;try{return f.apply(this,arguments)}finally{BSWAP.cur=null}}}
+ /* the rider */
+ wrap('gobtaur');{const f=BEAST3D.gobtaur;BEAST3D.gobtaur=function(o,st){FOLK.rider=FOLK.on&&!o.pk&&FOLK.has('m_taur')&&FOLK.has('m_goblin')?1:0;FOLK.re=window.CURE;try{return f.apply(this,arguments)}finally{FOLK.rider=0}}}
+ {const h=HERO3D;window.HERO3D=HERO3D=function(o,st){if(FOLK.rider&&o&&o.race=='goblin'){FOLK.rider=2;try{if(FOLK.draw('goblin',{},st,FOLK.re))return}finally{FOLK.rider=1}}return h.apply(this,arguments)}}
+ {const c=CREELEM;CREELEM=window.CREELEM=function(o,Bm){if(FOLK.rider!=2)return c.apply(this,arguments);const B=Bm.map(m=>m.slice()),T=B[0];for(let i=8;i<14;i++){const p=[i<11?.05:-.05,.50,0],m=B[i]=T.slice();const x=T[0]*p[0]+T[1]*p[1]+T[2]*p[2]+T[9],y=T[3]*p[0]+T[4]*p[1]+T[5]*p[2]+T[10],z=T[6]*p[0]+T[7]*p[1]+T[8]*p[2]+T[11];for(let q=0;q<9;q++)m[q]*=.01;m[9]=x;m[10]=y;m[11]=z}return c.call(this,o,B)}}
+ if(window.CREPRE)Object.assign(CREPRE,{golem:['m_golem'],minotaur:['m_mino'],gobtaur:['m_taur','m_goblin'],dragon:['m_dragon']});
+ Object.assign(F2M,{
+  golem:{on:d=>d<300,cd:[8,12],w:.8,s:'Stone rises!',c:'#ffb040',go(e){const a=Math.atan2(P.y-e.y,P.x-e.x);for(let k=1;k<=5;k++)ZN.push({x:e.x+Math.cos(a)*(e.r+k*46),y:e.y+Math.sin(a)*(e.r+k*46),t:.7+k*.13,r:34,src:e,t0:Date.now(),dm:e.dm*1.15})},hit(e){shake(5);burst(e.x,e.y,18,'#a89c84',180,.5,3)}},
+  minotaur:{on:d=>d<130,cd:[8,12],w:.8,s:'Axe storm!',c:'#ff8a5a',go(e){for(const t of[.8,1.35])ZN.push({x:e.x,y:e.y,t,r:e.r+(t<1?58:84),src:e,t0:Date.now(),dm:e.dm*1.1})},hit(e){shake(4)}},
+  gobtaur:{on:d=>d<310,cd:[7,11],w:.4,s:'Bolas!',c:'#e0c088',hit(e,d,dx,dy){const v=LV(e,d,270);PR.push({x:e.x+dx*e.r*.7,y:e.y+dy*e.r*.7,vx:v.vx,vy:v.vy,f:'e',src:e,k:e.dm*.4,life:1.7,ef:'web',ek:'web',ty:'Nature',sz:6.5,c:'#c8a878'})}},
+  dragon:{on:d=>d<125,cd:[9,13],w:.6,s:'Tail sweep!',c:'#ffb070',go(e){ZN.push({x:e.x,y:e.y,t:.6,r:e.r+50,src:e,t0:Date.now(),dm:e.dm*1.1})},hit(e){shake(3);mpEach(()=>{const q=dist(e,P);if(q<e.r+60&&q>1){for(let i=0;i<10;i++){const x=P.x+(P.x-e.x)/q*6,y=P.y+(P.y-e.y)/q*6;if(DGG&&cellAt(x,y)!=0)break;P.x=x;P.y=y}}})}}});
+})();
 
 
 </script></body></html>
