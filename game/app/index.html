@@ -6184,6 +6184,9 @@ var HERO3D=(()=>{
    let blade=0;for(let y=.62;y<=.8;y+=.02)blade=Math.max(blade,back(y));
    /* robes, coats and skirts flare below the waist: the cape falls over them, never through */
    const lowAt=y=>{let d=0;for(const q of LOWD)if(Math.abs(q[0]-y)<.06)d=Math.max(d,q[1]*(1-Math.abs(q[0]-y)/.09));return d};
+if(PNTD&&window.CAPEDRW&&HGR.on&&HGR.has('acape')){const C9=[U([0,.8,-.105*B])],yb=cloak?.40:.272,md=SGT||G.Shoulder&&['mantle','shawl','smantle'].includes(G.Shoulder.sh);for(let k=1;k<9;k++){const u=k/8;let y=.8-(.8-yb)*u;
+     const fall=y<.62?Math.min(1,(.62-y)/.12):0,body=Math.max(back(y),blade*fall+back(y)*(1-fall),lowAt(y)+.014*B);let z=-(body+.013*B)-u*u*(.025+mv*.15)+Math.sin(t*2.4-u*5.2+id)*(.004+.015*u*u)*(1+mv*1.4)*(.6+.4*tw_);y+=u*u*mv*.045;C9.push(U([Math.sin(t*1.9-u*4)*.005*u-SHS*(.012+.03*u),y,cz(y,z)]))}
+    CAPEDRW(C9,U,B,cc,cloak?null:ct,!!md,o);return}
    const Pn=[];
    for(let p=0;p<NP;p++){const s=p/(NP-1)*2-1,R=[];
     for(let k=0;k<rows;k++){const u=k/(rows-1);let y=yT-(yT-yB)*u;const hw=(.118+u*(cloak?.05:.07))*B;
@@ -6450,7 +6453,7 @@ var HERO3D=(()=>{
   const tilt=-(o.hunch||0)*.9+(a?-.06:0)+Math.sin(t*.8+id)*.03,hy=.945,HA=lean+tilt;
   const HP=(x,y,z,rx,ry,rz,c,op)=>{const y0=y-.9,z0=z,ct=Math.cos(tilt),stt=Math.sin(tilt);UPn(x,.9+y0*ct-z0*stt,y0*stt+z0*ct,rx,ry,rz,c,Object.assign({ax:HA},op||{}))};
   const PL0=o.race?null:o.hd=='pelt'?o.hv:(o.hd=='hoodface'&&o.hv=='antler')?'stag':null,PELT=PL0&&window.WPKM&&WPKM['hm_'+PL0]&&CHM.wmx?PL0:null,hd=PELT?'pelt':o.hd=='pelt'?'hoodface':o.hd,hv=PELT?PL0:o.hd=='pelt'?'antler':o.hv,GEARH=GEAR&&((hd=='rhood'||hd=='plague'||hd=='hoodface')||(hd=='hat'&&(hv=='point'||hv=='wide'||hv=='crook'||hv=='mitre'||hv=='star')))?(hd=='plague'?'plague':hd=='rhood'?(hv=='cowl'?'cowl':'rhood'):hd=='hoodface'?(hv=='cap'?'cap':'hoodface'):hv):null;
-  if(GEARH){const hc0=hcl,tri=col(o.trim)||tr,lens=col(o.ey)||kc('#9fd8c0'),msk=hd=='plague'?kc(hv=='bone'?'#d8ccb0':hv=='brass'?'#b08a3a':'#4a3a28'):hd=='hoodface'?mixc(hc0,kc('#2a2018'),.45):hc0;GRL.push({g:{rhood:0,cowl:1,hoodface:2,plague:3,cap:4,point:5,wide:6,crook:12,mitre:13,star:14}[GEARH],pal:[hc0,dk(hc0,.38),tri,kc('#9a9aa2'),kc('#e0d4b8'),lens,msk,hc0,hc0,hc0,hc0,hc0,hc0,hc0,hc0,hc0]})}
+  const NH=!!(NGR&&NGR.helm);if(GEARH&&!NH){const hc0=hcl,tri=col(o.trim)||tr,lens=col(o.ey)||kc('#9fd8c0'),msk=hd=='plague'?kc(hv=='bone'?'#d8ccb0':hv=='brass'?'#b08a3a':'#4a3a28'):hd=='hoodface'?mixc(hc0,kc('#2a2018'),.45):hc0;GRL.push({g:{rhood:0,cowl:1,hoodface:2,plague:3,cap:4,point:5,wide:6,crook:12,mitre:13,star:14}[GEARH],pal:[hc0,dk(hc0,.38),tri,kc('#9a9aa2'),kc('#e0d4b8'),lens,msk,hc0,hc0,hc0,hc0,hc0,hc0,hc0,hc0,hc0]})}
   /* the Blender-modelled full-face helm: great helms, sallets and anything dragon-forged */
   const GHd=G.Helm,DRG_=!!(GHd&&/Dragon|Drake|Wyrm/.test(GHd.nm||'')),
    /* forged helms modelled round the real head (fhelm.js): the great helm and sallet follow skull, jaw and chin, the open helm's cheek plates lie on the cheeks */
@@ -6469,11 +6472,11 @@ var HERO3D=(()=>{
    else if(hs=='pony'){for(let k=0;k<4;k++)HP(0,hy-.02-k*.035,-.074-k*.012,.018-k*.002,.024,.018-k*.002,hr)}
    else if(hs=='braid'){for(const sd of[-1,1])for(let k=0;k<5;k++)HP(sd*.05,hy-.05-k*.028,.01-k*.002,.012,.016,.012,k%2?hr:dk(hr,.8))}}}
   const hmC=hm,hm2=dk(hm,.6),HPn0=HP;
-  if(FHH){const acc=GHd?gc(GHd,'a'):tr,hornC=GHd&&GHd.th&&GHd.th.bone?kc('#e8dcc0'):mixc(dk(hmC,.8),acc,.25),glw=GHd&&GHd.th&&col(GHd.th.g),
+  if(FHH&&NH){}else if(FHH){const acc=GHd?gc(GHd,'a'):tr,hornC=GHd&&GHd.th&&GHd.th.bone?kc('#e8dcc0'):mixc(dk(hmC,.8),acc,.25),glw=GHd&&GHd.th&&col(GHd.th.g),
     pal=[hmC,kc('#07060a'),mixc(acc,hmC,.25),hornC,kc('#4a3222'),glw||acc];for(let q=6;q<16;q++)pal.push(hmC);
    GRL.push({pk:'fh',g:hv=='great'?0:hv=='sallet'?1:3,pal});if(hv=='horn'||(GHd&&GHd.th&&GHd.th.spk))GRL.push({pk:'fh',g:4,pal});
    if(glw&&(hv=='great'||hv=='sallet'))for(const sd of[-1,1])HP(sd*.03,.9475,.083,.012,.0028,.003,glw,{em:1})}
-  /* forged helms sit a size up from the skull, the way a padded helm does */
+  window.MUT=NH?1:0;/* forged helms sit a size up from the skull, the way a padded helm does */
   const HPK=(x,y,z,rx,ry,rz,c,op)=>HP(x*1.12,hy+(y-hy)*1.12,z*1.12,rx*1.12,ry*1.12,rz*1.12,c,op);
   if(DHM){const ct_=Math.cos(tilt),st_=Math.sin(tilt),HS=.93,HU=(x,y,z)=>{const y0=hy+y*HS-.9,zz=.004+z*HS;return U([x*HS,.9+y0*ct_-zz*st_,y0*st_+zz*ct_])},O=HU(0,0,0),X=HU(1,0,0),Y=HU(0,1,0),Z=HU(0,0,1);
    const Mx=[X[0]-O[0],Y[0]-O[0],Z[0]-O[0],X[1]-O[1],Y[1]-O[1],Z[1]-O[1],X[2]-O[2],Y[2]-O[2],Z[2]-O[2],O[0],O[1],O[2]];
@@ -6526,7 +6529,7 @@ var HERO3D=(()=>{
     HP(0,hy+.03,.074,.008,.008,.005,a,{em:.5})}
    else if(hd=='hat'&&!GEARH){HP(0,hy+(hv=='wide'?.06:.062),0,.07,.012,.072,a,{em:.06});if(v%2)HP(.05,hy+.12,-.03,.008,.06,.016,mixc(a,c,.3),{az:-.4,ax:HA-.3})}
    else if((hd=='rhood'||hd=='hoodface'||hd=='plague')&&!GEARH){HP(0,hy-.07,.06,.05,.008,.02,a,{em:.06});HP(0,hy-.075,.075,.011,.011,.006,GHm.th.gem?a:m,{em:.3});if(glw)for(const sd of[-1,1])HP(sd*.023,hy+.006,.068,.007,.005,.003,glw,{em:1})}}
-  if(o.mot&&window.MOTD)try{MOTD(o,{U,UP,UPn,HP,lean,t,hy,B,mv})}catch(_e){}
+  window.MUT=0;if(o.mot&&window.MOTD)try{MOTD(o,{U,UP,UPn,HP,lean,t,hy,B,mv})}catch(_e){}
   if(HSK){try{const tl=-(o.hunch||0)*.9+(a?-.06:0)+Math.sin(t*.8+id)*.03,hc_=HUL.hc||sk,bareT=bare,skc=sk;
    HUMSK({o,ab:o.abh?o:null,nh:o.abh?0:1,B,cL,sL,Yh,OY,ct:Math.cos(tl),st:Math.sin(tl),arms:HUL.arms,legs:o.float?[]:legs.map(L=>{const An=sh(L.An);return{sd:L.sd,H:sh(L.H),Kn:sh(L.Kn),An,toe:add(add(An,[L.sd*.004,-.034,0]),[0,0,.088])}}),
     pal:[skc,bareT?skc:cl,bareT?skc:slv,lgC,bt,hc_,kc('#ece6dc'),col(o.irs)||kc('#5a7aa0'),dk(hr,.75),mixc(skc,kc('#9a3a32'),.45),HUL.ls&&!bareT?slv:skc,skc,skc,skc,skc,skc],
@@ -26010,7 +26013,7 @@ var HERP={on:1,MY:[0,0,.0024,-.0019,-.0052,-.0004,-.0023],
 function HERFACE(o){let f=o.face|0;if(f>0&&f<7)return f;const s=String(o.hcls||o.sk||'');let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return 1+h%6}
 window.HERPNT=function(c,Bm,T1,hideT){const o=c.o;if(!HERP.on||!o||o.hero!==1&&!o.pnt||o.race||o.mannequin||o.abh||(window.CRW&&CRW.ps)||CREP.err)return false;
  const fem=c.sex=='f',f=HERFACE(o),hd='h'+(fem?'f':'m')+f,bd=fem?'hbf':'hbm',cl=fem?'hcf':'hcm',head=c.show.head;
- let hk=null,uc=0;if(c.hair&&head&&o.hairs!='bald'){hk=HERP.HAIR[o.hairs&&o.lk?o.hairs:c.hair]||'kshort';uc=hk=='khawk'||hk=='kswept'}
+ let hk=null,uc=0;if(c.hair&&head&&o.hairs!='bald'){hk=HERP.HAIR[o.hairs&&o.lk?o.hairs:c.hair]||'kshort';if(window.HGR&&HGR.hat&&['kshort','kcurls','khawk','kswept','kknot'].includes(hk))hk='kcrop';uc=hk=='khawk'||hk=='kswept'}
  const br=!fem&&head&&o.beard&&HERP.BEARD[o.beard]||null,need=[bd,cl];if(head)need.push(hd);if(hk)need.push(hk);if(uc)need.push('kcrop');if(br)need.push(br);
  let ok=true;for(const n of need)if(!HERP.has(n))ok=false;if(!ok)return false;
  const far=CHM.fr().hq<0,p=c.pal,sk=p[0],hc=c.hc||[.3,.2,.12],ir=p[7],HD_=window.HGR?HGR.hide:[],G=(...a)=>HERP.G(...a.filter(v=>!HD_.includes(v))),R=HERP.rat,D=(n,g,t,mc,B)=>CREDRAW('m_'+n,B||Bm,ir,g,mc,far,{kind:n[0]=='k'?7:n[1]=='n'?0:6,tint:t,hr:n[0]=='k'&&t===0?hc.map(v=>v*.72):hc}),st=R(sk,HERP.SK),bare=p[1]===p[0]||p[1]===c.pal[11],slv=p[10]!==p[0]&&!bare;
@@ -26524,7 +26527,7 @@ var HGR={on:1,L:[],hide:[],
  col:(v,d)=>typeof v=='string'&&v[0]=='#'?CHM.K(v):Array.isArray(v)?v:d,
  mix:(a,b,t)=>[0,1,2].map(i=>a[i]+(b[i]-a[i])*t)};
 /* what this hero wears that has a new piece; the drawing itself waits for the bones (GEARDRW) */
-window.GEARN=function(o,G,f){HGR.L=[];HGR.hide=[];HGR.skin=[];if(!HGR.on||o.float)return null;const s=o.sex=='f'?'f':'m',R={},K=CHM.K,C=HGR.col,
+window.GEARN=function(o,G,f){HGR.L=[];HGR.hide=[];HGR.skin=[];HGR.hat=0;if(!HGR.on||o.float)return null;const s=o.sex=='f'?'f':'m',R={},K=CHM.K,C=HGR.col,
   pm=C(o.pm,K('#8d939a')),cl=C(o.cl,K('#6a5a48')),tr=C(o.tr,K('#b08a3a')),lth=K('#4a3020'),M8=c=>[c[0]*.78,c[1]*.78,c[2]*.79],dye=g=>{const h=g&&g.th||{};return{m:C(h.m,pm),c:C(h.c,cl),l:C(h.l,lth),a:C(h.a,tr),g:C(h.g,C(h.a,tr))}},
   put=(n,d,g)=>HGR.L.push({n,d,g});
  const A=G.Armor,nm=A&&A.nm||'',k=f.plate?'aplate':f.bare?null:f.robe?'arobe':f.coat?'acoat':f.mail?'amail':A?'aleath':null;
@@ -26538,10 +26541,20 @@ window.GEARN=function(o,G,f){HGR.L=[];HGR.hide=[];HGR.skin=[];if(!HGR.on||o.floa
  P1('Shoulder','as',{});if(f.robe&&R.armor){if(G.Hands)R.hands=1}else P1('Hands','ah',{'*':'glove',gaunt:'gaunt',bracer:'bracer',wrap:'wrap'});if(f.robe&&R.armor)R.legs=1;else P1('Legs','al',{});
  const ls=G.Legs&&G.Legs.sh;for(const e of HGR.L)if(e.n=='allegging'&&f.coat)e.g=[1];
  const ft=P1('Feet','af',{'*':'boot',sabaton:'sabaton',boot:'boot',tread:'tread',slipper:'slipper',sandal:'sandal'});if(ft){if(R.legs&&!f.robe&&(ls=='greave'||ls=='legplate')&&(ft=='afboot'||ft=='aftread'))HGR.L[HGR.L.length-1].g=[1];HGR.hide=HGR.hide.concat(5);if(ft=='afsandal'||ft=='afslipper')HGR.skin=[5]}
+ /* the head */
+ {const H=G.Helm,hd=o.hd,hv=o.hv||'',d=dye(H),nm_=H&&H.nm||'',th=H&&H.th||{},v=H?H.v|0:9;let n=null;const add=[];d.m=C(o.hm,C(th.m,K('#b5bec7')));d.a=C(th.a,C(o.trim,tr));const hc=C(o.hcl,cl);
+  if(hd=='helm'){if(!/Dragon|Drake|Wyrm/.test(nm_)){n=hv=='great'?'aegreat':hv=='sallet'?'aesallet':'aeopen';if(hv=='horn'||th.spk)add.push('aehorns');if(o.wings||v==3&&!th.spk&&hv!='horn')add.push('aewings');else if(v<=1&&!th.spk&&hv!='horn')add.push('aecrest')}}
+  else if(hd=='rhood')n=hv=='cowl'?'aecowl':'aehood';else if(hd=='hoodface')n=hv=='cap'?'aecap':hv=='antler'?null:'aemask';else if(hd=='plague')n='aeplague';else if(hd=='hat')n=hv=='point'?'aepoint':hv=='wide'?'aewide':null;else if(hd=='circ')n=hv=='gem'?'aecirc':hv=='laurel'?'aelaurel':H?'aebone':null;
+  if(n&&HGR.has(n)){if(n=='aelaurel')d.c=th.mot||th.gem?d.a:C(th.pat?'#6aa888':'#5f9a3a',d.c);else if(hd!='helm'&&hd!='circ')d.c=hc;if(n=='aewide'){d.l=hc;d.c=d.a}if(n=='aeplague')d.l=K(hv=='bone'?'#d8ccb0':hv=='brass'?'#b08a3a':'#4a3a28');if(n=='aemask')d.l=HGR.mix(hc,K('#2a2018'),.55);if(n=='aecowl')d.l=HGR.mix(hc,K('#1a1420'),.4);if(o.ey&&!th.g&&hd=='plague')d.g=C(o.ey,d.g);if(add[0]=='aecrest')d.c=C(o.plume,C(th.c,K('#a03020')));put(n,d,/^ae(hood|cowl|mask|plague)$/.test(n)&&(R.shoulder&&/mantle|shawl/.test(G.Shoulder.sh))?[1]:null);for(const q of add)if(HGR.has(q))put(q,d,null);R.helm=1;HGR.hat=hd=='hat'||n=='aecap'||n=='aeopen'}}
  for(const e of HGR.L){const g=e.n.slice(0,2)=='as'?G.Shoulder:e.n.slice(0,2)=='al'?G.Legs:null;/* a mantle of hide or cloth, breeches and skirts of whatever they are cut from */
   if(g&&(e.n=='asmantle'||e.n=='assmantle')&&g.gw!='c')e.d.c=e.d.l}
  return R};
 window.GEARDRW=function(c,Bm){const L=HGR.L;if(!L.length)return;HGR.L=[];const far=CHM.fr().hq<0;for(const e of L){const d=e.d;CREDRAW('m_'+e.n,Bm,d.g,e.g?HERP.G(...e.g):null,4.2,far,{kind:8,tint:d.m.map(v=>v*.78),dy:[d.c,d.l,d.a.map(v=>v*.82)]})}};
+/* the cape hangs on nine bones: C = where each of them is */
+window.CAPEDRW=function(C,U,B,cc,ct,tuck,o){const O=U([0,0,0]),ax=v=>{const a=U(v);return[a[0]-O[0],a[1]-O[1],a[2]-O[2]]},X=ax([B,0,0]),Bm=[],col=HGR.col;
+ for(let k=0;k<9;k++){const c=C[k],r=[0,.8-.06625*k,-.105];let Y,Z;if(!k){Y=ax([0,1,0]);Z=ax([0,0,B])}else{const a=C[k-1],b=C[Math.min(8,k+1)],n=k<8?2:1,d=[a[0]-b[0],a[1]-b[1],a[2]-b[2]],l=Math.hypot(...d)||1e-4,y=d.map(v=>v/l);Y=y.map(v=>v*l/(n*.06625));const z=[X[1]*y[2]-X[2]*y[1],X[2]*y[0]-X[0]*y[2],X[0]*y[1]-X[1]*y[0]],m=Math.hypot(...z)||1;Z=z.map(v=>v/m*B)}
+  const M=[X[0],Y[0],Z[0],X[1],Y[1],Z[1],X[2],Y[2],Z[2]];Bm.push([...M,c[0]-(M[1]*r[1]+M[2]*r[2]),c[1]-(M[4]*r[1]+M[5]*r[2]),c[2]-(M[7]*r[1]+M[8]*r[2])])}
+ const a=ct||cc.map(v=>v*.62),mt=CHM.K('#9a8a5a');return CREDRAW('m_acape',Bm,col(o.gem,CHM.K('#d8a040')),HERP.G(...(tuck?[1]:[1,2])),4.2,CHM.fr().hq<0,{kind:8,tint:mt,dy:[cc,cc.map(v=>v*.6),a.map(v=>v*.85)]})};
 {const f=window.wmxT||wmxT;wmxT=function(){return window.MUT?true:f.apply(this,arguments)};window.wmxT=wmxT}
 
 
