@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.26.0
+
+- **Hair, beards and moustaches are made of strands now.** All ten hairstyles and five beards were rebuilt. They grow out of the skin and thin out at the hairline instead of sitting on top like clay, and light runs along the hair.
+- Beards follow the jaw, moustaches follow the lip, and long beards and plaits fall in front of the collar instead of being cut off by it.
+- Plaits are really plaited, and horse tails and topknots are gathered properly.
+
 ## 3.25.0
 
 - **Shields are held properly.** A shield now lies flat on the forearm with a leather strap below the elbow and a bound grip bar in the fist, and the arm carries it across the body.
