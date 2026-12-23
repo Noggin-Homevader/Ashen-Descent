@@ -2,6 +2,18 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.31.0
+
+**Heroes, remade from the head down.**
+
+- Proportions: heads now fit the bodies, and helmets, hoods and hats are cut to a normal size and sit on the head properly.
+- Faces: twelve new faces with real skin, pores, stubble, lips, brows and lashes grown hair by hair, deeper-set wet eyes, and light that softens through skin.
+- Hair and beards: thousands of fine strands rooted in the scalp and jaw, fitted to every face. They move: hair trails when you run, swings when you stop, and rests on the shoulders. New style: Swept fringe.
+- Bodies wear the same skin, with muscle, veins and body hair.
+- Circlets: worn ones lie on the brow. New ones float around the head: a ring of shards, turning rune rings, and a broken crown.
+
+**Smoother play.** Your playtest showed the graphics card falling behind, not the game code. The picture now adjusts its resolution by itself to hold the frame rate, and text stays sharp.
+
 ## 3.30.0
 
 **A new raid: Ashkaroth, the Sun-Eater.** A scorpion the size of a temple, with the swallowed sun burning in its tail. Open it at the War Table once you have beaten the Floor 20 Guardian.
