@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.23.0
+
+The new town quarters now have something to do. Buy from the Lantern Market stalls, whose stock changes with every town. Fish from the harbour pier, with eleven kinds of fish and a best length to beat for each. Sell your catch or have Hob cook it into longer-lasting meals. Hand over materials for the harbour's cargo orders to earn Cinders and rarer goods.
+
 ## 3.22.0
 
 Six classes have a new second element, with their skills renamed and restyled to match: Berserker (Fire), Red Mage (Primal), Spellblade (Blade), Stormcaller (Water), Green Mage (Water) and Hearthkeeper (Earth). Every role still covers all thirteen elements, and no two classes share the same pair. Skills you have learned stay learned.
