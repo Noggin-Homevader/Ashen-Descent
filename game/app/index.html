@@ -25872,4 +25872,60 @@ window.PLOTTREES=function(put){T4.obs.push(...PLT.obs);const ex=townTh().ex||'_'
  for(const v of[-1,1]){put(c.X(210),c.Z(v*143),{sp:yw,kind:'none',s:.72,v:v>0?1:0});put(c.X(424),c.Z(v*146),{sp:dk,kind:'none',s:.84,v:v>0?2:1,r:v})}};
 
 
+/* ==== mod 99zzw_folk.js ==== */
+/* ================= 3.17.0 GOBLINS, SKELETONS AND SPIDERS REMADE =================
+   Second batch at the Abomination's level of detail (cre/folk.py). Goblins and skeletons stand on the hero's own bones, so
+   they hold and swing every weapon the way a player does; their casters wear robes of their own. The spider keeps its rig.
+   Meaner too: goblins lob fire pots and take heart in numbers, skeletons throw bone shards, spiders leap. */
+var FOLK={on:1,cur:0,
+ K:{goblin:{nm:'m_goblin',gc:'#ffd84a',mc:4.2,hv:0,bulk:1,sc:1.1,legs:1,kd:0,hunch:.17},goblinm:{nm:'m_goblinm',gc:'#a8ff6a',mc:4.2,hv:0,bulk:1,sc:1.1,legs:1,kd:0,hunch:.14},
+  skel:{nm:'m_skel',gc:'#7ad8ff',mc:4.4,hv:0,bulk:1,sc:1.12,legs:1,kd:0,hunch:.05},skelm:{nm:'m_skelm',gc:'#b58aff',mc:4.2,hv:0,bulk:1,sc:1.14,legs:1,kd:0,hunch:.04}},
+ T:{goblin:[[1,1,1],[1.08,1,.86],[.82,.98,1.0],[1.2,1.1,1.0]],skel:[[1,1,1],[1.1,1.04,.92],[.78,.74,.72],[.92,1.02,.9]]},
+ has:n=>!!(window.CREPK&&CREPK[n])&&CREP_init()&&!!CREP_tex(n),
+ hash:e=>Math.abs(Math.sin((e&&e.id||0)*91.7+(e&&e.mh||0)*.37+(e&&e.r||0)*7.1)*43758.5)%1,
+ tint(k,o,e){const L=FOLK.T[k=='goblinm'?'goblin':k=='skelm'?'skel':k];let t=L[Math.floor(FOLK.hash(e)*L.length)%L.length];if(e&&e.vr&&e.vr.pal){const a=CHM.K(e.vr.pal.a),m=(a[0]+a[1]+a[2])/3||.1;t=a.map(v=>.55+.6*v/m)}return t},
+ draw(k,o,st,e){const c=FOLK.K[k];if(!FOLK.on||!c||!window.HERO3D||!FOLK.has(c.nm))return false;
+  const q={race:'abom',abh:1,cre:k,st,bare:1,hero:0,sex:'m',sk:'#444444',gl:'#444444',glm:'#444444',cl:'#444444',cl2:'#444444',ey:'#ffffff',bulk:1,hunch:c.hunch,gcol:o.ey&&o.bone?o.ey:e&&e.vr&&e.vr.pal?e.vr.pal.c:null,tint:FOLK.tint(k,o,e),shield:o.shield,shieldc:o.shieldc};
+  const s=(o.bd&&o.bone?Math.max(1,Math.min(1.5,o.bd/1.0)):1),z=c.sc*(s>1.2?s*.9:1);CHM.wsc(z);FOLK.cur=1;try{HERO3D(q,st)}finally{FOLK.cur=0;CHM.wsc(1/z)}return q._ok!==false}};
+(function hook(){if(typeof CEL=='undefined'||typeof MON3D=='undefined'||typeof SKEL=='undefined'||!window.HANDDRAW||typeof CRIG=='undefined'||!window.BEAST3D||!window.SPIDER3D){setTimeout(hook,350);return}
+ Object.assign(CEL.k,FOLK.K);
+ const err=e=>{if(!FOLK.e1){FOLK.e1=1;console.warn('folk',e)}};
+ {const h=HANDDRAW;window.HANDDRAW=HANDDRAW=function(){if(FOLK.cur)return true;return h.apply(this,arguments)}}
+ {const m=MON3D;window.MON3D=MON3D=function(o,st,e){if(o&&o.rsg=='goblin'&&!o.crown)try{if(FOLK.draw(o.robe?'goblinm':'goblin',o,st,e))return true}catch(x){err(x)}return m.apply(this,arguments)}}
+ {const s=SKEL;window.SKEL=SKEL=function(o,st,e){try{if(o&&!(e&&e.boss)&&FOLK.draw(o.robe||st&&st.wt=='staff'?'skelm':'skel',o,st,e))return}catch(x){err(x)}return s.apply(this,arguments)}}
+ /* ---- the spider: the same bones, a slower and heavier tread, jaws that never rest ---- */
+ const old=BEAST3D.spider,I=CRIG.idx(SPB);
+ BEAST3D.spider=function(o,st){if(o.pk||!FOLK.on||!FOLK.has('m_spider'))return old.apply(this,arguments);
+  const T=(st.t||Date.now())/1000,mv=st.mv||0,ph=st.ph||0,id=st.id||0,at=Math.min(1,st.gat||0),dead=st.dead,e=window.CURE,P_=SPB.map(()=>[0,0,0,1]),L=e&&e._lp,air=L&&L.t>=L.w?1:0,cr=L&&!air?Math.min(1,L.t/L.w):0;
+  const atk=at>0?Math.min(1,at*2+.4):0,mvA=Math.max(mv,atk*.4),phA=ph*1.4+(atk?T*6:0),by=Math.sin(T*2.1+id)*.007+Math.abs(Math.sin(phA*1.25))*mvA*.012-cr*.07;
+  for(const[sd,S]of[[1,'L'],[-1,'R']])for(let k=0;k<4;k++){const g=((k%2)^(sd>0?0:1)),p=phA+(g?Math.PI:0)+(3-k)*.3,G=GAITS(p,.62),s=G[0],lf=G[1]*mvA,u=I['u'+S+k],l=I['l'+S+k];
+   P_[u][0]=-s*mvA*.32*(k<2?1:-1)*sd+Math.sin(T*1.1+k*1.3+id)*.03;P_[u][2]=sd*(lf*.34+cr*.20-air*(k<2?-.55:.25));P_[l][2]=-sd*(lf*.15+cr*.30+air*(k<2?.1:.5));
+   if(k<2&&at>0){const q=Math.sin(T*13+k*1.7+(sd>0?0:1.2));P_[u][2]+=sd*(k?at*.28:at*.85)*(.78+.22*q);P_[l][2]+=sd*at*.35*(.6+.4*q);P_[u][0]+=q*.10*atk}
+   /* one leg taps the ground, testing it */if(mv<.1&&!at&&k==0&&sd==(Math.floor(T*.23+id)%2?1:-1)){const w=Math.max(0,Math.sin(T*1.45+id))**6;P_[u][2]+=sd*w*.35;P_[l][2]+=sd*w*.25}}
+  P_[0][1]=-at*.24-air*.18;P_[I.abd][0]=Math.sin(T*.9+id)*.07;P_[I.abd][1]=Math.sin(T*2.1+id)*.05+at*.12-air*.35+cr*.12;
+  for(const[n,sd]of[['chelL',1],['chelR',-1]]){P_[I[n]][2]=sd*(.05+Math.max(0,Math.sin(T*2.6+id*2+sd))*.10+at*.30+atk*Math.max(0,Math.sin(T*16))*.22);P_[I[n]][1]=-at*.35-air*.4}
+  let ty=0;if(dead!==undefined){const d=Math.min(1,dead*1.5);ty=-d*.13;for(const[sd,S]of[[1,'L'],[-1,'R']])for(let k=0;k<4;k++){P_[I['u'+S+k]][2]=sd*d*(1.0+.1*k);P_[I['l'+S+k]][2]=-sd*d*(1.7-.1*k);P_[I['u'+S+k]][0]*=1-d}}
+  const B=CRIG.pose(SPB,P_,[0,by+ty,0]);st._B=B;st._BN=SPB;st._K=[1,1,1,0];const k=1.3;for(const m of B)for(let i=0;i<12;i++)m[i]*=k;
+  const h=FOLK.hash(e),nat=[[1,1,1],[.72,.68,.72],[1.35,1.05,.72],[1.2,1.15,1.05]][Math.floor(h*4)%4];
+  CREDRAW('m_spider',B,CHM.K(o.ey||'#ff5a3a'),null,4.4,CHM.fr().hq<0,{tint:e&&e.vr?CRTINT(o.cl||'#4a3a52','#4a3a52'):nat})};
+})();
+/* ---- meaner ---- */
+{const _r=RSK;RSK=window.RSK=function(e,d,dx,dy,dt){const r=e.race;if((r!='goblin'&&r!='skeleton'&&r!='spider')||e.dead||e.boss)return _r.apply(this,arguments);
+ if(e._gu>0){e._gu-=dt;if(e._gu<=0)e.sp/=1.15}
+ if(e._lp){const S=e._lp;S.t+=dt;if(S.t<S.w){if(e.st>0){e._lp=null;e.jz=0;return false}return true}const u=Math.min(1,(S.t-S.w)/S.a);if(!S.go){S.go=1;S.sx=e.x;S.sy=e.y}e.x=S.sx+(S.tx-S.sx)*u;e.y=S.sy+(S.ty-S.sy)*u;e.jz=Math.sin(u*Math.PI)*44;
+  if(u>=1){e._lp=null;e.jz=0;shake(1.5);burst(e.x,e.y,12,'#8a7a5a',120,.35,2);mpEach(()=>{if(dist(e,P)<e.r+34){P.slw=Math.max(P.slw||0,1.4);P.dsrc={e,how:'venom'};P.dot=4;P.dtd=Math.max(1,Math.round(e.dm*.13));P.dtc='#a8e04a'}})}return true}
+ if(e._th){const S=e._th;S.t+=dt;if(e.st>0){e._th=null;return false}if(S.t>=S.w){e._th=null;if(S.k=='bone'){for(const a of e.t=='brute'?[-.4,-.2,0,.2,.4]:[-.24,0,.24]){const v=LV(e,d,250),c=Math.cos(a),s=Math.sin(a);PR.push({x:e.x+dx*e.r*.6,y:e.y+dy*e.r*.6,vx:v.vx*c-v.vy*s,vy:v.vx*s+v.vy*c,f:'e',src:e,k:e.dm*.45,life:1.8,ty:'Death',sz:4.5,c:'#e8dcc0'})}burst(e.x+dx*e.r,e.y+dy*e.r,8,'#e8dcc0',110,.35,2)}}return true}
+ const old=()=>_r.apply(this,arguments);if(e.wu>0||e.st>0||e.dsh>0||e.dw>0||e.tn>0||e.at>0)return old();
+ e._xc=(e._xc==null?R(2.5,8):e._xc)-dt;if(e._xc>0||(DGG&&!e.los))return old();const cast=e.t=='mage'||e.t=='cleric';
+ if(r=='goblin'&&!cast){const g=E.filter(o=>o.race=='goblin'&&!o.dead&&dist(o,e)<240);
+  if(g.length>2&&!(e._gu>0)&&d<330){for(const o of g){o._xc=Math.max(o._xc||0,R(4,9));if(!(o._gu>0)){o.sp*=1.15;o._gu=6}}e._xc=R(9,13);FT.push({x:e.x,y:e.y-e.r-16,t:.9,s:'Get \'em!',c:'#c8e06a'});return old()}
+  if(d>110&&d<300){e._xc=R(8,12);const w=.95,a=R(0,6.28),k=R(0,26);ZN.push({x:P.x+Math.cos(a)*k,y:P.y+Math.sin(a)*k,t:w,r:46,src:e,t0:Date.now(),dm:e.dm*.9});burst(e.x+dx*e.r,e.y+dy*e.r,6,'#ff9a3a',80,.3,2);e._th={t:0,w:.35,k:'pot'};FT.push({x:e.x,y:e.y-e.r-14,t:.7,s:'Fire pot!',c:'#ff9a4a'});return true}}
+ if(r=='skeleton'&&!cast&&d>70&&d<260){e._xc=R(7,11);e._th={t:0,w:.4,k:'bone'};FT.push({x:e.x,y:e.y-e.r-14,t:.6,s:'Bone shards!',c:'#e8dcc0'});return true}
+ if(r=='spider'&&d>80&&d<250){let tx=P.x-dx*10,ty=P.y-dy*10,ok=true;for(let i=1;i<=9;i++)if(DGG&&cellAt(e.x+(tx-e.x)*i/9,e.y+(ty-e.y)*i/9)!=0){ok=false;break}e._xc=R(6,9);if(!ok)return old();e._lp={t:0,w:.45,a:.42,sx:e.x,sy:e.y,tx,ty};ZN.push({x:tx,y:ty,t:.87,r:e.r+26,src:e,t0:Date.now(),dm:e.dm*1.05});FT.push({x:e.x,y:e.y-e.r-14,t:.6,s:'Pounce!',c:'#ffb070'});return true}
+ return old()}}
+{const _d=deathE;deathE=window.deathE=function(e){if(e&&e._lp){e._lp=null;e.jz=0}return _d.apply(this,arguments)}}
+/* the painted models a floor needs are fetched as the floor is made, not when the first monster steps into view */
+{const N={wolf:['m_wolf'],bat:['m_bat'],croc:['m_croc'],spider:['m_spider'],goblin:['m_goblin','m_goblinm'],skeleton:['m_skel','m_skelm']};window.CREPRE=N;const _s=spawn;spawn=window.spawn=function(){const r=_s.apply(this,arguments);try{if(!camp&&window.CREPK&&CREP_init())for(const k of new Set(E.map(e=>e.race)))for(const n of N[k]||[])if(CREPK[n])CREP_tex(n)}catch(e){}return r}}
+
+
 </script></body></html>
