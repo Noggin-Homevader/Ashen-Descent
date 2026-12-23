@@ -4962,7 +4962,7 @@ function mpPush(force){
  if(!MP.room||!P||!started)return;
  const eq=JSON.stringify(mpEq()),eqc=eq!==MP.lastEq;if(eqc)MP.lastEq=eq;
  const pa=MP.party,pp=mpPartyPeers();
- const L={v:1,fc:socCode(),n:mpNick(),cls:P.cls,sn:P.sub&&P.sub.n||'',lv:P.lv,sh:window.SHOPIN?SHOPIN.id:'',sx:window.SHOPIN?Math.round(P.x):0,sy:window.SHOPIN?Math.round(P.y):0,cp:camp?1:0,fl:camp?0:fl,x:camp?Math.round(window.SHOPIN?SHOPIN.ox:P.x):0,y:camp?Math.round(window.SHOPIN?SHOPIN.oy:P.y):0,fy:+(P._yaw||0).toFixed(2),sx:P.sex=='f'?'f':'m',pc:pa?pa.code:null,po:pa&&pa.open?1:0,pn:pa?pa.name:null,pm:pa?pp.length:0,ph:pa&&pa.host?1:0};
+ const L={v:1,fc:socCode(),n:mpNick(),cls:P.cls,sn:P.sub&&P.sub.n||'',lv:P.lv,sh:window.SHOPIN?SHOPIN.id:'',sx:window.SHOPIN?Math.round(P.x):0,sy:window.SHOPIN?Math.round(P.y):0,cp:camp?1:0,fl:camp?0:fl,x:camp?Math.round(window.SHOPIN?SHOPIN.ox:P.x):0,y:camp?Math.round(window.SHOPIN?SHOPIN.oy:P.y):0,fy:+(P._yaw||0).toFixed(2),sx:P.sex=='f'?'f':'m',lk:window.LOOKS?LOOKS(P.look):'',pc:pa?pa.code:null,po:pa&&pa.open?1:0,pn:pa?pa.name:null,pm:pa?pp.length:0,ph:pa&&pa.host?1:0};
  const key=JSON.stringify(L);
  if(force||key!==MP.lastL||eqc){MP.lastL=key;const patch=Object.assign({},L);if(eqc||force)patch.eq=JSON.parse(eq);MP.room.presence(patch).catch(()=>{})}
  if(pa&&pa.rm){const live=MP.log.reduce((a,x)=>a+x[1],0)/4;const Q={v:1,n:mpNick(),cls:P.cls,lv:P.lv,x:MP.run?Math.round(P.x):0,y:MP.run?Math.round(P.y):0,ar:MP.run?1:0,gt:MP.gt?1:0,hp:Math.max(0,Math.round(P.hp)),mh:Math.round(mxh()),mp:Math.max(0,Math.round(P.mp)),mm:Math.round(mxm()),dm:Math.round(MP.dmg),dps:Math.round(live),fl:camp?0:fl,cp:camp?1:0,ho:pa.host?1:0,j:pa.j,mn:mpMinOut(),sp:(window.SUPF?SUPF():0),hr:(typeof hotOn=='function'&&hotOn())?1:0,sb:window.HFXSB?HFXSB():0,bv:window.BUFBITS?BUFBITS():0};
@@ -5130,8 +5130,8 @@ function MPchars(t){
  for(const k in MP.av){
   const a=MP.av[k],d=a.d;if(!d||d.cp!=1)continue;
   a.x+=(a.tx-a.x)*.2;a.y+=(a.ty-a.y)*.2;
-  let eq=MP.lk[k];const sig=JSON.stringify(d.eq||0)+(d.sx||'');
-  if(!eq||eq.sig!==sig){let lk=null;try{const c=String(d.cls||'');if(CL[c]){const e=mpSan(d.eq);lk=lookOf(c,e,String(d.sn||'').slice(0,30));if(lk)lk.o.sex=d.sx=='f'?'f':'m'}}catch(e){lk=null}eq=MP.lk[k]={sig,lk}}
+  let eq=MP.lk[k];const sig=JSON.stringify(d.eq||0)+(d.sx||'')+(d.lk||'');
+  if(!eq||eq.sig!==sig){let lk=null;try{const c=String(d.cls||'');if(CL[c]){const e=mpSan(d.eq);lk=lookOf(c,e,String(d.sn||'').slice(0,30));if(lk){lk.o.sex=d.sx=='f'?'f':'m';if(d.lk&&window.LOOKP)LOOKAP(lk.o,LOOKP(d.lk,d.sx),d.eq)}}}catch(e){lk=null}eq=MP.lk[k]={sig,lk}}
   if(!eq.lk)continue;
   const lk=eq.lk,st=chSt(a,a.x,a.y,undefined,undefined,true);Object.assign(st,lk.st);st.bow=!!(st.wt&&st.wt.endsWith('bow'));
   CHM.setF(a.x,0,a.y,54,a._yaw,0,0,null,lk.em);(window.HERO3D||CHM.human)(lk.o,st);
@@ -5275,7 +5275,7 @@ setInterval(window.MPNET=()=>{try{const r=MP.run;if(!r)return;
  else{mpFlushDmg();if(r.ask.length&&r.sn%1==0){mpEmit('evt',{k:'ask',n:r.ask.slice(0,20)});r.ask=[]}}
  r.sn=(r.sn||0)+(r.host?0:1)}catch(e){mpErr(e)}},100);
 /* ---------- ally rendering ---------- */
-function mpLookFor(peer){const a=MP.av[peer];if(!a||!a.d)return null;const d=a.d;let eq=MP.lk[peer];const sig=JSON.stringify(d.eq||0)+(d.sx||'');if(!eq||eq.sig!==sig){let lk=null;try{const c=String(d.cls||'');if(CL[c]){lk=lookOf(c,mpSan(d.eq),String(d.sn||'').slice(0,30));if(lk)lk.o.sex=d.sx=='f'?'f':'m'}}catch(e){lk=null}eq=MP.lk[peer]={sig,lk}}return eq.lk}
+function mpLookFor(peer){const a=MP.av[peer];if(!a||!a.d)return null;const d=a.d;let eq=MP.lk[peer];const sig=JSON.stringify(d.eq||0)+(d.sx||'')+(d.lk||'');if(!eq||eq.sig!==sig){let lk=null;try{const c=String(d.cls||'');if(CL[c]){lk=lookOf(c,mpSan(d.eq),String(d.sn||'').slice(0,30));if(lk){lk.o.sex=d.sx=='f'?'f':'m';if(d.lk&&window.LOOKP)LOOKAP(lk.o,LOOKP(d.lk,d.sx),d.eq)}}}catch(e){lk=null}eq=MP.lk[peer]={sig,lk}}return eq.lk}
 function MPdg(vis){if(!MP.run)return;for(const k in MP.gh){const g=MP.gh[k];if(!g.in||!vis(g.x,g.y,30))continue;const lk=mpLookFor(k);if(!lk)continue;const pp=g.t0&&g.ad?(performance.now()-g.t0)/1000/g.ad:2,an=pp>=0&&pp<1,cat=g.am||'melee',aa=an?AA(cat,pp):[0,0,0],st=chSt(g,g.x,g.y,an?g.face.x:undefined,an?g.face.y:undefined,true);Object.assign(st,lk.st);st.bow=!!(st.wt&&st.wt.endsWith('bow'));st.cast=an&&cat!='melee'&&!st.bow?1:0;if(window.CGPARTY)CGPARTY(g,st,an?pp:-1,cat);if(an&&st.wt){const wa=WA(st.wt,cat,pp,g.cmb);st.atk={sw:wa?wa[0]:0,wa}}const fa=Math.sin(g._yaw||0),fb=Math.cos(g._yaw||0);CHM.hq(AHQ(g));CHM.setF(g.x+fa*aa[0]*.8,Math.max(0,-aa[1]*.4),g.y+fb*aa[0]*.8,54,g._yaw,0,0,null,lk.em);(window.HERO3D||CHM.human)(lk.o,st)}}
 function MPlabels(g){
  g.save();g.textAlign='center';
@@ -26015,6 +26015,138 @@ window.HERPNT=function(c,Bm,T1,hideT){const o=c.o;if(!HERP.on||!o||o.hero!==1&&!
  if(hk)D(hk,null,ht,4.3,H2);if(uc)D('kcrop',null,R(hc,HERP.HR,.72),4.3,H2);
  if(br){const M=Bm[1].slice(),d=HERP.MY[f];M[9]+=M[1]*d;M[10]+=M[4]*d;M[11]+=M[7]*d;D(br,null,ht,4.3,[T1,M])}
  return true};
+
+
+/* ==== mod 99zzzb_create.js ==== */
+/* ================= 3.21.0 MAKING A HERO =================
+   The person first, the calling second. "Your hero" shapes a face, hair, beard, colours and build on a live 3D figure;
+   "Choose your calling" then shows that same hero dressed as each class. The look is saved with the hero, shown to other
+   players, and can be changed later from Options in town. */
+var CRE={on:0,step:0,L:null,yaw:.35,ty:.35,z:0,tz:0,cls:null,i:0,role:'T',img:{},q:[],edit:0};
+var HLK={
+ SK:['#f6dcc6','#f0cfae','#e8c09a','#dcae84','#c99468','#b07a50','#94623e','#7a4c30','#5e3824','#46291b','#d8c4c8','#a8b4a0'],
+ HR:['#15110f','#2b1c14','#4a2f1e','#6e4527','#94602f','#b98a48','#d9b56c','#efe0b0','#8a3418','#b8501e','#8c8a86','#dcd9d2','#3a4a78','#6a2a5a','#2f5a4a'],
+ IR:['#5a3820','#8a6230','#6e8a3c','#3f7d4a','#4f8fb4','#7aa8d0','#8a96a4','#6a5aa8','#b07a20','#a03028','#58c8b8','#d8d8e0'],
+ HS:[['short','Tousled'],['crop','Cropped'],['swept','Swept back'],['hawk','Hawk'],['curls','Curls'],['bob','Chin length'],['long','Long'],['pony','Horse tail'],['braid','Plait'],['knot','Topknot'],['bald','Shaved']],
+ BD:[['','None'],['short','Trimmed'],['full','Full'],['braid','Plaited'],['goat','Goatee'],['must','Moustache']],
+ BU:[['Lean',.92],['Even',1],['Broad',1.09]],
+ FN:{m:['Steady','Bold','Keen','Veteran','Brawler','Weathered'],f:['Fair','Proud','Keen','Veteran','Fierce','Freckled']}};
+var CALLING={"Berserker":'Trades safety for speed. The closer to death, the harder the axe falls.',"Guardian":'A wall of earth and iron that dares everything to swing at it.',"Skald":'Sings the war-line forward and mends it between verses.',"Ironclad":'Frozen plate, patient blade. Slows whatever reaches it.',"Red Mage":'Burns the front rank and buries the second.',"Green Mage":'Grows wounds shut and puts wind at the party\u2019s back.',"Black Mage":'Drowns foes in dark water from a safe distance. Fragile up close.',"White Mage":'Steady light, cool frost. The healer others are measured by.',"Tidebinder":'Drags enemies under and drinks back what they lose.',"Spellblade":'Steps in on the wind and strikes with lightning in the steel.',"Assassin":'Marks one target, vanishes, and finishes it from behind.',"Trickster":'Never where the blow lands. Cuts, feints and is gone.',"Duskwarden":'Holds the enemy\u2019s eye while standing half in shadow.',"Hexweaver":'Unpicks the enemy with hexes and stitches allies back together.',"Crusader":'Holy fire on a shield. Draws the fight in and burns it.',"Warden":'Consecrates the ground it stands on and will not leave it.',"Inquisitor":'Passes judgement at range with light and arcane law.',"Hearthkeeper":'Keeps a warm fire going that heals whoever stands near.',"Hunter":'Knows the ground, the wind and where the arrow will be needed.',"Stormcaller":'Every arrow brings weather with it.',"Beastwarden":'Fights shoulder to shoulder with a beast and takes the hits for it.',"Windwalker":'Light feet, quick arrows and a breeze that lifts the wounded.',"Lich":'Raises the dead, freezes the living.',"Plaguebearer":'Wades in with a scythe and lets the rot do the holding.',"Rimeseer":'Wards allies in frost and lets cold water close their wounds.',"Soulbinder":'Ties souls together so no one falls alone.',"Spiritcaller":'Calls river spirits to heal, shield and wash away harm.',"Warchanter":'Drums the party faster and louder until the enemy breaks.',"Earthshaker":'Splits the floor open, then calls the storm into the crack.',"Stormwall":'Stands in the lightning and passes it on to whoever strikes.',"Stonemender":'Sets broken things like stone: slowly, and for good.'};
+function LOOKDEF(){return{x:window.KSEX=='f'?'f':'m',f:1,s:2,h:2,hs:0,b:0,i:4,w:1,hl:1}}
+function LOOKSAN(L){if(!L||typeof L!='object')return null;const n=(v,m,d)=>{v=Math.round(+v);return v>=0&&v<m?v:d};return{x:L.x=='f'?'f':'m',f:1+n((L.f|0)-1,6,0),s:n(L.s,HLK.SK.length,2),h:n(L.h,HLK.HR.length,2),hs:n(L.hs,HLK.HS.length,0),b:n(L.b,HLK.BD.length,0),i:n(L.i,HLK.IR.length,4),w:n(L.w,3,1),hl:n(L.hl,2,1)}}
+/* the look as a few characters, for other players */
+function LOOKS(L){return L?[L.f,L.s,L.h,L.hs,L.b,L.i,L.w,L.hl].join('.'):''}
+function LOOKP(s,sex){if(typeof s!='string'||!/^\d+(\.\d+){7}$/.test(s))return null;const a=s.split('.').map(Number);return LOOKSAN({x:sex,f:a[0],s:a[1],h:a[2],hs:a[3],b:a[4],i:a[5],w:a[6],hl:a[7]})}
+/* put a chosen look on a hero; eq says whether a helm hides the head by right */
+function LOOKAP(o,L,eq){if(!L||!o)return o;o.lk=1;o.sex=L.x;o.face=L.f;o.sk=HLK.SK[L.s];o.hr=HLK.HR[L.h];o.irs=HLK.IR[L.i];o.hairs=HLK.HS[L.hs][0];o.beard=L.x=='f'?'':HLK.BD[L.b][0];o.bd=(o.bd||1)*HLK.BU[L.w][1];if(L.hl&&!(eq&&eq.Helm)){o.hd='bare';o.ani=0;delete o.hv;delete o.ey}if(CRE.tint){const a=CRE.tint,k='#000000';o.cl=mx(mx(a,k,.42),o.cl||a,.22);o.cl2=mx(mx(a,k,.66),o.cl2||a,.2);o.sash=mx(a,k,.15);if(o.stole)o.stole=mx(a,'#ffffff',.25);if(o.hem)o.hem=mx(a,'#ffffff',.2);if(o.cape)o.cape=mx(a,k,.5);if(o.cloak)o.cloak=mx(a,k,.6);if(o.slv)o.slv=mx(a,k,.55);if(o.mant)o.mant=mx(a,k,.35);if(o.coat&&o.coat[0]=='#')o.coat=mx(a,k,.5)}return o}
+{const _l=lookOf;lookOf=window.lookOf=function(cls,eq,sn){const r=_l.apply(this,arguments),L=CRE.now||(P&&P.look&&eq===P.eq?P.look:null);if(L)LOOKAP(r.o,L,CRE.now?(CRE.helm?eq:null):eq);return r}}
+(function(){
+ const W1=(c,s)=>{const d=document.createElement(c);if(s)d.className=s;return d},vis=()=>CRE.on;
+ /* ---- the live figure: drawn with the game's own renderer, copied into the page ---- */
+ function shot(cv,cls,eq,sn,L,yaw,z,ac){if(!R3.ready&&!R3.init())return false;const c3=document.getElementById('c3');if(!c3)return false;
+  if(!started&&(c3.height<560||c3.width<560)){c3.width=960;c3.height=860}
+  const e0=R3.env(),W=c3.width,H=c3.height,acr=R3.hc(ac),bg='#'+[0,1,2].map(i=>Math.round((.035+acr[i]*.10)*255).toString(16).padStart(2,'0')).join('');R3.setEnvO({...R3.ENV.gal,fog:bg,ou:bg,amb:[.25,.24,.27],sun:[.36,.34,.31],gr:[[1,1,1],1.10,.20,.85]});
+  const sc=100,q=z*z*(3-2*z),k=(a,b)=>a+(b-a)*q,ht=k(132,34),cy=k(54,94.5),tn=Math.tan(.30),d=ht*.5/tn,eye=[0,cy+k(14,2),d],vp=R3.M4.mul(R3.M4.persp(.60,W/H,4,4000),R3.M4.look(eye,[0,cy,0]));
+  const g0=GAL.sex,o0=CRE.now;try{R3.begin(vp,eye,[0,1,0],true);R3.setLights([{x:-120,y:120,h:190,r:620,c:[.40,.35,.29]},{x:150,y:-100,h:130,r:560,c:acr.map(v=>v*.55+.08)},{x:60,y:160,h:110,r:420,c:[.16,.16,.19]}]);CHM.paint(GFX>=3);CHM.hq(true);
+   GAL.sex=L.x;CRE.now=L;CRE.tint=CRE.step==1&&!CRE.edit?ac:null;if(z<.75)gPlat(0,sc*.62,ac);gChar(cls,eq,0,yaw,sc,sn);CHM.flush();CHM.hq(false);R3.finish()}finally{GAL.sex=g0;CRE.now=o0;CRE.tint=null}
+  const x=cv.getContext('2d'),r=cv.width/cv.height,w=Math.min(W,H*r),h=w/r;x.drawImage(c3,(W-w)/2,(H-h)/2,w,h,0,0,cv.width,cv.height);R3.setEnvO(e0);return true}
+ const ready=L=>{const h=HERP,n=['h'+(L.x=='f'?'f':'m')+L.f,'hb'+(L.x=='f'?'f':'m'),'hc'+(L.x=='f'?'f':'m')],s=HLK.HS[L.hs][0];if(s!='bald')n.push(h.HAIR[s]);if(s=='hawk'||s=='swept')n.push('kcrop');if(L.x!='f'&&L.b)n.push(h.BEARD[HLK.BD[L.b][0]]);let ok=true;for(const k of n)if(!h.has(k))ok=false;return ok};
+ const PLAIN={},gearOf=(c,u)=>vEqFor(c,u.n,{});
+ let last=0;function loop(t){if(!CRE.on)return;requestAnimationFrame(loop);if(t-last<30)return;const dt=Math.min(.1,(t-last)/1000);last=t;const cv=document.querySelector('#cre .cr-cv');if(!cv)return;
+  if(!CRE.drag&&CRE.spin)CRE.ty+=dt*.5;CRE.yaw+=(CRE.ty-CRE.yaw)*Math.min(1,dt*9);CRE.z+=(CRE.tz-CRE.z)*Math.min(1,dt*6);
+  const b=cv.parentNode,dp=Math.min(1.5,window.devicePixelRatio||1),w=Math.round(b.clientWidth*dp),h=Math.round(b.clientHeight*dp);if(w>20&&(cv.width!=w||cv.height!=h)){cv.width=w;cv.height=h}
+  try{const ok=ready(CRE.L);cv.parentNode.classList.toggle('ld',!ok);if(CRE.edit){CRE.helm=1;shot(cv,P.cls,P.eq,P.sub&&P.sub.n,CRE.L,CRE.yaw,CRE.z,accOf(P.cls,P.sub&&P.sub.n));CRE.helm=0}else if(CRE.step==0)shot(cv,'Paladin',PLAIN,'Warden',CRE.L,CRE.yaw,CRE.z,'#c89a5a');else{const u=SUB[CRE.cls][CRE.i];CRE.helm=CRE.L.hl?0:1;shot(cv,CRE.cls,gearOf(CRE.cls,u),u.n,CRE.L,CRE.yaw,CRE.z,accOf(CRE.cls,u.n));CRE.helm=0}
+   /* one class card painted per frame, once every part of the hero has loaded */
+   if(CRE.step==1&&!CRE.edit&&ok&&CRE.q.length){const[c,i]=CRE.q.shift(),u=SUB[c][i],k=LOOKS(CRE.L)+CRE.L.x+c+i;if(!CRE.img[k]){const m=W1('canvas');m.width=264;m.height=252;CRE.helm=CRE.L.hl?0:1;const z0=.56;shot(m,c,gearOf(c,u),u.n,CRE.L,.42,z0,accOf(c,u.n));CRE.helm=0;CRE.img[k]=m.toDataURL('image/jpeg',.86)}const im=document.querySelector(`#cre .cr-c[data-k="${c}|${i}"] img`);if(im){im.src=CRE.img[k];im.classList.add('in')}}
+  }catch(e){if(!CRE.err){CRE.err=String(e&&e.stack||e);console.warn('create',e)}}}
+ const sw=(k,A,cur)=>`<div class="cr-sw" role="radiogroup">${A.map((c,i)=>`<button role="radio" aria-checked="${i==cur}" aria-label="Colour ${i+1}" class="${i==cur?'on':''}" style="--c:${c}" data-set="${k}" data-v="${i}"></button>`).join('')}</div>`,
+  op=(k,A,cur,cls)=>`<div class="cr-op ${cls||''}">${A.map((n,i)=>`<button class="${i==cur?'on':''}" aria-pressed="${i==cur}" data-set="${k}" data-v="${i}">${n}</button>`).join('')}</div>`,
+  row=(t,h,z)=>`<section data-z="${z}"><h4>${t}</h4>${h}</section>`;
+ function heroPanel(){const L=CRE.L,f=L.x=='f';return row('Body',op('x',['Male','Female'],f?1:0)+op('w',HLK.BU.map(a=>a[0]),L.w),0)+row('Face',op('f',HLK.FN[L.x],L.f-1,'g3'),1)+row('Skin',sw('s',HLK.SK,L.s),1)+row('Hair',op('hs',HLK.HS.map(a=>a[1]),L.hs,'g3')+(L.hs==10?'':sw('h',HLK.HR,L.h)),1)+(f?'':row('Beard',op('b',HLK.BD.map(a=>a[1]),L.b,'g3'),1))+row('Eyes',sw('i',HLK.IR,L.i),1)+(CRE.edit?row('Without a helm',op('hl',['Class hood','Bare head'],L.hl),1):'')}
+ function head(t,s){return`<header class="cr-h"><h2>${t}</h2><p>${s}</p></header>`}
+ function draw0(){const R=root();R.className='s0';R.innerHTML=head(CRE.edit?'Appearance':'Your hero',CRE.edit?'Change how your hero looks. Nothing else changes.':'Shape them first. Their calling comes next.')+`<div class="cr-b"><div class="cr-v"><canvas class="cr-cv"></canvas><div class="cr-vb"><button data-z="0">Full figure</button><button data-z="1">Face</button><button data-a="rnd">Surprise me</button></div></div><div class="cr-p">${heroPanel()}</div></div><footer class="cr-f"><button data-a="back">${CRE.edit?'Cancel':'Save files'}</button><button class="go" data-a="${CRE.edit?'save':'next'}">${CRE.edit?'Keep this look':'Choose a calling'}</button></footer>`;mark()}
+ const roles=()=>({T:['Tank','Hold the line'],D:['Damage','End it quickly'],H:['Support','Keep them standing']});
+ const lst=()=>{const o=[];for(const c in SUB)SUB[c].forEach((u,i)=>{if(u.role==CRE.role)o.push([c,u,i])});return o};
+ const chip=(e,m)=>`<i style="--e:${TC[e]||'#ccc'}">${m?`<em>${m}</em> `:''}${e}</i>`,first=u=>CALLING[u.n]||u.d.split('. Exclusive')[0].split(': ').pop()+'.',sig=u=>{try{return SK3[u.n].m.map(c=>c[c.length-1].n).concat(SK3[u.n].d.map(c=>c[c.length-1].n)).filter((x,i,a)=>x&&a.indexOf(x)==i).slice(0,3)}catch(e){return[]}};
+ function detail(){const c=CRE.cls,u=SUB[c][CRE.i];SB=u;const K=KITS[c]||[];if(KI>=K.length)KI=0;const ex=sig(u),nb=S[NORMS[u.n]],_=0;
+  return`<div class="cr-dt" style="--a:${accOf(c,u.n)}"><small class="cr-k">${window.RLAB?RLAB(c,u):''} \u00B7 ${c}</small><h3>${u.n}</h3><p>${first(u)}</p><div class="cr-ch">${chip(u.el[0],'Main')}${chip(u.el[1],'Second')}</div>
+  <dl><dt>Attribute</dt><dd>${ATN[MAINA[c]]}</dd>${nb?`<dt>First skill</dt><dd>${nb.n}</dd>`:''}${ex.length?`<dt>Grows into</dt><dd>${ex.join(', ')}</dd>`:''}</dl>
+  <h4>Starting weapon</h4><div class="cr-kt">${K.map((k,i)=>`<button class="${KI==i?'on':''}" data-kit="${i}"><b>${k.n}</b><small>${k.d}</small></button>`).join('')}</div>
+  <h4>Weapon hand</h4>${op('hand',['Right','Left'],window.KHAND=='L'?1:0)}</div>`}
+ function cards(){return lst().map(([c,u,i])=>{const k=LOOKS(CRE.L)+CRE.L.x+c+i,on=c==CRE.cls&&i==CRE.i;return`<button class="cr-c${on?' on':''}" aria-pressed="${on}" data-k="${c}|${i}" style="--a:${accOf(c,u.n)}"><span class="cr-ph"><img alt="" class="${CRE.img[k]?'in':''}" ${CRE.img[k]?`src="${CRE.img[k]}"`:''}></span><span class="cr-nm"><b>${u.n}</b><small>${c}</small><span class="cr-ch">${u.el.slice(0,2).map(e=>chip(e)).join('')}</span></span></button>`}).join('')}
+ function queue(){CRE.q=lst().filter(([c,u,i])=>!CRE.img[LOOKS(CRE.L)+CRE.L.x+c+i]).map(([c,u,i])=>[c,i])}
+ function draw1(){const R=root();R.className='s1';const r=roles();if(!CRE.cls||SUB[CRE.cls][CRE.i].role!=CRE.role){const f=lst()[0];CRE.cls=f[0];CRE.i=f[2];KI=0}queue();
+  R.innerHTML=head('Choose your calling','Every card is your hero, dressed for the part.')+`<nav class="cr-t">${Object.keys(r).map(k=>`<button class="${k==CRE.role?'on':''}" data-role="${k}"><b>${r[k][0]}</b><small>${r[k][1]}</small></button>`).join('')}</nav><div class="cr-b"><div class="cr-l">${cards()}</div><div class="cr-v"><canvas class="cr-cv"></canvas><div class="cr-vb"><button data-z="0">Full figure</button><button data-z="1">Face</button></div></div><div class="cr-p">${detail()}</div></div><footer class="cr-f"><button data-a="hero">Your hero</button><button class="go" data-a="start">Enter camp as ${SUB[CRE.cls][CRE.i].n}</button></footer>`;mark()}
+ function mark(){document.querySelectorAll('#cre .cr-vb [data-z]').forEach(b=>b.classList.toggle('on',+b.dataset.z==CRE.tz))}
+ function root(){let R=document.getElementById('cre');if(!R){R=W1('div');R.id='cre';document.body.appendChild(R);R.addEventListener('click',click);
+   R.addEventListener('pointerdown',e=>{if(!e.target.classList.contains('cr-cv'))return;CRE.drag=[e.clientX,CRE.ty];CRE.spin=0;try{e.target.setPointerCapture(e.pointerId)}catch(x){}});R.addEventListener('pointermove',e=>{if(CRE.drag)CRE.ty=CRE.drag[1]+(e.clientX-CRE.drag[0])*.011});for(const n of['pointerup','pointercancel'])R.addEventListener(n,()=>CRE.drag=null);
+   R.addEventListener('wheel',e=>{if(e.target.classList.contains('cr-cv')){CRE.tz=e.deltaY<0?1:0;mark()}},{passive:true});R.addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Escape'){const b=R.querySelector('.cr-f button');if(b)b.click()}})}return R}
+ function panel(h){const p=document.querySelector('#cre .cr-p');if(!p)return;const y=p.scrollTop,a=document.activeElement&&document.activeElement.dataset?Object.assign({},document.activeElement.dataset):null;p.innerHTML=h;p.scrollTop=y;if(a){const s=a.set?`[data-set="${a.set}"][data-v="${a.v}"]`:a.kit?`[data-kit="${a.kit}"]`:null,b=s&&p.querySelector(s);if(b)b.focus({preventScroll:true})}}
+ function click(e){const b=e.target.closest('button');if(!b)return;const d=b.dataset,L=CRE.L;
+  if(d.z!==undefined){CRE.tz=+d.z;mark();return}
+  if(d.set){const v=+d.v;if(d.set=='hand'){window.KHAND=v?'L':'R';panel(detail());return}if(d.set=='x')L.x=v?'f':'m';else if(d.set=='f')L.f=v+1;else L[d.set]=v;window.KSEX=L.x;const z=b.closest('section');if(z&&CRE.autoz!==0)CRE.tz=+z.dataset.z;mark();panel(heroPanel());return}
+  if(d.kit){KI=+d.kit;panel(detail());return}
+  if(d.role){CRE.role=d.role;MR=d.role;draw1();return}
+  if(d.k){const[c,i]=d.k.split('|');CRE.cls=c;CRE.i=+i;KI=0;document.querySelectorAll('#cre .cr-c').forEach(x=>{const on=x.dataset.k==d.k;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});const p=document.querySelector('#cre .cr-p');p.innerHTML=detail();p.scrollTop=0;document.querySelector('#cre .go').textContent='Enter camp as '+SUB[c][+i].n;return}
+  switch(d.a){
+   case'rnd':{const r=n=>Math.floor(Math.random()*n);Object.assign(L,{f:1+r(6),s:r(10),h:r(12),hs:r(10),b:Math.random()<.5?0:1+r(5),i:r(9),w:r(3)});CRE.tz=1;mark();panel(heroPanel());break}
+   case'next':CRE.step=1;CRE.tz=0;try{localStorage.setItem('ad_look',JSON.stringify(L))}catch(x){}draw1();break;
+   case'hero':CRE.step=0;draw0();break;
+   case'back':close();if(!CRE.edit)title();CRE.edit=0;break;
+   case'save':P.look=LOOKSAN(L);P.sex=L.x;close();CRE.edit=0;try{mpPush(true)}catch(x){}if(window.MQC)try{MQC.clear&&MQC.clear()}catch(x){}toast('Your new look is set');break;
+   case'start':{const c=CRE.cls;SB=SUB[c][CRE.i];window.KSEX=L.x;const k=LOOKSAN(L);close();ch=[];start(c,[NORMS[SB.n]],KI);P.look=k;P.sex=k.x;if(window.KHAND)P.hand=window.KHAND;try{mpPush(true)}catch(x){}break}}}
+ function close(){CRE.on=0;const R=document.getElementById('cre');if(R)R.remove();document.body.classList.remove('cre-on');try{VW=0;fit()}catch(e){}}
+ function open(step){if(!CRE.L){let s=null;try{s=LOOKSAN(JSON.parse(localStorage.getItem('ad_look')||'null'))}catch(e){}CRE.L=s||LOOKDEF()}CRE.step=step;CRE.z=CRE.tz=0;CRE.ty=CRE.yaw=.35;CRE.spin=0;if(!CRE.on){CRE.on=1;last=0;requestAnimationFrame(loop)}document.body.classList.add('cre-on');step?draw1():draw0()}
+ window.CREOPEN=function(edit){if(edit){if(!P||!camp)return toast('Open this in town');CRE.edit=1;CRE.L=LOOKSAN(P.look)||Object.assign(LOOKDEF(),{x:P.sex=='f'?'f':'m',f:HERFACE({hcls:P.cls})});open(0)}else{CRE.edit=0;open(0)}};
+ /* "New hero" and every way back to the class list lead here */
+ menu=window.menu=function(){try{mpReset()}catch(e){}CREOPEN(0)};
+ {const h=setInterval(()=>{if(CRE.on&&!CRE.edit&&started&&P)close()},1000)}
+ /* saved heroes in the Vault wear their own face */
+ /* Options: change the look later, in town */
+ const mo=new MutationObserver(()=>{const p=document.querySelector('.op');if(!p||p.querySelector('.cr-ob')||!P||!started)return;const sp=[...p.querySelectorAll('.or>span')].find(x=>x.textContent=='Body');if(!sp)return;const r=W1('div','or cr-ob');r.innerHTML='<span>Appearance</span><div class="seg"><button>Change face, hair and colours</button></div>';r.querySelector('button').onclick=()=>{const x=p.querySelector('.cl,.x,[data-close]');CREOPEN(1)};sp.parentNode.after(r);sp.parentNode.querySelectorAll('.seg button').forEach((b,i)=>b.addEventListener('click',()=>{if(P.look)P.look.x=i?'f':'m'}))});mo.observe(document.body,{childList:true,subtree:true});
+ const css=W1('style');css.textContent=`
+#cre{position:fixed;inset:0;z-index:70;display:grid;grid-template-rows:auto 1fr auto;padding:max(14px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));gap:10px;color:#e9dcc2;font:14px/1.45 system-ui,sans-serif;background:radial-gradient(120% 90% at 34% 40%,#2b1a10 0,#140c08 52%,#080504 100%)}
+#cre.s1{grid-template-rows:auto auto 1fr auto}
+#cre button{font:inherit;color:inherit;min-height:0;margin:0;cursor:pointer}
+#cre button:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
+#cre .cr-h{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #5a3d22;padding-bottom:8px}
+#cre .cr-h h2{font:700 30px/1.1 Almendra,Georgia,serif;color:#f4dca6;margin:0;letter-spacing:.02em}
+#cre .cr-h p{margin:0;color:#b9a27c}
+#cre .cr-b{display:grid;gap:18px;min-height:0}
+#cre.s0 .cr-b{grid-template-columns:minmax(0,1.25fr) minmax(330px,.9fr)}
+#cre.s1 .cr-b{grid-template-columns:minmax(300px,1.15fr) minmax(0,1fr) minmax(280px,.8fr)}
+#cre .cr-v{position:relative;min-height:0;min-width:0;overflow:hidden;border-radius:6px;background:#0b0705;box-shadow:inset 0 0 0 1px #4a3220}
+#cre .cr-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;transition:opacity .25s}
+#cre .cr-v.ld .cr-cv{opacity:.35}#cre .cr-v.ld::after{content:'Waking your hero';position:absolute;left:0;right:0;top:46%;text-align:center;color:#d8c08c}
+#cre .cr-vb{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;justify-content:center}
+#cre .cr-vb button{padding:7px 14px;border-radius:4px;border:1px solid #6a4a2a;background:#140c08d8}#cre .cr-vb .on{border-color:#e0b45c;color:#ffe2a0}
+#cre .cr-p{overflow:auto;min-height:0;padding-right:8px;scrollbar-width:thin;scrollbar-color:#6a4a2a transparent}
+#cre section{padding:0 0 14px}#cre h4{margin:0 0 7px;font:700 17px Almendra,Georgia,serif;color:#e4c280}
+#cre .cr-op{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-bottom:6px}#cre .cr-op.g3{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+#cre .cr-op button{padding:9px 6px;border-radius:4px;border:1px solid #4e3722;background:#1d120c;color:#d6c4a0}
+#cre .cr-op button:hover{border-color:#a07a40}#cre .cr-op .on{background:linear-gradient(#6a4520,#4a2e14);border-color:#e0b45c;color:#fff0cc}
+#cre .cr-sw{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+#cre .cr-sw button{width:34px;height:34px;padding:0;border-radius:50%;border:2px solid #0006;background:var(--c);box-shadow:inset 0 -5px 9px #0005,inset 0 4px 6px #fff3}
+#cre .cr-sw .on{box-shadow:0 0 0 2px #140c08,0 0 0 4px #f0c668,inset 0 -5px 9px #0005}
+#cre .cr-f{display:flex;justify-content:space-between;gap:12px}
+#cre .cr-f button{padding:11px 22px;border-radius:4px;border:1px solid #6a4a2a;background:#1d120c}
+#cre .cr-f .go{background:linear-gradient(#d29a3e,#96601c);border-color:#f2cf80;color:#1c0f04;font-weight:700;min-width:240px}#cre .cr-f .go:hover{filter:brightness(1.1)}
+#cre .cr-t{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid #4e3722;border-radius:4px;overflow:hidden}
+#cre .cr-t button{border:0;border-right:1px solid #4e3722;background:#160e09;padding:8px 12px;text-align:center;border-radius:0}#cre .cr-t button:last-child{border-right:0}
+#cre .cr-t b{font:700 19px Almendra,Georgia,serif}#cre .cr-t small{display:block;color:#a8926c}#cre .cr-t .on{background:linear-gradient(#5e3c1c,#38220f);color:#ffe6b0}#cre .cr-t .on small{color:#e0c898}
+#cre .cr-l{overflow:auto;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;align-content:start;grid-auto-rows:max-content;padding:2px 8px 2px 2px;scrollbar-width:thin;scrollbar-color:#6a4a2a transparent}
+#cre .cr-c{display:flex;flex-direction:column;padding:0;border:1px solid #4a3220;border-radius:5px;overflow:hidden;background:#150d08;text-align:left;transition:border-color .15s}
+#cre .cr-c:hover{border-color:var(--a)}#cre .cr-c.on{border-color:var(--a);box-shadow:0 0 0 1px var(--a)}
+#cre .cr-ph{display:block;aspect-ratio:23/22;overflow:hidden;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--a) 24%,#0a0604),#0a0604 75%)}
+#cre .cr-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;transition:opacity .35s;display:block}#cre .cr-ph img.in{opacity:1}
+#cre .cr-nm{display:block;padding:8px 10px 10px;border-top:2px solid var(--a)}#cre .cr-nm b{display:block;font:700 18px/1.15 Almendra,Georgia,serif;color:#f6e4bc}#cre .cr-nm small{color:#a8926c}
+#cre .cr-ch{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px}#cre .cr-ch i{font-style:normal;font-size:12.5px;color:var(--e)}#cre .cr-ch i::before{content:'';display:inline-block;width:8px;height:8px;margin-right:5px;transform:rotate(45deg);background:var(--e)}#cre .cr-ch em{font-style:normal;color:#a8926c}
+#cre .cr-dt h3{margin:0 0 6px;font:700 30px/1.1 Almendra,Georgia,serif;color:var(--a)}#cre .cr-k{color:#b9a27c}#cre .cr-dt p{margin:0 0 8px;color:#e0d0b0}
+#cre dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:12px 0 16px}#cre dt{color:#a8926c}#cre dd{margin:0}
+#cre .cr-kt{display:grid;gap:6px;margin-bottom:14px}#cre .cr-kt button{text-align:left;padding:9px 12px;border:1px solid #4e3722;border-radius:4px;background:#1d120c}#cre .cr-kt small{display:block;color:#b09a74}#cre .cr-kt .on{border-color:#e0b45c;background:#3a2412}
+@media(max-width:980px){#cre.s1 .cr-b{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}#cre.s1 .cr-l{grid-row:1/3}}
+@media(max-width:700px){#cre{padding:10px}#cre .cr-h p{display:none}#cre.s0 .cr-b{grid-template-columns:1fr;grid-template-rows:42% 1fr}#cre.s1 .cr-b{display:block;overflow:auto}#cre.s1 .cr-v{height:40vh;margin:10px 0}#cre.s1 .cr-l,#cre.s1 .cr-p{overflow:visible}#cre .cr-t small{display:none}#cre .cr-f .go{min-width:0;flex:1}}
+@media(prefers-reduced-motion:reduce){#cre *{transition:none!important}}`;document.head.appendChild(css)})();
 
 
 </script></body></html>
