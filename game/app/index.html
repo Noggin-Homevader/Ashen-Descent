@@ -25571,7 +25571,7 @@ var COAT={wolf:{any:[[.85,.85,.9],[1.5,1.44,1.38],[1.6,1.06,.72]],snow:[[2.35,2.
    else if(e&&e._hw>0){P_[W.neck][1]+=.12;P_[W.jaw][1]+=.10+Math.max(0,Math.sin(T*13))*.10}}
   let ty=0;if(dead!==undefined){const d=Math.min(1,dead*1.5);P_[0][2]=d*1.42;ty=-d*.14;P_[W.jaw][1]=.05*d;P_[W.neck][1]=.25*d;for(const n of['FLu','FRu','BLu','BRu'])P_[W[n]][1]=P_[W[n]][1]*(1-d)+(n[0]=='F'?-.35:.25)*d*(n[1]=='L'?1:.4)}
   const B=CRIG.pose(WFB,P_,[0,by+ty,-hu*.04]);st._B=B;st._BN=WFB;st._K=[1,1,1,0];
-  const e=window.CURE,k=1.24;for(const m of B)for(let i=0;i<12;i++)m[i]*=k;const eye=K(o.ey||'#ffcc33').map((v,i)=>i<3?v*1.25:v);CREDRAW(mk||'m_wolf',B,eye,null,4.3,far(),{tint:mk?o.coat||[1.02,1.04,1.1]:COAT.of(e,'wolf',CRTINT(o.cl||'#6a6258','#6a6258'))});if(mk&&o.bard&&has('m_cwbard'))CREDRAW('m_cwbard',B,eye,null,4.3,far(),{tint:o.bard})};
+  const e=window.CURE,k=mk&&o.sz||1.24;for(const m of B)for(let i=0;i<12;i++)m[i]*=k;const eye=K(o.ey||'#ffcc33').map((v,i)=>i<3?v*1.25:v);CREDRAW(mk||'m_wolf',B,eye,null,4.3,far(),{tint:mk?o.coat||[1.02,1.04,1.1]:COAT.of(e,'wolf',CRTINT(o.cl||'#6a6258','#6a6258'))});if(mk&&o.bard&&has('m_cwbard'))CREDRAW('m_cwbard',B,eye,null,4.3,far(),{tint:o.bard})};
  /* ---- bat ---- */
  const I=CRIG.idx(BT8);
  BEAST3D.bat=function(o,st){if(o.pk||!has('m_bat'))return oldB.apply(this,arguments);
@@ -27503,6 +27503,11 @@ RAID.table=function(vis){const t=RAID.at();if(!t||!(Math.hypot(t.x-P.x,t.z-P.y)<
 {const TIER=[null,[1.05,.95,.85],[.8,.82,.86],[.72,.82,1.02],[1.45,1.12,.55]],old=COMP3D.cwolf;
  COMP3D.cwolf=function(o,st){if(!(window.CREPK&&CREPK.m_cwolf&&CREP_init()&&CREP_tex('m_cwolf'))||!window.BEAST3D)return old.apply(this,arguments);
   const t=window.BDTEST!=null?BDTEST:(window.bdTier?bdTier('wolf'):0);const F=CHM.fr(),tk=F.tk;F.tk=0;try{return BEAST3D.wolf(Object.assign(o,{pk:null,mk:'m_cwolf',bard:TIER[t]||null,ey:'#ffb830'}),st)}finally{F.tk=tk}};}
+
+/* 3.55.0 the lynx: its own model on the same bones, wearing the same fitted barding */
+{const old=COMP3D.clynx;
+ COMP3D.clynx=function(o,st){if(!(window.CREPK&&CREPK.m_lynx2&&CREP_init()&&CREP_tex('m_lynx2'))||!window.BEAST3D)return old.apply(this,arguments);
+  const t=window.BDTEST!=null?BDTEST:(window.bdTier?bdTier('lynx'):0),F=CHM.fr(),tk=F.tk;F.tk=0;try{return BEAST3D.wolf(Object.assign(o,{pk:null,mk:'m_lynx2',coat:[.9,.93,.98],sz:1.1,bard:t?[null,[1.05,.95,.85],[.8,.82,.86],[.72,.82,1.02],[1.45,1.12,.55]][t]:null,ey:'#ffd020'}),st)}finally{F.tk=tk}};}
 
 
 /* ==== mod 99zzzw_signs.js ==== */

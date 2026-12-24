@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.55.0
+- The Hunter's lynx is remade: tufted ears, cheek ruff, spotted coat, great paws and a short black-tipped tail.
+- Barding bought for the lynx now shows as the same fitted set the wolf wears.
+
 ## 3.54.0
 - The Hunter's wolf is remade: a full-coated, well-fed dire wolf in place of the old thin model.
 - Barding you buy for the wolf is now a fitted set: saddle blanket, back plates, flank skirts, collar and breast plate, coloured by tier.
