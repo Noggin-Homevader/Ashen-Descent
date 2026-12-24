@@ -2,6 +2,20 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.32.0
+
+- **Stances for every weapon.** Heroes plant their feet, bend their knees and turn their shoulders. Each weapon has its own guard, wind-up, strike and recovery, and running looks like running.
+- **Archery fixed.** Bows were being held back to front. The string and arrow now face the right way and the archer looks down the arrow.
+- **Real harnesses.** Anything carried on the back hangs from a stitched belt, a back plate and two buckled holders. They stay on when the weapon is drawn.
+- **New dodges.** The whole body moves now. Forward is a roll, back is a backflip or a hop, and sideways is an aerial or a leap, depending on your armour.
+- **No more jump at the top of the town stairs.** Heroes ease over sudden steps in the ground.
+- **Shawls and mantles remade.** They are open at the front, with a collar and a chain, and sit on the shoulders.
+- **Necromancers have feet.** The floating tatters are gone.
+- **Clean bare arms.** Berserkers no longer have plate sleeves breaking through the skin, and short sleeves end in a proper hem.
+- **Class select shows your real starting gear,** and new heroes begin with that full set.
+- **Faces and hair improved again.** Softer brows, less red, larger eyes, photographed hair strands and fuller hairlines.
+- **A gentler start.** Below level 6, heroes take less damage and deal more on Floors 1 to 3.
+
 ## 3.31.0
 
 **Heroes, remade from the head down.**
