@@ -6320,7 +6320,7 @@ if(PNTD&&window.CAPEDRW&&HGR.on&&HGR.has('acape')){const C9=[U([0,.8,-.105*B])],
     else if(shd<=0){J[s]=stance;wst=stW;if(wt=='scythe')offFree=true}
     else if(shd<.5){const k=shd/.5,kk=k*k*(3-2*k);J[s]=IK(s,lerp(stance.Hd,ANW,kk));const PZ=WPOSEOF(wt,0,null,s,J[s].Hd);wabs={ax:PZ.ax+stW.ax+(AN.ax-PZ.ax-stW.ax)*kk,az:PZ.az+stW.az+(AN.az-PZ.az-stW.az)*kk,tw:(PZ.tw||0)+((AN.tw||0)-(PZ.tw||0))*kk};offFree=true}
     else{const k=(shd-.5)/.5,kk=k*k*(3-2*k),rl=relaxed(s);J[s]=k>=1?rl:IK(s,lerp(ANW,rl.Hd,kk));wabs={ax:AN.ax,az:AN.az,tw:AN.tw||0};wOn='away';offFree=true;offAway=true}}
-   {const _g=window.CGHAND?CGHAND(s,st,1,shd):null;if(PO&&PO.m&&!_g&&dead===undefined&&shd<.5){const q=PO.m,sc=v=>[v[0]*B,v[1],v[2]],T0=HPO.loc(PO,q.T),D=HPO.loc(PO,q.d),E_=HPO.loc(PO,q.e),uT=U(sc(T0)),uo=U([0,0,0]),di=v=>{const w=U(v);return[w[0]-uo[0],w[1]-uo[1],w[2]-uo[2]]},an=HPO.ang(HPO.nz(di(D)),di(E_)),pl=[s*.45+(q.T[1]>.85?s*.5:0),-1+Math.max(0,q.T[1]-.78)*3.4,-.35];if(PO.free)offFree=true;wst=null;if(shd<=0){J[s]=IK(s,uT,pl);wabs=an}else{const k=shd/.5,kk=k*k*(3-2*k);J[s]=IK(s,lerp(uT,ANW,kk));wabs={ax:an.ax+(AN.ax-an.ax)*kk,az:an.az+(AN.az-an.az)*kk,tw:an.tw+((AN.tw||0)-an.tw)*kk};offFree=true}}if(_g)J[s]=IK(s,U([_g[0]*B,_g[1],_g[2]*B]),_g[3]);else if(st.cast&&shd>=1)J[s]=FK(s,-1.15+Math.sin(t*9)*.07,-.25,.13)}
+   {const _g=window.CGHAND?CGHAND(s,st,1,shd):null;if(PO&&PO.m&&!_g&&dead===undefined&&shd<.5){const q=PO.m,sc=v=>[v[0]*B,v[1],v[2]],T0=HPO.loc(PO,q.T),D=HPO.loc(PO,q.d),E_=HPO.loc(PO,q.e),uT=U(sc([T0[0]+(st.off&&st.off.ot=='shield'?s*.085:0),T0[1],T0[2]])),uo=U([0,0,0]),di=v=>{const w=U(v);return[w[0]-uo[0],w[1]-uo[1],w[2]-uo[2]]},an=HPO.ang(HPO.nz(di(D)),di(E_)),pl=[s*.45+(q.T[1]>.85?s*.5:0),-1+Math.max(0,q.T[1]-.78)*3.4,-.35];if(PO.free)offFree=true;wst=null;if(shd<=0){J[s]=IK(s,uT,pl);wabs=an}else{const k=shd/.5,kk=k*k*(3-2*k);J[s]=IK(s,lerp(uT,ANW,kk));wabs={ax:an.ax+(AN.ax-an.ax)*kk,az:an.az+(AN.az-an.az)*kk,tw:an.tw+((AN.tw||0)-an.tw)*kk};offFree=true}}if(_g)J[s]=IK(s,U([_g[0]*B,_g[1],_g[2]*B]),_g[3]);else if(st.cast&&shd>=1)J[s]=FK(s,-1.15+Math.sin(t*9)*.07,-.25,.13)}
    if(DPZ&&dead===undefined&&shd<=0&&!st.cast){J[s]=IK(s,DPZ.mT);wst=null;wabs=DPZ.m}}
   /* the other arm: second hand on the haft, shield arm, bow string or at rest */
   const os=ws?-ws:0;
@@ -6335,7 +6335,7 @@ if(PNTD&&window.CAPEDRW&&HGR.on&&HGR.has('acape')){const C9=[U([0,.8,-.105*B])],
      else if(ph<=1)T=lerp(nock,anc,E3((ph-.38)/.62));else{const k=Math.min(1,ph-1),bk=sub(anc,nock),L=Math.hypot(bk[0],bk[1],bk[2])||1,fl=Math.exp(-k*6)*(1-Math.exp(-k*40));T=add(anc,mul(bk,(.09*fl+.03*(1-k))/L))}
      J[sd]=IK(sd,T,st.btw!==undefined?ARCHG(ws).pole:undefined)}else J[sd]=a?FK(sd,-1.4,-.06,-.12):relaxed(sd);continue}
    if(DPZ&&!offAway&&shd<=0&&!st.cast&&dead===undefined){J[sd]=IK(sd,DPZ.oT);continue}
-   if((st.off||o.shield)&&!(st.wt&&st.bow)&&!offAway){/* a shield is strapped along the forearm, carried across the body; other off-hands are held out */J[sd]=(st.off&&st.off.ot=='shield'&&window.SHKEY)?(window.SHHOLD?PO&&PO.show?IK(sd,U([sd*.265*B,.530,.115*B]),[sd*.6,-.3,-.8]):IK(sd,U([sd*.015*B,.635+Math.sin(t*1.6+id)*.006,.205*B]),[sd*.95,-.45,-.1]):IK(sd,U([sd*.1*B,.665+Math.sin(t*1.6+id)*.006,.27*B]))):FK(sd,-.55,-.95,.08);continue}
+   if((st.off||o.shield)&&!(st.wt&&st.bow)&&!offAway){/* a shield is strapped along the forearm, carried across the body; other off-hands are held out */J[sd]=(st.off&&st.off.ot=='shield'&&window.SHKEY)?(window.SHHOLD?PO&&PO.show?IK(sd,U([sd*.265*B,.530,.115*B]),[sd*.6,-.3,-.8]):IK(sd,U([sd*.075*B,.635+Math.sin(t*1.6+id)*.006,.195*B]),[sd*.95,-.45,-.1]):IK(sd,U([sd*.1*B,.665+Math.sin(t*1.6+id)*.006,.27*B]))):FK(sd,-.55,-.95,.08);continue}
    if(PO&&PO.f&&wt&&sd==os&&shd<.5){const q=HPO.loc(PO,[-PO.f[0],PO.f[1],PO.f[2]]),r=relaxed(sd),k=shd/.5;J[sd]=IK(sd,lerp(U([q[0]*B,q[1],q[2]]),r.Hd,k*k*(3-2*k)));continue}J[sd]=relaxed(sd)}
   if(window.CGHANDS)try{CGHANDS(J)}catch(_){}
   /* mining: both hands on a pickaxe, rear hand at the butt and lead hand up the haft; it is raised overhead and brought down
@@ -6540,7 +6540,7 @@ if(PNTD&&window.CAPEDRW&&HGR.on&&HGR.has('acape')){const C9=[U([0,.8,-.105*B])],
   /* ---- weapon and off-hand, scaled to the new frame ---- */if(o.abh&&!o.nw)CHM.skip(0);
   try{STFSUB=o.sg;WTHM=st.wth||'f'}catch(_){}
   const WK=.66;
-  {const sb=shd>=.5&&st.off&&st.off.ot=='shield',wb_=shd>=.5&&AN&&!AN.hip;CAPEF(sb||wb_?(wb_?-.14:-.125):null,-1,sb&&!wb_?.92:2)}WGRIP=null;if(st.wt&&handW){WSTANCE=wst;WABS=(wOn=='away'||shd>=.5)?{ax:AN.ax,az:AN.az,tw:AN.tw||0}:wabs;try{CHM.weapon(st.wt,st.wc,handW,a&&!WABS?a.sw:0,a&&(!WABS||st.bow&&shd<.5)?a.wa:null,ws,st.wtr,st.wb,st.wgc)}finally{WSTANCE=null;WABS=null;window.SPSH=0}}
+  {const sb=shd>=.5&&st.off&&st.off.ot=='shield',wb_=shd>=.5&&AN&&!AN.hip;CAPEF(sb||wb_?(wb_?-.14:-.125):null,-1,sb&&!wb_?.92:2)}WGRIP=null;if(st.wt&&handW){WSTANCE=wst;WABS=(wOn=='away'||shd>=.5)?{ax:AN.ax,az:AN.az,tw:AN.tw||0}:wabs;window.WAVG=shd<=0&&st.off&&st.off.ot=='shield'&&!offAway&&handO&&HUL.arms[handO[3]]&&window.SHGEO?SHGEO(HUL.arms[handO[3]],st.off.ob,B,U):null;try{CHM.weapon(st.wt,st.wc,handW,a&&!WABS?a.sw:0,a&&(!WABS||st.bow&&shd<.5)?a.wa:null,ws,st.wtr,st.wb,st.wgc)}finally{WSTANCE=null;WABS=null;window.SPSH=0}}
   let WG2=null;if(DUAL&&DPZ&&handO&&!offAway&&shd<=0){const G1=WGRIP;WABS=DPZ.o;try{CHM.weapon(st.off.dwt||'dagger',st.off.mc||'#aab4be',[handO[0],handO[1],handO[2]],0,null,-ws,st.off.tr||0,st.off.dwb||(/Dirk/.test(st.off.ob||'')?'Dagger|S:3':'Stiletto|S:1'),st.off.gc)}finally{WABS=null}WG2=WGRIP;WGRIP=G1}
   /* hands that hold the weapon close round its haft */
   for(const[Wr,Hd,sd,hc,met]of HDEF){const G_=WG2&&sd!=ws?WG2:WGRIP;let done=false;if(G_){const ga=G_.a,t=(Hd[0]-G_.o[0])*ga[0]+(Hd[1]-G_.o[1])*ga[1]+(Hd[2]-G_.o[2])*ga[2],Cp=add(G_.o,mul(ga,t)),dd=Math.hypot(Hd[0]-Cp[0],Hd[1]-Cp[1],Hd[2]-Cp[2]);if(XBO){const q=XBU(ga,sd),tr=sd==ws,C_=[0,1,2].map(i=>G_.o[i]+ga[i]*(tr?0:.17)+q.u[i]*(tr?-.03:-.022)),k_=tr?.55:.1,m_=[0,1,2].map(i=>q.c[i]+q.u[i]*k_),l_=Math.hypot(m_[0],m_[1],m_[2]);window.HUDIR=m_.map(v=>v/l_);try{if(tr&&window.XBGRIP)XBGRIP({G:G_,ga,q,LF,kc,Wr,Hd,sd,hc,met,H5:HAND5G,B});else HAND5G(Wr,Hd,sd,hc,met,C_,ga,tr?.0138:.0169)}finally{window.HUDIR=null}done=true}else if(dd<.08){HAND5G(Wr,Hd,sd,hc,met,Cp,ga,G_.r);done=true}}if(!done)HAND5(Wr,Hd,sd,hc,true,met)}
@@ -6769,10 +6769,10 @@ BEAST3D.gobtaur=(()=>{
 var WSTANCE=null,WABS=null,WGRIP=null;
 function WPOSEOF(wt,sw,wa,side,h){const bow=wt.endsWith('bow')&&wt!='crossbow';
  const TW={sword:1,greatsword:1,dagger:1,axe:1,spear:1,mace:1};
- if(WABS)return{ax:WABS.ax,az:WABS.az,tw:WABS.tw||0,o:h};
+ if(WABS){const r={ax:WABS.ax,az:WABS.az,tw:WABS.tw||0,o:h.slice()};if(window.WAVG)WAVOID(r,wt);return r}
  if(bow&&WBTW!=null&&!WABS)return{ax:-.05+(WSTANCE&&WSTANCE.ax||0),az:.1*(side||1),tw:WBTW+BOWT0,o:h};let ax=bow?-.05:-(sw||0)+(wt=='staff'||wt=='wand'?.12:wt=='spear'?.6:wt=='scythe'?.35:.3),az=(bow?0:-.2*(side||0))+(wa&&wa[6]||0);
  if(WSTANCE){ax+=WSTANCE.ax||0;az+=WSTANCE.az||0}
- return{ax,az,tw:TW[wt]?-Math.PI/2:0,o:[h[0],h[1]+(wa?-wa[2]/40:0),h[2]+(wa?wa[1]/40:0)]}}
+ const r={ax,az,tw:TW[wt]?-Math.PI/2:0,o:[h[0],h[1]+(wa?-wa[2]/40:0),h[2]+(wa?wa[1]/40:0)]};if(window.WAVG)WAVOID(r,wt);return r}
 function WAXIS(ax,az){const cA=Math.cos(ax),sA=Math.sin(ax),cZ=Math.cos(az),sZ=Math.sin(az);return[-cA*sZ,cA*cZ,sA]}
 var WEAP3D=(()=>{
  const PP=CHM.P,K=CHM.K,LF=CHM.lof,KC={},kc=h=>KC[h]||(KC[h]=K(h)),dk=(c,k)=>[c[0]*k,c[1]*k,c[2]*k],mixc=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
@@ -27316,6 +27316,24 @@ const mark=(x,y,z,full)=>{const t=Date.now()/1000,yy=y+Math.sin(t*2.4)*2.5,c=ful
  m.box(5,79,z,7,4,72,J('#3a2414',.05))}catch(e){console.warn('lantern board',e)}}}
 window.QGIVERS={G,vendor,BOARD};
 })();
+
+
+/* ==== mod 99zzzv_parry.js ==== */
+/* ================= 3.49.0 A BLADE DOES NOT PASS THROUGH A SHIELD =================
+   With a shield on the arm, the weapon is turned about the grip, as little as it takes, until its whole length is clear
+   of the board. */
+{const nz=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+/* where the board is: the same working as SHHOLD */
+window.SHGEO=(A,ob,B,U)=>{try{const E=A.E,W=A.Wr,D0=[W[0]-E[0],W[1]-E[1],W[2]-E[2]],D=nz(D0),C=U([0,.62,-.03]),M=[E[0]+D0[0]*.9,E[1]+D0[1]*.9,E[2]+D0[2]*.9];let Z=nz(cr(D,[0,1,0]));if(Z[0]*(M[0]-C[0])+Z[2]*(M[2]-C[2])<0)Z=Z.map(v=>-v);const n=ob||'',R=/Buckler|Targe/i.test(n)?.13:/Tower|Pavise/i.test(n)?.24:.19,f=.05*B;return{C:[M[0]+Z[0]*f,M[1]+Z[1]*f,M[2]+Z[2]*f],N:Z,R:R*B}}catch(e){return null}};
+const LEN={sword:.62,greatsword:.8,dagger:.3,axe:.5,mace:.5,spear:.85,wand:.3,staff:.7,scythe:.7};
+/* how much of the weapon, butt to point, lies in the board */
+const hits=(G,o,ax,az,L,back)=>{const a=WAXIS(ax,az);let n=0;for(let t=-back;t<=L;t+=.025){if(Math.abs(t)<.06)continue;const x=o[0]+a[0]*t-G.C[0],y=o[1]+a[1]*t-G.C[1],z=o[2]+a[2]*t-G.C[2],d=x*G.N[0]+y*G.N[1]+z*G.N[2];if(Math.abs(d)<.045&&Math.hypot(x-G.N[0]*d,y-G.N[1]*d,z-G.N[2]*d)<G.R)n++}return n};
+window.WAVOID=(r,wt)=>{const G=window.WAVG;if(!G)return;const L=LEN[wt];if(!L)return;const K=window.WEAPK||1,o=[r.o[0]*K,r.o[1]*K,r.o[2]*K],back=wt=='spear'?.4:wt=='staff'||wt=='scythe'?.35:.08;
+ let best=hits(G,o,r.ax,r.az,L,back);if(!best)return;let ax=r.ax,az=r.az;
+ /* roll it outward first, then tip it, then both */
+ const out=(G.C[0]-o[0])>0?1:-1;
+ for(let k=1;k<=6&&best;k++){const d=k*.11;for(const[p,q]of[[0,out],[0,-out],[1,0],[-1,0],[1,out],[-1,out],[1,-out],[-1,-out]]){const n=hits(G,o,r.ax+p*d,r.az+q*d,L,back);if(n<best){best=n;ax=r.ax+p*d;az=r.az+q*d;if(!n)break}}}
+ r.ax=ax;r.az=az};}
 
 
 /* ==== mod 99zzzv_totitle.js ==== */
