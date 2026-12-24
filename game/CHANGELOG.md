@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.33.0
+
+- **The back harness fits.** It turns with your shoulders when you take a fighting stance, instead of standing off your body.
+- **Carried weapons lie against your back.** They sit on whatever you are wearing, so scabbards and holders no longer float behind you.
+- **Town shop names** fade in as you get close and no longer show through buildings.
+
 ## 3.32.0
 
 - **Stances for every weapon.** Heroes plant their feet, bend their knees and turn their shoulders. Each weapon has its own guard, wind-up, strike and recovery, and running looks like running.
