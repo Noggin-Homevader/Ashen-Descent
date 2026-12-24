@@ -9,7 +9,7 @@ small server that recreates the same service:
 - each player's **presence** (position, health, class, gear), shared with the room;
 - **events** (`snap`, `dmg`, `sys`, `kick`…), passed to everyone in the room.
 
-The relay runs no game logic and stores nothing. The party leader's game stays in charge of monsters and loot, as
+The relay runs no game logic and, apart from clans (below), stores nothing. The party leader's game stays in charge of monsters and loot, as
 in the browser. It enforces the same limits as the artifact service: presence and event data at most 4 KB each,
 about 40 messages a second per player (bursts of 80), up to 64 players per room, and 16 connections per address.
 
@@ -46,6 +46,21 @@ Render's free plan puts a service to sleep after 15 minutes without traffic. Wak
 launcher wakes it in the background when it starts, so it is usually ready by the time the game opens. A paid plan
 or another host avoids the sleep. Any host that runs Node.js 20+ and allows WebSockets works (Fly.io, Railway, a
 VPS): run `node server/index.js` with `PORT` set and `TRUST_PROXY=1` when behind the host's proxy.
+
+## Clans (optional)
+
+The relay keeps clans in an [Upstash](https://upstash.com) Redis database (the free plan is enough to start). Without
+one, everything else works as before and the game says the server has no clan hall.
+
+1. Sign up at https://console.upstash.com and create a Redis database.
+2. On the database's page, copy `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`.
+3. In Render, open `ashen-descent-relay` → **Environment**, add both, and save. The relay restarts.
+4. Its log should say `clans: on`.
+
+The token is a secret: it goes in Render only, never in this repository.
+
+A player is identified by a private key stored next to their saves; the database holds only a hash of it. Clan
+messages (`clan.*`) are read by the relay and never passed on to other players.
 
 ## How the desktop game connects
 

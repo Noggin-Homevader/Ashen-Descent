@@ -10,9 +10,14 @@
  * address. Health check: GET /health. See docs/MULTIPLAYER.md.
  */
 const { createRelayServer } = require('../launcher/src/core/relay');
+const { UpstashStore } = require('../launcher/src/core/clans');
 
 const port = Number(process.env.PORT) || 47130;
-const server = createRelayServer({ trustProxy: process.env.TRUST_PROXY === '1', log: (m) => console.log(m) });
+// Clans need somewhere to live. Without these two settings the relay runs as before, with clans switched off.
+const { UPSTASH_REDIS_REST_URL: url, UPSTASH_REDIS_REST_TOKEN: token } = process.env;
+const clanStore = url && token ? new UpstashStore({ url, token }) : null;
+console.log(clanStore ? 'clans: on' : 'clans: off (no database settings)');
+const server = createRelayServer({ trustProxy: process.env.TRUST_PROXY === '1', log: (m) => console.log(m), clanStore });
 server.listen(port, '0.0.0.0', () => console.log(`Ashen Descent relay listening on :${port}`));
 setInterval(() => {
   const r = server.relay;

@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.57.0
+- Clans: found one or join with an invite code, with Leader, Officer and Member ranks, a clan hall (the flag on the chat box), clan chat, party invites to clanmates, and your tag over your name.
+- Clans need the online server to have its database set up; until then the clan hall says the server has none.
+
 ## 3.56.0
 - Early floors are far less crowded: smaller groups, fewer of them, and slimes there split into one slimeling instead of two.
 - Groups grow as you go deeper, past their old size from about floor 13. Monsters are no tougher or weaker than before.
