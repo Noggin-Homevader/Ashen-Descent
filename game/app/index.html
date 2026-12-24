@@ -2957,7 +2957,7 @@ function buildShop(m,mc){const T=townTh(),H_=hc,J=(c,a)=>m.jit(H_(c),a||.06),BR=
  if(id!='gam'){tor.push({x:SRW/2,y:200,nx:0,ny:0,_y:112},{x:SRW/2,y:410,nx:0,ny:0,_y:112})}
  for(const z of(id=='gld'?[230,690]:[270,470]))for(const s of[0,1]){const x=s?SRW-4:4,nx=s?-1:1;m.box(x,70,z,4,14,8,[.2,.2,.24]);m.blob(x+nx*4,84,z,3.2,4,3.2,H_(T.lamp),0,6,3,1);tor.push({x:x+nx*3,y:z,nx,ny:0,_y:82})}
  /* rug and the counter with the keeper behind it */
- if(id!='gld'&&id!='charnel'&&id!='kennel'&&!(id=='gam'&&window.TELLROOM)){m.box(SRW/2,.3,330,240,.4,300,H_(id=='gam'?'#3a0a2a':a1),0);m.box(SRW/2,.5,330,220,.4,280,J(id=='gam'?'#5a1a4a':a2,.05),0);m.box(SRW/2,.7,330,200,.4,260,H_(id=='gam'?'#3a0a2a':a1),0)}
+ if(id!='gld'&&id!='charnel'&&id!='kennel'&&id!='arc'&&!(id=='gam'&&window.TELLROOM)){m.box(SRW/2,.3,330,240,.4,300,H_(id=='gam'?'#3a0a2a':a1),0);m.box(SRW/2,.5,330,220,.4,280,J(id=='gam'?'#5a1a4a':a2,.05),0);m.box(SRW/2,.7,330,200,.4,260,H_(id=='gam'?'#3a0a2a':a1),0)}
  const kp=shopKeeperPos();
  if(id!='gam'&&!(id=='smi'&&window.SMIROOM)&&!(id=='tra'&&window.TRADEROOM)&&!(id=='sup'&&window.APOTHROOM2)&&id!='charnel'){m.box(SRW/2,0,kp.z+34,240,27,22,J(wood,.06),TM.PK);m.box(SRW/2,27,kp.z+34,252,3,30,J(wood2,.05),TM.TB);for(const s of[-1,1])m.box(SRW/2+s*120,0,kp.z+34,6,30,26,J(wood2,.05),TM.TB)}
  /* back wall shelving with clutter */
@@ -11065,7 +11065,7 @@ function shthHtml(){const s=SHSEL||shthNow(),now=shthNow(),{need,c}=shthCost(s),
  setTimeout(()=>{const cv=document.getElementById('shpv');if(cv&&!(window.SHPREV&&SHPREV(cv,s)))shthDraw(cv,s)},30);
  return`<div class="shth"><div class="shp"><canvas id="shpv" width="120" height="300"></canvas><div class="shn"><b>${CMAT[s.b].n.replace(/ (Ingot|Plank|Stave|Bolt|Shard)$/,'')} sheath</b><small>${CMAT[s.t].n.split(' ')[0]} fittings${s.w?' · '+CMAT[s.w].n.split(' ')[0]+' wrap':''}${s.s&&s.s!='plain'?' · '+SHSTY[s.s].n:''}</small></div>
  ${chg?`<div class="shcost">${Object.entries(need).filter(([k])=>k!='_s').map(([k,n])=>`<span class="${((P.cm||{})[k]||0)>=n?'':'no'}"><i style="background:${CMAT[k].c}"></i>${n} ${CMAT[k].n.split(' ')[0]}</span>`).join('')}<span class="${P.gold>=c?'':'no'}">${c}c</span></div><button class="pri" ${ok?'':'disabled'} onclick="shthMake()">Forge this sheath</button>${SHSEL?'<button onclick="SHSEL=null;showShop()">Reset</button>':''}`:'<p><small>This is the sheath you wear. Pick materials to commission a new one.</small></p>'}</div>
- <div class="shm">${shthDual()?`<div class="shr shdw"><h4>Two blades</h4><div class="shg"><button class="shc${shthSep()?'':' on'}" onclick="shthMode('same')"><b>Matching pair</b><small>one design, both hips</small></button><button class="shc${shthSep()?' on':''}" onclick="shthMode('sep')"><b>Separate</b><small>each blade its own</small></button></div>${shthSep()?`<div class="shg" style="margin-top:6px"><button class="shc${SHED=='m'?' on':''}" onclick="shthEd('m')"><b>Main-hand sheath</b><small>${CMAT[(P.shth||{b:'leather'}).b].n.split(' ')[0]}</small></button><button class="shc${SHED=='o'?' on':''}" onclick="shthEd('o')"><b>Off-hand sheath</b><small>${CMAT[(P.shth2||P.shth||{b:'leather'}).b].n.split(' ')[0]}</small></button></div>`:''}</div>`:''}<p><small>Brannoch makes scabbards from your own materials. The body takes ${SHTH_COST.b}, the fittings ${SHTH_COST.t}, a wrap ${SHTH_COST.w}. Swords, daggers and greatswords wear it, and it is cut to fit whichever blade you carry.</small></p>
+ <div class="shm">${shthDual()?`<div class="shr shdw"><h4>Two blades</h4><div class="shg"><button class="shc${shthSep()?'':' on'}" onclick="shthMode('same')"><b>Matching pair</b><small>one design, both hips</small></button><button class="shc${shthSep()?' on':''}" onclick="shthMode('sep')"><b>Separate</b><small>each blade its own</small></button></div>${shthSep()?`<div class="shg" style="margin-top:6px"><button class="shc${SHED=='m'?' on':''}" onclick="shthEd('m')"><b>Main-hand sheath</b><small>${CMAT[(P.shth||{b:'leather'}).b].n.split(' ')[0]}</small></button><button class="shc${SHED=='o'?' on':''}" onclick="shthEd('o')"><b>Off-hand sheath</b><small>${CMAT[(P.shth2||P.shth||{b:'leather'}).b].n.split(' ')[0]}</small></button></div>`:''}</div>`:''}<p><small>Magister Ione makes scabbards from your own materials. The body takes ${SHTH_COST.b}, the fittings ${SHTH_COST.t}, a wrap ${SHTH_COST.w}. Swords, daggers and greatswords wear it, and it is cut to fit whichever blade you carry.</small></p>
  ${row('Body','b',shthOpts(['leather','wood','metal']))}${row('Fittings','t',shthOpts(['metal']))}${row('Wrap','w',shthOpts(['cloth']),1)}<div class="shr"><h4>Finish</h4><div class="shg">${Object.keys(SHSTY).map(k=>{const f=SHSTY[k],sel=(s.s||'plain')==k,cur=(now.s||'plain')==k;return`<button class="shc${sel?' on':''}" onclick="shthPick('s','${k}')" title="${f.d.replace(/"/g,'')}"><b>${f.n}</b><small>${cur?'current':f.g?f.g+'c':'free'}</small></button>`}).join('')}</div><p><small>${SHSTY[s.s||'plain'].d}</small></p></div><div class="shr"><h4>Chape</h4><div class="shg">${Object.keys(window.SHCHAPE||{}).map(k=>{const f=SHCHAPE[k],sel=(s.c||'plain')==k,cur=(now.c||'plain')==k;return`<button class="shc${sel?' on':''}" onclick="shthPick('c','${k}')" title="${f.d.replace(/"/g,'')}"><b>${f.n}</b><small>${cur?'current':f.g?f.g+'c':'free'}</small></button>`}).join('')}</div><p><small>${((window.SHCHAPE||{})[s.c||'plain']||{d:''}).d}</small></p></div></div></div>`}
 {const _st=shopTiles;shopTiles=function(){if(SHT=='shth')return shthHtml();return _st.apply(this,arguments)}}
 {const st=document.createElement('style');st.textContent=`
@@ -13539,7 +13539,8 @@ function wLine(a,b,w,c,al){FXQ.rib.push({pts:[a,b],ws:[w,w],fd:[.6,.6],c,al,wh:.
      crystals on iron posts around it, and a blade laid across the top. Motes of the four elements circle it and the
      rune circle turns. Walk up and press F: the Enchant tab. */
 var SHBPOS={x:250,z:600},ENBPOS={x:760,z:640};
-function SMIBENCHES(m,J,H_,tor){try{
+function SMIBENCHES(m,J,H_,tor){}
+function ARCBENCHES(m,J,H_,tor){try{
  /* ---- sheath bench ---- */
  {const x=SHBPOS.x,z=SHBPOS.z,oak='#6a4424',oak2='#4a2e18',br=[.78,.6,.28],ir=[.3,.3,.33];
   for(const sx of[-50,50])for(const sz of[-18,18])m.box(x+sx,0,z+sz,7,32,7,J(oak2,.05));m.box(x,8,z,100,3,36,J(oak2,.05));m.box(x,30,z,118,5,46,J(oak,.07));m.box(x,35,z,114,1,42,J('#7a5230',.08));
@@ -13570,7 +13571,7 @@ function SMIBENCHES(m,J,H_,tor){try{
   for(let k=0;k<24;k++){const a=k/24*6.2832;m.box(x+Math.cos(a)*50,0,z+Math.sin(a)*50,7,1.2,3,J(st2,.05))}}
 }catch(e){console.warn('benches',e)}}
 /* stations: they block the way, offer F and open their tab */
-{const _sd=shopDisp;shopDisp=function(){const r=_sd.apply(this,arguments);try{if(SHOPIN&&SHOPIN.id=='smi'){r.push({k:'shb',x:SHBPOS.x,z:SHBPOS.z,h:40,r:44,cr:34});r.push({k:'enb',x:ENBPOS.x,z:ENBPOS.z,h:42,r:36,cr:30})}}catch(e){}return r}}
+{const _sd=shopDisp;shopDisp=function(){const r=_sd.apply(this,arguments);try{if(SHOPIN&&SHOPIN.id=='arc'){r.push({k:'shb',x:SHBPOS.x,z:SHBPOS.z,h:40,r:44,cr:34});r.push({k:'enb',x:ENBPOS.x,z:ENBPOS.z,h:42,r:36,cr:30})}}catch(e){}return r}}
 {const _s=STNOF;STNOF=function(d){if(d&&d.k=='shb')return['Use the sheath bench','Fit and style your scabbard'];if(d&&d.k=='enb')return['Use the enchanting altar','Bind an element into your weapon'];return _s.apply(this,arguments)}}
 {const _a=dispAct;dispAct=function(d){if(d&&(d.k=='shb'||d.k=='enb')){SHN=SHOPIN.id;stipHide();SHT=d.k=='shb'?'shth':'ench';SHS=null;showShop();return true}return _a.apply(this,arguments)}}
 {const _t=dispTip;dispTip=function(d){if(d&&d.k=='shb')return'<b>The sheath bench</b><br><small>Choose the leather, trim and style of the scabbard your sword hangs in.</small><span class="hint">Walk up and press F</span>';
@@ -18247,9 +18248,9 @@ setInterval(()=>{try{if(SHOPIN&&SHOPIN.id=='gam'&&window.TELLROOM){const n=CNP.f
    - The hot wall at the back left: the smelter (a stone shaft furnace with its fire mouth, slag tap, crucible,
      ingot moulds, bellows, ore heap and coal bin) and, right beside it, the Dragonforge: a dragon's head bursting
      out of the wall, its open jaws the hearth. The anvil and quench trough stand in front of them.
-   - The left wall: the salvage bench (breaking wheel and scrap bins) and the sheath bench.
+   - The left wall: the salvage bench (breaking wheel and scrap bins).
    - The right wall: the crafting bench under the pattern wall, the recipe lectern beside it, the material stores
-     in the back corner, and the crystal bench and enchanting altar together in the front corner.
+     in the back corner. (Enchanting, crystals and sheaths live in the Arcanum.)
    - The counter at the back centre.
    Everything is at true scale (a person is about 54 units tall). Models made in Blender; stone, wood and metal
    follow the town, so no two smithies look alike.
@@ -18282,8 +18283,6 @@ function SMIROOM(m,J,H_,Q,T,tor,BR,FL){const EX=T.ex,PC=SMIPAL(EX),pal=PC.map(c=
  {const b=BENCH2.smi.lct;P('sm_lect',b.x,b.z,-Math.PI/2,42)}
  /* the material stores in the back right corner */
  for(const q of L.mats)P('sm_mats',q.x,q.z,0,42);
- /* the crystal bench in the front right corner, by the enchanting altar */
- P('sm_crys',L.crys.x,L.crys.z,Math.PI,46);
  /* the counter: two lengths of it, at counter height */
  for(const x of L.cnt)P('sm_counter',x,shopKeeperPos().z+34,0,34);
  /* the working clutter, each piece where it gets used */
@@ -18297,11 +18296,11 @@ function SMIROOM(m,J,H_,Q,T,tor,BR,FL){const EX=T.ex,PC=SMIPAL(EX),pal=PC.map(c=
   Y('tw_crates',936,150,H2,90);Y('tw_barrel',740,26,0,90);Y('tw_wood',712,40,0,90);                  /* stock by the stores: crates, a barrel, hafting timber */
  }
  /* light over the stations */
- for(const[x,z,y]of[[L.anv.x,L.anv.z,104],[810,330,100],[840,90,96],[800,630,100],[110,520,96]])tor.push({x,y:z,nx:0,ny:0,_y:y});
+ for(const[x,z,y]of[[L.anv.x,L.anv.z,104],[810,330,100],[840,90,96],[110,520,96]])tor.push({x,y:z,nx:0,ny:0,_y:y});
  SMIRT.on=1;if(window.SMIBENCHES){window._SMIR=1;try{SMIBENCHES(m,J,H_,tor)}finally{window._SMIR=0}}}
 /* each station moves to its place */
-try{Object.assign(BENCH2.smi.svb,{x:82,z:380,r:34,cr:24});Object.assign(BENCH2.smi.mtb,{x:842,z:72,r:40,cr:26});Object.assign(BENCH2.smi.lct,{x:880,z:505,r:26,cr:18});Object.assign(BENCH2.smi.cra,{x:745,z:628,r:30,cr:24});
- BENCH2.smi.sme={x:100,z:92,tab:'smelt',r:30,cr:.1};SHBPOS.x=170;SHBPOS.z=585;ENBPOS.x=880;ENBPOS.z=660;DFPOS.x=SMILAY.df.x;DFPOS.z=10;
+try{Object.assign(BENCH2.smi.svb,{x:82,z:380,r:34,cr:24});Object.assign(BENCH2.smi.mtb,{x:842,z:72,r:40,cr:26});Object.assign(BENCH2.smi.lct,{x:880,z:505,r:26,cr:18});delete BENCH2.smi.cra;
+ BENCH2.smi.sme={x:100,z:92,tab:'smelt',r:30,cr:.1};DFPOS.x=SMILAY.df.x;DFPOS.z=10;
  for(const d of SMISLOTS){if(d.k=='ug'){d.x=SMILAY.anv.x;d.z=SMILAY.anv.z}if(d.k=='drg'){d.x=SMILAY.df.x;d.z=112}}}catch(e){console.warn('smithy layout',e)}
 /* what blocks the way: the furnace, the forge wall, the stores, the crafting bench, the anvil */
 var SMICPO=[{x:100,y:30,r:50},{x:160,y:46,r:22},{x:44,y:46,r:22},{x:SMILAY.anv.x,y:SMILAY.anv.z,r:26},{x:SMILAY.df.x,y:72,r:22}];
@@ -18324,7 +18323,7 @@ function smeltHtml(){P.ore=P.ore||{};const ks=Object.keys(P.ore).filter(k=>P.ore
 function smeltAll(){P.ore=P.ore||{};for(const k of Object.keys(P.ore))if(P.ore[k]>0){const f=smFee(k),n=Math.min(P.ore[k],Math.floor(P.gold/f));if(n>0){P.ore[k]-=n;P.gold-=n*f;cmInit();cmAdd(k,n)}if(P.ore[k]<=0)delete P.ore[k]}SMELTFX=performance.now();try{AUD.ui()}catch(e){}showShop()}
 {const _st=shopTiles;shopTiles=function(){if(SHT=='smelt')return smeltHtml();return _st.apply(this,arguments)}}
 {const _t=shopTabs;shopTabs=function(N){const t=_t.apply(this,arguments);if(N&&N.id=='smi'&&Array.isArray(t)){if(SHT=='smelt'&&t.length==1)return['smelt'];if(t.length>1&&!t.includes('smelt')){const i=t.indexOf('mats');t.splice(i<0?t.length:i+1,0,'smelt')}}return t}}
-try{BENCHWHERE.smi='"The fires are on the back wall to your left: the smelter for your ore, the Dragonforge beside it, and the anvil in front of them. The breaking wheel and the sheath bench are along the left wall. On the right: the workbench under the pattern wall, the recipe lectern past it, the material stores in the back corner, and the crystal altar and enchanting altar down by the door."'}catch(e){}
+try{BENCHWHERE.smi='"The fires are on the back wall to your left: the smelter for your ore, the Dragonforge beside it, and the anvil in front of them. The breaking wheel is on the left wall. On the right: the workbench under the pattern wall, the recipe lectern past it, and the material stores in the back corner. Enchanting, crystals and scabbards are across the street at the Arcanum."'}catch(e){}
 try{BENCHN.smelt=['Smelter','the smelter'];BENCHI.smelt='\u{1F525}';BENCHSAY.sme=['Work the smelter','Smelt raw ore into ingots'];
  BENCHTIP.sme='<b>The smelter</b><br><small>Raw ore from the veins goes in the top; ingots come out of the moulds.</small>'}catch(e){}
 {const st=document.createElement('style');st.textContent=`.smlt .smg{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px;margin-top:8px}
@@ -19489,7 +19488,7 @@ function sh5Cost(s){const now=shthNow(),need={};let c=0;
  return{need,c}}
 function sh5Make(){const s=SHSEL;if(!s)return;if(!s.d)return toast('Choose a design first');const{need,c}=sh5Cost(s);for(const k in need)if(k!='_s'&&((P.cm||{})[k]||0)<need[k])return toast('Not enough '+CMAT[k].n);if(P.gold<c)return toast('Not enough Cinders');
  for(const k in need)if(k!='_s')P.cm[k]-=need[k];P.gold-=c;const nw={b:s.b,t:s.t,w:s.w||null,s:'plain',d:s.d,c:s.c||SHDES[s.d].ch,j:s.j||'ruby',jc:s.jc||'sig',js:s.js||'lk',mf:s.mf||'pol',en:s.en||'none',rn:(s.en||'none')=='rune'?shRunes(s).join(','):''};
- if(SHED=='o'&&shthSep())P.shth2=nw;else P.shth=nw;SHSEL=null;try{if(typeof saveGame=='function')saveGame(true)}catch(e){}toast('Brannoch hands you the finished scabbard');showShop()}
+ if(SHED=='o'&&shthSep())P.shth2=nw;else P.shth=nw;SHSEL=null;try{if(typeof saveGame=='function')saveGame(true)}catch(e){}toast('Magister Ione hands you the finished scabbard');showShop()}
 /* the 3D window, with a whole / locket / chape view and a slow turn */
 function SH5PREV(cv,s){try{if(typeof R3=='undefined'||!R3.ready||typeof G3=='undefined'||!G3.on||!window.WPKM||!WPKM.sp_lea_sw)return false;
  const off=typeof SHED!='undefined'&&SHED=='o'&&window.shthSep&&shthSep(),ow=off&&P.eq.Offhand,w=ow?{wt:ow.dwt||ow.wt,wb:(ow.dwb||ow.wb||'').split('|')[0],mc:ow.mc,r:ow.r}:P&&P.eq&&P.eq.Weapon,wt=w&&(w.wt=='dagger'||w.wt=='greatsword'||w.wt=='sword')?w.wt:'sword',wb=w&&w.wt==wt?(w.wb||''):'Longsword';
@@ -19534,7 +19533,7 @@ function sh5Html(){const s=SHSEL||shthNow(),now=shthNow(),{need,c}=sh5Cost(s),ok
  return`<div class="sh5"><div class="sh5p"><div class="sh5vw">${views}</div><canvas id="shpv" width="200" height="460" class="${SH5V.bp&&s.d?'bpm':''}"></canvas>
   <div class="shn"><b>${title}</b><small>${sub}</small></div>
   ${chg?`<div class="shcost">${Object.entries(need).filter(([k])=>k!='_s').map(([k,n])=>`<span class="${((P.cm||{})[k]||0)>=n?'':'no'}"><i style="background:${CMAT[k].c}"></i>${n} ${CMAT[k].n.split(' ')[0]}</span>`).join('')}<span class="${P.gold>=c?'':'no'}">${c}c</span></div><button class="pri" ${ok?'':'disabled'} onclick="sh5Make()">${s.d?'Forge this scabbard':'Choose a design'}</button><button onclick="SHSEL=null;showShop()">Reset</button>`:'<small class="shnote">This is the scabbard you wear.</small>'}</div>
- <div class="sh5m"><p class="shnote">Brannoch works from his Scabbard Book: seven designs, cut to whichever blade you carry. The body takes 3 of a material, the mounts 2, a wrap 1.</p>
+ <div class="sh5m"><p class="shnote">Magister Ione works from the Scabbard Book: seven designs, cut to whichever blade you carry. The body takes 3 of a material, the mounts 2, a wrap 1.</p>
   ${shthDual()?`<div class="shr shdw"><h4>Two blades</h4><div class="shg"><button class="shc${shthSep()?'':' on'}" onclick="shthMode('same')"><b>Matching pair</b><small>one design, both hips</small></button><button class="shc${shthSep()?' on':''}" onclick="shthMode('sep')"><b>Separate</b><small>each blade its own</small></button>${shthSep()?`<button class="shc${SHED=='m'?' on':''}" onclick="shthEd('m')"><b>Main hand</b><small>&nbsp;</small></button><button class="shc${SHED=='o'?' on':''}" onclick="shthEd('o')"><b>Off hand</b><small>&nbsp;</small></button>`:''}</div></div>`:''}
   <div class="sh5tabs">${tabs}</div>${T=='qv'?qvHtml():body}</div></div>`}
 {const _st=shopTiles;shopTiles=function(){if(SHT=='shth')return sh5Html();return _st.apply(this,arguments)}}
@@ -26927,6 +26926,91 @@ window.HARNESS=function(q){try{const{U,B,LF,PP,ws:s,ANW,ax_,XA_,SHC,o,G,wt,SK,kc
  const k=n.id||n.ti,o=S[k]==null?v:S[k];return S[k]=o+(v-o)*.18}catch(_){return 1}}}
 
 
+/* ==== mod 99zzzv_arcanum.js ==== */
+/* ================= 3.38.0 THE ARCANUM =================
+   A house of magic across the Craft Street from the Guildhall. The enchanting altar, the crystal altar and the sheath
+   bench moved here out of the crowded forge; the forge keeps the smithing work. */
+var ARC={cx:1230,cz:2030,D:180,Wd:220};
+(function(){if(typeof TLAY=='undefined'||typeof CNP=='undefined')return;
+const place=()=>{let v=0;try{v=t4Var()}catch(e){}const fx=v==1?-1:1,cx=v==1?TW4-ARC.cx:ARC.cx;TLAY.arc={cx,cz:ARC.cz,fx,D:ARC.D,Wd:ARC.Wd}};
+/* the craft street is on the side the door faces: west of the building unless the wards are swapped */
+const face=()=>{const L=TLAY.arc;L.fx=-L.fx};
+const setup=()=>{place();face()};
+setup();SRSZ.arc=[760,640];if(!BLD.includes('arc'))BLD.push('arc');
+const AN={id:'arc',x:TLAY.arc.cx+TLAY.arc.fx*(ARC.D/2+38),y:ARC.cz,s:TLAY.arc.fx,ti:'The Arcanum',nm:'Magister Ione',rl:'Arcanist',ac:'#b48aff',a1:'#241a44',a2:'#8ac8ff',lt:[.72,.55,1],tabs:['crys','ench','shth'],
+ d:'Enchanting, crystal work and scabbards fitted by hand.',q:'"Steady, now. A crystal set crooked sings out of tune."',lk:{hd:'bare',sk:'#c89a80',hr:'#c8c4d0',beard:0,cl:'#3a2a68',cl2:'#8ac8ff',tr:'#c8a040',hs:1.04,ey:'#5a4a8a'}};
+for(const L of[window.CNPALL,CNP])if(L&&!L.find(n=>n.id=='arc'))L.push(AN);
+{const _tl=townLayout;townLayout=window.townLayout=function(){try{setup()}catch(e){}const r=_tl.apply(this,arguments);return r}}
+try{townLayout()}catch(e){console.warn('arcanum layout',e)}
+/* the plot and the walk to the street stay clear of houses and trees */
+{const _k=window.KENNEL;window.KENNEL=KENNEL=function(m,J,H_,rects){const r=_k?_k.apply(this,arguments):undefined;try{const L=TLAY.arc,a=[L.cx-ARC.D/2-30,L.cz-ARC.Wd/2-30,L.cx+ARC.D/2+30,L.cz+ARC.Wd/2+30],
+ b=[Math.min(L.cx+L.fx*ARC.D/2,L.cx+L.fx*(ARC.D/2+110)),L.cz-50,Math.max(L.cx+L.fx*ARC.D/2,L.cx+L.fx*(ARC.D/2+110)),L.cz+50];for(const q of[a,b]){q.nc=1;q.h=1;q.keep=1;rects.push(q)}}catch(e){}return r}}
+/* ---------- outside: a stone hall with a round tower under a tall violet roof ---------- */
+{const _s3=window.SHOP3;SHOP3=window.SHOP3=function(n,L,C){if(n.id!='arc')return _s3?_s3.apply(this,arguments):false;try{const{m,J,H_,T,rects,tor}=C,cx=L.cx,cz=L.cz,fx=L.fx,D=L.D,Wd=L.Wd,F=D/2,V=Wd/2,X=u=>cx+fx*u,BR=.071,
+  st=T.st,st2=T.st2,roof='#3a2a6a',trim='#c8a040',glow='#b48aff',blue='#8ac8ff';
+ const B=(u,y,v,du,dy,dv,c,em,r)=>m.box(X(u),y,cz+v,du,dy,dv,J(c,.05),em||0,r||0),G=(u,y,v,du,dy,dv,c,em)=>m.box(X(u),y,cz+v,du,dy,dv,H_(c),em==null?.85:em);
+ rects.push([cx-F,cz-V,cx+F,cz+V]);
+ /* the walk to the street, inlaid with a line of pale stones */
+ B(F+55,.15,0,110,.3,70,st2);for(let i=0;i<6;i++)G(F+14+i*18,.5,0,7,.2,7,blue,.4);
+ /* the hall */
+ B(-10,0,0,D-14,6,Wd+8,st2);B(-10,6,0,D-24,86,Wd,st,BR);for(const u of[-F+2,F-22])for(const v of[-V,V]){B(u,6,v,13,86,13,st2);B(u,92,v,16,7,16,trim,.1);m.cone(X(u),99,cz+v,8,26,6,J(roof,.05));G(u,124,v,3,7,3,glow)}
+ for(const y of[50,92])B(-10,y,0,D-18,5,Wd+6,st2);
+ /* a steep roof in courses of violet slate, with a gilded ridge */
+ for(let i=0;i<9;i++){const w=Wd+18-i*25;B(-10,97+i*8,0,D-20-i*4,8.4,w,i%2?roof:'#463480')}B(-10,169,0,D-52,3,10,trim,.15);for(const u of[-F+18,F-38]){m.cone(X(u),172,cz,3,22,5,J(trim,.02),.2)}
+ /* the tower at the back corner */
+ {const tx=X(-F+34),tz=cz-V+34;m.cyl(tx,0,tz,44,10,12,J(st2,.05));m.cyl(tx,10,tz,38,188,12,J(st,.05),BR,35);for(const y of[62,128,190])m.cyl(tx,y,tz,41,6,12,J(st2,.05));m.cyl(tx,198,tz,48,6,12,J(trim,.03),.1);m.cone(tx,204,tz,50,110,12,J(roof,.05));
+  for(const y of[90,150])for(let k=0;k<4;k++){const a=k*1.5708+.78;m.box(tx+Math.cos(a)*37,y,tz+Math.sin(a)*37,3,22,11,H_(y>100?blue:'#ffc870'),.85,-a)}
+  m.cyl(tx,310,tz,1.6,14,6,J(trim,.02),.2);m.blob(tx,330,tz,7,9,7,H_(glow),0,8,5,1);tor.push({x:tx,y:tz,nx:0,ny:0,_y:330,lk:.8,lr:320})}
+ /* crystals that hang in the air over the roof ridge */
+ for(const[u,y,v,s,c]of[[20,212,46,9,glow],[-4,238,-6,13,blue],[34,196,-58,7,'#ff9ad8']]){m.cone(X(u),y,cz+v,s,s*2.2,5,H_(c),.9,0);m.cone(X(u),y,cz+v,s,-s*1.4,5,H_(c),.9,0)}
+ /* the arched door on the street front, deep in a stone frame */
+ const W0=F-22;for(const v of[-28,28]){B(W0+2,6,v,12,52,11,st2);B(W0+4,58,v*.82,10,10,12,st2)}B(W0+3,66,0,12,9,42,st2);B(W0+5,75,0,9,7,22,st2);B(W0+9,76,0,3,6,8,trim,.2);
+ B(W0+1,6,0,5,58,45,'#2a1a3a');B(W0+2.5,64,0,3,9,30,'#2a1a3a');for(const v of[-11,11])B(W0+4,6,v,1.4,58,1.6,trim,.1);for(const y of[20,46])B(W0+4.2,y,0,1.2,2.2,45,'#2a2a30');G(W0+5,34,-4,1.6,3.6,3.6,trim,.5);G(W0+5,34,4,1.6,3.6,3.6,trim,.5);
+ B(F-4,0,0,30,3,74,st2);B(F+6,0,0,14,1.6,86,st2);
+ /* tall pointed windows either side */
+ for(const v of[-72,72]){B(W0+1,24,v,4,54,34,st2);G(W0+3,29,v,1.6,40,24,v<0?glow:blue,.7);G(W0+3,69,v,1.6,6,14,v<0?glow:blue,.7);B(W0+4.4,29,v,1,46,2,'#2a1a3a');for(const y of[42,56])B(W0+4.4,y,v,1,2,26,'#2a1a3a');B(W0+5,21,v,8,4,40,trim,.1)}
+ /* lanterns of violet fire on iron arms */
+ for(const v of[-44,44]){B(W0+10,66,v,18,2,2,'#2a2a30');B(W0+18,56,v,8,2,8,'#2a2a30');m.blob(X(W0+18),51,cz+v,4,6,4,H_(glow),0,6,4,1);B(W0+18,43,v,6,2,6,'#2a2a30');tor.push({x:X(W0+24),y:cz+v,nx:0,ny:0,_y:52,lk:.6,lr:200})}
+ /* a circle of carved stones before the door */
+ for(let k=0;k<20;k++){const a=k/20*6.2832;G(F+44+Math.cos(a)*26,.6,Math.sin(a)*26,4,.4,4,k%2?glow:blue,.55)}
+ return true}catch(e){console.warn('arcanum outside',e);return false}}}
+/* ---------- inside ---------- */
+const ST={cra:{x:196,z:300},enb:{x:566,z:310},shb:{x:190,z:500}};
+BENCH2.arc={cra:{x:ST.cra.x,z:ST.cra.z,tab:'crys',r:34,cr:28}};
+SHBPOS.x=ST.shb.x;SHBPOS.z=ST.shb.z;ENBPOS.x=ST.enb.x;ENBPOS.z=ST.enb.z;
+window.SHOPRECTS=window.SHOPRECTS||{};SHOPRECTS.arc=[[0,0,250,56],[510,0,760,56],[0,110,44,230],[716,110,760,600],[560,470,660,540]];
+{const _r=window.SHOPROOMX;window.SHOPROOMX=SHOPROOMX=function(id,m,J,H_,Q,T,tor){if(_r)_r.apply(this,arguments);if(id!='arc')return;try{const W=SRW,D=SRH,cx=W/2,oak='#4a3020',oak2='#2e1e14',trim='#c8a040',glow='#b48aff',blue='#8ac8ff';
+ const G=(x,y,z,w,h,d,c,em,r)=>m.box(x,y,z,w,h,d,H_(c),em==null?.8:em,r||0),Bx=(x,y,z,w,h,d,c,r)=>m.box(x,y,z,w,h,d,J(c,.05),0,r||0);
+ let sd=4517;const rn=()=>(sd=(sd*1664525+1013904223)>>>0)/4294967296;
+ /* a floor of dark flags with a great rune circle let into it */
+ m.box(cx,.2,D/2,W,.4,D,J('#1e1a2a',.04));for(let x=0;x<W;x+=80)for(let z=0;z<D;z+=80)m.box(x+40,.45,z+40,76,.3,76,J((x+z)/80%2?'#2a2438':'#241f32',.08));
+ for(const[r,n,c]of[[150,72,glow],[118,48,blue],[52,24,glow]])for(let k=0;k<n;k++){const a=k/n*6.2832;G(cx+Math.cos(a)*r,.75,370+Math.sin(a)*r,n>50?9:7,.4,3,c,.55,-a+1.5708)}
+ for(let k=0;k<6;k++){const a=k/6*6.2832;for(let t=0;t<14;t++){const u=t/14,b=a+2.0944;G(cx+118*(Math.cos(a)*(1-u)+Math.cos(b)*u),.75,370+118*(Math.sin(a)*(1-u)+Math.sin(b)*u),3,.4,3,glow,.35)}}
+ /* tall bookcases along the back and right walls */
+ const COL=['#6a2a2a','#2a4a6a','#2a5a3a','#6a5a2a','#4a2a5a','#8a6a4a','#3a3a44'];
+ const caseAt=(x,z,alongX,len)=>{const w=alongX?len:26,d=alongX?26:len;for(const y of[0,28,56,84,112])Bx(x,y,z,w,3,d,oak);for(const s of[-1,1])Bx(x+(alongX?s*len/2:0),0,z+(alongX?0:s*len/2),alongX?4:28,115,alongX?28:4,oak2);
+  Bx(x+(alongX?0:13),0,z-(alongX?13:0),alongX?len:2,115,alongX?2:len,oak2);
+  for(const y of[3,31,59,87]){let u=-len/2+5;while(u<len/2-6){const bw=2.6+rn()*3.4,bh=15+rn()*8;if(rn()<.1){u+=8+rn()*8;continue}const c=COL[rn()*COL.length|0];Bx(x+(alongX?u:-1),y,z+(alongX?1:u),alongX?bw:19,bh,alongX?19:bw,c);if(rn()<.3)G(x+(alongX?u:-10.6),y+bh*.7,z+(alongX?10.8:u),alongX?bw:.6,1,alongX?.6:bw,trim,.25);u+=bw+.5}}};
+ caseAt(68,24,1,108);caseAt(190,24,1,108);caseAt(W-68,24,1,108);caseAt(W-190,24,1,108);for(const z of[180,300,420,540])caseAt(W-24,z,0,104);caseAt(24,170,0,104);
+ /* a tall window of coloured glass behind the keeper */
+ Bx(cx,36,5,118,96,6,'#3a3448');for(let i=0;i<5;i++)for(let j=0;j<5;j++)G(cx-40+i*20,42+j*17,9,17,14,1.5,['#5a3aa0','#3a6ac0','#7a4ac8','#8ac8ff','#4a2a80'][(i*2+j*3)%5],.7);G(cx,128,9,70,8,1.5,glow,.7);tor.push({x:cx,y:40,nx:0,ny:0,_y:96,lk:.7,lr:300});
+ /* books and crystals that float, candle stands, an orrery table by the door */
+ for(const[x,y,z,a]of[[300,88,250,.4],[470,104,240,-.7],[340,120,180,1.1],[505,80,420,.2],[268,96,430,-1.2]]){Bx(x-6,y,z,11,2.4,16,'#6a2a2a',a);Bx(x+6,y+1.6,z,11,2.4,16,'#6a2a2a',a);m.box(x,y+2.6,z,20,1.2,14,J('#efe4c8',.04),.2,a);G(x,y-5,z,2,2,2,glow,1)}
+ for(const[x,z]of[[120,110],[640,110],[92,590],[690,590],[318,232],[442,232]]){m.cyl(x,0,z,9,3,8,J('#2a2a30',.05));m.cyl(x,3,z,1.6,48,6,J('#2a2a30',.05));m.cyl(x,51,z,8,2,8,J(trim,.03),.1);for(const[dx,dz,h]of[[0,0,12],[5,2,8],[-4,3,6]]){m.cyl(x+dx,53,z+dz,1.8,h,6,[.92,.88,.76]);m.blob(x+dx,55+h,z+dz,1.3,2.4,1.3,H_('#ffd890'),0,5,3,1)}tor.push({x,y:z,nx:0,ny:0,_y:66,lk:.55,lr:230})}
+ {const x=610,z=505;m.cyl(x,0,z,9,30,8,J(oak2,.05));m.cyl(x,30,z,44,5,14,J(oak,.06));m.cyl(x,35,z,3,16,6,J(trim,.03),.15);m.blob(x,56,z,6,6,6,H_('#ffc870'),0,8,5,1);for(const[r,y,c]of[[16,53,'#8ac8ff'],[27,49,'#c85a3a'],[37,45,'#6ab06a']]){for(let k=0;k<28;k++){const a=k/28*6.2832;G(x+Math.cos(a)*r,y,z+Math.sin(a)*r,2.4,.7,2.4,trim,.2)}const a=r*.7;m.blob(x+Math.cos(a)*r,y+1,z+Math.sin(a)*r,3.4,3.4,3.4,H_(c),.4,7,5)}}
+ /* hanging orbs */
+ for(const[x,z]of[[220,200],[540,200],[220,460],[540,440]]){m.box(x,128,z,1,60,1,[.2,.2,.24]);m.blob(x,120,z,8,9,8,H_(glow),0,8,5,.95);m.cyl(x,127,z,6,2,8,J(trim,.03),.2);tor.push({x,y:z,nx:0,ny:0,_y:118,lk:.6,lr:280})}
+ /* the three works: the crystal altar, the enchanting altar and the sheath bench */
+ {const p=['#4a3a5a','#241a30','#6a5a7a','#3a2a4a','#e8dcc0','#b48aff','#3a2a5a','#c8a040'].map(c=>H_(c));TPS(m,'sm_crys',ST.cra.x,0,ST.cra.z,48,Math.PI,p,[0,0,.1,TM.PK,0,1,0,.12]);tor.push({x:ST.cra.x,y:ST.cra.z,nx:0,ny:0,_y:70,lk:.6,lr:220})}
+ ARCBENCHES(m,J,H_,tor);tor.push({x:ST.enb.x,y:ST.enb.z,nx:0,ny:0,_y:66,lk:.6,lr:220})}catch(e){console.warn('arcanum inside',e)}}}
+{const _e=enterShop;enterShop=window.enterShop=function(id){const r=_e.apply(this,arguments);try{if(id=='arc'&&SHOPIN){FP.x=SRW/2;FP.y=280;window.FPC=[.82,.7,1.15];window.FPR=520;window.FPH=70}}catch(e){}return r}}
+{const _t=shopTabs;shopTabs=function(N){if(N&&N.id=='arc')return['crys','ench','shth'];const t=_t.apply(this,arguments);return N&&N.id=='smi'&&Array.isArray(t)?t.filter(k=>k!='crys'&&k!='ench'&&k!='shth'):t}}
+for(const L of[window.CNPALL,CNP]){const n=L&&L.find(q=>q.id=='smi');if(n&&n.tabs)n.tabs=n.tabs.filter(k=>k!='crys'&&k!='ench'&&k!='shth')}
+try{BENCHWHERE.arc='"The crystal altar is on your left and the enchanting altar on your right, inside the circle. The sheath bench is past the altar, down by the door. Touch nothing that floats."'}catch(e){}
+try{TLK.arc=f=>['"Every blade remembers what you bind into it. Choose kindly."','"The forge does the hammering. Here we do the listening."','"A crystal from the deep floors came in last week. It hums at night."']}catch(e){}
+})();
+
+
 /* ==== mod 99zzzv_totitle.js ==== */
 /* 3.35.1: back at the title, no run is in progress. After a death "Return to title" left the dead run marked as running,
    so character creation closed itself a moment after "+ New hero" and dropped the player back on the save files. */
@@ -26961,6 +27045,7 @@ function signs(id,L,C){const{m,J,T}=C,fx=L.fx||1,cx=L.cx,cz=L.cz,F=L.D/2,X=u=>cx
   for(const v of[-42,42]){B(F+4,126,v,2,24,22,'#3a2410');B(F+5.2,128,v,.8,20,18,'#ffc870',.75);B(F+5.8,128,v,.8,20,1.6,'#3a2410');B(F+5.8,137,v,.8,1.6,18,'#3a2410');B(F+6,123,v,5,2.6,27,'#6a4a2a');B(F+6,150,v,5,2.6,27,'#6a4a2a');for(const q of[-1,1])B(F+5,127,v+q*15,1.6,22,7,'#4a3418')}}
  else if(id=='gam'){for(const q of[-52,52]){B(F,0,q,6,104,6,'#4a2e18');m.blob(X(F),108,cz+q,4.5,4.5,4.5,J('#ffd97a',.02),0,8,4,.8)}board(F+4,93,0,'DEN OF EMBERS',9,94);
   mark(F+4,116,0,10,'#4a1230',l=>{for(const[a,b,c,d]of[[-.55,-.55,.55,-.55],[.55,-.55,.55,.55],[.55,.55,-.55,.55],[-.55,.55,-.55,-.55]])l(a,b,c,d,.12);for(const[a,b]of[[-.25,.25],[0,0],[.25,-.25]])l(a,b,a+.01,b,.2,'#ff9a3a',.9)})}
+ else if(id=='arc'){board(F-12,92,0,'ARCANUM',9,92);mark(F-12,122,0,12,'#2a1a50',l=>{for(const[a,b,c,d]of[[0,-.7,0,.7],[-.7,0,.7,0]])l(a,b,c,d,.14,'#d8c0ff',.9);for(const q of[-1,1]){l(-.36,-.36*q,.36,.36*q,.08,'#8ac8ff',.9)}l(-.04,0,.04,0,.34,'#ffffff',1)})}
  else if(id=='tav'){board(F+26,117,0,'DROWNED LANTERN',8,136)}
 }}
 
