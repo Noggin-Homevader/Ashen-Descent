@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.39.0
+
+- You can no longer walk through furniture and props in shops and in town.
+- Dungeon set pieces (statues, altars, fallen pillars, weapon racks, tombs and crates) are now solid.
+- The pillars of a portal are solid: you pass between them.
+
 ## 3.38.0
 
 - A new building, The Arcanum, stands across the Craft Street from the Guildhall, run by Magister Ione.
