@@ -2,6 +2,9 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.49.0
+- With a shield on your arm, the shield now sits further to its own side and your weapon stays clear of it instead of passing through the board.
+
 ## 3.48.0
 - **New raid: Hrimvald, the Winter Under the Mountain**, an ice dragon in the Frozen Reach. Choose her at the War Table once you have beaten the floor 30 Guardian.
 - Four mechanics of her own: Frost Breath, The Sky Breaks, Wing Buffet and Deep Freeze.
