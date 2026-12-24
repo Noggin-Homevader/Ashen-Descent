@@ -1564,7 +1564,7 @@ Q(0,.14,0,.32,.14,.21,wd,{n:.32});for(const sd of[-1,1]){Q(sd*.2,.14,0,.035,.145
 const lax=-o*1.45,pv=[0,.29,-.2];Q(0,.35,0,.33,.075,.22,wd,{n:.32,ax:lax,pv});for(const sd of[-1,1])Q(sd*.2,.355,0,.036,.082,.225,mt,{n:.32,ax:lax,pv});Q(0,.405,0,.3,.02,.2,mt,{n:.4,ax:lax,pv});
 Q(0,.27,.215,.05,.06,.015,gl,{em:.7,n:.5});if(c.tier==3)for(const sd of[-1,1])Q(sd*.3,.43,.18,.03,.06,.03,gl,{em:.9,lo:1,ax:lax,pv});if(o>0)Q(0,.3,0,.27,.012,.17,gl,{em:1,lo:1})}
 function drawChest2(c){const T=CHT[c.tier],o=c.open;g.save();g.translate(c.x,c.y);if(c.alt){g.fillStyle='#5a5650';g.fillRect(-22,-10,44,26);g.fillStyle='#6e6a62';g.fillRect(-18,-8,36,20);g.strokeStyle=T.m;g.globalAlpha=.6;g.lineWidth=1.5;g.strokeRect(-22,-10,44,26);g.globalAlpha=1;g.fillStyle='#ffb347';g.fillRect(-24,-14,4,5);g.fillRect(20,-14,4,5)}g.shadowColor=T.m;g.shadowBlur=o?4:14;g.fillStyle=T.c2;g.fillRect(-13,-8,26,16);g.fillStyle=T.c;g.fillRect(-13,-3,26,3);g.fillRect(-2,-8,4,16);if(o){g.fillStyle=T.m;g.fillRect(-11,-13,22,5)}else{g.fillStyle=T.c2;g.fillRect(-13,-15,26,8);g.fillStyle=T.c;g.fillRect(-13,-11,26,2);g.fillStyle=T.m;g.fillRect(-3,-9,6,5)}g.restore()}
-function SPLIT(e){for(let i=0;i<2;i++){add('grunt',1,1,'slime','');const c=E[E.length-1],a=i*3.14+Math.random();Object.assign(c,{sm:1,hp:e.mh*.35,mh:e.mh*.35,dm:e.dm*.6,r:e.r*.65,x:e.x+Math.cos(a)*14,y:e.y+Math.sin(a)*14,ag:1,pk:e.pk,xp:e.xp*.3,nm:'Slimeling',mut:false});push(c,c.r)}}
+function SPLIT(e){for(let i=0;i<(fl<=3?1:2);i++){add('grunt',1,1,'slime','');const c=E[E.length-1],a=i*3.14+Math.random();Object.assign(c,{sm:1,hp:e.mh*.35,mh:e.mh*.35,dm:e.dm*.6,r:e.r*.65,x:e.x+Math.cos(a)*14,y:e.y+Math.sin(a)*14,ag:1,pk:e.pk,xp:e.xp*.3,nm:'Slimeling',mut:false});push(c,c.r)}}
 function pack(z,zi,n,cx,cy,hm,dm){const pid=++PKN,sp=pick([40,75,120]),arch=pick(ARCH);for(let i=0;i<n;i++){const r=ROS.length&&Math.random()<.2?pickR():z;if(!seen.includes(r))seen.push(r);add(fixT(r,pick(arch)),hm,dm,r,Math.random()<Math.min(.25,.07+.012*fl)?'mut':'');const e=E[E.length-1];e.pk=pid;e.ang=i/n*6.28;const sp_=spot(cx,cy,sp,e.rng);e.x=sp_.x;e.y=sp_.y;push(e,e.r)}}
 function wave(){const zi=Math.floor((fl-1)/3),z=ZON[zi%ZON.length].r;for(let k=0;k<2;k++){const a=R(0,6.28);pack(pickR(),zi,4,Math.max(60,Math.min(W-60,P.x+Math.cos(a)*260)),Math.max(100,Math.min(H-60,P.y+Math.sin(a)*260)),HMf(),DMf())}E.forEach(e=>e.ag=1);toast('Another wave attacks!')}
 const THR={cave:['bat','spider'],forest:['wolf','spider'],mount:['wolf','orc'],crypt:['skeleton','wraith'],ember:['orc','golem','goblin'],water:['slime','bat']};
@@ -1588,11 +1588,14 @@ function ptlDraw(x,t,ty){const pl=PTL[ty]||PTL.ember,W_=120,cx=60;x.setTransform
  x.restore();
  x.lineJoin='round';arch(25,14,110);x.strokeStyle='rgba(0,0,0,.55)';x.lineWidth=5;x.stroke();x.shadowColor=pl.a;x.shadowBlur=10;x.strokeStyle=pl.b;x.lineWidth=2;x.stroke();x.shadowBlur=0;
  x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.ellipse(cx,111,24,4,0,0,7);x.fill()}
+/* how crowded a floor is: thin at the top, fuller the deeper you go. Toughness is untouched. */
+function DENS(f){return f<=2?.55:f<=4?.7:f<=7?.85:f<=12?1:f<=20?1.15:1.3}
+const DN=(n,f)=>Math.max(2,Math.min(12,Math.round(n*DENS(f))));
 function spawn(){PADS=[];camp=false;CMDR=null;CMDS=0;SCH=[];ZD=[];E=[];PR=[];ZN=[];WZ=[];GR=[];CH=[];EVT=null;FX=[];portal=null;P.tgt=P.mv=null;CP=[];DY=[];const zi=Math.floor((fl-1)/3),z=(window.FLRACE?FLRACE(fl)[0]:ZON[zi%ZON.length].r),b=fl%10==0,hm=HMf(),dm=DMf();
 ZNC=ZON[zi%ZON.length];BK=window.FORCEBK||ZNC.bk;genDG(b);BG=mkDG(BK);P.x=DGX.start.x;P.y=DGX.start.y;MIN.forEach(m=>{m.x=P.x+R(-40,40);m.y=P.y+R(-40,40)});if(!seen.includes(z))seen.push(z);mkRoster(zi,z);
 if(!b){const rs=DGR.slice(1);let cr=null;if(fl>=2&&Math.random()<Math.min(.34,.1+.02*fl)){const pool=rs.slice(Math.floor(rs.length/2),-1);cr=pick(pool.length?pool:rs);DGX.cmdRoom=cr}
- rs.forEach(r=>{if(r===cr)return;{const tl=THR[r.th]&&THR[r.th].filter(q=>RD[q]&&ROS.includes(q)),pr=tl&&tl.length&&Math.random()<.55?pick(tl):pickR();pack(pr,zi,Math.max(2,Math.min(9,RI(3,6)+(fl>8?1:0)+(pr=='bat'||pr=='spider'?2:0)-(r.sm?1:0))),r.px,r.py,hm,dm)}if(r.huge){for(let q=0;q<3;q++)pack(pickR(),zi,RI(3,5),r.px+R(-r.w*13,r.w*13),r.py+R(-r.h*10,r.h*10),hm,dm)}else if(r.w*r.h>=110&&Math.random()<.5)pack(pickR(),zi,RI(2,4),r.px+R(-60,60),r.py+R(-40,40),hm,dm)});
- for(let k=0;k<Math.min(3,1+Math.floor(fl/4));k++){const c=pick(DGX.cor.filter(q=>dist(q,DGX.start)>700));if(c)pack(pickR(),zi,RI(2,3),c.x,c.y,hm,dm)}
+ rs.forEach(r=>{if(r===cr)return;{const tl=THR[r.th]&&THR[r.th].filter(q=>RD[q]&&ROS.includes(q)),pr=tl&&tl.length&&Math.random()<.55?pick(tl):pickR();pack(pr,zi,DN(RI(3,6)+(fl>8?1:0)+(pr=='bat'||pr=='spider'?2:0)-(r.sm?1:0),fl),r.px,r.py,hm,dm)}if(r.huge){for(let q=0;q<(fl<=4?1:3);q++)pack(pickR(),zi,DN(RI(3,5),fl),r.px+R(-r.w*13,r.w*13),r.py+R(-r.h*10,r.h*10),hm,dm)}else if(r.w*r.h>=110&&fl>2&&Math.random()<.5)pack(pickR(),zi,DN(RI(2,4),fl),r.px+R(-60,60),r.py+R(-40,40),hm,dm)});
+ for(let k=0;k<Math.min(3,1+Math.floor(fl/4));k++){const c=pick(DGX.cor.filter(q=>dist(q,DGX.start)>700));if(c)pack(pickR(),zi,DN(RI(2,3),fl),c.x,c.y,hm,dm)}
  if(cr)CMDR=spawnCmd(z,zi,hm,dm);
  if(fl>=2&&Math.random()<Math.min(.4,.1+.03*fl)){const ur=pick(rs.filter(r=>r!==cr&&r!==rs[rs.length-1]&&r.i>=Math.floor(rs.length/3)));if(ur)spawnUnique(ur,zi,hm,dm)}
  const vr=pick(rs.filter(r=>r!==cr&&r!==rs[rs.length-1]));if(vr){const il=Math.min(P.lv+1,ilv()+1);GR.push({i:mpGear(il,1),x:vr.px+R(-30,30),y:vr.py+R(-20,20)},...(Math.random()<.35?[{i:mkPot('hp',1),x:vr.px+R(-30,30),y:vr.py+R(-20,20)}]:[]));if(Math.random()<.5)GR.push({i:mpGear(il+1,2),x:vr.px+R(-30,30),y:vr.py+R(-20,20)})}
@@ -19243,6 +19246,8 @@ setInterval(jgHud,500);
 #jgb i{display:block;width:180px;height:7px;border:1px solid #6a5434;border-radius:4px;background:#140f0a;overflow:hidden;box-shadow:0 0 4px #000}
 #jgb u{display:block;height:100%;width:0;transition:width .2s}
 #jgb.rd i{box-shadow:0 0 10px var(--gc),0 0 2px #fff;animation:jgp 1s ease-in-out infinite}@keyframes jgp{50%{box-shadow:0 0 16px var(--gc),0 0 4px #fff}}`;document.head.appendChild(st)}
+/* the gauge stays off the death screen */
+{const st=document.createElement('style');st.textContent='body:has(#dth:not([hidden])) #jgb{display:none!important}';document.head.appendChild(st)}
 
 
 /* ==== mod 57_finishers.js ==== */
