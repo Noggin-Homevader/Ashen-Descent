@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.34.0
+
+- **Two-handed weapons held clear of your face.** Greatswords, spears, scythes and heavy axes and maces are now guarded out to your weapon side.
+
 ## 3.33.0
 
 - **The back harness fits.** It turns with your shoulders when you take a fighting stance, instead of standing off your body.
