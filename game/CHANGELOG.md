@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.53.0
+- Berserkers wear dark breeches: no more bare hips and thighs.
+- Skald mail now has proper sleeves and no ragged gaps at the shoulders. Mail worn on any bare-chested hero uses the sculpted shirt.
+
 ## 3.52.0
 - **The war tent.** The War Table now stands in a campaign tent on the open ground east of the dungeon gate.
 - A much bigger table, split into the four raid countries with names, each with its boss standing in it. The raid you have selected glows.
