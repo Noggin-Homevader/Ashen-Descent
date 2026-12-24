@@ -25555,7 +25555,7 @@ var COAT={wolf:{any:[[.85,.85,.9],[1.5,1.44,1.38],[1.6,1.06,.72]],snow:[[2.35,2.
  const K=c=>CHM.K(c),far=()=>CHM.fr().hq<0,oldW=BEAST3D.wolf,oldB=BEAST3D.bat,oldS=BEAST3D.slime,has=n=>!!CREPK[n]&&CREP_init()&&!!CREP_tex(n);
  /* ---- wolf ---- */
  const W=CRIG.idx(WFB);
- BEAST3D.wolf=function(o,st){if(o.pk||!has('m_wolf'))return oldW.apply(this,arguments);
+ BEAST3D.wolf=function(o,st){const mk=o.mk&&has(o.mk)?o.mk:null;if(!mk&&(o.pk||!has('m_wolf')))return oldW.apply(this,arguments);
   const T=(st.t||Date.now())/1000,mv=st.mv||0,ph=st.ph||0,id=st.id||0,at=Math.min(1,st.gat||0),dead=st.dead,hu=st.hurt||0,P_=WFB.map(()=>[0,0,0,1]),gal=mv>.7,idl=1-Math.min(1,mv),br=Math.sin(T*2.1+id);
   const by=Math.abs(Math.sin(ph))*mv*.025+br*.004,flex=gal?Math.sin(ph+.3)*mv:0;
   P_[0][1]=Math.sin(ph*2)*mv*.04-hu*.1+flex*.07+(at?-.05*Math.sin(at*Math.PI):0);P_[W.chest][1]=-flex*.12;P_[0][0]=Math.sin(ph)*mv*.04;P_[W.chest][0]=-Math.sin(ph)*mv*.06;
@@ -25565,12 +25565,13 @@ var COAT={wolf:{any:[[.85,.85,.9],[1.5,1.44,1.38],[1.6,1.06,.72]],snow:[[2.35,2.
   const sn=Math.max(0,Math.sin(T*.43+id*2.1)-.75)*4*idl;P_[W.neck][1]=.10+Math.sin(ph*2)*mv*.06+at*.32+idl*.06+sn*.12;P_[W.head][1]=-.10-at*.25-sn*.10+Math.sin(T*1.3+id)*.03;P_[W.neck][0]=Math.sin(T*.5+id)*.18*idl;P_[W.head][0]=Math.sin(T*.5+id+.5)*.10*idl;P_[W.head][2]=Math.sin(T*.31+id)*.05*idl;
   P_[W.jaw][1]=-.24+at*.42+(mv>.5?.08+Math.max(0,Math.sin(T*9))*.10:Math.max(0,br)*.05)+sn*.10;
   for(let k=0;k<3;k++){const t_=W['t'+(k+1)];P_[t_][0]=Math.sin(T*(mv>.3?4:1.7)+id-k*.6)*(.08+.08*k)*(1-mv*.5);P_[t_][1]=mv*(.34-.08*k)-.06*idl*k+(k?0:.04)+flex*.10}
+  if(mk&&!at)P_[W.jaw][1]=-.46+Math.max(0,br)*.04+(mv>.5?.05:0); /* a tame wolf keeps its teeth mostly to itself */
   /* the howl: head thrown back, throat open. Bristling: lower, wider, jaws working */
   {const e=window.CURE,h=e&&e._howl>0?Math.min(1,(1.1-e._howl)*4,e._howl*4):0;if(h){P_[W.neck][1]=-.55*h;P_[W.head][1]=-.85*h+Math.sin(T*16)*.02;P_[W.jaw][1]=.18*h;P_[W.chest][1]=-.12*h;P_[W.neck][0]=P_[W.head][0]=0}
    else if(e&&e._hw>0){P_[W.neck][1]+=.12;P_[W.jaw][1]+=.10+Math.max(0,Math.sin(T*13))*.10}}
   let ty=0;if(dead!==undefined){const d=Math.min(1,dead*1.5);P_[0][2]=d*1.42;ty=-d*.14;P_[W.jaw][1]=.05*d;P_[W.neck][1]=.25*d;for(const n of['FLu','FRu','BLu','BRu'])P_[W[n]][1]=P_[W[n]][1]*(1-d)+(n[0]=='F'?-.35:.25)*d*(n[1]=='L'?1:.4)}
   const B=CRIG.pose(WFB,P_,[0,by+ty,-hu*.04]);st._B=B;st._BN=WFB;st._K=[1,1,1,0];
-  const e=window.CURE,k=1.24;for(const m of B)for(let i=0;i<12;i++)m[i]*=k;CREDRAW('m_wolf',B,K(o.ey||'#ffcc33').map((v,i)=>i<3?v*1.25:v),null,4.3,far(),{tint:COAT.of(e,'wolf',CRTINT(o.cl||'#6a6258','#6a6258'))})};
+  const e=window.CURE,k=1.24;for(const m of B)for(let i=0;i<12;i++)m[i]*=k;const eye=K(o.ey||'#ffcc33').map((v,i)=>i<3?v*1.25:v);CREDRAW(mk||'m_wolf',B,eye,null,4.3,far(),{tint:mk?o.coat||[1.02,1.04,1.1]:COAT.of(e,'wolf',CRTINT(o.cl||'#6a6258','#6a6258'))});if(mk&&o.bard&&has('m_cwbard'))CREDRAW('m_cwbard',B,eye,null,4.3,far(),{tint:o.bard})};
  /* ---- bat ---- */
  const I=CRIG.idx(BT8);
  BEAST3D.bat=function(o,st){if(o.pk||!has('m_bat'))return oldB.apply(this,arguments);
@@ -27493,6 +27494,15 @@ RAID.table=function(vis){const t=RAID.at();if(!t||!(Math.hypot(t.x-P.x,t.z-P.y)<
  CHM.setF(t.x,gy,t.z,1,0,0,0,null,0);
  for(const q of Q){const s=.66,w=(q.nm.length*5.6-1.6)*s,cx=q.x*(q.z>0?28:34),front=q.z>0,y=front?ty-10:ty+46,z=front?hd+1.5:-62;box(cx-w/2-3,cx+w/2+3,y-2,y+6*s+2,z-1.4,z,'#2a1a10');box(cx-w/2-3,cx+w/2+3,y+6*s+2,y+6*s+3.2,z-1.4,z,RAID.L[q.k].col,.4);
   for(let i=0;i<q.nm.length;i++){const g=FONT[q.nm[i]];if(!g)continue;for(const run of g.split(' '))for(let k=0;k+3<run.length;k+=2){const px=j=>cx-w/2+(i*5.6+ +run[j])*s,py=j=>y+ +run[j+1]*s,x0=px(k),y0=py(k),x1=px(k+2),y1=py(k+2),l=Math.hypot(x1-x0,y1-y0)||1,nx=-(y1-y0)/l*.55,ny=(x1-x0)/l*.55;quad([x0+nx,y0+ny,z+.3],[x1+nx,y1+ny,z+.3],[x1-nx,y1-ny,z+.3],[x0-nx,y0-ny,z+.3],'#ffd97a',.75)}}}};}
+
+
+/* ==== mod 99zzzv_wolfpet.js ==== */
+/* ================= 3.54.0 THE HUNTER'S WOLF, REMADE =================
+   The companion wolf is now a tamed dire wolf (cre/companion.py): full in the flank, clean coat, no wounds. Its barding
+   is a modelled set on the same bones, coloured by the tier bought from the keeper. */
+{const TIER=[null,[1.05,.95,.85],[.8,.82,.86],[.72,.82,1.02],[1.45,1.12,.55]],old=COMP3D.cwolf;
+ COMP3D.cwolf=function(o,st){if(!(window.CREPK&&CREPK.m_cwolf&&CREP_init()&&CREP_tex('m_cwolf'))||!window.BEAST3D)return old.apply(this,arguments);
+  const t=window.BDTEST!=null?BDTEST:(window.bdTier?bdTier('wolf'):0);const F=CHM.fr(),tk=F.tk;F.tk=0;try{return BEAST3D.wolf(Object.assign(o,{pk:null,mk:'m_cwolf',bard:TIER[t]||null,ey:'#ffb830'}),st)}finally{F.tk=tk}};}
 
 
 /* ==== mod 99zzzw_signs.js ==== */
