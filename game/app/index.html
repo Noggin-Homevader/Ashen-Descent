@@ -26933,6 +26933,38 @@ window.HARNESS=function(q){try{const{U,B,LF,PP,ws:s,ANW,ax_,XA_,SHC,o,G,wt,SK,kc
 {const _t=title;title=window.title=function(){started=false;over=false;const d=$('dth');if(d)d.hidden=true;return _t.apply(this,arguments)}}
 
 
+/* ==== mod 99zzzw_signs.js ==== */
+/* ================= 3.36.0 NAMES OVER THE DOORS =================
+   Every shop carries its name in gilded letters on a board facing the street, with its trade's mark, big enough to read
+   from the road. The Trading Post gets the two upper windows it never had. */
+{const FONT={A:'0016264540 0343',B:'00063645443303 3342413000',C:'4536160501103041',D:'00063645413000',E:'40000646 0333',F:'000646 0333',
+ G:'45361605011030414323',H:'0006 4046 0343',I:'1030 2026 1636',K:'0006 4603 1440',L:'060040',M:'0006234640',N:'00064046',O:'103041453616050110',
+ P:'00063645443303',R:'00063645443303 2340',S:'453616050413334241301001',T:'0646 2620',U:'060110304146',W:'0610234046',Y:'062346 2320',' ':''};
+const S3=window.SHOP3;SHOP3=window.SHOP3=function(n,L,C){const r=S3?S3.apply(this,arguments):false;if(r)try{signs(n.id,L,C)}catch(e){console.warn('signs',n.id,e)}return r};
+function signs(id,L,C){const{m,J,T}=C,fx=L.fx||1,cx=L.cx,cz=L.cz,F=L.D/2,X=u=>cx+fx*u;
+ const B=(u,y,v,du,dy,dv,c,em)=>m.box(X(u),y,cz+v,du,dy,dv,J(c,.04),em||0,0);
+ /* a flat stroke on the wall plane at depth u, from (v0,y0) to (v1,y1) */
+ const line=(u,v0,y0,v1,y1,t,c,em)=>{let dv=v1-v0,dy=y1-y0;const l=Math.hypot(dv,dy)||1;dv/=l;dy/=l;const e=t*.45,a=[v0-dv*e,y0-dy*e],b=[v1+dv*e,y1+dy*e],nv=-dy*t/2,ny=dv*t/2,
+   P=(p,s)=>[X(u),p[1]+ny*s,cz+p[0]+nv*s],k=J(c,.02),o=[X(u-6),y0,cz+v0];m.tri(P(a,1),P(a,-1),P(b,-1),k,em||0,o);m.tri(P(a,1),P(b,-1),P(b,1),k,em||0,o)};
+ const board=(u,y,v,text,h,maxw)=>{let s=h/6;const w0=text.length*5.6-1.6;if(w0*s>maxw)s=maxw/w0;const W=w0*s,H=6*s;
+  B(u-1.6,y-H/2-3.6,v,2.6,H+7.2,W+12,'#2a1a10');for(const yy of[y-H/2-4.4,y+H/2+3.2])B(u-1,yy,v,3,1.4,W+14.4,'#c8a040',.2);for(const q of[-1,1])B(u-1,y-H/2-3.6,v+q*(W/2+6.6),3,H+7.2,1.4,'#c8a040',.2);
+  for(let i=0;i<text.length;i++){const g=FONT[text[i]];if(!g)continue;for(const run of g.split(' '))for(let k=0;k+3<run.length;k+=2){const at=j=>[v-fx*(-W/2+(i*5.6+ +run[j])*s),y-H/2+ +run[j+1]*s];const p=at(k),q=at(k+2);line(u,p[0],p[1],q[0],q[1],s*1.15,'#ffd97a',.75)}}};
+ /* the trade's mark on a round plaque; (a,b) run right and up across it, in plaque radii */
+ const mark=(u,y,v,r,bg,draw)=>{m.blob(X(u-1.4),y,cz+v,1.8,r+2,r+2,J('#c8a040',.03),0,18,6,.2);m.blob(X(u),y,cz+v,1.8,r,r,J(bg,.03),0,18,6,.12);
+  const p=(a,b)=>[v-fx*a*r,y+b*r],l=(a,b,c,d,t,col,em)=>{const s=p(a,b),e=p(c,d);line(u+2.2,s[0],s[1],e[0],e[1],t*r,col||'#f2ead8',em==null?.55:em)};draw(l)};
+ const swords=l=>{for(const q of[-1,1]){l(-.6*q,-.55,.55*q,.6,.14,'#e4e8ee');l(-.62*q,-.2,-.24*q,-.58,.12,'#ffd97a');l(-.6*q,-.55,-.72*q,-.68,.16,'#8a5a30')}};
+ if(id=='smi'){board(F+14,84,0,'CINDER FORGE',8,104);mark(F+14,104,0,9,'#5a2a1a',l=>{l(-.6,.05,.45,.05,.3);l(.45,.1,.75,.22,.14);l(-.15,-.1,-.15,-.45,.3);l(-.5,-.55,.3,-.55,.22);l(-.05,.35,.35,.7,.12,'#c89050');l(.2,.75,.55,.45,.26,'#c8ccd2')})}
+ else if(id=='arm'){board(F+16,89,0,'GILDED RACK',7.5,110);mark(F+17,121,0,13,'#5a1c1c',swords)}
+ else if(id=='gld'){board(F+33,134,0,'GUILDHALL',10,80);mark(F+33,164,0,13,'#1f3a5a',l=>{swords(l);l(-.3,.62,0,.82,.12,'#ffd97a');l(0,.82,.3,.62,.12,'#ffd97a')})}
+ else if(id=='sup'){board(F+28,117,-5,'APOTHECARY',8,88);mark(F+28,139,-5,11,'#1c3a2a',l=>{l(-.15,.65,-.15,.15,.1);l(.15,.65,.15,.15,.1);l(-.28,.68,.28,.68,.12,'#c8a070');l(-.15,.15,-.5,-.35,.1);l(.15,.15,.5,-.35,.1);l(-.5,-.35,-.25,-.65,.1);l(.5,-.35,.25,-.65,.1);l(-.25,-.65,.25,-.65,.1);for(const b of[-.52,-.38,-.24])l(-.28,b,.28,b,.14,'#6affa8',.9)})}
+ else if(id=='tra'){board(F+8,113,0,'TRADING POST',10,128);mark(F+8,141,0,12,'#3a2a14',l=>{l(0,-.6,0,.55,.12,'#ffd97a');l(-.62,.4,.62,.4,.1,'#ffd97a');l(-.35,-.65,.35,-.65,.14,'#ffd97a');for(const q of[-1,1]){l(.62*q,.4,.42*q,-.1,.06);l(.62*q,.4,.82*q,-.1,.06);l(.38*q,-.12,.86*q,-.12,.14,'#ffd97a')}});
+  for(const v of[-42,42]){B(F+4,126,v,2,24,22,'#3a2410');B(F+5.2,128,v,.8,20,18,'#ffc870',.75);B(F+5.8,128,v,.8,20,1.6,'#3a2410');B(F+5.8,137,v,.8,1.6,18,'#3a2410');B(F+6,123,v,5,2.6,27,'#6a4a2a');B(F+6,150,v,5,2.6,27,'#6a4a2a');for(const q of[-1,1])B(F+5,127,v+q*15,1.6,22,7,'#4a3418')}}
+ else if(id=='gam'){for(const q of[-52,52]){B(F,0,q,6,104,6,'#4a2e18');m.blob(X(F),108,cz+q,4.5,4.5,4.5,J('#ffd97a',.02),0,8,4,.8)}board(F+4,93,0,'DEN OF EMBERS',9,94);
+  mark(F+4,116,0,10,'#4a1230',l=>{for(const[a,b,c,d]of[[-.55,-.55,.55,-.55],[.55,-.55,.55,.55],[.55,.55,-.55,.55],[-.55,.55,-.55,-.55]])l(a,b,c,d,.12);for(const[a,b]of[[-.25,.25],[0,0],[.25,-.25]])l(a,b,a+.01,b,.2,'#ff9a3a',.9)})}
+ else if(id=='tav'){board(F+26,117,0,'DROWNED LANTERN',8,136)}
+}}
+
+
 /* ==== mod 99zzzz_perf.js ==== */
 /* ================= 3.31.0 FRAME RATE =================
    The playtest log showed the script needs about five milliseconds a frame and the graphics card thirty: so the picture is
