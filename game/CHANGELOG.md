@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.37.0
+
+- Shop furniture is now sized to people: the Gilded Rack's jewel case is waist high, with its rings and necklaces fitted inside, and the Cinder Forge and Trading Post counters are lower.
+- The forge counter's two halves now meet.
+
 ## 3.36.0
 
 - **Shops show their names.** Every shop carries its name in gilded letters with its trade's mark, readable from the street.
