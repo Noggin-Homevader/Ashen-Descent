@@ -5,7 +5,7 @@
  * It recreates the real-time "room" service the game uses when it runs as a Claude artifact: everyone connected
  * shares a lobby, parties join named rooms ("adp-<code>"), each player keeps a small presence object (position,
  * health, gear...) that the relay shares with the room, and game events ("snap", "dmg", "sys"...) are passed to
- * everyone in the room, sender included. The relay keeps nothing on disk and runs game logic for no one; the
+ * everyone in the room, sender included. Apart from clans (clans.js) the relay stores nothing and runs no game logic; the
  * party leader's game stays in charge, exactly as in the browser version.
  *
  * Runs in two places with the same code: inside the launcher ("Host on this PC") and as a standalone server
@@ -21,6 +21,7 @@
 const http = require('http');
 const crypto = require('crypto');
 const { acceptUpgrade } = require('./ws');
+const { Clans } = require('./clans');
 
 const ROOM_RE = /^[a-z0-9][a-z0-9_.-]{0,47}$/;
 const TOPIC_RE = /^[a-z][a-z0-9_.-]{0,47}$/;
@@ -31,7 +32,8 @@ const newPeer = () => crypto.randomBytes(10).toString('base64url').toLowerCase()
 const bytes = (v) => Buffer.byteLength(JSON.stringify(v === undefined ? null : v), 'utf8');
 
 class Relay {
-  constructor({ log = () => {}, limits = {}, trustProxy = false } = {}) {
+  constructor({ log = () => {}, limits = {}, trustProxy = false, clanStore = null } = {}) {
+    this.clans = clanStore ? new Clans({ store: clanStore, log, send: (c, topic, data) => this._send(c, { t: 'msg', room: 'lobby', topic, peer: 'relay', data }) }) : null;
     this.log = log; this.L = { ...LIMITS, ...limits }; this.trustProxy = trustProxy;
     this.clients = new Set(); this.rooms = new Map(); this.byPeer = new Map(); this.resume = new Map(); this.ipCount = new Map();
     this.stats = { connections: 0, messages: 0, dropped: 0 };
@@ -158,11 +160,18 @@ class Relay {
     if (typeof m.topic !== 'string' || !TOPIC_RE.test(m.topic)) return this._err(c, m.id, 'invalid_argument', 'bad topic');
     if (bytes(m.data) > this.L.dataBytes) return this._err(c, m.id, 'invalid_argument', `data over ${this.L.dataBytes} bytes`);
     if (!this._bucket(c)) return;
+    // clan messages are for the relay only: they carry the player's private key and are never passed on
+    if (m.topic.startsWith('clan.')) {
+      if (m.topic === 'clan.req' && this.clans) this.clans.handle(c, m.data);
+      else if (m.topic === 'clan.req') this._send(c, { t: 'msg', room: m.room, topic: 'clan.res', peer: 'relay', data: { rid: m.data && m.data.rid, ok: false, error: 'This server has no clan hall.' } });
+      return;
+    }
     this._broadcast(m.room, { t: 'msg', room: m.room, topic: m.topic, peer: c.peer, data: m.data === undefined ? null : m.data });
   }
 
   _drop(c) {
     if (!this.clients.delete(c)) return;
+    if (this.clans) this.clans.drop(c);
     const n = (this.ipCount.get(c.ip) || 1) - 1;
     if (n > 0) this.ipCount.set(c.ip, n); else this.ipCount.delete(c.ip);
     for (const name of [...c.rooms.keys()]) this._leave(c, name);
@@ -191,8 +200,8 @@ class Relay {
  * An HTTP server with the relay attached. GET /health answers with player counts (used to wake sleeping hosts and to
  * show "online" in the launcher); WebSocket connections are accepted on any path.
  */
-function createRelayServer({ log, limits, trustProxy } = {}) {
-  const relay = new Relay({ log, limits, trustProxy });
+function createRelayServer({ log, limits, trustProxy, clanStore } = {}) {
+  const relay = new Relay({ log, limits, trustProxy, clanStore });
   const server = http.createServer((req, res) => {
     if (req.url === '/health' || req.url.startsWith('/health?')) {
       res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store', 'access-control-allow-origin': '*' });

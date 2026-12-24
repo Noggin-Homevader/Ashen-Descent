@@ -4966,7 +4966,7 @@ function mpPush(force){
  if(!MP.room||!P||!started)return;
  const eq=JSON.stringify(mpEq()),eqc=eq!==MP.lastEq;if(eqc)MP.lastEq=eq;
  const pa=MP.party,pp=mpPartyPeers();
- const L={v:1,fc:socCode(),n:mpNick(),cls:P.cls,sn:P.sub&&P.sub.n||'',lv:P.lv,sh:window.SHOPIN?SHOPIN.id:'',sx:window.SHOPIN?Math.round(P.x):0,sy:window.SHOPIN?Math.round(P.y):0,cp:camp?1:0,fl:camp?0:fl,x:camp?Math.round(window.SHOPIN?SHOPIN.ox:P.x):0,y:camp?Math.round(window.SHOPIN?SHOPIN.oy:P.y):0,fy:+(P._yaw||0).toFixed(2),sx:P.sex=='f'?'f':'m',lk:window.LOOKS?LOOKS(P.look):'',pc:pa?pa.code:null,po:pa&&pa.open?1:0,pn:pa?pa.name:null,pm:pa?pp.length:0,ph:pa&&pa.host?1:0,rd:pa&&pa.raid||'',rq:window.RAID&&RAID.q||''};
+ const L={v:1,ct:window.CLAN&&CLAN.clan?CLAN.clan.tag:'',fc:socCode(),n:mpNick(),cls:P.cls,sn:P.sub&&P.sub.n||'',lv:P.lv,sh:window.SHOPIN?SHOPIN.id:'',sx:window.SHOPIN?Math.round(P.x):0,sy:window.SHOPIN?Math.round(P.y):0,cp:camp?1:0,fl:camp?0:fl,x:camp?Math.round(window.SHOPIN?SHOPIN.ox:P.x):0,y:camp?Math.round(window.SHOPIN?SHOPIN.oy:P.y):0,fy:+(P._yaw||0).toFixed(2),sx:P.sex=='f'?'f':'m',lk:window.LOOKS?LOOKS(P.look):'',pc:pa?pa.code:null,po:pa&&pa.open?1:0,pn:pa?pa.name:null,pm:pa?pp.length:0,ph:pa&&pa.host?1:0,rd:pa&&pa.raid||'',rq:window.RAID&&RAID.q||''};
  const key=JSON.stringify(L);
  if(force||key!==MP.lastL||eqc){MP.lastL=key;const patch=Object.assign({},L);if(eqc||force)patch.eq=JSON.parse(eq);MP.room.presence(patch).catch(()=>{})}
  if(pa&&pa.rm){const live=MP.log.reduce((a,x)=>a+x[1],0)/4;const Q={v:1,n:mpNick(),cls:P.cls,lv:P.lv,x:MP.run?Math.round(P.x):0,y:MP.run?Math.round(P.y):0,ar:MP.run?1:0,gt:MP.gt?1:0,hp:Math.max(0,Math.round(P.hp)),mh:Math.round(mxh()),mp:Math.max(0,Math.round(P.mp)),mm:Math.round(mxm()),dm:Math.round(MP.dmg),dps:Math.round(live),fl:camp?0:fl,cp:camp?1:0,ho:pa.host?1:0,rd:pa.raid||'',j:pa.j,mn:mpMinOut(),sp:(window.SUPF?SUPF():0),hr:(typeof hotOn=='function'&&hotOn())?1:0,sb:window.HFXSB?HFXSB():0,bv:window.BUFBITS?BUFBITS():0};
@@ -5143,7 +5143,7 @@ function MPchars(t){
 }
 function MPlabels(g){
  if(!camp)return;g.save();g.textAlign='center';
- for(const k in MP.av){const a=MP.av[k],d=a.d;if(!d||d.cp!=1)continue;const s=scr3(a.x,a.y,64);if(!s)continue;const nm=MPC(d.n)||'Wanderer',tx=nm+(d.pc&&MP.party&&d.pc==MP.party.code?' ★':'');g.font='700 12px system-ui';const w=g.measureText(tx).width+14;g.fillStyle='rgba(12,14,24,.78)';g.strokeStyle=d.pc&&MP.party&&d.pc==MP.party.code?'#ffd23a':'#6aa8ff';g.lineWidth=1.2;g.beginPath();g.rect(s.x-w/2,s.y-11,w,16);g.fill();g.stroke();g.fillStyle='#f4f0e0';g.fillText(tx,s.x,s.y+1);g.font='10px system-ui';g.fillStyle='#9fb8d8';g.fillText((String(d.cls||'').slice(0,12))+' '+MPN(d.lv,1,999,1),s.x,s.y+16)}
+ for(const k in MP.av){const a=MP.av[k],d=a.d;if(!d||d.cp!=1)continue;const s=scr3(a.x,a.y,64);if(!s)continue;const nm=MPC(d.n)||'Wanderer',tx=(d.ct?'['+String(d.ct).replace(/[^A-Z0-9]/g,'').slice(0,4)+'] ':'')+nm+(d.pc&&MP.party&&d.pc==MP.party.code?' ★':'');g.font='700 12px system-ui';const w=g.measureText(tx).width+14;g.fillStyle='rgba(12,14,24,.78)';g.strokeStyle=d.pc&&MP.party&&d.pc==MP.party.code?'#ffd23a':'#6aa8ff';g.lineWidth=1.2;g.beginPath();g.rect(s.x-w/2,s.y-11,w,16);g.fill();g.stroke();g.fillStyle='#f4f0e0';g.fillText(tx,s.x,s.y+1);g.font='10px system-ui';g.fillStyle='#9fb8d8';g.fillText((String(d.cls||'').slice(0,12))+' '+MPN(d.lv,1,999,1),s.x,s.y+16)}
  g.restore()}
 /* my own position / state broadcast */
 setInterval(window.MPPSH=()=>{try{mpPush(false);if(MP.inv&&Date.now()-MP.inv.t>25000){MP.inv=null;mpInvUi()}}catch(e){}},100);
@@ -5283,7 +5283,7 @@ function mpLookFor(peer){const a=MP.av[peer];if(!a||!a.d)return null;const d=a.d
 function MPdg(vis){if(!MP.run)return;for(const k in MP.gh){const g=MP.gh[k];if(!g.in||!vis(g.x,g.y,30))continue;const lk=mpLookFor(k);if(!lk)continue;const pp=g.t0&&g.ad?(performance.now()-g.t0)/1000/g.ad:2,an=pp>=0&&pp<1,cat=g.am||'melee',aa=an?AA(cat,pp):[0,0,0],st=chSt(g,g.x,g.y,an?g.face.x:undefined,an?g.face.y:undefined,true);Object.assign(st,lk.st);st.bow=!!(st.wt&&st.wt.endsWith('bow'));st.cast=an&&cat!='melee'&&!st.bow?1:0;if(window.CGPARTY)CGPARTY(g,st,an?pp:-1,cat);if(an&&st.wt){const wa=WA(st.wt,cat,pp,g.cmb);st.atk={sw:wa?wa[0]:0,wa}}const fa=Math.sin(g._yaw||0),fb=Math.cos(g._yaw||0);CHM.hq(AHQ(g));CHM.setF(g.x+fa*aa[0]*.8,Math.max(0,-aa[1]*.4),g.y+fb*aa[0]*.8,54,g._yaw,0,0,null,lk.em);(window.HERO3D||CHM.human)(lk.o,st)}}
 function MPlabels(g){
  g.save();g.textAlign='center';
- if(camp)for(const k in MP.av){const a=MP.av[k],d=a.d;if(!d||d.cp!=1)continue;const s=scr3(a.x,a.y,64);if(!s)continue;const nm=MPC(d.n)||'Wanderer',tx=nm+(d.pc&&MP.party&&d.pc==MP.party.code?' ★':'');g.font='700 12px system-ui';const w=g.measureText(tx).width+14;g.fillStyle='rgba(12,14,24,.78)';g.strokeStyle=d.pc&&MP.party&&d.pc==MP.party.code?'#ffd23a':'#6aa8ff';g.lineWidth=1.2;g.beginPath();g.rect(s.x-w/2,s.y-11,w,16);g.fill();g.stroke();g.fillStyle='#f4f0e0';g.fillText(tx,s.x,s.y+1);g.font='10px system-ui';g.fillStyle='#9fb8d8';g.fillText((String(d.cls||'').slice(0,12))+' '+MPN(d.lv,1,999,1),s.x,s.y+16)}
+ if(camp)for(const k in MP.av){const a=MP.av[k],d=a.d;if(!d||d.cp!=1)continue;const s=scr3(a.x,a.y,64);if(!s)continue;const nm=MPC(d.n)||'Wanderer',tx=(d.ct?'['+String(d.ct).replace(/[^A-Z0-9]/g,'').slice(0,4)+'] ':'')+nm+(d.pc&&MP.party&&d.pc==MP.party.code?' ★':'');g.font='700 12px system-ui';const w=g.measureText(tx).width+14;g.fillStyle='rgba(12,14,24,.78)';g.strokeStyle=d.pc&&MP.party&&d.pc==MP.party.code?'#ffd23a':'#6aa8ff';g.lineWidth=1.2;g.beginPath();g.rect(s.x-w/2,s.y-11,w,16);g.fill();g.stroke();g.fillStyle='#f4f0e0';g.fillText(tx,s.x,s.y+1);g.font='10px system-ui';g.fillStyle='#9fb8d8';g.fillText((String(d.cls||'').slice(0,12))+' '+MPN(d.lv,1,999,1),s.x,s.y+16)}
  if(MP.run)for(const k in MP.gh){const a=MP.gh[k];if(!a.in||a.dead)continue;const s=scr3(a.x,a.y,66);if(!s)continue;const tx=(a.nm||'Ally'),w=Math.max(60,g.measureText(tx).width+14);g.font='700 12px system-ui';const w2=Math.max(66,g.measureText(tx).width+14);g.fillStyle='rgba(12,14,24,.78)';g.strokeStyle=a.dead?'#8a4a4a':(MP.htg&&MP.htg.peer==a.ghost&&performance.now()<MP.htg.t)?'#7aff9a':'#ffd23a';g.lineWidth=MP.htg&&MP.htg.peer==a.ghost&&performance.now()<MP.htg.t?2.6:1.2;g.beginPath();g.rect(s.x-w2/2,s.y-11,w2,16);g.fill();g.stroke();g.fillStyle=a.dead?'#caa':'#f4f0e0';g.fillText(tx,s.x,s.y+1);const f=Math.max(0,Math.min(1,a.hp/(a.mh||1)));g.fillStyle='#000a';g.fillRect(s.x-w2/2,s.y+7,w2,4);g.fillStyle=f>.35?'#d8402a':'#ff8a2a';g.fillRect(s.x-w2/2,s.y+7,w2*f,4)}
  g.restore()}
 
@@ -15291,7 +15291,7 @@ function dwDraw(o,hx,hy,hz){try{if(!window.WPKM||!window.wpkKey)return false;con
    Messages also float briefly over the speaker's head when you can see them. */
 {
  const gMP=()=>{try{return MP}catch(e){return null}};
- const CH={tab:'g',open:true,log:{g:[],p:[]},unread:{g:0,p:0},last:0,hooked:null,phooked:null};window.CHAT=CH;CH.gm=()=>gMP();
+ const CH={tab:'g',open:true,log:{g:[],p:[],c:[]},unread:{g:0,p:0,c:0},last:0,hooked:null,phooked:null};window.CHAT=CH;CH.gm=()=>gMP();
  const MAXL=80,MAXC=160,clean=s=>String(s==null?'':s).replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,MAXC);
  const nick=()=>{try{return mpNick()||'Wanderer'}catch(e){return 'Wanderer'}};  /* the same name your party and the lobby see */
  const css=document.createElement('style');css.textContent=`
@@ -15301,7 +15301,9 @@ function dwDraw(o,hx,hy,hz){try{if(!window.WPKM||!window.wpkKey)return false;con
 #chat .ctabs button{all:unset;cursor:pointer;padding:4px 11px 5px;border-radius:7px 7px 0 0;font:600 12px Almendra,Georgia,serif;color:#c8b48a;letter-spacing:.3px;position:relative}
 #chat .ctabs button.on{background:#3a2a16;color:#ffe2a0;box-shadow:inset 0 2px 0 #e0b050}
 #chat .ctabs button i{font-style:normal;margin-left:5px;background:#c0392b;color:#fff;border-radius:8px;padding:0 5px;font:700 10px system-ui}
-#chat .ctabs .cmin{margin-left:auto;padding:2px 8px;font:700 14px system-ui;color:#c8b48a}
+#chat .ctabs .chall{margin-left:auto;padding:2px 8px;font:700 14px system-ui;color:#ffd890}
+#chat.min .ctabs .chall{margin-left:4px}
+#chat .ctabs .cmin{margin-left:2px;padding:2px 8px;font:700 14px system-ui;color:#c8b48a}
 #chat .clog{height:148px;overflow-y:auto;padding:6px 9px;scrollbar-width:thin;scrollbar-color:#6a5030 transparent}
 #chat .clog p{margin:0 0 3px;word-wrap:break-word;text-shadow:0 1px 1px #000}
 #chat .clog b{font-weight:700}#chat .clog .sys{color:#b0a080;font-style:italic}
@@ -15316,13 +15318,13 @@ function dwDraw(o,hx,hy,hz){try{if(!window.WPKM||!window.wpkKey)return false;con
 @media (max-width:700px){#chat{width:calc(100vw - 24px);bottom:200px}#chat .clog{height:110px}}`;
  document.head.appendChild(css);
  const el=document.createElement('div');el.id='chat';
- el.innerHTML=`<div class="cbox"><div class="ctabs"><button data-t="g" class="on">General<i hidden></i></button><button data-t="p">Party<i hidden></i></button><button class="cmin" title="Hide chat">–</button></div><div class="clog" aria-live="polite"></div><form autocomplete="off"><input maxlength="${MAXC}" placeholder="Press Enter to chat"><button>Send</button></form></div>`;
+ el.innerHTML=`<div class="cbox"><div class="ctabs"><button data-t="g" class="on">General<i hidden></i></button><button data-t="p">Party<i hidden></i></button><button data-t="c">Clan<i hidden></i></button><button class="chall" title="Clan hall: members, invites, ranks">&#9873;</button><button class="cmin" title="Hide chat">–</button></div><div class="clog" aria-live="polite"></div><form autocomplete="off"><input maxlength="${MAXC}" placeholder="Press Enter to chat"><button>Send</button></form></div>`;
  const mount=()=>{const w=document.getElementById('wrap')||document.body;if(!el.isConnected)w.appendChild(el)};mount();
  const LOG=el.querySelector('.clog'),IN=el.querySelector('input'),FORM=el.querySelector('form');
  const colOf=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return `hsl(${h%360},70%,72%)`};
  function render(){LOG.textContent='';for(const m of CH.log[CH.tab]){const p=document.createElement('p');if(m.sys){p.className=m.loot?'sys loot':'sys';p.textContent=m.t}else{if(m.me)p.className='me';const b=document.createElement('b');b.textContent=m.n+': ';b.style.color=colOf(m.n);p.append(b,document.createTextNode(m.t))}LOG.appendChild(p)}LOG.scrollTop=LOG.scrollHeight;
   for(const b of el.querySelectorAll('.ctabs button[data-t]')){const t=b.dataset.t,i=b.querySelector('i');b.classList.toggle('on',t==CH.tab);i.hidden=!CH.unread[t];i.textContent=CH.unread[t]>9?'9+':CH.unread[t]}
-  IN.placeholder=CH.tab=='p'?(gMP()&&gMP().party?'Message your party':'Join a party to use party chat'):(gMP()&&gMP().ok?'Message everyone on the server':'Chat needs the online server')}
+  IN.placeholder=CH.tab=='c'?(window.CLAN&&CLAN.clan?'Message your clan':'Join a clan to use clan chat'):CH.tab=='p'?(gMP()&&gMP().party?'Message your party':'Join a party to use party chat'):(gMP()&&gMP().ok?'Message everyone on the server':'Chat needs the online server')}
  function push(tab,m){const L=CH.log[tab];L.push(m);if(L.length>MAXL)L.shift();if(tab!=CH.tab||el.classList.contains('min'))CH.unread[tab]++;render()}
  const sys=(tab,t)=>push(tab,{sys:1,t});CH.sys=sys;CH.loot=t=>push('g',{sys:1,loot:1,t});
  function bubble(peer,txt,tab){try{const a=gMP()&&gMP().av&&gMP().av[peer];const me=gMP()&&peer===gMP().myPeer;const x=me?P.x:a&&a.x,y=me?P.y:a&&a.y;if(x==null)return;FT.push({x,y:y-46,t:3,s:(txt.length>40?txt.slice(0,38)+'…':txt),c:tab=='p'?'#9fe8a0':'#f4ead0'})}catch(e){}}
@@ -15330,10 +15332,11 @@ function dwDraw(o,hx,hy,hz){try{if(!window.WPKM||!window.wpkKey)return false;con
  function hook(){CH.hk=(CH.hk||0)+1;try{if(gMP()&&gMP().room&&CH.hooked!==gMP().room){CH.hooked=gMP().room;gMP().room.on('chat',m=>recv('g',m),()=>{});sys('g','Connected to General chat.')}
   const rm=gMP()&&gMP().party&&gMP().party.rm;if(rm&&CH.phooked!==rm){CH.phooked=rm;rm.on('pchat',m=>recv('p',m),()=>{});CH.log.p=[];sys('p','You joined '+(gMP().party.name||'a party')+'. Party chat is on.')}
   if(!rm&&CH.phooked){CH.phooked=null;sys("p","You left the party.")}}catch(e){CH.err=String(e)}}
- CH.hook=hook;setInterval(()=>{hook();mount()},700);
+ CH.hook=hook;CH.push=push;CH.sys=sys;CH.render=render;setInterval(()=>{hook();mount()},700);
  function send(raw){hook();let tab=CH.tab,t=clean(raw);if(!t)return;
-  const cmd=t.match(/^\/(g|p|general|party)\s+(.*)$/i);if(cmd){tab=/^p/i.test(cmd[1])?'p':'g';t=clean(cmd[2]);CH.tab=tab;CH.unread[tab]=0;if(!t)return render()}
+  const cmd=t.match(/^\/(g|p|c|general|party|clan)\s+(.*)$/i);if(cmd){tab=cmd[1][0].toLowerCase();t=clean(cmd[2]);CH.tab=tab;CH.unread[tab]=0;if(!t)return render()}
   const now=Date.now();if(now-CH.last<700)return sys(tab,'Slow down a little.');CH.last=now;
+  if(tab=='c'){if(window.CLAN&&CLAN.clan)return CLAN.chat(t);return sys(tab,'You are not in a clan. Press the flag to make or join one.')}
   const rm=tab=='p'?(gMP()&&gMP().party&&gMP().party.rm):(gMP()&&gMP().room);
   if(!rm){return sys(tab,tab=='p'?'You are not in a party. Make or join one from the Party button.':'Chat needs the online server. Open the game from the launcher and connect.')}
   rm.emit(tab=='p'?'pchat':'chat',{n:nick(),m:t}).catch(()=>sys(tab,'That message could not be sent.'))}
@@ -15341,9 +15344,9 @@ function dwDraw(o,hx,hy,hz){try{if(!window.WPKM||!window.wpkKey)return false;con
  for(const ev of['keydown','keyup','keypress'])IN.addEventListener(ev,e=>{e.stopPropagation();if(ev=='keydown'&&e.key=='Escape'){IN.value='';IN.blur()}});
  IN.addEventListener('focus',()=>{el.classList.remove('idle');try{for(const k in keys)keys[k]=0}catch(e){}});IN.addEventListener('blur',()=>el.classList.add('idle'));
  el.addEventListener('mousedown',e=>e.stopPropagation());el.addEventListener('wheel',e=>e.stopPropagation(),{passive:true});
- el.querySelector('.ctabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('cmin')){el.classList.toggle('min');b.textContent=el.classList.contains('min')?'+':'–';b.title=el.classList.contains('min')?'Show chat':'Hide chat';if(!el.classList.contains('min'))CH.unread[CH.tab]=0;return render()}CH.tab=b.dataset.t;CH.unread[CH.tab]=0;el.classList.remove('min');render()});
+ el.querySelector('.ctabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('chall')){window.CLAN&&CLAN.open();return}if(b.classList.contains('cmin')){el.classList.toggle('min');b.textContent=el.classList.contains('min')?'+':'–';b.title=el.classList.contains('min')?'Show chat':'Hide chat';if(!el.classList.contains('min'))CH.unread[CH.tab]=0;return render()}CH.tab=b.dataset.t;CH.unread[CH.tab]=0;el.classList.remove('min');render()});
  addEventListener('keydown',e=>{if(e.key!=='Enter'||e.ctrlKey||e.metaKey||e.altKey)return;const a=document.activeElement;if(a&&a!==document.body&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;if(document.getElementById('ov')&&!document.getElementById('ov').hidden)return;e.preventDefault();el.classList.remove('min');IN.focus()});
- el.classList.add('idle');sys('g','Welcome. Press Enter to chat. Type /p to talk to your party.');sys('p','Party chat shows here once you are in a party.');render();
+ el.classList.add('idle');sys('g','Welcome. Press Enter to chat. Type /p to talk to your party.');sys('p','Party chat shows here once you are in a party.');sys('c','Clan chat shows here. The flag opens your clan hall. Type /c to talk to your clan.');render();
  /* hide it on the title screen, character select and behind open windows (shops, menus); show it in the world */
  setInterval(()=>{let show=false;try{const ov=document.getElementById('ov');show=!!(P&&started)&&!(ov&&!ov.hidden&&getComputedStyle(ov).display!='none')}catch(e){}el.hidden=!show},250);
 
@@ -27359,6 +27362,88 @@ const a=alchHtml;alchHtml=window.alchHtml=function(){const h=a.apply(this,argume
 const u=use;use=window.use=function(i){const x=P.inv[i];if(x&&x.k=='cons'&&x.t=='cln'){P.dot=0;P.slw=0;toast('The water runs clean through you.');x.n=(x.n||1)-1;if(x.n<=0)P.inv.splice(i,1);try{buildBelt()}catch(e){}if(!$('ov').hidden)showOv();return}return u.apply(this,arguments)};
 BENCHTIP.cld='<b>The cauldron</b><br><small>Brew health and mana potions, and nine kinds of draught, from the flowers you pick and the parts you take.</small>';
 const css=document.createElement('style');css.textContent='.vial{flex:none;width:14px;height:22px;border-radius:3px 3px 8px 8px;background:linear-gradient(#cfe6ee66 0 30%,var(--c) 30%);border:1px solid #cfe6ee99}';document.head.appendChild(css);}
+
+
+/* ==== mod 99zzzv_clans.js ==== */
+/* ================= CLANS =================
+   The relay keeps them (launcher/src/core/clans.js). We talk to it over the lobby: "clan.req" out, answers back from the
+   peer id "relay" only. An older or home-hosted server never answers the first, keyless "probe", so our private key is
+   sent only to a server that says it has a clan hall. */
+{
+ const C={state:'off',clan:null,pid:'',rid:0,wait:{},room:null,busy:false,msg:'',sent:'',arm:''};window.CLAN=C;
+ const key=()=>{let k='';try{k=localStorage.getItem('ashen_clan_key')||''}catch(e){}if(k.length<20){const a=new Uint8Array(32);crypto.getRandomValues(a);k=Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('ashen_clan_key',k)}catch(e){return''}}return k};
+ const me=()=>({n:mpNick(),cls:(P.sub&&P.sub.n)||P.cls,lv:P.lv});
+ const say=t=>{try{CHAT.sys('c',t)}catch(e){}};
+ const ask=(op,x,ms)=>new Promise(res=>{const room=C.room;if(!room)return res({ok:false,error:'Not connected.'});const rid=++C.rid,t=setTimeout(()=>{delete C.wait[rid];res({ok:false,timeout:1,error:'The server did not answer.'})},ms||12000);C.wait[rid]=d=>{clearTimeout(t);res(d)};room.emit('clan.req',Object.assign({rid,op},x)).catch(()=>{clearTimeout(t);delete C.wait[rid];res({ok:false,error:'Could not send that.'})})});
+ function clanSet(clan){const was=C.clan;C.clan=clan&&Array.isArray(clan.members)?clan:null;
+  if(C.clan&&!was)say('You are in '+C.clan.name+' ['+C.clan.tag+'].');if(!C.clan&&was)say('You are no longer in '+was.name+'.');
+  if((C.clan&&C.clan.tag)!==(was&&was.tag))try{mpPush(true)}catch(e){}clanDraw();try{CHAT.render()}catch(e){}}
+ function clanHook(room){C.room=room;C.state='off';C.sent='';
+  const from=f=>m=>{if(m.peer!=='relay'||!m.data)return;f(m.data)};
+  room.on('clan.res',from(d=>{const w=C.wait[d.rid];if(w){delete C.wait[d.rid];w(d)}}),()=>{});
+  room.on('clan.state',from(d=>clanSet(d.clan)),()=>{});
+  room.on('clan.msg',from(d=>{try{CHAT.push('c',{n:String(d.n).slice(0,24),t:String(d.text).slice(0,200),me:d.from===C.pid})}catch(e){}}),()=>{});
+  room.on('clan.invite',from(d=>{const code=String(d.party||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,6);if(!code||MP.party)return;MP.inv={from:MPC(d.n)||'A clanmate',code,pn:'a clan party',t:Date.now()};mpInvUi()}),()=>{});
+  try{room.onConnection(on=>{if(!on){C.state='off';C.sent='';clanDraw()}})}catch(e){}}
+ async function clanConnect(){if(C.busy||!C.room||MP.conn===false)return;const k=key();if(!k)return;C.busy=true;
+  try{if(C.state!=='on'){const p=await ask('probe',{},6000);if(!p.ok){C.state='none';clanDraw();return}}
+   const who=me(),r=await ask('hello',{key:k,me:who});if(r.ok){C.state='on';C.pid=r.pid;C.sent=JSON.stringify(who);clanSet(r.clan)}else{C.state='none';C.msg=r.error||''}clanDraw()}finally{C.busy=false}}
+ let next=0;
+ setInterval(()=>{try{if(!P||!started||!MP.room)return;if(C.room!==MP.room)clanHook(MP.room);const now=Date.now();if(now<next)return;
+  if(C.state!=='on'){next=now+(C.state==='none'?60000:3000);clanConnect()}else if(JSON.stringify(me())!==C.sent){next=now+8000;clanConnect()}}catch(e){}},1500);
+ async function clanAct(op,x){if(C.state!=='on')return;C.msg='';const r=await ask(op,x);if(!r.ok)C.msg=r.error||'That did not work.';else if(r.clan!==undefined)clanSet(r.clan);clanDraw();return r}
+ C.chat=t=>clanAct('chat',{text:t}).then(r=>{if(r&&!r.ok)say(r.error)});
+
+ /* ---------- the clan hall ---------- */
+ const css=document.createElement('style');css.textContent=`
+#clanp{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#000a;font:14px/1.4 system-ui,Segoe UI,sans-serif;color:#efe4cc}
+#clanp[hidden]{display:none}
+#clanp .box{width:min(560px,94vw);max-height:86vh;overflow-y:auto;background:linear-gradient(#1c140e,#0e0a07);border:1px solid #a8823c;border-radius:12px;box-shadow:0 0 0 1px #000,0 18px 60px #000c;padding:18px 20px}
+#clanp h2{margin:0;font:700 24px Almendra,Georgia,serif;color:#ffe2a0}
+#clanp h3{margin:16px 0 6px;font:600 15px Almendra,Georgia,serif;color:#e0b050}
+#clanp header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #5a4424;padding-bottom:10px}
+#clanp button{cursor:pointer;background:#3a2a16;color:#ffe2a0;border:1px solid #7a5c2a;border-radius:7px;padding:5px 11px;font:600 12px Almendra,Georgia,serif}
+#clanp button:hover{background:#523a1c}#clanp button.arm{background:#7a2418;border-color:#d0604a;color:#fff}
+#clanp input{background:#0007;border:1px solid #6a5030;border-radius:7px;color:#fff4dc;padding:7px 9px;font:14px system-ui;min-width:0}
+#clanp .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#clanp .m{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid #3a2c1a}
+#clanp .dot{width:9px;height:9px;border-radius:50%;background:#554a3a;flex:none}#clanp .dot.on{background:#5ad06a;box-shadow:0 0 6px #5ad06a}
+#clanp .m .who{flex:1;min-width:150px}#clanp small{color:#b0a080;display:block}
+#clanp .code{font:700 20px ui-monospace,monospace;letter-spacing:3px;color:#fff}
+#clanp .err{color:#ff9a80;margin-top:10px}`;document.head.appendChild(css);
+ const el=document.createElement('div');el.id='clanp';el.hidden=true;document.body.appendChild(el);
+ const RK={leader:2,officer:1,member:0},RN={leader:'Leader',officer:'Officer',member:'Member'};
+ const btn=(a,label,pid)=>`<button data-a="${a}"${pid?` data-p="${MPE(pid)}"`:''} class="${C.arm==a+(pid||'')?'arm':''}">${C.arm==a+(pid||'')?'Press again to confirm':label}</button>`;
+ function clanBody(){
+  if(!MP.room)return'<p>Clans need the online server. Open the game from the launcher and connect.</p>';
+  if(C.state==='none')return'<p>This server has no clan hall yet.</p>';
+  if(C.state!=='on')return'<p>Looking for the clan hall...</p>';
+  const c=C.clan;
+  if(!c)return`<h3>Found a clan</h3><div class="row"><input id="clnm" maxlength="20" placeholder="Clan name"><input id="cltg" maxlength="4" placeholder="Tag" style="width:80px;text-transform:uppercase"><button data-a="create">Create clan</button></div>
+<h3>Join a clan</h3><div class="row"><input id="clcd" maxlength="6" placeholder="Invite code" style="text-transform:uppercase"><button data-a="join">Join</button></div>`;
+  const mine=(c.members.find(m=>m.pid===C.pid)||{rank:'member'}).rank,rk=RK[mine];
+  const list=[...c.members].sort((a,b)=>(b.on-a.on)||(RK[b.rank]-RK[a.rank])||b.lv-a.lv);
+  return`<div class="row" style="margin-top:12px">Invite code <span class="code">${MPE(c.code)}</span>${rk>=1?btn('newcode','New code'):''}</div>
+<h3>Members ${list.filter(m=>m.on).length} online of ${list.length}</h3>`+list.map(m=>{const self=m.pid===C.pid;let a='';
+   if(!self){if(m.on)a+=btn('invite','Invite to party',m.pid);if(rk==2)a+=(m.rank=='member'?btn('up','Make officer',m.pid):btn('down','Make member',m.pid))+btn('lead','Make leader',m.pid);if(rk>=1&&rk>RK[m.rank])a+=btn('kick','Remove',m.pid)}
+   return`<div class="m"><span class="dot${m.on?' on':''}"></span><span class="who"><b>${MPE(m.n)}</b>${self?' (you)':''}<small>${RN[m.rank]||''} · ${MPE(m.cls)} · level ${m.lv|0}</small></span>${a}</div>`}).join('')+`<div class="row" style="margin-top:14px">${btn('leave','Leave clan')}</div>`}
+ function clanDraw(){if(el.hidden)return;const a=document.activeElement;if(a&&el.contains(a)&&a.tagName=='INPUT'&&!C.clan)return;
+  el.innerHTML=`<div class="box"><header><h2>${C.clan?MPE(C.clan.name)+' ['+MPE(C.clan.tag)+']':'Clan hall'}</h2><button data-a="close">Close</button></header>${clanBody()}<div class="err">${MPE(C.msg)}</div></div>`}
+ C.open=()=>{el.hidden=false;C.msg='';C.arm='';if(C.state!=='on')clanConnect();clanDraw()};
+ C.close=()=>{el.hidden=true};
+ const val=id=>{const i=el.querySelector('#'+id);return i?i.value:''};
+ el.addEventListener('click',async e=>{if(e.target===el)return C.close();const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,pid=b.dataset.p;
+  if(['leave','kick','lead','newcode'].includes(a)&&C.arm!==a+(pid||'')){C.arm=a+(pid||'');return clanDraw()}C.arm='';b.blur();
+  if(a=='close')return C.close();
+  if(a=='create')return clanAct('create',{name:val('clnm'),tag:val('cltg')});
+  if(a=='join')return clanAct('join',{code:val('clcd')});
+  if(a=='leave')return clanAct('leave');if(a=='newcode')return clanAct('newcode');
+  if(a=='kick')return clanAct('kick',{pid});
+  if(a=='up'||a=='down'||a=='lead')return clanAct('rank',{pid,rank:a=='up'?'officer':a=='down'?'member':'leader'});
+  if(a=='invite'){if(!MP.party)await mpMake(false);if(!MP.party){C.msg='Could not make a party.';return clanDraw()}const r=await clanAct('invite',{pid,party:MP.party.code});if(r&&r.ok){C.msg='';toast('Invite sent.')}}});
+ for(const ev of['keydown','keyup','keypress'])el.addEventListener(ev,e=>{e.stopPropagation();if(ev=='keydown'&&e.key=='Escape')C.close()});
+ for(const ev of['mousedown','wheel','touchstart'])el.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
+}
 
 
 /* ==== mod 99zzzv_givers.js ==== */
