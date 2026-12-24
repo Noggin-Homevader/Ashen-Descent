@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.52.0
+- **The war tent.** The War Table now stands in a campaign tent on the open ground east of the dungeon gate.
+- A much bigger table, split into the four raid countries with names, each with its boss standing in it. The raid you have selected glows.
+
 ## 3.51.0
 - **Nine draughts** at the Apothecary's cauldron, each doing something different: regeneration, speed, armor, damage, critical chance, cooldowns, mana flow, healing on hit, and Purifying Water that ends poison and slows.
 - Each is brewed from flowers and, mostly, a part taken from a monster. They work from the Q and E belt.
