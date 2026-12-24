@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.44.0
+
+- The Harbour Bank replaces the Personal Chest on the square: a columned stone house with a great vault door inside.
+- Speak to Teller Aldous and choose Open my vault. Your Player Vault holds everything the old stash did; nothing moved or changed in your saves.
+
 ## 3.43.0
 
 - A shield carried on your back now rides on top of your cape instead of the cape cutting through it, and hangs from two shoulder straps.
