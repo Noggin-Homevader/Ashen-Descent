@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.42.0
+
+- One-handed axes and maces are a sensible size, and ride head-up in a leather loop at your belt instead of hanging to the ankle.
+- A dagger hangs at the back of the hip instead of sticking out sideways.
+
 ## 3.41.0
 
 - Enemy attack warnings now differ by who is attacking: goblins, skeletons, orcs, wraiths, beasts, spiders, bats, slimes, cultists and golems each have their own colour and sign on the ground.
