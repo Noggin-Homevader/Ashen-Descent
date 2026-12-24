@@ -8352,7 +8352,7 @@ var GUILDFN=function(v){if(v=='turnin'){const n=qTurnAll();CONV.line=n?`"${n} jo
  if(v=='rank'){const r=gRankOf(P.grep||0),nx=GRANK[r+1];CONV.line=`"You are ${GRANK[r][0]} rank, with ${P.grep||0} standing. ${nx?`${nx[1]-(P.grep||0)} more and you make ${nx[0]}.`:'There is no higher rank. Well done.'} ${P.qdone||0} quests completed. Your log holds ${qSlots()}."`;convRender();return true}return false};
 /* progress: kills, floors, gathering */
 {const _d=deathE;deathE=function(e,g){const r=_d.apply(this,arguments);try{if(P&&P.qa&&P.qa.length&&!camp)for(const q of P.qa){if(qDone(q))continue;let hit=0;if(q.ty=='kill'&&e.race==q.race)hit=1;else if(q.ty=='elite'&&(e.cmd||e.uq||e.mut))hit=1;else if(q.ty=='boss'&&e.boss)hit=1;if(hit){q.p++;if(qDone(q))qDoneFx(q)}}}catch(_e){}return r}}
-function qDoneFx(q){toast('\u2714 Quest complete: '+q.t+'. Return to the guild.');try{AUD.ui()}catch(e){}if(P)burst(P.x,P.y,16,'#ffd23a',120,.6,2)}
+function qDoneFx(q){toast('\u2714 Quest complete: '+q.t+'. Return to '+(q.from||'the guild')+'.');try{AUD.ui()}catch(e){}if(P)burst(P.x,P.y,16,'#ffd23a',120,.6,2)}
 var QN=[];
 function qSpawnNow(){if(!P||camp||!DGG||!DGR||!DGR.length)return;QN=QN.filter(n=>n.fl===fl);for(const q of(P.qa||[])){if(qDone(q))continue;
  if(q.ty=='gather'&&!QN.some(n=>n.q==q.id)){const rs=DGR.slice(1),k=Math.min(q.n-q.p,RI(3,5));for(let j=0;j<k&&rs.length;j++){const r=pick(rs),s_=spot(r.px,r.py,Math.max(20,r.w*6),0);QN.push({x:s_.x,y:s_.y,q:q.id,k:q.ik,c:q.ic,it:q.it,fl,ph:Math.random()*6})}}
@@ -8375,7 +8375,7 @@ var WORLDDRAW=function(vis){if(camp||!QN.length)return;const K=CHM.K,Q=CHM.P,t=D
 let QH=null,QHC=false;try{QHC=localStorage.getItem('ad_qhc')=='1'}catch(e){}
 function qHud(){if(!QH){QH=document.createElement('div');QH.id='qtrk';const w=$('wrap');if(!w)return;w.appendChild(QH);QH.onclick=e=>{if(e.target.closest('.qth')){QHC=!QHC;try{localStorage.setItem('ad_qhc',QHC?'1':'0')}catch(_){}QH._h=''}}}
  const L=P.qa||[],show=L.length&&!GAL.on&&$('ov').hidden;QH.hidden=!show;if(!show)return;
- const h=`<div class="qth">\u{1F4DC} Quests <small>${L.filter(qDone).length}/${L.length} ready ${QHC?'\u25B8':'\u25BE'}</small></div>`+(QHC?'':L.map(q=>{const p=qProg(q),d=qDone(q),T=QTY[q.ty];return`<div class="qtr${d?' dn':''}"><span style="color:${T.c}">${T.ic}</span><div><b>${q.t}</b><small>${d?'Complete: return to the guild':q.o+' · '+p+'/'+q.n}</small><i><b style="width:${Math.round(p/q.n*100)}%;background:${T.c}"></b></i></div></div>`}).join(''));
+ const h=`<div class="qth">\u{1F4DC} Quests <small>${L.filter(qDone).length}/${L.length} ready ${QHC?'\u25B8':'\u25BE'}</small></div>`+(QHC?'':L.map(q=>{const p=qProg(q),d=qDone(q),T=QTY[q.ty];return`<div class="qtr${d?' dn':''}"><span style="color:${T.c}">${T.ic}</span><div><b>${q.t}</b><small>${d?'Complete: return to '+(q.from||'the guild'):q.o+' · '+p+'/'+q.n}</small><i><b style="width:${Math.round(p/q.n*100)}%;background:${T.c}"></b></i></div></div>`}).join(''));
  if(QH._h!==h){QH._h=h;QH.innerHTML=h}}
 /* ---------------- the Quest Board window ---------------- */
 function qCard(q,act){const T=QTY[q.ty],p=qProg(q),d=qDone(q),stars='\u2605'.repeat(q.d)+'\u2606'.repeat(3-q.d);
@@ -26287,12 +26287,13 @@ var DQF={on:0,st:0,t:0},DQFISH={
   else if(k=='pots'){for(const b of pk(['gel','bone','tusk','ecto','wing'],3))mat(b,6);cm('dust',3,7)}
   return out}
  /* ---- the panel ---- */
- function panel(t,s,h){let R=document.getElementById('dq');if(!R){R=document.createElement('div');R.id='dq';document.body.appendChild(R);R.addEventListener('click',e=>{if(e.target===R||e.target.closest('[data-x]')){shut();return}const b=e.target.closest('[data-i]');if(b&&DQF.act)DQF.act(b.dataset.i)});R.addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Escape')shut()})}const y=R.querySelector('.dq-l');const sc=y?y.scrollTop:0,f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.i:null;
-  R.innerHTML=`<div class="dq-b" role="dialog" aria-modal="true" aria-label="${t}"><header><h2>${t}</h2><p>${s}</p><span>${P.gold} Cinders</span></header><div class="dq-l">${h}</div><footer><button data-x="1">Done</button></footer></div>`;R.querySelector('.dq-l').scrollTop=sc;const b=(f&&R.querySelector(`[data-i="${f}"]:not(:disabled)`))||R.querySelector('[data-x]');b.focus({preventScroll:true})}
+ function panel(t,s,h){let R=document.getElementById('dq');if(!R){R=document.createElement('div');R.id='dq';document.body.appendChild(R);R.addEventListener('click',e=>{if(e.target===R||e.target.closest('[data-x]')){shut();return}const jb=e.target.closest('[data-j]');if(jb){const j=jb.dataset.j;shut();if(window.qgOpen)qgOpen(j);return}const b=e.target.closest('[data-i]');if(b&&DQF.act)DQF.act(b.dataset.i)});R.addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Escape')shut()})}const y=R.querySelector('.dq-l');const sc=y?y.scrollTop:0,f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.i:null;
+  const job=DQF.job;DQF.job=null;
+  R.innerHTML=`<div class="dq-b" role="dialog" aria-modal="true" aria-label="${t}"><header><h2>${t}</h2><p>${s}</p><span>${P.gold} Cinders</span></header><div class="dq-l">${h}</div><footer>${job?`<button data-j="${job}" style="float:left">${window.qgReady&&qgReady(job)?'Hand in your work':'Jobs going'}</button>`:''}<button data-x="1">Done</button></footer></div>`;R.querySelector('.dq-l').scrollTop=sc;const b=(f&&R.querySelector(`[data-i="${f}"]:not(:disabled)`))||R.querySelector('[data-x]');b.focus({preventScroll:true})}
  function shut(){const R=document.getElementById('dq');if(R)R.remove();DQF.act=null}
  const row=(i,n,s,b,off,c)=>`<div class="dq-r"><div><b${c?` style="color:${c}"`:''}>${n}</b><small>${s}</small></div><button data-i="${i}" ${off?'disabled':''}>${b}</button></div>`;
  const pay=c=>{if(P.gold<c){toast('That costs '+c+' Cinders.');return false}P.gold-=c;try{AUD.gold?AUD.gold():0}catch(e){}return true};
- function stall(k){const d=D(),[n,s]=ST_[k];
+ function stall(k){const d=D(),[n,s]=ST_[k];const J_=()=>{DQF.job=window.QGIVERS&&QGIVERS.G[k]?k:null};J_();
   if(k=='fish'){const F=P.fish||(P.fish={}),L=Object.keys(DQFISH).filter(q=>F[q]>0),v=q=>Math.round(DQFISH[q].v*money()),all=L.reduce((a,q)=>a+v(q)*F[q],0);
    panel('Fishmonger',L.length?'"Let me see. Oh, that one I will take."':'"Bring me something wet from the end of the fishing pier."',(L.length?row('all','The whole catch',L.reduce((a,q)=>a+F[q],0)+' fish','Sell for '+all,0):'')+L.map(q=>row(q,DQFISH[q].n+' \u00D7'+F[q],DQRN[DQFISH[q].r]+' \u00B7 best '+((P.fishB||{})[q]||0)+' cm','Sell one for '+v(q),0,DQRC[DQFISH[q].r])).join(''));
    DQF.act=i=>{if(i=='all'){for(const q of L){P.gold+=v(q)*F[q];F[q]=0}}else if(F[i]>0){F[i]--;P.gold+=v(i)}stall('fish')};return}
@@ -26303,7 +26304,7 @@ var DQF={on:0,st:0,t:0},DQFISH={
   DQF.act=i=>{const x=L[+i];if(!x||(d.b[k+x.id]||0)>=x.lim)return;if(pay(x.c)){d.b[k+x.id]=(d.b[k+x.id]||0)+1;x.go();stall(k)}}}
  /* ---- cargo wanted ---- */
  function orders(){const r=rnd('cargo'+fl),A=['hide','pelt','wing','silk','gel','bone','tusk','ecto','sigil','rune','iron'],o=[];for(let i=0;i<3;i++){const b=A.splice(Math.floor(r()*A.length),1)[0],t=mkT(b,Math.max(1,mt()-(i==0&&mt()>1?1:0))),n=8+i*5,mote=Object.keys(CMAT).filter(q=>/^m_/.test(q));o.push({id:i,t,n,g:Math.round(MVAL[t]*n*2.2+25*money()),x:i==1?[mote[Math.floor(r()*mote.length)],3]:i==2?['ess',1]:null,ship:['the cog Marrowlight','the dredger Old Patience','the packet Seven Bells'][i]})}return o}
- function cargo(){const d=D(),L=orders();panel('Harbour notices','Cargo wanted before the tide. New notices go up in every town.',L.map(o=>{const h=P.mats[o.t]||0,done=d.c[o.id];return row(o.id,o.n+' '+MN[o.t],(done?'Loaded aboard ':'For ')+o.ship+(done?'':' \u00B7 you have '+h+' \u00B7 pays '+o.g+' Cinders'+(o.x?' and '+o.x[1]+' '+(o.x[0]=='ess'?MN.ess:CMAT[o.x[0]].n):'')),done?'Done':'Hand over',done||h<o.n)}).join(''));
+ function cargo(){const d=D(),L=orders();DQF.job='harbour';panel('Harbour notices','Cargo wanted before the tide. New notices go up in every town.',L.map(o=>{const h=P.mats[o.t]||0,done=d.c[o.id];return row(o.id,o.n+' '+MN[o.t],(done?'Loaded aboard ':'For ')+o.ship+(done?'':' \u00B7 you have '+h+' \u00B7 pays '+o.g+' Cinders'+(o.x?' and '+o.x[1]+' '+(o.x[0]=='ess'?MN.ess:CMAT[o.x[0]].n):'')),done?'Done':'Hand over',done||h<o.n)}).join(''));
   DQF.act=i=>{const o=L[+i];if(!o||d.c[o.id]||(P.mats[o.t]||0)<o.n)return;P.mats[o.t]-=o.n;P.gold+=o.g;d.c[o.id]=1;if(o.x){if(o.x[0]=='ess')put({k:'mat',t:'ess',n:1});else{cmInit();P.cm[o.x[0]]=(P.cm[o.x[0]]||0)+o.x[1]}}toast('Loaded aboard. '+o.g+' Cinders.');cargo()}}
  /* ---- fishing ---- */
  let B=null;const bar=()=>{if(!B){B=document.createElement('div');B.id='dqf';B.innerHTML='<b></b><div><i></i><u></u></div><small></small>';B.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();pull();DQF.hold=1});addEventListener('pointerup',()=>DQF.hold=0);document.body.appendChild(B)}return B},end=m=>{DQF.on=0;DQF.st=0;DQF.hold=0;if(B){B.remove();B=null}if(m)toast(m)};
@@ -26322,7 +26323,7 @@ var DQF={on:0,st:0,t:0},DQFISH={
  {const _w=window.WORLDDRAW;WORLDDRAW=window.WORLDDRAW=function(){const r=_w.apply(this,arguments);try{const F=DQF;if(F.on&&camp){const t=performance.now()/1000,K=CHM.K,dy=F.st==2?-3.2:F.st==3?Math.sin(t*9)*1.6-1:Math.sin(t*2)*.5,y=DIST.sea+2+dy;CHM.setF(0,0,0,1,0,0,0,null,0);CHM.P(F.fx,y,F.fz,2,2.4,2,K('#d8422e'),{n:1});CHM.P(F.fx,y+2.6,F.fz,1.1,1.4,1.1,K('#f0e8d8'),{n:1});const n=16,ax=P.x+(F.fx-P.x)*.22,az=P.y+(F.fz-P.y)*.22,ay=44;for(let i=0;i<n;i++){const u=i/n;CHM.P(ax+(F.fx-ax)*u,ay+(y+3-ay)*u-Math.sin(u*3.14)*(F.st==3?1:7),az+(F.fz-az)*u,.35,.35,.35,K('#e8e4d8'),{lo:1})}}}catch(e){}return r}}
  /* ---- Hob cooks what you catch ---- */
  {const _m=tavMeal;tavMeal=function(){const F=P.fish||{},L=Object.keys(DQFISH).filter(k=>F[k]>0);if(!L.length)return _m.apply(this,arguments);const c=30+P.lv*6;
-   panel('The Drowned Lantern','"You caught those? Sit. I will do them justice."',row('m','Mutton, black bread, small beer','+8% health for 3 floors',P.meal>=3?'You have eaten':'Order for '+c,P.meal>=3||P.gold<c)+L.map(k=>{const r=DQFISH[k].r,n=3+r*2;return row(k,DQFISH[k].n+', '+['fried','smoked','in butter','at the high table'][r],'+8% health for '+n+' floors \u00B7 you have '+F[k],P.meal>=n?'You have eaten':'Have it cooked',P.meal>=n,DQRC[r])}).join(''));
+   DQF.job='tavern';panel('The Drowned Lantern','"You caught those? Sit. I will do them justice."',row('m','Mutton, black bread, small beer','+8% health for 3 floors',P.meal>=3?'You have eaten':'Order for '+c,P.meal>=3||P.gold<c)+L.map(k=>{const r=DQFISH[k].r,n=3+r*2;return row(k,DQFISH[k].n+', '+['fried','smoked','in butter','at the high table'][r],'+8% health for '+n+' floors \u00B7 you have '+F[k],P.meal>=n?'You have eaten':'Have it cooked',P.meal>=n,DQRC[r])}).join(''));
    DQF.act=k=>{if(k=='m'){shut();return _m()}if(!(F[k]>0))return;const n=3+DQFISH[k].r*2;F[k]--;P.meal=n;P._mf=null;P.hp=mxh();P.mp=mxm();shut();toast(DQFISH[k].n+', cooked to the bone. +8% health for '+n+' floors.')}}}
  const css=document.createElement('style');css.textContent=`
 #dq{position:fixed;inset:0;z-index:55;display:grid;place-items:center;background:#0008;font:14px/1.45 system-ui,sans-serif;color:#e9dcc2}
@@ -27106,6 +27107,59 @@ window.SHOPRECTS=window.SHOPRECTS||{};SHOPRECTS.vault=[[0,0,700,70],[120,150,310
  tor.push({x:cx,y:60,nx:0,ny:0,_y:100,lk:.7,lr:280})}catch(e){console.warn('bank inside',e)}}}
 {const _e=enterShop;enterShop=window.enterShop=function(id){const r=_e.apply(this,arguments);try{if(id=='vault'&&SHOPIN){FP.x=SRW/2;FP.y=300;window.FPC=[.82,.7,1.15];window.FPR=520;window.FPH=70}}catch(e){}return r}}
 try{TLK.vault=f=>['"Every coin counted, every blade tagged."','"What goes in the vault does not burn with its owner."','"The door? Nine bolts. Nobody has asked twice."']}catch(e){}
+})();
+
+
+/* ==== mod 99zzzv_givers.js ==== */
+/* ================= 3.45.0 WORK AROUND TOWN =================
+   Quests are no longer only the guild's. The Harbourmaster, three of the market stalls and a board in the Drowned
+   Lantern post their own jobs, and pay when you come back to them. They share the quest log with the guild. */
+(function(){if(typeof qGen!='function'||typeof DIST=='undefined'||typeof QTY=='undefined')return;
+const G={
+ harbour:{nm:'the Harbourmaster',ti:'Harbour work',who:'Harbourmaster Brine',v:['harbour','master'],
+  say:'"Tide waits for nobody. I\'ve cargo short and men missing."',
+  jobs:[['deliver','Cargo for the cog','The cog sails short of stores. Fill the gap and the captain pays on the nail.'],['rescue','A deckhand gone below','One of mine went down the stair for a wager and has not come up.'],['kill','Keep the quays safe','Things come up the drains at night. Thin them out below before they reach the water.']]},
+ fish:{nm:'the fishmonger',ti:'The fish stall',who:'Fishmonger Oda',v:['market','fish'],
+  say:'"Bait, love. Nothing bites without the right bait."',
+  jobs:[['gather','Bait for the nets','Oda swears the deep-grown things make the best bait. Bring some up.'],['kill','Net robbers','Something is tearing the nets and crawling back down the stair.']]},
+ spice:{nm:'the spice seller',ti:'The spice stall',who:'Spicer Tavi',v:['market','spice'],
+  say:'"The good things grow where the light does not."',
+  jobs:[['gather','Rare seasonings','Tavi pays well for what grows and glitters on the floors below.'],['gather','A private order','A customer with deep pockets wants something from the dark.']]},
+ cloth:{nm:'the clothier',ti:'The cloth stall',who:'Clothier Bessa',v:['market','cloth'],
+  say:'"I can\'t stitch what I don\'t have."',
+  jobs:[['deliver','Stock for the loom','Bessa has orders and empty shelves.'],['descend','Old patterns','There are bolts of old-kingdom weave further down. Go and see how far the stair still runs.']]},
+ tavern:{nm:'the tavern board',ti:'The Lantern board',who:'Drowned Lantern notices',
+  say:'Notes pinned under a tankard stain, some in very poor handwriting.',
+  jobs:[['elite','Drinking debts','Somebody lost good friends to a champion of the deep and is paying for revenge.'],['rescue','Late for supper','A regular has not been back for three nights.'],['boss','The big one','A purse collected at the bar, for whoever brings down a floor guardian.']]}};
+const vendor=id=>{const q=G[id].v;return q&&(DIST.vendors||[]).find(v=>v.d==q[0]&&v.k==q[1])};
+function offers(id){cmInit();P.qa=P.qa||[];const key=fl+':'+(P.campN||0);if(!P.qg||P.qg.key!==key)P.qg={key,by:{}};
+ if(!P.qg.by[id]){const jobs=G[id].jobs.slice().sort(()=>Math.random()-.5).slice(0,2);
+  P.qg.by[id]=jobs.map(([ty,t,ds],i)=>{if(ty=='boss'&&fl<3)ty='kill';const q=qGen(1+i,ty);q.t=t;q.ds=ds;q.from=G[id].nm;q.gid=id;q.giver=G[id].who;return q})}
+ return P.qg.by[id]}
+const ready=id=>(P.qa||[]).some(q=>q.gid==id&&qDone(q));
+window.qgOpen=function(id){const g=G[id];if(!g||!P)return;const off=offers(id),mine=(P.qa||[]).filter(q=>q.gid==id);TP=[];
+ const card=(q,act)=>qCard(q,act).replace(/qAccept\('/g,"qgAccept('"+id+"','").replace(/qAbandon\('([^']*)'\)/g,"qgDrop('"+id+"','$1')").replace(/;showShop\(\)/g,";qgOpen('"+id+"')");
+ $('ovc').innerHTML=`<div class="stall" style="--a1:#2a2012;--a2:#c8a050"><h1>${g.who}</h1><p><i>${g.say}</i></p>
+ ${mine.length?`<h2>Your work for them</h2><div class="qboard act">${mine.map(q=>card(q,1)).join('')}</div>`:''}
+ <h2>Jobs going <small>${(P.qa||[]).length}/${qSlots()} in your log</small></h2><div class="qboard">${off.length?off.map(q=>card(q,0)).join(''):'<p>Nothing more today. Come back after your next descent.</p>'}</div>
+ <div class="it" style="margin-top:8px"><button onclick="$('ov').hidden=true">Close</button></div></div>`;$('ov').hidden=false};
+window.qgAccept=function(id,qid){const L=offers(id),i=L.findIndex(q=>q.id==qid);if(i<0)return;if(P.qa.length>=qSlots())return toast('Your quest log is full ('+qSlots()+').');const q=L.splice(i,1)[0];q.f0=fl;P.qa.push(q);toast('Quest accepted: '+q.t);try{qSpawnNow()}catch(e){}qgOpen(id)};
+window.qgDrop=function(id,qid){P.qa=(P.qa||[]).filter(q=>q.id!=qid);toast('Quest abandoned');qgOpen(id)};
+window.qgReady=ready;
+/* their jobs are reached from their own stall or counter; the tavern also pins them to a board */
+let near=null;
+function giverNear(){if(!camp||!P||!window.SHOPIN||SHOPIN.id!='tav')return null;const d=Math.hypot(P.x-BOARD.x,P.y-BOARD.z);return d<80?{id:'tavern',d}:null}
+const BOARD={x:52,z:470};
+{const _i=interactable;interactable=function(){const a=_i.apply(this,arguments);try{const n=giverNear();if(n&&(!a||a.k=='exit'&&n.d<50||a.k!='npc'&&a.k!='exit'))return{k:'qg',id:n.id,t:'Read the notices',s:G[n.id].ti}}catch(e){}return a}}
+{const _i=interact;interact=window.interact=function(){try{const a=interactable();if(a&&a.k=='qg'){unlock();qgOpen(a.id);return}}catch(e){console.warn('giver',e)}return _i.apply(this,arguments)}}
+/* a gold mark floats over anyone with work, a brighter one when you have something to hand in */
+const mark=(x,y,z,full)=>{const t=Date.now()/1000,yy=y+Math.sin(t*2.4)*2.5,c=full?'#8aff9a':'#ffd24a';CHM.setF(x,0,z,54,t*1.4,0,0,null,0);const u=yy/54;CHM.P(0,u,0,.045,.07,.045,CHM.K(c),{em:1,lo:1});CHM.P(0,u-.14,0,.022,.022,.022,CHM.K(c),{em:1,lo:1})};
+{const _w=window.WORLDDRAW;WORLDDRAW=window.WORLDDRAW=function(vis){if(_w)_w.apply(this,arguments);try{if(!DIST.on||!camp||!started||window.SHOPIN||!P)return;for(const id in G){const v=vendor(id);if(!v||!vis(v.x,v.z,60))continue;const r=ready(id),has=!P.qg||!P.qg.by[id]||P.qg.by[id].length;if(r||has)mark(v.x,92,v.z,r)}}catch(e){}}}
+/* the board in the tavern */
+{const _r=window.SHOPROOMX;window.SHOPROOMX=SHOPROOMX=function(id,m,J,H_){if(_r)_r.apply(this,arguments);if(id!='tav')return;try{const z=BOARD.z;m.box(3,30,z,5,48,66,J('#4a2e18',.05));m.box(6,33,z,1.4,42,60,J('#9a7448',.06));
+ for(let i=0;i<8;i++){const u=-22+(i%4)*14.6,y=i<4?55:36;m.box(7,y,z+u,.6,15,11,J(['#efe2c0','#e4d2a8','#f4ead4'][i%3],.05),.25);m.box(7.6,y+13,z+u,.8,2,2,J('#8a2a22',.03),.2);for(let k=0;k<3;k++)m.box(7.5,y+3+k*3.2,z+u,.4,.8,7,J('#4a3a2a',.02))}
+ m.box(5,79,z,7,4,72,J('#3a2414',.05))}catch(e){console.warn('lantern board',e)}}}
+window.QGIVERS={G,vendor,BOARD};
 })();
 
 
