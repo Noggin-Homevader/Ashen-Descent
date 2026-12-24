@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.40.0
+
+- The Tidebinder's Water Orb is now a sphere of water you can see coming. Every orb spell has a solid body, and spells named for water, fire, frost or lightning take those colours.
+- Thrown axes, hammers, anvils and bones tumble through the air as what they are.
+
 ## 3.39.0
 
 - You can no longer walk through furniture and props in shops and in town.

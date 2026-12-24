@@ -23008,7 +23008,13 @@ function WGOF(k,g){if(k in WGOFC)return WGOFC[k];let v=0;try{if(/^(sw|ss|hb|gs|d
  if(!window.SK2)return;const K2=SK2,{shed,recipe,ribArc,fork,hitAt,hx,P_,R_,gy,ON}=K2;
  window.SK2K=Object.assign(window.SK2K||{},{proj:1});
  function kindOf(id,s){if(PK[id])return PK[id];const t=((s.n||'')+' '+id).toLowerCase();let k='orb';
-  if(/knife|knives|shuriken|card|dart|dagger|chakram|star\b|disc/.test(t))k='blade';
+  if(/throwing axe|\baxe\b/.test(t))k='axe';
+  else if(/anvil/.test(t))k='anvil';
+  else if(/hammer(?!ed)/.test(t))k='hammer';
+  else if(/bone throw/.test(t))k='bone';
+  else if(/brickbat/.test(t))k='rock';
+  else if(/throwing edge|edge wave|wind blades/.test(t))k='blade';
+  else if(/knife|knives|shuriken|card|dart|dagger|chakram|star\b|disc/.test(t))k='blade';
   else if(/arrow|shot|volley|barrage|deadeye|pinning|aimed|multi|harpoon|snipe|quiver|crossbow|bolt shot/.test(t))k='arrow';
   else if(/boulder|rock|stone|pebble|meteor|toss/.test(t))k='rock';
   else if(/lance|spear|spike|javelin|beam|prism|needle|shard|icicle|fang|thorn/.test(t))k='lance';
@@ -23016,9 +23022,21 @@ function WGOF(k,g){if(k in WGOFC)return WGOFC[k];let v=0;try{if(/^(sw|ss|hb|gs|d
   return PK[id]=k}
  const PK={};
  const LIVE=new Map(),BOOMS=[];
+ /* an orb or bolt looks like what its name says, whatever element fuels it: a Water Orb is water */
+ const NAMEL=[[/water|aqua|tide|brine|sea\b/,'Water'],[/fire|flame|ember|cinder/,'Fire'],[/frost|ice\b|rime|glacial/,'Ice'],[/spark|storm|thunder|lightning/,'Lightning']];
+ const ORBE={Fire:2,Ice:18,Water:6,Holy:9,Arcane:10,Shadow:8,Death:8,Nature:4,Earth:12,Wind:4,Lightning:2,Blade:7,Primal:2},LOOK={};
+ function lookOf(id,s){if(LOOK[id])return LOOK[id];const t=((s.n||'')+' '+id).toLowerCase(),m=NAMEL.find(q=>q[0].test(t)),el=m?m[1]:s.t;let R=recipe(id);
+  if(m&&el!=s.t){const C={Water:[[.9,.98,1],[.45,.82,1],[.14,.5,.95],[.04,.18,.5]],Fire:[[1,.96,.75],[1,.66,.2],[.95,.3,.06],[.45,.08,.02]],Ice:[[1,1,1],[.75,.92,1],[.45,.7,.95],[.2,.35,.65]],Lightning:[[1,1,.9],[1,.95,.45],[.85,.7,.15],[.4,.3,.05]]}[el];R=Object.assign({},R,{col:C,part:{Water:'water',Fire:'fire',Ice:'ice',Lightning:'bolt'}[el],pal:C})}return LOOK[id]={R,el}}
  function trailOf(p,x,y,z){const now=performance.now();let T=p._t2;if(!T){T=p._t2=[]}if(!T.length||Math.hypot(T[T.length-1][0]-x,T[T.length-1][2]-z)>1.5)T.push([x,y,z,now]);while(T.length&&now-T[0][3]>260)T.shift();if(T.length>40)T.shift();return T}
  function tail(T,col,w,al,wh){if(T.length<2||!FXQ.rib)return;const n=T.length,pts=T.map(q=>[q[0],q[1],q[2]]),ws=[],fd=[];for(let i=0;i<n;i++){const u=i/(n-1);ws.push(w*Math.pow(u,.8)+.15);fd.push(u)}FXQ.rib.push({pts,ws,fd,c:col,al,wh,done:1,tp:1})}
- function draw(p){const s=p.s||{},id=p.id||s.id;if(!id)return false;const R=recipe(id),c=R.col,k=kindOf(id,s);
+ /* a thrown thing tumbling end over end in its line of flight */
+ function thrown(k,x,y,z,dx,dz,a){CHM.setF(x,y,z,24,Math.atan2(dx,dz)-Math.PI/2,0,0,null,.25);const Q=CHM.P,K=CHM.K,c=Math.cos(-a),n=Math.sin(-a),
+  B=(u,v,w,h,d,col)=>Q(u*c-v*n,u*n+v*c,0,w,h,d,K(col),{az:-a,n:.3});
+  if(k=='axe'){B(0,-.08,.045,.46,.04,'#6a4424');B(.13,.3,.17,.16,.03,'#c8ced6');B(.3,.3,.045,.22,.02,'#eef2f6');B(-.08,.3,.05,.08,.05,'#7a828c')}
+  else if(k=='hammer'){B(0,-.1,.05,.44,.05,'#6a4424');B(0,.36,.3,.17,.17,'#8a929c');for(const q of[-1,1])B(q*.31,.36,.04,.2,.2,'#e8c050');B(0,-.52,.07,.06,.07,'#c8a040')}
+  else if(k=='anvil'){B(0,.2,.4,.13,.18,'#565c66');B(.52,.23,.16,.07,.09,'#565c66');B(0,0,.16,.12,.13,'#3c4048');B(0,-.19,.3,.08,.2,'#4a505a');B(0,.34,.4,.02,.19,'#9aa2ae')}
+  else{B(0,0,.07,.4,.06,'#e8dcc0');for(const e of[-1,1])for(const q of[-1,1])B(q*.09,e*.42,.1,.1,.09,'#f2e8d0')}}
+ function draw(p){const s=p.s||{},id=p.id||s.id;if(!id)return false;const LK=lookOf(id,S[id]||s),R=LK.R,c=R.col,k=kindOf(id,s);
   const x=p.x,z=p.y,y=gy(x,z)+(p.h0!=null&&p.h0!==null?p.h0:15),sp=Math.hypot(p.vx||0,p.vy||0)||1,dx=(p.vx||0)/sp,dz=(p.vy||0)/sp;
   if(!LIVE.has(p)){LIVE.set(p,{x,z,y,R,id,s,k,t0:performance.now()});/* the cast flash at the hand */
    if(p.f=='p'){P_({t:0,x,y,z,vx:0,vy:0,vz:0,life:.16,s0:5,s1:13,c:c[1],a:.9});for(let i=0;i<6;i++)shed(R.part,x,y,z,dx,dz,1,R.pal)}}
@@ -23030,6 +23048,7 @@ function WGOF(k,g){if(k in WGOFC)return WGOFC[k];let v=0;try{if(/^(sw|ss|hb|gs|d
     if(Math.random()<.6)shed(R.part,x-dx*5,y,z-dz*5,-dx*.3,-dz*.3,.5,R.pal);return true}
    case'blade':{try{projMesh(p)}catch(e){}tail(T,c[1],1.1*sz,.7,.1);if(Math.random()<.35)P_({t:9,x,y,z,vx:0,vy:0,vz:0,life:.12,s0:2.6,s1:.4,c:[1,1,1],a:.9,rv:6});
     if(R.part!='steel'&&Math.random()<.4)shed(R.part,x,y,z,-dx*.2,-dz*.2,.4,R.pal);return true}
+   case'axe':case'hammer':case'anvil':case'bone':{thrown(k,x,y,z,dx,dz,performance.now()/(k=='anvil'?260:90));tail(T,c[2],(k=='anvil'?2.4:1.3)*sz,.45,.05);if(Math.random()<.4)shed(R.part,x,y,z,-dx*.2,-dz*.2,.4,R.pal);return true}
    case'rock':{try{projMesh(p)}catch(e){}tail(T,[.5,.4,.3],2.2*sz,.35,0);if(Math.random()<.7)shed('earth',x,y,z,-dx*.2,-dz*.2,.6,R.pal);return true}
    case'lance':{const Lh=11*sz+7,Lt=4;if(FXQ.rib){const pts=[],ws=[],fd=[],N=8;for(let i=0;i<=N;i++){const u=i/N,d=-Lh+(Lh+Lt)*u;pts.push([x+dx*d,y,z+dz*d]);ws.push(Math.sin(Math.PI*Math.min(1,u*1.05))*Math.pow(u,.35)+.1);fd.push(1)}
      for(const[w,col,al,wh]of[[3*sz,c[3],.7,0],[2*sz,c[2],.95,.02],[1*sz,c[1],1,.08],[.35*sz,c[0],.9,.4]])FXQ.rib.push({pts,ws:ws.map(v=>v*w+.1),fd,c:col,al,wh,done:1,tp:1})}
@@ -23039,6 +23058,8 @@ function WGOF(k,g){if(k in WGOFC)return WGOFC[k];let v=0;try{if(/^(sw|ss|hb|gs|d
    default:{/* an orb: hot core, a shell of the element, a tapering tail */
     const r=(3.2+2.2*sz);P_({t:0,x,y,z,vx:0,vy:0,vz:0,life:.05,s0:r*1.9,s1:r*1.9,c:c[2],a:.55,one:1});P_({t:0,x,y,z,vx:0,vy:0,vz:0,life:.05,s0:r*1.15,s1:r*1.15,c:c[1],a:.95,one:1});P_({t:0,x,y,z,vx:0,vy:0,vz:0,life:.05,s0:r*.55,s1:r*.55,c:c[0],a:1,one:1});
     tail(T,c[3],3*sz,.6,0);tail(T,c[2],2*sz,.9,.04);tail(T,c[0],.6*sz,.9,.5);
+    /* the orb itself: a sphere of the element you can see coming */
+    if(FXQ.bub){const br=r*(k=='orb'&&/orb|ball|sphere|globe/i.test(s.n||(S[id]||{}).n||'')?1.5:1.05);FXQ.bub.push({o:[x,y,z],r:[br,br,br],e:ORBE[LK.el]||8,f:1,h:0,g:y-40,s:(performance.now()/900)%7,a:c[2],b:c[0]})}
     switch(R.part){
      case'fire':if(typeof FIRE!='undefined'){FIRE.add(x-dx*3,y-2,z-dz*3,r*.7,r*2,FIRE.std,performance.now()/100);if(Math.random()<.7)FIRE.add(x-dx*9,y-2,z-dz*9,r*.45,r*1.3,FIRE.std,Math.random()*9)}shed('fire',x-dx*4,y,z-dz*4,-dx*.3,-dz*.3,.5,R.pal);break;
      case'bolt':if(Math.random()<.6)fork(x,y,z,R_(6,12),c[0],2);shed('bolt',x,y,z,0,0,.5,R.pal);break;
