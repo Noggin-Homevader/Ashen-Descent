@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.47.0
+- **New raid: Mother Vhool, of the Black Water**, in the Drowned Mire. Choose her at the War Table once you have beaten the floor 20 Guardian.
+- Four mechanics of her own: the Black Tide, Come to the Light, the Clutch Hatches and Her Tongue.
+- New relics: The Lure (staff), Reaping Tide (scythe), Firstborn (wand) and the Vestments of the Black Water set.
+
 ## 3.46.0
 
 - Portals are now arches you walk into, standing on the floor instead of hanging in the air.
