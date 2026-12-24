@@ -4241,13 +4241,18 @@ shuriken:(Q,K,t,W)=>{const sp=t*20;for(let g=0;g<2;g++)for(let i=0;i<4;i++){cons
 cardtoss:(Q,K,t,W)=>{const a=t*14,o={lo:1,az:a,ax:1.5708};Q(0,0,0,.1,.14,.012,K('#c8a030'),Object.assign({n:.5},o));Q(0,0,.004,.088,.126,.012,K('#f8f2e2'),Object.assign({n:.5},o));Q(0,0,.012,.03,.03,.008,K('#c0392b'),Object.assign({n:.9,em:.3},o));Q(0,.018,.013,.022,.022,.008,K('#c0392b'),Object.assign({n:.9,em:.3},o));Q(0,0,.014,.01,.05,.006,K('#c0392b'),Object.assign({n:.6,em:.3},o));for(let i=0;i<7;i++){const u=((t*1.6+i*.15)%1),b=i*2.1+t*6;Q(C(b)*.14,S(b)*.14,-u*.6,.018*(1-u),.018*(1-u),.018*(1-u),K(i%2?'#ffe27a':'#e0a0ff'),{em:1,lo:1})}}};
 Object.assign(PJ,P2)})();
 
-function projMesh0(p){const ty=p.ty||'Arcane',id=p.id,t=Date.now()/1000+(p.x+p.y)*.01,yaw=Math.atan2(p.vx,p.vy),sc=(p.sz||4)/4,K=CHM.K,Q=CHM.P,arrow=['shot','multi','volley','galearrow','explarrow'].includes(id)||(p.f=='e'&&ty=='Nature'&&!p.ek);
+/* a shot from a bow is one thing: an arrow, carrying its element. Spells cast with a bow in hand stay spells. */
+function BOWSHOT(p){const w=P&&P.eq&&P.eq.Weapon,q=S[p.id];return !!(p.f=='p'&&!p.m&&w&&/bow$/.test(w.wt||'')&&(p.id=='auto'||q&&(atkCat(q)=='range'||/arrow|shot|volley|pierc|barrage/i.test(p.id+' '+q.n))))}
+function projMesh0(p){const ty=p.ty||'Arcane',id=p.id,t=Date.now()/1000+(p.x+p.y)*.01,yaw=Math.atan2(p.vx,p.vy),sc=(p.sz||4)/4,K=CHM.K,Q=CHM.P,bow=BOWSHOT(p),arrow=bow||['shot','multi','volley','galearrow','explarrow'].includes(id)||(p.f=='e'&&ty=='Nature'&&!p.ek);
 CHM.setF(p.x,PRH(p),p.y,arrow?62:44*Math.max(.8,sc),yaw,0,0,null,0);const col=K(p.c||'#ffffff'),c2=K(p.c2||p.c||'#ffffff'),W=K('#ffffff');if(p.f=='e'&&p.ek&&EPM[p.ek]){EPM[p.ek](Q,K,t,W,col,c2);return}
-if(arrow){const fl=id=='galearrow'?K('#dffff4'):p.f=='e'?col:K('#5fbf4a');Q(0,0,0,.014,.014,.36,K('#8a6a3a'),{n:.8,lo:1});Q(0,0,.4,.032,.032,.1,K('#e0e6ea'),{n:.6,lo:1});Q(0,0,-.3,.006,.05,.07,fl,{lo:1});Q(0,0,-.3,.05,.006,.07,fl,{lo:1});
+if(arrow){const fl=id=='galearrow'?K('#dffff4'):p.f=='e'?col:K('#5fbf4a');Q(0,0,0,.009,.009,.36,K('#8a6a3a'),{n:.8,lo:1});Q(0,0,.39,.022,.022,.085,K('#c8d0d6'),{n:1.9,lo:1});Q(0,0,-.29,.002,.032,.085,fl,{n:1.6,lo:1});Q(0,0,-.29,.032,.002,.085,fl,{n:1.6,lo:1});Q(0,0,-.375,.012,.012,.016,K('#3a2a1a'),{lo:1});
 if(id=='explarrow'){Q(0,-.045,.16,.075,.075,.075,K('#8a3a22'));Q(0,-.045,.16,.08,.015,.08,K('#d8a050'),{n:.6,lo:1});Q(0,.04,.16,.012,.05,.012,K('#222'),{lo:1});Q(0,.095,.16,.03+.012*Math.sin(t*40),.03,.03,K('#ffb030'),{em:1,lo:1});Q(0,0,.44,.04,.04,.04,K('#ff6a2a'),{em:1,lo:1})}
 else if(id=='galearrow'){for(let i=0;i<3;i++){const z=-.15+i*.2,r=.06+i*.012;Q(0,0,z,r,r,.012,K('#e8fff6'),{n:.5,em:.7,lo:1,az:t*8+i})}}
 else if(id=='volley'){}
-else if(id=='multi'){Q(0,0,.44,.03,.03,.03,K('#bff2a0'),{em:.5,lo:1})}return}
+else if(id=='multi'){Q(0,0,.44,.03,.03,.03,K('#bff2a0'),{em:.5,lo:1})}
+else if(bow){const[a,b]=EC2[ty]||['#ffffff','#ffffff'],A=K(a),B=K(b);
+ if(ty=='Wind')for(let k=0;k<2;k++)for(let i=0;i<14;i++){const u=i/13,an=t*10+k*3.1416-u*6,r=.03+u*.11;Q(Math.cos(an)*r,Math.sin(an)*r,.3-u*.8,.02-u*.012,.02-u*.012,.04,k?B:A,{em:.9-u*.4,lo:1})}
+ else for(let i=0;i<9;i++){const u=((t*1.4+i*.111)%1),an=t*5+i*2.4,r=.02+u*.09;Q(Math.cos(an)*r,Math.sin(an)*r,.36-u*.8,.028*(1-u*.6),.028*(1-u*.6),.05,i%2?A:B,{em:1-u*.4,lo:1})}}return}
 if(p.boom&&ty=='Ice'&&!PJ[id]){const c1=K('#bff0ff'),c3=K('#8fdcff');Q(0,0,0,.26,.26,.26,c3,{n:.9,em:.45});Q(0,0,0,.2,.2,.2,c1,{n:.9,em:.7,lo:1});Q(0,0,0,.1,.1,.1,W,{em:1,lo:1});for(let i=0;i<10;i++){const a=i*.628+t*2.2,L=.34+.1*Math.sin(t*6+i);Q(Math.cos(a)*.26,Math.sin(a)*.26,Math.sin(t*3+i)*.1,.03,.03,L*.5,i%2?c1:W,{n:.4,em:.9,lo:1,ax:-Math.sin(a)*1.2,az:Math.cos(a)*1.2})}for(let i=0;i<6;i++){const a=i*1.047-t*3;Q(Math.cos(a)*.2,Math.sin(a)*.2,-.3-i*.1,.04,.04,.12,c1,{n:.4,em:.7-i*.08,lo:1,ax:Math.sin(a),az:Math.cos(a)})}return}
  if(PJ[id]){PJ[id](Q,K,t,W);return}
 if(SPM.E[ty]&&id!='knives'&&id!='venom'){SPM.E[ty](Q,K,t,W,p);return}
@@ -4508,7 +4513,7 @@ function sprites3(){const L=[],A=[],f=C3.f,ey=C3.eye,U=C3.u,dep=(x,y,l)=>(x+l*U[
 for(const o of GR){if(window.DROPDRAW)break;if(!inView3(o.x,o.y,20))continue;const r=itemRec(o);L.push({d:dep(o.x,o.y,0),r,x:o.x,y:o.y,l:35+Math.sin(Date.now()/300+o.x)*2.2})}
 for(const e of E){if(DGG&&!(e.vs>0))continue;if(!(e.at>0)||!inView3(e.x,e.y,e.r*1.5))continue;const z=e.r*3,S=Math.ceil(Math.max(120,z*3)),r=ent3(e,S,S,1.3,()=>drawEfx(e),e.x,e.y);L.push({d:dep(e.x,e.y,z*.4),r,x:e.x,y:e.y,l:z*.4})}
 if(P.at>0||P.ab>0){const r=ent3('P',220,220,1.3,drawPfx,P.x,P.y);L.push({d:dep(P.x,P.y,17),r,x:P.x,y:P.y,l:17})}
-for(const p of PR){if(!inView3(p.x,p.y,20)||!window.PROJHALO||p._spfx)continue;const sz=Math.round(((p.sz||4)*(p.id&&['shot','multi','volley','galearrow','explarrow'].includes(p.id)?4.5:7))/8)*8+8,r=R3.srec('gl'+p.c+sz,sz,sz,1);if(r.fresh){r.fresh=false;r.x.clearRect(0,0,sz,sz);r.x.drawImage(stamp(p.c||'#ffffff'),0,0,sz,sz);R3.supload(r)}if(p.ef=='web')continue;A.push({d:dep(p.x,p.y,20),r,x:p.x,y:p.y,l:20,s:(p._orb?.25:1)*(p.ek?.25:.55*(1+.18*((p.tr||1)-1)))})}
+for(const p of PR){if(!inView3(p.x,p.y,20)||!window.PROJHALO||p._spfx)continue;const sz=Math.round(((p.sz||4)*(BOWSHOT(p)||p.id&&['shot','multi','volley','galearrow','explarrow'].includes(p.id)?4.5:7))/8)*8+8,r=R3.srec('gl'+p.c+sz,sz,sz,1);if(r.fresh){r.fresh=false;r.x.clearRect(0,0,sz,sz);r.x.drawImage(stamp(p.c||'#ffffff'),0,0,sz,sz);R3.supload(r)}if(p.ef=='web')continue;A.push({d:dep(p.x,p.y,20),r,x:p.x,y:p.y,l:20,s:(p._orb?.25:1)*(p.ek?.25:.55*(1+.18*((p.tr||1)-1)))})}
 for(const f of FX){if(f.k!='blast'||!f.fd||f.dl>0||(window.SPOWNF&&SPOWNF(f.ty)))continue;const p=1-f.t/f.T,pf=f.fd/f.T;if(p>pf+.3||!inView3(f.x,f.y,100))continue;const Wd=Math.round(f.r*2+300),r=ent3(f,Wd,440,1,()=>fxSky(f),f.x,f.y-150);L.push({d:dep(f.x,f.y,30),r,x:f.x,y:f.y,l:150})}
 if(camp&&!window.FXON){const r=ent3('fire',90,90,1.3,drawFire,FP.x,FP.y);A.push({d:dep(FP.x,FP.y,12),r,x:FP.x,y:FP.y,l:14});}
 if(portal&&!window.PORTAL3D){const r=R3.srec('portal',120,120,1);const x=r.x,t=Date.now()/500;ptlDraw(x,t,ptlType());R3.supload(r);A.push({d:dep(portal.x,portal.y,40),r,x:portal.x,y:portal.y,l:44,s:.95+.08*Math.sin(t*4)})}
@@ -14043,7 +14048,7 @@ function EPJ(p){const ty=(ARRTY[p.id]&&isArrowP(p)&&ARRTY[p.id])||p.ty||'Arcane'
  case 'Arcane':default:{ball(.07,['#ffffff','#e0b0ff'],2);if(window.runeUp)runeUp(X,h+R*.9,Z,.55*sc,7,camYaw?camYaw(X,Z):0,K('#d090ff'),1.6);
   for(let k=0;k<6;k++){const a=t*6+k*1.047;Q(Math.cos(a)*.16,Math.sin(a)*.16,Math.sin(t*4+k)*.05,.018,.018,.018,K(k%2?'#c870ff':'#ffffff'),{em:1,lo:1})}pjRib([at(0),at(R*2),at(R*4)],[R*.25,R*.15,.05],[.85,.55,1],.7);break}}
  return true}
-{const _pm=projMesh0;projMesh0=function(p){try{if(p&&p.ty&&!(p.f=='e'&&p.ek)&&EPJ(p))return}catch(e){}return _pm.apply(this,arguments)}}
+{const _pm=projMesh0;projMesh0=function(p){try{if(p&&p.ty&&!(p.f=='e'&&p.ek)&&!BOWSHOT(p)&&EPJ(p))return}catch(e){}return _pm.apply(this,arguments)}}
 /* ================= MONSTER PART ICONS FOR EVERY TIER =================
    Only the first tier of each monster part had a picture. Tough, Thick, Ancient, Warlord and the other higher tiers
    (and the Dragon Scale) showed a plain tan orb. Each tier now uses its part's picture, tinted toward its tier and
@@ -23052,7 +23057,7 @@ function WGOF(k,g){if(k in WGOFC)return WGOFC[k];let v=0;try{if(/^(sw|ss|hb|gs|d
   else if(k=='hammer'){B(0,-.1,.05,.44,.05,'#6a4424');B(0,.36,.3,.17,.17,'#8a929c');for(const q of[-1,1])B(q*.31,.36,.04,.2,.2,'#e8c050');B(0,-.52,.07,.06,.07,'#c8a040')}
   else if(k=='anvil'){B(0,.2,.4,.13,.18,'#565c66');B(.52,.23,.16,.07,.09,'#565c66');B(0,0,.16,.12,.13,'#3c4048');B(0,-.19,.3,.08,.2,'#4a505a');B(0,.34,.4,.02,.19,'#9aa2ae')}
   else{B(0,0,.07,.4,.06,'#e8dcc0');for(const e of[-1,1])for(const q of[-1,1])B(q*.09,e*.42,.1,.1,.09,'#f2e8d0')}}
- function draw(p){const s=p.s||{},id=p.id||s.id;if(!id)return false;const LK=lookOf(id,S[id]||s),R=LK.R,c=R.col,k=kindOf(id,s);
+ function draw(p){const s=p.s||{},id=p.id||s.id;if(!id)return false;const LK=lookOf(id,S[id]||s),R=LK.R,c=R.col,k=window.BOWSHOT&&BOWSHOT(p)?'arrow':kindOf(id,s);
   const x=p.x,z=p.y,y=gy(x,z)+(p.h0!=null&&p.h0!==null?p.h0:15),sp=Math.hypot(p.vx||0,p.vy||0)||1,dx=(p.vx||0)/sp,dz=(p.vy||0)/sp;
   if(!LIVE.has(p)){LIVE.set(p,{x,z,y,R,id,s,k,t0:performance.now()});/* the cast flash at the hand */
    if(p.f=='p'){P_({t:0,x,y,z,vx:0,vy:0,vz:0,life:.16,s0:5,s1:13,c:c[1],a:.9});for(let i=0;i<6;i++)shed(R.part,x,y,z,dx,dz,1,R.pal)}}
