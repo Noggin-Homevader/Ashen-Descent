@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.45.0
+
+- Work around town: the Harbourmaster, the fishmonger, the spice trader and the weaver now have their own quests. Open their panel and choose Jobs going.
+- A new notice board inside the Drowned Lantern posts hunts and rescues.
+- A gold mark floats over anyone with work, and turns green when you have something to hand in.
+
 ## 3.44.0
 
 - The Harbour Bank replaces the Personal Chest on the square: a columned stone house with a great vault door inside.
