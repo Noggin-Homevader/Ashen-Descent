@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.48.0
+- **New raid: Hrimvald, the Winter Under the Mountain**, an ice dragon in the Frozen Reach. Choose her at the War Table once you have beaten the floor 30 Guardian.
+- Four mechanics of her own: Frost Breath, The Sky Breaks, Wing Buffet and Deep Freeze.
+- New relics: Winter's Tooth (longsword), Rimecleaver (war axe), The Long Night (greataxe) and the Panoply of the Long Winter set.
+- Fixed a rare crash on entering a boss floor when the only monsters you had met were beasts.
+
 ## 3.47.0
 - **New raid: Mother Vhool, of the Black Water**, in the Drowned Mire. Choose her at the War Table once you have beaten the floor 20 Guardian.
 - Four mechanics of her own: the Black Tide, Come to the Light, the Clutch Hatches and Her Tongue.
