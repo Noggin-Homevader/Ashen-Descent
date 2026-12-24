@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.58.0
+- A shot from a bow is now one thing: an arrow that carries its element (Wind Arrow spirals, lightning sparks), with no separate orb or lance flying alongside. This covers every bow shot and arrow skill.
+- Arrows have a proper pointed head and thin fletching.
+
 ## 3.57.0
 - Clans: found one or join with an invite code, with Leader, Officer and Member ranks, a clan hall (the flag on the chat box), clan chat, party invites to clanmates, and your tag over your name.
 - Clans need the online server to have its database set up; until then the clan hall says the server has none.
