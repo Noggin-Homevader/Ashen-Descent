@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.46.0
+
+- Portals are now arches you walk into, standing on the floor instead of hanging in the air.
+- The stair to the town gate is taller and steeper, with glowing runes on the steps and cheek walls.
+- Stone shards turn around the town gate and motes stream into it.
+
 ## 3.45.0
 
 - Work around town: the Harbourmaster, the fishmonger, the spice trader and the weaver now have their own quests. Open their panel and choose Jobs going.
