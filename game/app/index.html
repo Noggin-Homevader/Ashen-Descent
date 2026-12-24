@@ -26927,6 +26927,12 @@ window.HARNESS=function(q){try{const{U,B,LF,PP,ws:s,ANW,ax_,XA_,SHC,o,G,wt,SK,kc
  const k=n.id||n.ti,o=S[k]==null?v:S[k];return S[k]=o+(v-o)*.18}catch(_){return 1}}}
 
 
+/* ==== mod 99zzzv_totitle.js ==== */
+/* 3.35.1: back at the title, no run is in progress. After a death "Return to title" left the dead run marked as running,
+   so character creation closed itself a moment after "+ New hero" and dropped the player back on the save files. */
+{const _t=title;title=window.title=function(){started=false;over=false;const d=$('dth');if(d)d.hidden=true;return _t.apply(this,arguments)}}
+
+
 /* ==== mod 99zzzz_perf.js ==== */
 /* ================= 3.31.0 FRAME RATE =================
    The playtest log showed the script needs about five milliseconds a frame and the graphics card thirty: so the picture is

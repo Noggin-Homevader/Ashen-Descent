@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.35.1
+
+- **New hero works after a death.** After "Return to title", character creation no longer closes itself and drops you back on the save files.
+
 ## 3.35.0
 
 - **Real animal pelts for Shaman and Druid.** The wolf, bear and stag hides are sculpted anew: the animal's own head worn as a hood, with fur, ears and forelegs, and antlers on the stag.
