@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.43.0
+
+- A shield carried on your back now rides on top of your cape instead of the cape cutting through it, and hangs from two shoulder straps.
+- A two-handed weapon slung over a shield and cape sits clear of both.
+
 ## 3.42.0
 
 - One-handed axes and maces are a sensible size, and ride head-up in a leather loop at your belt instead of hanging to the ankle.
