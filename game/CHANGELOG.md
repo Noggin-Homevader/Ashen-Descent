@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.50.0
+- Fishing has a real animation: you throw the line over your shoulder, hold the rod out while you wait, and lean back and wind when something is on.
+- Your catch now shows in your bag, under Materials.
+- **Cooking**, under Crafting: eleven dishes from your fish, each giving its own boost for a few floors. Cook in town; one dish at a time.
+
 ## 3.49.0
 - With a shield on your arm, the shield now sits further to its own side and your weapon stays clear of it instead of passing through the board.
 
