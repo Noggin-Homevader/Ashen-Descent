@@ -1986,7 +1986,7 @@ return`<div class="gw"><div class="gl"><div class="chh"><b>${P.sub.n}</b><small>
 
 /*SUBCLASS LOOKS*/
 const SBX={
-Berserker:{o:{spk:'#d8d0c0',fur:'#9a8a70',cape:'#7a1f14',bare:1,studs:0,slv:'#7a2a10'},mx:.5},'Skald':{o:{spk:'#d8d0c0',fur:'#9a8a70',cape:'#7a1f14',bare:1,studs:0,slv:'#7a2a10'},mx:.5},
+Berserker:{o:{spk:'#d8d0c0',fur:'#9a8a70',cape:'#7a1f14',bare:1,studs:0,slv:'#7a2a10',lg:'#2e2119'},mx:.5},'Skald':{o:{spk:'#d8d0c0',fur:'#9a8a70',cape:'#7a1f14',bare:0,studs:0,slv:'#5a3426',lg:'#3b2a1e'},mx:.5},
 Guardian:{o:{plate:2,ps:2,pad:'#cfd6dc',cape:'#2a3a5a',coll:1},mx:.4},'Ironclad':{o:{plate:2,ps:2,pad:'#cfd6dc',cape:'#2a3a5a',coll:1},mx:.4},
 'Red Mage':{o:{cape:'#8a1f14',hem:'#ffd23a',stole:'#f4e8c8',mant:'#8a1f14',book:'#7a1f14',bell:'#8a1f14',gem:'#ffd23a',ps:0},h:{hd:'hat',hv:'wide',hcl:'#b02a22',beard:1,bdc:'#d8c0a0',hr:'#c0502a'},mx:.88},
 'Green Mage':{o:{cape:'#2a6a2a',hem:'#d4e060',stole:'#a8d060',mant:'#3a8a3a',book:'#4a7a2a',bell:'#2a6a2a',gem:'#d4e060',leaves:0,ps:0},h:{hd:'hat',hv:'point',hcl:'#3f9a45',beard:1,bdc:'#e8e4d0',hr:'#8fd05a'},mx:.88},
@@ -26609,7 +26609,7 @@ var HGR={on:1,L:[],hide:[],
 window.GEARN=function(o,G,f){HGR.L=[];HGR.hide=[];HGR.skin=[];HGR.hat=0;if(!HGR.on||o.float)return null;const s=o.sex=='f'?'f':'m',R={},K=CHM.K,C=HGR.col,
   pm=C(o.pm,K('#8d939a')),cl=C(o.cl,K('#6a5a48')),tr=C(o.tr,K('#b08a3a')),lth=K('#4a3020'),M8=c=>[c[0]*.78,c[1]*.78,c[2]*.79],dye=g=>{const h=g&&g.th||{};return{m:C(h.m,pm),c:C(h.c,cl),l:C(h.l,lth),a:C(h.a,tr),g:C(h.g,C(h.a,tr))}},
   put=(n,d,g)=>HGR.L.push({n,d,g});
- const A=G.Armor,nm=A&&A.nm||'',k=f.plate?'aplate':f.bare?null:f.robe?'arobe':f.coat?'acoat':f.mail?'amail':A?'aleath':null;
+ const A=G.Armor,nm=A&&A.nm||'',k=f.plate?'aplate':f.mail?(f.robe?'arobe':f.coat?'acoat':'amail'):f.bare?null:f.robe?'arobe':f.coat?'acoat':A?'aleath':null;
  const sl=k=='arobe'?'arslv':k=='acoat'?'acslv':null;if(sl)HGR.has(sl);if(k&&HGR.has(k+s)&&(!sl||HGR.has(sl))){const d=dye(A);
   if(k=='aplate'){d.m=pm;const g=[1,2],H=G.Hands&&G.Hands.sh;if(!H||H=='glove'||H=='wrap')g.push(3);d.c=C(A&&A.th.c,cl);put(k+s,d,g);R.armor=1;HGR.hide=g.length>2?[2,3]:[2]}
   else{if(k=='amail')d.m=HGR.mix(pm,K('#5a5e66'),.35);else d.c=cl;if(k=='arobe'||k=='acoat')d.l=C(o.sash,d.l);put(k+s,d,null);if(sl)put(sl,d,null);R.armor=1;HGR.hide=k=='amail'||k=='aleath'?(k=='amail'?[1,2]:[]):k=='arobe'?[1,2,3,4]:[1,2,3]}
@@ -26645,6 +26645,10 @@ window.FLOATB=function(n,Bm){const T=performance.now()/1000,H=Bm[1],k={aefshard:
  for(let i=0;i<k;i++){const a=n=='aefshard'?T*.55:n=='aefrune'?(i?-T*.38:T*.24):Math.sin(T*.5+i*.9)*.05,b=n=='aefrune'?(i?.16:-.10)*Math.sin(T*.6+i):0,y=n=='aefshard'?.006*Math.sin(T*1.6+i*2.1):n=='aefcrown'?.004*Math.sin(T*1.3+i*1.7)+.006:.004*Math.sin(T*1.1+i),s=n=='aefcrown'?1+.02*Math.sin(T*1.1+i):1,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
   /* turned about the head's middle, tipped a little */
   const R=[ca*s,0,sa*s,sb*sa*s,cb*s,-sb*ca*s,-cb*sa*s,sb*s,cb*ca*s];o.push([...R,w[0]-(R[0]*c[0]+R[1]*c[1]+R[2]*c[2]),w[1]+y-(R[3]*c[0]+R[4]*c[1]+R[5]*c[2]),w[2]-(R[6]*c[0]+R[7]*c[1]+R[8]*c[2])])}return o};
+
+/* 3.53.0 a bare chest is a choice, bare hips are not: bare-chested heroes wear dark hide breeches, whatever their theme
+   would dye them (a red-brown read as skin) */
+{const l=lookOf;lookOf=window.lookOf=function(){const r=l.apply(this,arguments);if(r&&r.o&&r.o.bare)r.o.lg='#2b2a26';return r}}
 
 
 /* ==== mod 99zzzp_ashk.js ==== */
