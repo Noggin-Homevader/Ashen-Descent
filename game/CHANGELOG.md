@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.41.0
+
+- Enemy attack warnings now differ by who is attacking: goblins, skeletons, orcs, wraiths, beasts, spiders, bats, slimes, cultists and golems each have their own colour and sign on the ground.
+- You can see what is about to land, and a dashed trail leads back to whoever sent it.
+- Slime attacks look like slime: globs of gel with a tail, a splash crown on impact and a bubbling acid pool. The attacks themselves are unchanged.
+
 ## 3.40.0
 
 - The Tidebinder's Water Orb is now a sphere of water you can see coming. Every orb spell has a solid body, and spells named for water, fire, frost or lightning take those colours.
