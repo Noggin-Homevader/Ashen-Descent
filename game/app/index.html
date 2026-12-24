@@ -27428,6 +27428,69 @@ window.WAVOID=(r,wt)=>{const G=window.WAVG;if(!G)return;const L=LEN[wt];if(!L)re
 {const _t=title;title=window.title=function(){started=false;over=false;const d=$('dth');if(d)d.hidden=true;return _t.apply(this,arguments)}}
 
 
+/* ==== mod 99zzzv_wartent.js ==== */
+/* ================= 3.52.0 THE WAR TENT =================
+   The War Table stands in a campaign tent, and it is big enough to read: four quarters, one to each raid's country,
+   with its boss standing in it and its name on a board. The roof is drawn only from outside, so it never hides you. */
+{const FONT={A:'0016264540 0343',B:'00063645443303 3342413000',D:'00063645413000',E:'40000646 0333',F:'000646 0333',Z:'06460040',H:'0006 4046 0343',I:'1030 2026 1636',K:'0006 4603 1440',L:'060040',M:'0006234640',N:'00064046',O:'103041453616050110',
+ P:'00063645443303',R:'00063645443303 2340',S:'453616050413334241301001',T:'0646 2620',U:'060110304146',V:'062046',W:'0610234046',Y:'062346 2320',G:'45361605011030414323',' ':''};
+const at0=RAID.at;
+RAID.at=()=>{if(!camp||SHOPIN||!P)return null;if(RAID.tb&&RAID.tb.f===fl&&RAID.tb.tent)return RAID.tb;const X=portal?portal.x:FP.x,Y=portal?portal.y:H-300;
+ for(const r of[108,95])for(const[dx,dy]of[[720,345],[760,345],[-680,665],[800,345],[-720,665]])if(tlFree(X+dx,Y+dy,r)){if(!CPO.some(o=>o.tent))for(const[a,b]of[[-78,-66],[78,-66],[-78,56],[78,56],[-26,-68],[26,-68]])CPO.push({x:X+dx+a,y:Y+dy+b,r:11,tent:1});return RAID.tb={x:X+dx,z:Y+dy,f:fl,tent:1}}
+ return at0()};
+RAID.table=function(vis){const t=RAID.at();if(!t||!(Math.hypot(t.x-P.x,t.z-P.y)<520||vis(t.x,t.z,60)))return;const K=CHM.K,L=CHM.lof,TR=CHM.tri3,T=performance.now()/1000,gy=window.GHT?GHT(t.x,t.z):0;
+ CHM.setF(t.x,gy,t.z,1,0,0,0,null,0);
+ const tri=(a,b,c,col,em)=>TR(a,b,c,K(col),{em:em||0}),quad=(a,b,c,d,col,em)=>{tri(a,b,c,col,em);tri(a,c,d,col,em)};
+ const box=(x0,x1,y0,y1,z0,z1,col,em)=>{const p=(x,y,z)=>[x,y,z];quad(p(x0,y1,z0),p(x1,y1,z0),p(x1,y1,z1),p(x0,y1,z1),col,em);quad(p(x0,y0,z1),p(x1,y0,z1),p(x1,y1,z1),p(x0,y1,z1),col,em);quad(p(x0,y0,z0),p(x1,y0,z0),p(x1,y1,z0),p(x0,y1,z0),col,em);for(const x of[x0,x1])quad(p(x,y0,z0),p(x,y0,z1),p(x,y1,z1),p(x,y1,z0),col,em)};
+ const pole=(x,z,h,r,col)=>L([{c:[x,0,z],rx:r,rz:r,t:[0,1,0]},{c:[x,h,z],rx:r*.85,rz:r*.85,t:[0,1,0]}],K(col),{seg:6});
+ /* ---- the tent ---- */
+ const W=80,B=-68,F=58,EH=82,RH=124;
+ quad([-W-6,.6,B-4],[W+6,.6,B-4],[W+6,.6,F+14],[-W-6,.6,F+14],'#4a3a26');quad([-W+14,1,B+10],[W-14,1,B+10],[W-14,1,F],[-W+14,1,F],'#5a2018');
+ for(const[a,b,c,d]of[[-W+18,B+14,W-18,B+17],[-W+18,F-7,W-18,F-4],[-W+18,B+14,-W+21,F-4],[W-21,B+14,W-18,F-4]])quad([a,1.3,b],[c,1.3,b],[c,1.3,d],[a,1.3,d],'#c09040');
+ for(const s of[-1,1]){pole(s*W,B,EH,2.6,'#4a3018');pole(s*W,F,EH,2.6,'#4a3018');if(s<0)pole(0,B,RH,2.8,'#4a3018')}
+ /* back wall in striped canvas, with its peak */
+ const N=10;for(let i=0;i<N;i++){const x0=-W+i*2*W/N,x1=x0+2*W/N,c=i%2?'#cbb78e':'#7a2a20',h=x=>EH+(RH-EH)*(1-Math.abs(x)/W),sag=Math.sin(T*1.3+i)*.8;quad([x0,1,B-1+sag],[x1,1,B-1+sag],[x1,h(x1),B-1],[x0,h(x0),B-1],c)}
+ /* the two side walls, drawn back and tied at the front */
+ for(const s of[-1,1])for(let i=0;i<5;i++){const z0=B+i*13,z1=z0+13,c=i%2?'#c4ae84':'#72261e';quad([s*W,i<3?1:EH-22-(i-3)*4,z0],[s*W,i<3?1:EH-22-(i-2)*4,z1],[s*W,EH,z1],[s*W,EH,z0],c)}
+ const inside=Math.abs(P.x-t.x)<W+22&&P.y-t.z>B-30&&P.y-t.z<F+95;
+
+ for(const s of[-1,1]){L([{c:[s*W,EH,B],rx:2,rz:2},{c:[s*W,EH,F],rx:2,rz:2}].map(r=>Object.assign(r,{t:[0,0,1]})),K('#4a3018'),{seg:5});L([{c:[0,RH,B],rx:2,rz:2,t:[s,-.5,0]},{c:[s*W,EH,B],rx:2,rz:2,t:[s,-.5,0]}],K('#4a3018'),{seg:5});L([{c:[0,RH,F],rx:2,rz:2,t:[s,-.5,0]},{c:[s*W,EH,F],rx:2,rz:2,t:[s,-.5,0]}],K('#4a3018'),{seg:5})}
+ if(!inside){const M=8;for(const s of[-1,1])for(let i=0;i<M;i++){const z0=B+i*(F-B)/M,z1=z0+(F-B)/M,c=i%2?'#d6c298':'#8a3024';quad([0,RH,z0],[0,RH,z1],[s*(W+8),EH-4,z1],[s*(W+8),EH-4,z0],c);tri([s*(W+8),EH-4,z0],[s*(W+8),EH-4,z1],[s*(W+9),EH-13,(z0+z1)/2],'#c09040')}}
+ /* a pennant on the ridge */
+ box(-1,1,RH,RH+26,F-1,F+1,'#3a2410');{const w=Math.sin(T*3)*3;tri([0,RH+26,F],[24,RH+21,F+w],[0,RH+14,F],'#b8341f')}
+ /* lanterns on the front poles */
+ for(const s of[-1,1]){const x=s*(W-5);box(x-3.4,x+3.4,56,66,F-3.4,F+3.4,'#ffc86a',.9);box(x-4.4,x+4.4,66,69,F-4.4,F+4.4,'#2a2018');box(x-4.4,x+4.4,53,56,F-4.4,F+4.4,'#2a2018')}
+ /* ---- the table ---- */
+ const hw=54,hd=38,ty=27;
+ for(const sx of[-1,1])for(const sz of[-1,1])L([{c:[sx*(hw-6),0,sz*(hd-6)],rx:5,rz:5,t:[0,1,0]},{c:[sx*(hw-6),4,sz*(hd-6)],rx:3,rz:3,t:[0,1,0]},{c:[sx*(hw-6),18,sz*(hd-6)],rx:4.4,rz:4.4,t:[0,1,0]},{c:[sx*(hw-6),ty-4,sz*(hd-6)],rx:3.4,rz:3.4,t:[0,1,0]}],K('#3a2412'),{seg:8});
+ box(-hw,hw,ty-5,ty,-hd,hd,'#5a3a1e');for(const[a,b,c,d]of[[-hw,hw,-hd,-hd+3],[-hw,hw,hd-3,hd],[-hw,-hw+3,-hd,hd],[hw-3,hw,-hd,hd]])box(a,b,ty,ty+2.2,c,d,'#7a5228');
+ for(const sx of[-1,1])for(const sz of[-1,1])box(sx*hw-2.4,sx*hw+2.4,ty-6,ty+2.8,sz*hd-2.4,sz*hd+2.4,'#b08a3a');
+ const Y=ty+.4,iw=hw-3,id=hd-3;
+ /* quarters: snow and dunes at the back, moor and mire at the front */
+ const Q=[{k:'skarn',x:-1,z:1,g:'#55622e',nm:'BROKEN MOOR'},{k:'vhool',x:1,z:1,g:'#1e3430',nm:'DROWNED MIRE'},{k:'hrim',x:-1,z:-1,g:'#cfd9e2',nm:'FROZEN HEIGHT'},{k:'ash',x:1,z:-1,g:'#c08a48',nm:'RED DUNES'}];
+ const rnd=i=>{const v=Math.sin(i*91.7+13.1)*43758.5453;return v-Math.floor(v)};
+ const cone=(x,z,r,h,col,cap)=>{const n=7;for(let i=0;i<n;i++){const a=i/n*6.2832,b=(i+1)/n*6.2832,p=[x+Math.cos(a)*r,Y,z+Math.sin(a)*r],q=[x+Math.cos(b)*r,Y,z+Math.sin(b)*r],top=[x,Y+h,z];tri(p,q,top,col);if(cap){const m=v=>[x+(v[0]-x)*.42,Y+h*.6,z+(v[2]-z)*.42];tri(m(p),m(q),[x,Y+h+.3,z],cap)}}};
+ const disc=(x,z,rx,rz,y,col,em)=>{for(let i=0;i<12;i++){const a=i/12*6.2832,b=(i+1)/12*6.2832;tri([x,y,z],[x+Math.cos(a)*rx,y,z+Math.sin(a)*rz],[x+Math.cos(b)*rx,y,z+Math.sin(b)*rz],col,em)}};
+ for(let qi=0;qi<4;qi++){const q=Q[qi],x0=q.x<0?-iw:0,x1=q.x<0?0:iw,z0=q.z<0?-id:0,z1=q.z<0?0:id,cx=(x0+x1)/2,cz=(z0+z1)/2,D=RAID.L[q.k];
+  const up=q.z<0?10:0;CHM.setF(t.x,gy+up,t.z,1,0,0,0,null,0);if(up)box(x0,x1,Y-up,Y-.1,z0,z1,'#6a4828');
+  quad([x0,Y,z0],[x1,Y,z0],[x1,Y,z1],[x0,Y,z1],q.g);
+  const scatter=(n,f)=>{for(let i=0;i<n;i++){const x=x0+4+rnd(qi*40+i*2)*(x1-x0-8),z=z0+4+rnd(qi*40+i*2+1)*(z1-z0-8);if(Math.hypot(x-cx,z-cz)<10)continue;f(x,z,i)}};
+  if(q.k=='skarn'){for(let i=0;i<8;i++){const a=i*.785;box(cx+Math.cos(a)*13-1,cx+Math.cos(a)*13+1,Y,Y+4+i%3,cz+Math.sin(a)*11-1,cz+Math.sin(a)*11+1,'#8a867c')}scatter(9,(x,z,i)=>cone(x,z,3,2+i%3,'#6a7434'))}
+  else if(q.k=='vhool'){disc(cx,cz,17,12,Y+.15,'#0e1c1e');disc(x0+10,z0+8,7,4,Y+.2,'#2e5a48',.25);scatter(14,(x,z,i)=>{if(i%3)for(let k=0;k<3;k++)box(x+k*1.3,x+k*1.3+.5,Y,Y+4+((i+k)%3)*1.5,z,z+.5,'#7a8a4a');else{cone(x,z,1,9,'#2a2018');disc(x,z,3,2.4,Y+.3,'#3a6a54',.3)}})}
+  else if(q.k=='hrim'){for(const[dx,dz,r,h]of[[-15,-9,10,17],[-4,-12,9,12],[13,-8,11,20],[18,6,6,9],[-18,6,6,8]])cone(cx+dx,cz+dz,r,h,'#6a7480','#f4f8ff');scatter(7,(x,z,i)=>cone(x,z,1.3,6+i%4,'#9ad8ff'));disc(cx+4,cz+9,9,4,Y+.2,'#a8dcf4',.2)}
+  else{for(let i=0;i<5;i++){const z=z0+5+i*7;for(let j=0;j<8;j++){const xa=x0+2+j*(x1-x0-4)/8,xb=x0+2+(j+1)*(x1-x0-4)/8,za=z+Math.sin(j*.9+i)*3,zb=z+Math.sin((j+1)*.9+i)*3;quad([xa,Y+.2,za-2.6],[xb,Y+.2,zb-2.6],[xb,Y+2.4,zb],[xa,Y+2.4,za],'#d8a860')}}cone(cx-17,cz-7,6,11,'#8a5a30');cone(cx+16,cz+7,4,7,'#8a5a30');disc(cx+15,cz-8,5,4,Y+2.8,'#ff8a3a',.7)}
+  /* a ring in the boss's colour; it pulses for the raid picked at the table */
+  const sel=RAID.sel==q.k;for(let i=0;i<20;i++){const a=i/20*6.2832,b=(i+.8)/20*6.2832,r=sel?11.5+Math.sin(T*4)*.7:10.5,pt=(u,rr)=>[cx+Math.cos(u)*rr,Y+2.8,cz+Math.sin(u)*rr*.82];quad(pt(a,r),pt(b,r),pt(b,r+1.7),pt(a,r+1.7),D.col,sel?.9:.45)}}
+ /* the seams between the quarters */
+ CHM.setF(t.x,gy,t.z,1,0,0,0,null,0);box(-.9,.9,Y,Y+1.2,0,id,'#c09a48',.15);box(-.9,.9,Y+10,Y+11.2,-id,0,'#c09a48',.15);box(-iw,iw,Y,Y+1.2,-.9,.9,'#c09a48',.15);
+ /* the bosses, in little */
+ for(const q of Q){const cx=q.x*iw/2,cz=q.z*id/2,D=RAID.L[q.k],tint=q.k=='vhool'?[.4,.8,.26]:q.k=='hrim'?[.3,.66,.95]:[1,.70,.29];const up=q.z<0?10:0;CHM.setF(t.x+cx,gy+Y+1+up,t.z+cz,q.k=='vhool'?11.5:q.k=='hrim'?12:q.k=='ash'?17:14,0,0,0,null,0);const m=[1,0,0,0,1,0,0,0,1,0,0,0];const pn=D.pk.slice(2);if(HERP.has(pn))CREDRAW(D.pk,Array(64).fill(m),tint,null,4.7,false,{});else{CHM.setF(t.x,gy,t.z,1,0,0,0,null,0);cone(cx,cz,5,13,D.col)}}
+ /* name boards along the near and far edges */
+ CHM.setF(t.x,gy,t.z,1,0,0,0,null,0);
+ for(const q of Q){const s=.66,w=(q.nm.length*5.6-1.6)*s,cx=q.x*(q.z>0?28:34),front=q.z>0,y=front?ty-10:ty+46,z=front?hd+1.5:-62;box(cx-w/2-3,cx+w/2+3,y-2,y+6*s+2,z-1.4,z,'#2a1a10');box(cx-w/2-3,cx+w/2+3,y+6*s+2,y+6*s+3.2,z-1.4,z,RAID.L[q.k].col,.4);
+  for(let i=0;i<q.nm.length;i++){const g=FONT[q.nm[i]];if(!g)continue;for(const run of g.split(' '))for(let k=0;k+3<run.length;k+=2){const px=j=>cx-w/2+(i*5.6+ +run[j])*s,py=j=>y+ +run[j+1]*s,x0=px(k),y0=py(k),x1=px(k+2),y1=py(k+2),l=Math.hypot(x1-x0,y1-y0)||1,nx=-(y1-y0)/l*.55,ny=(x1-x0)/l*.55;quad([x0+nx,y0+ny,z+.3],[x1+nx,y1+ny,z+.3],[x1-nx,y1-ny,z+.3],[x0-nx,y0-ny,z+.3],'#ffd97a',.75)}}}};}
+
+
 /* ==== mod 99zzzw_signs.js ==== */
 /* ================= 3.36.0 NAMES OVER THE DOORS =================
    Every shop carries its name in gilded letters on a board facing the street, with its trade's mark, big enough to read
