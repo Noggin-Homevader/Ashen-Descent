@@ -7043,7 +7043,7 @@ var PORTAL3D=(()=>{const PP=CHM.P,K=CHM.K,LF=CHM.lof,KC={},kc=h=>KC[h]||(KC[h]=K
   const pl=PTL[ty]||PTL.ember,tint=camp_?pl.a:(RT[race]||pl.a),A=mixc(kc(pl.a),kc(tint),camp_?0:.45),Bc=mixc(kc(pl.b),[1,1,1],.25),C=mixc(kc(pl.c),dk(kc(tint),.6),camp_?0:.4);
   const dark=/wraith|cultist|spider|bat/.test(race)||sty=='bone'||boss;
   cache={key,sty,boss,race,races,A,Bc,C,S:STY[sty],arms:2+Math.floor(r()*4),twist:4+r()*5,speed:.35+r()*.5,dir:r()<.5?-1:1,seed:r()*40,dark,
-   jit:Array.from({length:40},()=>r()),R:sty=='boss'?52:46,Y:(sty=='boss'?52:46)+28};return cache}
+   jit:Array.from({length:40},()=>r()),R:sty=='boss'?60:camp_?62:54};cache.Y=Math.round(cache.R*.76);return cache}
  const torus=(R,Y,th,col,o,a0,a1,seg)=>{const n=seg||40,s=[];a0=a0||0;a1=a1==null?TAU:a1;for(let k=0;k<=n;k++){const a=a0+(a1-a0)*k/n;s.push({c:[Math.cos(a)*R,Y+Math.sin(a)*R,(o&&o.z)||0],rx:th,rz:(o&&o.rz)||th,t:[-Math.sin(a),Math.cos(a),0],x:[0,0,1]})}LF(s,col,Object.assign({open:1,seg:10},o||{}))};
  const tube=(pts,r0,r1,col,o)=>{const s=pts.map((p,i)=>({c:p,rx:r0+(r1-r0)*i/(pts.length-1)}));LF(s,col,Object.assign({seg:7},o||{}))};
  const onR=(a,r,Y,z)=>[Math.cos(a)*r,Y+Math.sin(a)*r,z||0];
@@ -7097,7 +7097,11 @@ var PORTAL3D=(()=>{const PP=CHM.P,K=CHM.K,LF=CHM.lof,KC={},kc=h=>KC[h]||(KC[h]=K
    for(const sd of[-1,1])tube([[sd*14,Y+R+2,0],[sd*30,Y+R+16,-4],[sd*36,Y+R+34,-8],[sd*28,Y+R+46,-4]],5,.6,kc('#2a2024'));break}
   default:{vouss(q,S1,S2,{n:22});const NS=22;for(let k=0;k<NS;k++){const a=k/NS*TAU;
     PP(Math.cos(a)*(R+.5),Y+Math.sin(a)*(R+.5),8.2,1.4,2.6,.6,q.A,{az:a,em:.5+.5*Math.sin(t*4+k),lo:1})}
-   torus(R+6.5,Y,1.2,kc('#e8c34a'),{mt:.6,seg:6})}}}
+   torus(R+6.5,Y,1.2,kc('#e8c34a'),{mt:.6,seg:6});
+   /* the legs of the arch run down to the floor; shards of the old gate turn around it and motes stream in */
+   for(const sd of[-1,1]){PP(sd*(R+6),4,0,9,4,9,S2,{n:.5});PP(sd*(R+6),11,0,7,3,7,S1,{n:.55});PP(sd*(R+6),16,8,1.6,1.6,.8,q.A,{em:1,lo:1})}
+   for(let k=0;k<9;k++){const a=k/9*TAU+t*.22,h=Math.sin(a);if(h<-.25)continue;const rr=R+20+Math.sin(t*1.3+k*2)*3;PP(Math.cos(a)*rr,Y+h*rr,Math.sin(t+k)*5,1.8+J[k],4+J[k+9]*3,1.6,k%2?S1:S2,{az:a-1.5708+Math.sin(t*.8+k)*.3,n:.5});PP(Math.cos(a)*rr,Y+h*rr,Math.sin(t+k)*5+1.8,.5,2,.3,q.A,{az:a-1.5708,em:.9,lo:1})}
+   for(let k=0;k<26;k++){const u=(t*.45+J[k%40]+k*.038)%1,a=k*2.4+t*.3,rr=(1-u)*(R+34),y=Y+Math.sin(a+u*3)*rr;if(y<2)continue;PP(Math.cos(a+u*3)*rr,y,30*(1-u)+3,.5+u*.7,.5+u*.7,.5,mixc(q.A,q.Bc,u),{em:1,lo:1})}}}}
  function skull(x,y,z,s,S1,S2,eyes,horn){PP(x,y,z,6*s,5.4*s,5.6*s,S1,{n:1.05});PP(x,y-4.4*s,z+2.4*s,4*s,2.6*s,3.6*s,S1);for(const sd of[-1,1])PP(x+sd*2.2*s,y-.4*s,z+4.6*s,1.5*s,1.6*s,1,eyes,{em:1,lo:1});PP(x,y-2.6*s,z+5*s,.8*s,1.1*s,.6,kc('#141010'));
   for(let k=-2;k<=2;k++)PP(x+k*1.2*s,y-6*s,z+4.6*s,.45*s,.9*s,.5,kc('#efe8d6'));
   if(horn)for(const sd of[-1,1])tube([[x+sd*4*s,y+2*s,z],[x+sd*9*s,y+5*s,z-2*s],[x+sd*12*s,y+11*s,z-1*s],[x+sd*11*s,y+16*s,z+2*s]],2.2*s,.3,horn)}
@@ -9136,7 +9140,7 @@ setInterval(()=>{try{if(SVPEND&&camp&&P){if(Date.now()>SVPEND)SVPEND=0;else if(M
 `;document.head.appendChild(st)}
 
 /* ================= TOWN v3: a wider town, a raised Dungeon Gate with a grand stair and pavilion ================= */
-var TW3=2100,TH3=1950,GDH=34,GZ1=250,GZ2=410,GDW=160,GSW=86,GPZ=135;
+var TW3=2100,TH3=1950,GDH=62,GZ1=250,GZ2=410,GDW=160,GSW=86,GPZ=135;
 Object.assign(TLAY.smi,{cx:360,cz:620});Object.assign(TLAY.arm,{cx:360,cz:1120});Object.assign(TLAY.gld,{cx:360,cz:1620});
 Object.assign(TLAY.sup,{cx:TW3-360,cz:620});Object.assign(TLAY.tra,{cx:TW3-360,cz:1120});Object.assign(TLAY.gam,{cx:TW3-380,cz:1610});
 /* the ground height in town: the dais at the gate and the stair climbing up to it */
@@ -9155,7 +9159,7 @@ townLayout();
  for(const sd of[-1,1])add(W/2+sd*(GSW+26),GZ2+4,18);
  for(const sd of[-1,1]){for(let z=14;z<=236;z+=16)add(W/2+sd*138,z,12);for(const x of[74])add(W/2+sd*x,248,13)}for(let x=W/2-130;x<=W/2+130;x+=16)add(x,10,12);add(SCP.x,SCP.y,40)}}catch(e){console.warn('gate',e)}return r}}
 /* the gate dais, stair, balustrades, braziers and pavilion (static town mesh) */
-var GATEB=function(m,J,H_,Q,T,stone,stone2,slate,BR,FL,tor,rects,snowcap){const gx=W/2,DH=GDH,Z1=GZ1,Z2=GZ2,DW=GDW,SW=GSW,EX=T.ex,mar=EX=='stars'?'#e8e2d4':stone,trim=EX=='stars'?'#c8a040':stone2,gold='#c8a040',ns=10,dz=(Z2-Z1)/ns;
+var GATEB=function(m,J,H_,Q,T,stone,stone2,slate,BR,FL,tor,rects,snowcap){const gx=W/2,DH=GDH,Z1=GZ1,Z2=GZ2,DW=GDW,SW=GSW,EX=T.ex,mar=EX=='stars'?'#e8e2d4':stone,trim=EX=='stars'?'#c8a040':stone2,gold='#c8a040',ns=16,dz=(Z2-Z1)/ns;
  {const rr=[gx-DW-40,-10,gx+DW+40,Z2+40];rr.h=DH+30;/* the gate grounds are open air: the camera only has to clear the dais and its rails */rr.nc=1;rects.push(rr)}
  /* dais body with plinth, mid band and a heavy lip */
  m.box(gx,0,Z1/2,DW*2+10,8,Z1+10,J(trim,.04),BR);m.box(gx,0,Z1/2,DW*2,DH,Z1,J(mar,.06),BR);
@@ -9168,6 +9172,8 @@ var GATEB=function(m,J,H_,Q,T,stone,stone2,slate,BR,FL,tor,rects,snowcap){const 
  for(let k=0;k<12;k++){const a=k/12*6.2832;m.box(gx+Math.cos(a)*75,DH+1.9,GPZ+Math.sin(a)*75,6,.4,6,H_(T.fire[0]),.6,-a)}
  /* the grand stair */
  for(let k=0;k<ns;k++){const top=DH*(ns-k)/ns,z0=Z1+k*dz,z1=z0+dz;m.box(gx,0,(z0+z1)/2,SW*2,top,dz,J(k%2?mar:T.sv,.05));m.box(gx,top-1.2,z1-1.2,SW*2+1,1.6,2.6,J(trim,.04))}
+ for(let k=1;k<ns;k+=3){const top=DH*(ns-k)/ns,z=Z1+k*dz+dz;for(let q=-5;q<=5;q++)m.box(gx+q*15,top-3.4,z+.3,q%2?3:6,1.6,.5,H_(T.fire[0]),.8)}
+ for(const sd of[-1,1])for(let k=1;k<ns;k+=2){const top=DH*(ns-k)/ns+10,z=Z1+k*dz+dz/2;m.box(gx+sd*(SW-.4),top-6,z,.8,4,dz*.7,H_(T.fire[1]),.7)}
  /* stepped cheek walls and newel posts with braziers */
  for(const sd of[-1,1]){const x=gx+sd*(SW+8);for(let k=0;k<ns;k++){const top=DH*(ns-k)/ns+10,z0=Z1+k*dz;m.box(x,0,z0+dz/2,16,top,dz+.2,J(trim,.05),BR);m.box(x,top,z0+dz/2,18,2,dz+.2,J(mar,.04))}
   const nz=Z2+6;m.box(x+sd*10,0,nz,30,22,30,J(trim,.05),BR);m.box(x+sd*10,22,nz,24,30,24,J(mar,.05),BR);m.box(x+sd*10,52,nz,32,5,32,J(trim,.04));
