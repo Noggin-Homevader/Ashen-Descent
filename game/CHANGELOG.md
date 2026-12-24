@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.51.0
+- **Nine draughts** at the Apothecary's cauldron, each doing something different: regeneration, speed, armor, damage, critical chance, cooldowns, mana flow, healing on hit, and Purifying Water that ends poison and slows.
+- Each is brewed from flowers and, mostly, a part taken from a monster. They work from the Q and E belt.
+
 ## 3.50.0
 - Fishing has a real animation: you throw the line over your shoulder, hold the rod out while you wait, and lean back and wind when something is on.
 - Your catch now shows in your bag, under Materials.

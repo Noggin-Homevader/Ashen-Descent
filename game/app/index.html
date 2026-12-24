@@ -895,7 +895,7 @@ const tkOf=k=>k.split(':').slice(0,2).join(':');
 function beltIdx(key){let i=P.inv.findIndex(x=>kOf(x)==key);if(i>=0)return i;if(!key.startsWith('pot:'))return-1;const tk=tkOf(key);let b=-1;P.inv.forEach((x,j)=>{if(x.k=='pot'&&tkOf(kOf(x))==tk&&(b<0||qOf(x)<qOf(P.inv[b])))b=j});return b}
 function beltCount(key){if(!key)return 0;if(!key.startsWith('pot:'))return P.inv.filter(x=>kOf(x)==key).reduce((a,x)=>a+x.n,0);const tk=tkOf(key);return P.inv.filter(x=>x.k=='pot'&&tkOf(kOf(x))==tk).reduce((a,x)=>a+x.n,0)}
 function useB(n){const key=P.belt[n];if(!key)return toast('Empty belt slot');const i=beltIdx(key);if(i<0)return toast('None left');const x=P.inv[i];
-if(x.k=='pot'){if(x.t=='hp'){if(!hpPot(qOf(x)))return}else P.mp=Math.min(mxm(),P.mp+mxm()*QL[qOf(x)].mp)}else{P.bf[x.t]=x.t=='reg'?10:20;toast(CN[x.t].n+' active')}dec(i)}
+if(x.k=='pot'){if(x.t=='hp'){if(!hpPot(qOf(x)))return}else P.mp=Math.min(mxm(),P.mp+mxm()*QL[qOf(x)].mp)}else{if(x.t=='cln'){P.dot=0;P.slw=0}P.bf[x.t]=x.t=='reg'?10:20;toast(CN[x.t].n+' active')}dec(i)}
 function buildBelt(){const cdl=Math.max(0,Math.ceil(((P.pcd||0)-Date.now())/1000)),h=P.belt.map((k,i)=>{const n=beltCount(k),bi=k?beltIdx(k):-1,hpc=k&&k.startsWith('pot:hp')&&cdl>0&&n>0;return`<button onclick="useB(${i})" ${k?'':'disabled'} style="opacity:${hpc?.6:n||!k?1:.45}"><small>${'QE'[i]}</small> ${k?`<img class="bic" src="${ico(bi>=0?P.inv[bi]:kItem(k))}" alt="">`:'-'}<br><b>${hpc?cdl+'s':n}</b></button>`}).join('')+(window.relBelt?relBelt():'');if(h!==BH){BH=h;$('belt').innerHTML=h}}
 
 function steer(e,tx,ty,dt){const L0=Math.hypot(tx-e.x,ty-e.y)||1;e.skT=(e.skT||0)+dt;
@@ -1892,7 +1892,7 @@ else if(s=='Legs'){const gs=(a,b,c,d)=>{const r=q.createLinearGradient(a,b,c,d);
 else if(s=='Feet'){const gs=(a,b,c,d)=>{const r=q.createLinearGradient(a,b,c,d);r.addColorStop(0,'#e4eaf2');r.addColorStop(.5,BS);r.addColorStop(1,BD);return r};po([[8,5],[17,5],[17,16],[28,20],[28,27],[8,27]],gs(8,5,28,27),D,1.6);po([[8,5],[17,5],[17,9],[8,9]],AC,D,1.3);po([[8,24],[28,24],[28,27],[8,27]],BD,D,1.2);ln(10,13,16,13,1.1,BD);ln(10,17,16,17,1.1,BD);ci(23,19,1.2,'#fff6')}
 else if(s=='Ring'||s=='Ring2'){ci(16,20,8.6,null,D,4.8);ci(16,20,8.6,null,'#e6c35a',3);ci(14,18,8.6,null,'#fff5',.9);po([[16,3],[21.5,8],[16,14],[10.5,8]],AC,D,1.4);po([[16,3],[21.5,8],[16,8]],'#ffffff77');po([[10.5,8],[16,8],[16,14]],'#00000044')}
 else if(s=='Amulet'){q.strokeStyle=D;q.lineWidth=3;q.beginPath();q.moveTo(5,3);q.quadraticCurveTo(16,24,27,3);q.stroke();q.strokeStyle='#cbb36a';q.lineWidth=1.5;q.stroke();po([[16,12],[22,19],[16,29],[10,19]],'#e6c35a',D,1.5);po([[16,16],[19.5,20],[16,25],[12.5,20]],AC,D,1.1);po([[16,16],[19.5,20],[16,20]],'#ffffff77')}}
-else if(x.k=='pot'||x.k=='cons'){const col=x.k=='pot'?(x.t=='hp'?'#e03a3a':'#3a6ae0'):{spd:'#4ad0ff',arm:'#aab0b8',dmg:'#ff7a3a',reg:'#4ad06a',respec:'#c58cf0',ret:'#6ab0ff',tm_hp:'#d0503a',tm_dm:'#e0b040',tm_ar:'#9aa8b8',tm_sp:'#6ad0ff',tm_xp:'#b080e0'}[x.t]||'#ccc';
+else if(x.k=='pot'||x.k=='cons'){const col=x.k=='pot'?(x.t=='hp'?'#e03a3a':'#3a6ae0'):{spd:'#4ad0ff',arm:'#aab0b8',dmg:'#ff7a3a',reg:'#4ad06a',respec:'#c58cf0',ret:'#6ab0ff',crt:'#ffd24a',cdr:'#c58cf0',mpr:'#7a8aff',lust:'#b0203a',cln:'#e8f4ff',tm_hp:'#d0503a',tm_dm:'#e0b040',tm_ar:'#9aa8b8',tm_sp:'#6ad0ff',tm_xp:'#b080e0'}[x.t]||'#ccc';
  ci(16,20,9,'#fff3');ci(16,20,8,col,D,1.5);rr(13,5,6,9,'#cfe6ee',D);rr(12,3,8,3,BR,D);ci(13,18,2.2,'#ffffff99');if(x.k=='pot'){for(let i=0;i<qOf(x);i++)ci(7+i*9,7,1.7,'#ffe9a0')}if(x.k=='cons'){ln(10,22,22,22,1.2,'#ffffff77')}}
 else if(x.k=='feather'){po([[6,28],[10,18],[16,8],[26,3],[27,11],[22,19],[13,24]],'#f0922a',D,1.5);ln(6,28,24,6,1.8,'#fff0b0');ln(12,20,18,22,1.2,'#ffd27a');ln(15,14,21,16,1.2,'#ffd27a')}
 else if(x.k=='book'){const c=TC[(S[x.s]||{}).t]||'#8a4fd0';po([[6,5],[25,5],[25,27],[6,27]],c,D,1.7);rr(6,5,4,22,'#00000044');ci(17,15,5,null,'#ffe9a8',1.6);ln(17,9,17,21,1.2,'#ffe9a8');ln(11,15,23,15,1.2,'#ffe9a8')}
@@ -27322,6 +27322,33 @@ window.SHOPRECTS=window.SHOPRECTS||{};SHOPRECTS.vault=[[0,0,700,70],[120,150,310
 {const _e=enterShop;enterShop=window.enterShop=function(id){const r=_e.apply(this,arguments);try{if(id=='vault'&&SHOPIN){FP.x=SRW/2;FP.y=300;window.FPC=[.82,.7,1.15];window.FPR=520;window.FPH=70}}catch(e){}return r}}
 try{TLK.vault=f=>['"Every coin counted, every blade tagged."','"What goes in the vault does not burn with its owner."','"The door? Nine bolts. Nobody has asked twice."']}catch(e){}
 })();
+
+
+/* ==== mod 99zzzv_brews.js ==== */
+/* ================= 3.51.0 DRAUGHTS =================
+   The cauldron brewed only health and mana. It now also brews draughts that each do something different,
+   from flowers and a part taken from a monster. They go in the bag and on the Q/E belt like any consumable. */
+Object.assign(CN,{spd:{n:'Swift Tonic',d:'+20% speed, 20s'},arm:{n:'Stoneskin Draught',d:'much tougher skin, 20s'},dmg:{n:'Fury Draught',d:'+20% damage, 20s'},reg:{n:'Regen Salve',d:'heals over 10s'},
+ crt:{n:'Hawkeye Philtre',d:'+25% critical chance, 20s'},cdr:{n:'Clarity Elixir',d:'+25% cooldown reduction, 20s'},mpr:{n:'Wellspring Infusion',d:'mana flows back fast, 20s'},
+ lust:{n:'Leechblood Draught',d:'heal when you hit, 20s'},cln:{n:'Purifying Water',d:'ends poison, burns, bleeds and slows'}});
+{/* id: [red flowers, blue flowers, flower rank, monster part, colour] */
+const R={reg:[2,0,1,'gel','#4ad06a'],spd:[1,1,1,'wing','#4ad0ff'],arm:[2,0,1,'bone','#aab0b8'],cln:[1,1,1,null,'#e8f4ff'],mpr:[0,2,1,'silk','#7a8aff'],
+ dmg:[2,0,2,'tusk','#ff7a3a'],crt:[1,1,2,'pelt','#ffd24a'],cdr:[0,2,2,'ecto','#c58cf0'],lust:[2,1,3,'sigil','#b0203a']};
+const keys=p=>[p,p+'2',p+'3'],part=p=>p?keys(p).reduce((a,k)=>a+((P.mats&&P.mats[k])||0),0):0;
+const can=([r,b,t,p])=>alcHave('hp',t)>=r&&alcHave('mp',t)>=b&&(!p||part(p)>0);
+const spend=(col,t,n)=>{for(const k of alcFlw(col,t)){const u=Math.min(n,P.hb[k]||0);P.hb[k]-=u;n-=u;if(!n)break}};
+window.brewDraught=id=>{g2Init();const q=R[id];if(!q||!can(q))return toast('Not enough ingredients');
+ const n=2+(Math.random()<.08*alcLv()?1:0),x=P.inv.find(y=>y.k=='cons'&&y.t==id);if(x)x.n=(x.n||1)+n;else{if(P.inv.length>=CAP())return toast('Your bag is full');P.inv.push({k:'cons',t:id,n})}
+ const[r,b,t,p]=q;spend('hp',t,r);spend('mp',t,b);if(p)for(const k of keys(p))if(P.mats[k]>0){P.mats[k]--;break}
+ const L0=alcLv();P.alc.xp+=t;if(alcLv()>L0)setTimeout(()=>toast('Alchemy level '+alcLv()+'!'),400);
+ toast(`Brewed ${n} × ${CN[id].n}`);try{burst(FP.x,FP.y,24,q[4],90,.8,3,-40)}catch(e){}try{AUD.ui()}catch(e){}showShop()};
+const need=(n,have,label)=>n?`<u class="${have>=n?'ok':''}">${label} ${have}/${n}</u>`:'';
+const a=alchHtml;alchHtml=window.alchHtml=function(){const h=a.apply(this,arguments);
+ return h+'<h2>Draughts <small>two or three to a brew · put them on your belt for Q and E</small></h2><div class="fsh ck">'+Object.entries(R).map(([id,q])=>{const[r,b,t,p,c]=q,rk=t>1?` (rank ${t}+)`:'';
+  return`<div style="--rc:${c}"><i class="vial" style="--c:${c}"></i><span><b>${CN[id].n}</b><small>${CN[id].d}</small><small>${need(r,alcHave('hp',t),'Red flower'+rk)} ${need(b,alcHave('mp',t),'Blue flower'+rk)} ${p?need(1,part(p),MN[p]):''}</small></span><button ${can(q)?'':'disabled'} onclick="brewDraught('${id}')">Brew</button></div>`}).join('')+'</div>'};
+const u=use;use=window.use=function(i){const x=P.inv[i];if(x&&x.k=='cons'&&x.t=='cln'){P.dot=0;P.slw=0;toast('The water runs clean through you.');x.n=(x.n||1)-1;if(x.n<=0)P.inv.splice(i,1);try{buildBelt()}catch(e){}if(!$('ov').hidden)showOv();return}return u.apply(this,arguments)};
+BENCHTIP.cld='<b>The cauldron</b><br><small>Brew health and mana potions, and nine kinds of draught, from the flowers you pick and the parts you take.</small>';
+const css=document.createElement('style');css.textContent='.vial{flex:none;width:14px;height:22px;border-radius:3px 3px 8px 8px;background:linear-gradient(#cfe6ee66 0 30%,var(--c) 30%);border:1px solid #cfe6ee99}';document.head.appendChild(css);}
 
 
 /* ==== mod 99zzzv_givers.js ==== */
