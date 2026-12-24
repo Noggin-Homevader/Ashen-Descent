@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.36.0
+
+- **Shops show their names.** Every shop carries its name in gilded letters with its trade's mark, readable from the street.
+- **The Trading Post has upper windows.**
+
 ## 3.35.1
 
 - **New hero works after a death.** After "Return to title", character creation no longer closes itself and drops you back on the save files.
