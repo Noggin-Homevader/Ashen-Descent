@@ -7693,7 +7693,7 @@ function shopDisp(){if(!SHOPIN)return[];const id=SHOPIN.id,out=[];
    for(const o of F){const L=PCA[o.x.slot]||[[0,2,40]];for(const a of L){const q=A(a[0],a[1],a[2]);out.push({k:'pc',man,x:q.x,z:q.z,h:q.h,r:7,nocol:1,it:o.x,i:o.i})}}
    const pq=A(0,30,9);out.push({k:'plq',man,x:pq.x,z:pq.z,h:pq.h,r:9,nocol:1,fa:d.fa})});
   wp.forEach((o,j)=>{const d=WS[j];if(d)out.push({k:'wpn',vert:d.vert,x:d.x,z:d.z,h:d.vert?62:d.y,y:d.y,r:d.vert?12:20,nocol:1,it:o.x,i:o.i})});
-  {let ri=0,bi=0;for(const o of jw){if(o.x._spc)continue;if(o.x.slot=='Ring'){if(ri<JRING.length)out.push({k:'jew',z:JC.z+(window.JRZ?JRZ[ri]||0:0),x:JC.x+JRING[ri++],h:38,r:9,cr:0,it:o.x,i:o.i})}else if(bi<JBUST.length)out.push({k:'jew',z:JC.z+(window.JBZ?JBZ[bi]||0:0),x:JC.x+JBUST[bi++],h:38,r:9,cr:0,it:o.x,i:o.i})}}
+  {let ri=0,bi=0;for(const o of jw){if(o.x._spc)continue;if(o.x.slot=='Ring'){if(ri<JRING.length)out.push({k:'jew',z:JC.z+(window.JRZ?JRZ[ri]||0:0),x:JC.x+JRING[ri++],h:21,r:7,cr:0,it:o.x,i:o.i})}else if(bi<JBUST.length)out.push({k:'jew',z:JC.z+(window.JBZ?JBZ[bi]||0:0),x:JC.x+JBUST[bi++],h:21,r:7,cr:0,it:o.x,i:o.i})}}
   out.push({k:'case',x:JC.x,z:JC.z,h:0,r:46,cr:window.ARMROOM?0:52,nohit:1});
   spcItems().forEach((o,j)=>{const q=SPX.arm,pt=propPt(q.x,q.z,q.yaw,SPSL[j][0],SPSL[j][1]);out.push({k:'spc',x:pt.x,z:pt.z,h:42,r:10,nocol:1,it:o.x,i:o.i,yw:q.yaw+[0.5,-0.4,2.2][j]})});out.push({k:'spt',x:SPX.arm.x,z:SPX.arm.z,h:66,r:16,nocol:1,cr:0})}
  else if(id=='sup'){for(const d of SUPSLOTS){if(d.k=='tome')continue;out.push({k:'pot',key:d.k,x:d.x,z:d.z,h:d.h+3,top:d.top!=null?d.top:d.h>=50?47:37,r:16,yaw:d.x<SRW/2?Math.PI/2:-Math.PI/2})}
@@ -10367,10 +10367,10 @@ function spcMark(){const sg=P.sg||[],key=sg.map(x=>x.n+(x.il||'')).join('|');if(
 function spcItems(){return(P.sg||[]).map((x,i)=>({x,i})).filter(o=>o.x&&o.x._spc).slice(0,3)}
 /* jewellery rests in the vitrine: rings stand in the cushion slits, necklaces hang on the busts */
 var JEWDRAW=function(d,T){const ring=d.it.slot=='Ring',hv=SHOV===d?.55:.12;
- if(ring){const S=40;CHM.setF(d.x,34.9-.022*S,d.z,S,0,0,0,null,hv);JEWMESH(CHM.P,CHM.K,d.it,d.it.r||0);return}
+ if(ring){const S=28;CHM.setF(d.x,19.4-.022*S,d.z,S,0,0,0,null,hv);JEWMESH(CHM.P,CHM.K,d.it,d.it.r||0);return}
  /* a necklace lies flat on the velvet in front of its bust: the chain loops back toward the bust, the pendant faces up at the glass */
- const S=44,n0=CHM.n;CHM.setF(d.x,0,d.z,S,0,0,0,null,hv);JEWMESH(CHM.P,CHM.K,d.it,d.it.r||0);const n1=CHM.n;if(n1<=n0)return;const B=CHM.dbg(),zc=d.z+13,mid=.33*S;
- for(let v=n0;v<n1;v++){const q=v*10,dx=B[q]-d.x,dy=B[q+1],dz=B[q+2]-d.z;B[q+1]=35.2+dz+.03*S;B[q+2]=zc-(dy-mid);const ny=B[q+4],nz=B[q+5];B[q+4]=nz;B[q+5]=-ny}};
+ const S=27,n0=CHM.n;CHM.setF(d.x,0,d.z,S,0,0,0,null,hv);JEWMESH(CHM.P,CHM.K,d.it,d.it.r||0);const n1=CHM.n;if(n1<=n0)return;const B=CHM.dbg(),zc=d.z+7,mid=.33*S;
+ for(let v=n0;v<n1;v++){const q=v*10,dx=B[q]-d.x,dy=B[q+1],dz=B[q+2]-d.z;B[q+1]=19.6+dz+.03*S;B[q+2]=zc-(dy-mid);const ny=B[q+4],nz=B[q+5];B[q+4]=nz;B[q+5]=-ny}};
 
 /* work stations are used with F, like talking: the anvil, benches, the Dragonforge, the scales, boards and the oracle's table */
 var STNK={bench:['Use the crafting bench','Assemble gear part by part'],ug:['Use the anvil','Enhance your gear'],drg:['Use the Dragonforge','Forge dragon gear'],qbd:['Read the Quest Board','Guild contracts'],mbd:['Read the Muster Board','Parties and friends'],ball:['Gaze into the crystal','Your fortune'],dice:['Roll the bone dice','Against the oracle']};
@@ -18259,7 +18259,7 @@ const SMIPAL=EX=>({snow:['#8a929c','#4a5058','#6a7480','#5a4a3a','#e8e4d8','#ffb
  sand:['#a8946c','#6a5a40','#7a6a58','#7a5a34','#f0e0b8','#ffc060','#8a5a2a','#c8a040'],coral:['#7a8a88','#3e4a48','#5a6a6a','#5a4a36','#e8e0c8','#7affd0','#3a5a5a','#c8a040'],
  stars:['#5a5468','#2a2634','#6a6a7a','#4a3a4a','#e0d8f0','#c070ff','#3a2a4a','#b0a0e0'],mush:['#6a6458','#34302a','#5a5a52','#5a4428','#e8dcc0','#b0ff7a','#4a3420','#a8904a']}[EX]||['#6a625a','#34302c','#4a4a52','#5a3e24','#efe2c0','#ff7a2a','#5a3a1a','#b87333']);
 /* where everything stands (room 960 x 760, door at the bottom centre) */
-var SMILAY={smelt:{x:100,z:32},df:{x:276,z:8},anv:{x:215,z:215},salv:{x:56,z:380},mats:[{x:800,z:24},{x:884,z:24}],pegs:{x:954,z:330},crys:{x:745,z:628},cnt:[438,522]};
+var SMILAY={smelt:{x:100,z:32},df:{x:276,z:8},anv:{x:215,z:215},salv:{x:56,z:380},mats:[{x:800,z:24},{x:884,z:24}],pegs:{x:954,z:330},crys:{x:745,z:628},cnt:[447,513]};
 var SMIHASD=()=>(typeof CNPALL!='undefined'&&CNPALL||CNP).some(n=>n.id=='smi'&&(n.tabs||[]).includes('drg'));
 function SMIROOM(m,J,H_,Q,T,tor,BR,FL){const EX=T.ex,PC=SMIPAL(EX),pal=PC.map(c=>H_(c)),em=[BR,0,.1,TM.PK,0,1,0,.12],L=SMILAY;
  const P=(k,x,z,r,s,y)=>TPS(m,k,x,y||0,z,s,r||0,pal,em);
@@ -18352,8 +18352,8 @@ try{BENCHN.smelt=['Smelter','the smelter'];BENCHI.smelt='\u{1F525}';BENCHSAY.sme
    The plaques, racks, vitrine and plinths are modelled in Blender. */
 var ARMRT={W:800,D:660};
 SRSZ.arm=[ARMRT.W,ARMRT.D];
-JRING=[-80,-60,-40,-20,-80,-60,-40,-20];var JRZ=[-12,-12,-12,-12,12,12,12,12];
-JBUST=[22,44,66,88];var JBZ=[-8,8,-8,8];
+JRING=[-44,-33,-22,-11,-44,-33,-22,-11];var JRZ=[-7,-7,-7,-7,7,7,7,7];
+JBUST=[12,24,36,48];var JBZ=[-4,4,-4,4];
 function armSlots(){const W=ARMRT.W,a=[];ARMSLOTS.length=0;
  for(const x of[110,190,270,530,610,690])a.push({k:'man',x,z:462,fa:Math.PI});
  const wall=y=>{for(const x of[80,150,220,290,W-290,W-220,W-150,W-80])a.push({k:'wpn',x,z:12,y})};
@@ -18400,7 +18400,7 @@ function WPNVERT(d,n0){const lk=mqLook(d.it),K=CHM.K;CHM.setF(d.x,10,d.z,54,0,0,
   const mkc=(cl,sl)=>{let it;for(let t=0;t<70;t++){it=gear(il,0,cl,sl);if(it&&it.slot==sl&&it.r<=mx)break}return it};
   for(const cl of Object.keys(CL).filter(c=>c!=P.cls))for(const sl of['Weapon','Weapon','Offhand','Armor','Helm'])try{const it=mkc(cl,sl);if(it)P.sg.push(it)}catch(e){}
   P.sg._more=1}}catch(e){}return r}}
-var SHOPRECTS=window.SHOPRECTS||{};SHOPRECTS.arm=[[ARMRT.W/2-98,268,ARMRT.W/2+98,332],[70,280,120,380],[ARMRT.W-120,280,ARMRT.W-70,380]];
+var SHOPRECTS=window.SHOPRECTS||{};SHOPRECTS.arm=[[ARMRT.W/2-56,282,ARMRT.W/2+56,318],[70,280,120,380],[ARMRT.W-120,280,ARMRT.W-70,380]];
 
 
 /* ==== mod 37_guild.js ==== */
@@ -18438,7 +18438,7 @@ function GLDHALL(m,J,H_,T,tor){const K=GLDKIT(T.ex),{pal,em}=GLDPAL(H_,K,T);
    corner: a ring of hearth stones and embers under a tripod and chain, beside an alchemist's bench with an alembic
    over a burner, a mortar and pestle, ingredient jars and a drying rack. Everything is modelled in Blender. */
 function TRADEROOM(m,J,H_,Q,T,tor,a1,a2,wood,wood2){const W=SRW,pal=[H_(wood),H_(wood2),H_('#3a3a40'),H_('#c8a040'),H_('#d8c8a0'),H_('#ffd890'),H_('#7a4a2a'),H_(a1)],em=[TM.PK,TM.TB,.06,.15,0,.9,0,0],P=(k,x,z,r,y)=>TPS(m,k,x,y||0,z,100,r||0,pal,em);
- P('tr_counter',W/2,shopKeeperPos().z+34,0);
+ TPS(m,'tr_counter',W/2,0,shopKeeperPos().z+34,78,0,pal,em);
  const S=TRASLOTS.find(d=>d.k=='sell'),U=TRASLOTS.find(d=>d.k=='up');P('tr_scales',S.x,S.z,0);P('tr_bags',U.x,U.z-10,0);
  for(const x of[85,W-85])P('tr_shelf',x,20,0);for(const z of[230,380])P('tr_shelf',36,z,-Math.PI/2);P('tr_shelf',W-36,300,Math.PI/2);
  P('tr_cart',120,470,.3);P('tr_chest',W-110,460,-.4);
@@ -18475,7 +18475,7 @@ function npcDress(lk){let ex='';try{ex=townTh().ex}catch(e){}const D=NPCDRESS[ex
    ribs. Every piece now has its own scale so tables stand at waist height, counters at the hip, shelves a little
    above head height and lanterns at shoulder height. */
 var TSCL={gt_arch:.82,gt_rtable:.75,gt_ctable:.85,gt_dtable:.85,gt_lantern:.62,gt_totem:.6,gt_candela:.6,gt_menhir:.6,gt_web:.8,gt_vat:.62,gt_hay:.55,
- tr_counter:.37,tr_scales:.52,tr_bags:.48,tr_shelf:.62,tr_cart:.55,tr_chest:.55,ap_shelf:.75,ap_brew:.65};
+ ar_case:.55,sm_counter:.77,tr_counter:.37,tr_scales:.52,tr_bags:.37,tr_shelf:.62,tr_cart:.55,tr_chest:.55,ap_shelf:.75,ap_brew:.65};
 {const _T=TPS;TPS=function(m,key,x,y,z,s,rot,pal,em){return _T(m,key,x,y,z,s*(TSCL[key]||1),rot,pal,em)}}
 
 
