@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.56.0
+- Early floors are far less crowded: smaller groups, fewer of them, and slimes there split into one slimeling instead of two.
+- Groups grow as you go deeper, past their old size from about floor 13. Monsters are no tougher or weaker than before.
+- The class gauge no longer draws over the death screen.
+
 ## 3.55.0
 - The Hunter's lynx is remade: tufted ears, cheek ruff, spotted coat, great paws and a short black-tipped tail.
 - Barding bought for the lynx now shows as the same fitted set the wolf wears.
