@@ -351,6 +351,7 @@ body.tc.edit #dg{outline:2px dashed #ffd23a;outline-offset:3px;touch-action:none
 <div id="cls"></div></div></div>
 <script src="creatures.js"></script>
 <script src="creatures2.js"></script>
+<script src="creatures3.js"></script>
 <script>
 /* ================= KEY BINDS =================
    Every keyboard action can be moved to another key in Options > Key binds. This layer runs before any other key
@@ -6422,7 +6423,7 @@ if(PNTD&&window.CAPEDRW&&HGR.on&&HGR.has('acape')){const C9=[U([0,.8,-.105*B])],
      LF([{c:add(th_,mul(ax_,-.009)),rx:hw*1.14,rz:ht*1.32,x:XA_},{c:add(th_,mul(ax_,.009)),rx:hw*1.14,rz:ht*1.32,x:XA_}],lc,{seg:8})}}
    return SHC};SHC=SCAB(wt,st.wb,st.wtr,AN,ANW,ax_,XA_,st.shth);
    if(AN2){const ax2=WAXIS(AN2.ax,AN2.az),XA2=(()=>{const cA=Math.cos(AN2.ax),sA=Math.sin(AN2.ax),cZ=Math.cos(AN2.az),sZ=Math.sin(AN2.az),tw=AN2.tw||0,px=Math.cos(tw),pz=-Math.sin(tw),y1=-pz*sA,z1=pz*cA;return[px*cZ-y1*sZ,px*sZ+y1*cZ,z1]})();SCAB(st.off.dwt,st.off.dwb,st.off.tr,AN2,ANW2,ax2,XA2,st.shth2||st.shth)}
-   for(const A_ of[AN,DWS?AN2:null])if(A_&&A_.loop){const x=A_.p[0]*B,z=A_.p[2],le=kc('#4a2c18'),le1=kc('#6e4626'),br=kc('#b4a382'),ix=x-Math.sign(x)*.022,R=(y,rx,c)=>LF([{c:U([x,y-.016,z]),rx,rz:rx*.82},{c:U([x,y+.016,z]),rx,rz:rx*.82}],c,{seg:12,open:1});R(.515,.029,le);R(.515,.0315,le1);LF([{c:U([ix,.51,z]),rx:.006,rz:.023},{c:U([ix*.95,.555,z]),rx:.007,rz:.024},{c:U([ix*.9,.6,z]),rx:.006,rz:.021}],le,{seg:8});for(const y of[.548,.588]){const p=U([ix*.95+Math.sign(x)*.009,y,z]);PP(p[0],p[1],p[2],.0055,.0055,.0055,br,{lo:1})}}
+   for(const A_ of[AN,DWS?AN2:null])if(A_&&A_.loop){const x=A_.p[0]*B,z=A_.p[2],le=kc('#2a1a0f'),le1=kc('#38241a'),br=kc('#8a7c60'),ix=x-Math.sign(x)*.022,R=(y,rx,c)=>LF([{c:U([x,y-.016,z]),rx,rz:rx*.82},{c:U([x,y+.016,z]),rx,rz:rx*.82}],c,{seg:12,open:1});R(.515,.029,le);R(.515,.0315,le1);LF([{c:U([ix,.51,z]),rx:.006,rz:.023},{c:U([ix*.95,.555,z]),rx:.007,rz:.024},{c:U([ix*.9,.6,z]),rx:.006,rz:.021}],le,{seg:8});for(const y of[.548,.588]){const p=U([ix*.95+Math.sign(x)*.009,y,z]);PP(p[0],p[1],p[2],.0055,.0055,.0055,br,{lo:1})}}
     if(!AN.hip&&window.HARNESS&&PNTD&&HARNESS({U,B,LF,PP,ws,AN,ANW,ax_,XA_,SHC,lc,mt,wt,wb:st.wb,SK:SK_,o,G,caped:CAPED,away:handW===ANW,kc,mixc,dk})){}else if(!AN.hip&&(SHC||handW===ANW)){const s=ws,PTS=[[-s*.105,.585,-.1,0,0,-1],[-s*.05,.65,-.112,0,0,-1],[0,.71,-.114,0,0,-1],[s*.06,.78,-.106,0,0,-1],[s*.11,.84,-.07,0,.6,-.8],[s*.125,.872,0,0,1,0],[s*.11,.84,.07,0,.6,.8],[s*.06,.78,.104,0,0,1],[0,.71,.114,0,0,1],[-s*.05,.65,.11,0,0,1],[-s*.105,.585,.097,0,0,1]];
     const sR=PTS.map(q=>{const c=U([q[0]*B,q[1],q[2]*B]),c2=U([q[0]*B+q[3],q[1]+q[4],q[2]*B+q[5]]);return{c,rx:.0055,rz:.017*B,x:[c2[0]-c[0],c2[1]-c[1],c2[2]-c[2]]}});LF(sR,lc,{seg:6,open:0});
     /* the slung weapon hangs from the baldric: short straps from the nearest point of the strap to rings round the scabbard (or the haft) */
@@ -26102,14 +26103,15 @@ var HERP={on:1,MY:[0,0,.0024,-.0019,-.0052,-.0004,-.0023],
 /* which face a hero wears when none was chosen: always the same one for the same class */
 function HERFACE(o){let f=o.face|0;if(f>0&&f<7)return f;const s=String(o.hcls||o.sk||'');let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return 1+h%6}
 window.HERPNT=function(c,Bm,T1,hideT){const o=c.o;if(!HERP.on||!o||o.hero!==1&&!o.pnt||o.race||o.mannequin||o.abh||(window.CRW&&CRW.ps)||CREP.err)return false;
+ if(window.HGR&&HGR.open)hideT=false;
  const fem=c.sex=='f',f=HERFACE(o),hd='h'+(fem?'f':'m')+f,bd=fem?'hbf':'hbm',cl=fem?'hcf':'hcm',head=c.show.head;
  let hk=null,uc=0;if(c.hair&&head&&o.hairs!='bald'){hk=HERP.HAIR[o.hairs&&o.lk?o.hairs:c.hair]||'kshort';if(window.HGR&&HGR.hat&&['kshort','kcurls','khawk','kswept','kknot'].includes(hk))hk='kcrop';uc=hk=='khawk'||hk=='kswept'}
  const br=!fem&&head&&o.beard&&HERP.BEARD[o.beard]?HERP.BEARD[o.beard]+f:null,eb='ke'+(fem?'f':'m')+f,need=[bd,cl];if(head)need.push(hd,eb);if(hk)need.push(hk);if(uc)need.push('kcrop');if(br)need.push(br);
  let ok=true;for(const n of need)if(!HERP.has(n))ok=false;if(!ok)return false;
- const far=CHM.fr().hq<0,p=c.pal,sk=p[0],hc=c.hc||[.3,.2,.12],ir=p[7],HD_=window.HGR?HGR.hide:[],G=(...a)=>HERP.G(...a.filter(v=>!HD_.includes(v))),R=HERP.rat,D=(n,g,t,mc,B)=>CREDRAW('m_'+n,B||Bm,ir,g,mc,far,{kind:n[0]=='k'?7:n[1]=='n'?0:n[1]=='c'?6:9,tint:t,hr:n[0]=='k'&&t===0?hc.map(v=>v*.72):hc}),st=R(sk,HERP.SK),bare=p[1]===p[0]||p[1]===c.pal[11],slv=p[10]!==p[0]&&!bare;
+ const far=CHM.fr().hq<0,p=c.pal,sk=p[0],hc=c.hc||[.3,.2,.12],ir=p[7],HD_=window.HGR?HGR.hide:[],cov=!!(window.HGR&&HGR.cov),G=(...a)=>HERP.G(...a.filter(v=>!HD_.includes(v==7?1:v)&&!(v==7&&cov)))/* 7: the skin of the back, which would break through a cuirass */,R=HERP.rat,D=(n,g,t,mc,B)=>CREDRAW('m_'+n,B||Bm,ir,g,mc,far,{kind:n[0]=='k'?7:n[1]=='n'?0:n[1]=='c'?6:9,tint:t,hr:n[0]=='k'&&t===0?hc.map(v=>v*.72):hc}),st=R(sk,HERP.SK),bare=p[1]===p[0]||p[1]===c.pal[11],slv=p[10]!==p[0]&&!bare;
  if(head)D(hd,null,st,4.3);
- if(bare)D(bd,G(...(hideT?[]:[1]),2,3,6),st,4.3);else{D(bd,slv?G(6):G(3,6),st,4.3);if(!hideT)D(cl,G(1),R(p[1],HERP.CL),4.3);D(cl,slv?G(2,3):G(2),R(p[2],HERP.CL),4.3)}
- if(bare&&!hideT&&!o.plate){const hn=fem?'hnf':'hnm';if(HERP.has(hn))D(hn,null,[1,1,1],4.4)}
+ if(bare)D(bd,G(...(hideT?[]:[1,7]),2,3,6),st,4.3);else{D(bd,slv?G(6):G(3,6),st,4.3);if(!hideT)D(cl,G(1),R(p[1],HERP.CL),4.3);D(cl,slv?G(2,3):G(2),R(p[2],HERP.CL),4.3)}
+ if(bare&&!hideT&&!o.plate&&!cov){/* the barbarian's loincloth and straps only go on bare skin */const hn=fem?'hnf':'hnm';if(HERP.has(hn))D(hn,null,[1,1,1],4.4)}
  if(window.HGR&&HGR.skin.length&&HERP.has('hft'))D('hft',null,st,4.3);
  if(c.show.legs){D(cl,G(4),R(p[3],HERP.CL),4.3);D(cl,G(5),R(p[4],HERP.BT),4.3)}
  const H2=[Bm[1],T1],ht=R(hc,HERP.HR);
@@ -26657,14 +26659,18 @@ var HGR={on:1,L:[],hide:[],
  col:(v,d)=>typeof v=='string'&&v[0]=='#'?CHM.K(v):Array.isArray(v)?v:d,
  mix:(a,b,t)=>[0,1,2].map(i=>a[i]+(b[i]-a[i])*t)};
 /* what this hero wears that has a new piece; the drawing itself waits for the bones (GEARDRW) */
-window.GEARN=function(o,G,f){HGR.L=[];HGR.hide=[];HGR.skin=[];HGR.hat=0;if(!HGR.on||o.float)return null;const s=o.sex=='f'?'f':'m',R={},K=CHM.K,C=HGR.col,
+window.GEARN=function(o,G,f){HGR.L=[];HGR.hide=[];HGR.skin=[];HGR.open=0;HGR.cov=0;HGR.hat=0;if(!HGR.on||o.float)return null;const s=o.sex=='f'?'f':'m',R={},K=CHM.K,C=HGR.col,
   pm=C(o.pm,K('#8d939a')),cl=C(o.cl,K('#6a5a48')),tr=C(o.tr,K('#b08a3a')),lth=K('#4a3020'),M8=c=>[c[0]*.78,c[1]*.78,c[2]*.79],dye=g=>{const h=g&&g.th||{};return{m:C(h.m,pm),c:C(h.c,cl),l:C(h.l,lth),a:C(h.a,tr),g:C(h.g,C(h.a,tr))}},
   put=(n,d,g)=>HGR.L.push({n,d,g});
  const A=G.Armor,nm=A&&A.nm||'',k=f.plate?'aplate':f.mail?(f.robe?'arobe':f.coat?'acoat':'amail'):f.bare?null:f.robe?'arobe':f.coat?'acoat':A?'aleath':null;
  /* 3.65.0 the Warrior's own three chests (cre/warrior.py); other classes keep the shared shapes */
   const WAR=A&&A.gw=='h'?/Battle Tunic$/.test(nm)?'awgamb':/Furhide$/.test(nm)?'awhide':/Plate$/.test(nm)&&!/Aegis Plate$/.test(nm)?'awplate':null:null,own=WAR&&HGR.has(WAR+s);
-  if(own){const d=dye(A);R.armor=1;o.fur=null;/* the old fur neck roll would sit over the new collars */if(WAR=='awplate'){d.m=pm;d.c=C(A.th.c,cl);const g=[1,2],H=G.Hands&&G.Hands.sh;if(!H||H=='glove'||H=='wrap')g.push(3);put(WAR+s,d,g);HGR.hide=g.length>2?[2,3]:[2]}else{if(WAR=='awgamb'){d.c=cl;d.m=HGR.mix(pm,K('#5a5e66'),.35);HGR.hide=[1,2]}else HGR.hide=[];put(WAR+s,d,null)}}
-  const sl=k=='arobe'?'arslv':k=='acoat'?'acslv':null;if(sl)HGR.has(sl);if(!own&&k&&HGR.has(k+s)&&(!sl||HGR.has(sl))){const d=dye(A);
+  if(own){const d=dye(A);R.armor=1;HGR.cov=1;o.fur=null;/* the old fur neck roll would sit over the new collars */if(WAR=='awplate'){d.m=pm;d.c=C(A.th.c,cl);const g=[1,2],H=G.Hands&&G.Hands.sh;if(!H||H=='glove'||H=='wrap')g.push(3);put(WAR+s,d,g);HGR.hide=g.length>2?[2,3]:[2]}else{if(WAR=='awhide')HGR.open=1;/* an open cuirass needs the chest under it, whatever mail the item had */if(WAR=='awgamb'){d.c=cl;d.m=HGR.mix(pm,K('#5a5e66'),.35);HGR.hide=[1,2]}else HGR.hide=[];put(WAR+s,d,null)}}
+  /* 3.67.0 the Mage's own three (cre/mage.py) */
+  const MG=A&&A.gw=='c'?/Archmage Robe$/.test(nm)?'amarch':/Mage Coat$/.test(nm)?'amwar':/Robe$/.test(nm)&&!/(Scale|Hide) Robe$/.test(nm)?'amrobe':null:null,msl=MG=='amarch'?'amarchslv':MG=='amrobe'?'arslv':MG=='amwar'?'acslv':null;
+  if(MG){const hs=HGR.has(MG+s),hv=HGR.has(msl)}
+  const mine=MG&&HGR.has(MG+s)&&HGR.has(msl);if(mine){const d=dye(A);HGR.cov=1;d.c=cl;d.l=C(o.sash,d.l);put(MG+s,d,null);put(msl,d,null);R.armor=1;o.fur=null;HGR.hide=MG=='amwar'?[1,2,3]:[1,2,3,4]}
+  const sl=k=='arobe'?'arslv':k=='acoat'?'acslv':null;if(sl)HGR.has(sl);if(!own&&!mine&&k&&HGR.has(k+s)&&(!sl||HGR.has(sl))){const d=dye(A);
   if(k=='aplate'){d.m=pm;const g=[1,2],H=G.Hands&&G.Hands.sh;if(!H||H=='glove'||H=='wrap')g.push(3);d.c=C(A&&A.th.c,cl);put(k+s,d,g);R.armor=1;HGR.hide=g.length>2?[2,3]:[2]}
   else{if(k=='amail')d.m=HGR.mix(pm,K('#5a5e66'),.35);else d.c=cl;if(k=='arobe'||k=='acoat')d.l=C(o.sash,d.l);put(k+s,d,null);if(sl)put(sl,d,null);R.armor=1;HGR.hide=k=='amail'||k=='aleath'?(k=='amail'?[1,2]:[]):k=='arobe'?[1,2,3,4]:[1,2,3]}
   if(/Surcoat|Tunic|Mail|Brigandine/.test(nm)&&HGR.has('atab'+s)){const t=dye(A);put('atab'+s,t,null)}}
@@ -27115,7 +27121,7 @@ const plane=s=>{const g=nz([s*.150,.262,0]);return{c:[-s*.012,.735,-.004],g,n:nz
 const prof=(name,s)=>{const k=name+s;if(PF[k])return PF[k];const g=CREPK[name]&&CREP_pk(name).hi;if(!g||!g.pos)return null;const{c,g:G,n}=plane(s),R=new Float32Array(N),W=.017,arm=b=>b>=2&&b<=7;
  for(let v=0;v<g.nv;v++){const o=v*3,w=g.bn[o+2]/255,wa=(arm(g.bn[o])?w:0)+(arm(g.bn[o+1])?1-w:0);if(wa>.55||g.pos[o+1]*Q>.868||Math.abs(g.pos[o]*Q)>.112)continue;const p=[g.pos[o]*Q-c[0],g.pos[o+1]*Q-c[1],g.pos[o+2]*Q-c[2]];if(Math.abs(p[0]*n[0]+p[1]*n[1])>W)continue;const a=p[0]*G[0]+p[1]*G[1],b=p[2],r=Math.hypot(a,b);if(r<.05||r>(a>.06?.158:.22))continue;let i=Math.round(Math.atan2(b,a)/6.28319*N);i=(i%N+N)%N;for(const j of[i,(i+1)%N,(i+N-1)%N])R[j]=Math.max(R[j],j==i?r:r*.985)}
  return PF[k]=R};
-const RC={},ZB={},WORN=/^m_(amail|aleath|aplate|arobe|acoat|atab|asmantle|assmantle|asshawl|assguard)/;
+const RC={},ZB={},WORN=/^m_(amrobe|amarch|amwar|awgamb|awplate|awhide|amail|aleath|aplate|arobe|acoat|atab|asmantle|assmantle|asshawl|assguard)/;
 const worn=o=>['m_hb'+(o.sex=='f'?'f':'m'),...((window.HGR&&HGR.L)||[]).map(e=>'m_'+e.n).filter(n=>WORN.test(n))];
 /* how far the back of whatever is worn comes out, where a slung weapon lies against it (0 if not yet known) */
 const backz=n=>{if(ZB[n]!==undefined)return ZB[n];const g=CREPK[n]&&CREP_pk(n).hi;if(!g||!g.pos)return 0;const arm=b=>b>=2&&b<=7;let z=0;
@@ -27130,21 +27136,22 @@ const belt=(L,s)=>{const k=L.join()+s;if(RC[k])return RC[k];let any=0;const R=ne
  const pt=i=>{const a=i/N*6.28319;return[Math.cos(a)*R[i],Math.sin(a)*R[i]]};for(let it=0;it<3;it++){const O=R.slice();for(let i=0;i<N;i++)for(const d of[1,2,3]){const a=(i+N-d)%N,b=(i+d)%N,A=pt(a),B=pt(b),t=i/N*6.28319,ux=Math.cos(t),uy=Math.sin(t),ex=B[0]-A[0],ey=B[1]-A[1],den=ux*ey-uy*ex;if(Math.abs(den)<1e-6)continue;const r=(A[0]*ey-A[1]*ex)/den;if(r>O[i]&&r<O[i]*1.25)O[i]=r}R.set(O)}
  const O=R.map((r,i)=>Math.max(r,(R[(i+N-1)%N]+2*r+R[(i+1)%N])/4));return RC[k]=O};
 window.HARNESS=function(q){try{const{U,B,LF,PP,ws:s,ANW,ax_,XA_,SHC,o,G,wt,SK,kc,mixc,dk}=q,L=worn(o);
- const R=belt(L,s),hy=(q.AN&&q.AN.hy)||0;if(!R)return false;const{c,g,n}=plane(s),le=q.lc&&q.SHC?q.lc:kc('#4a2c18'),le1=mixc(le,kc('#c89a68'),.13),ld=dk(le,.42),mt=mixc(q.mt,kc('#c8b088'),.25),wood=0;
+ const R=belt(L,s),hy=(q.AN&&q.AN.hy)||0;if(!R)return false;const{c,g,n}=plane(s),le=mixc(q.lc&&q.SHC?q.lc:kc('#3a2214'),kc('#1e130b'),.40),le1=mixc(le,kc('#8a6444'),.10),ld=dk(le,.42),mt=mixc(q.mt,kc('#c8b088'),.25),wood=0;
  const at=(i,h)=>{const a=i/N*6.28319,r=R[((i%N)+N)%N]+h+(q.caped&&Math.sin(a)<-.15?.034*Math.min(1,(-Math.sin(a)-.15)*3):0),x=Math.cos(a)*r,z=Math.sin(a)*r;const p=turn(c[0]+g[0]*x,c[1]+g[1]*x,c[2]+z,hy);return U([p[0]*B,p[1],p[2]*B])},O0=U([0,0,0]),Uv=v=>{const w=U(turn(v[0],.9,v[2],hy).map((n,i)=>i==1?v[1]:n));return nz([w[0]-O0[0],w[1]-O0[1],w[2]-O0[2]])},NN=Uv(n);
  const ring=(h,rx,rz,col,k)=>{const P=[];for(let i=0;i<=N;i++)P.push({c:at(i%N,h),rx,rz,x:NN});LF(P,col,{seg:6,open:1})};
- ring(.0058,.0172*B,.0034,le1);ring(.0066,.0126*B,.0036,le);
+ ring(.0046,.0108*B,.0026,le1);ring(.0052,.0078*B,.0028,le);
  /* stitching along both edges */
- for(let i=0;i<N;i++)for(const e of[-1,1]){const p=ad(at(i,.0098),[NN,e*.0146*B]);PP(p[0],p[1],p[2],.0016,.0016,.0016,ld,{lo:1})}
+ for(let i=0;i<N;i+=2)for(const e of[-1,1]){const p=ad(at(i,.0074),[NN,e*.0092*B]);PP(p[0],p[1],p[2],.0010,.0010,.0010,le1,{lo:1})}
  /* buckle on the breast with its tongue and keeper, and the loose end lying under it */
- {const i=Math.round(N*.215),p=at(i,.0115),p1=at(i+1,.0115),T=nz([p1[0]-p[0],p1[1]-p[1],p1[2]-p[2]]),F=nz(cr(NN,T)),w=.0205*B,h=.0150;const bar=(a,b,r)=>LF([{c:a,rx:r,rz:r},{c:b,rx:r,rz:r}],mt,{seg:6});const P=(u,v,z)=>ad(p,[NN,u],[T,v],[F,z||0]);
-  bar(P(-w,-h),P(w,-h),.0026);bar(P(-w,h),P(w,h),.0026);bar(P(-w,-h),P(-w,h),.0026);bar(P(w,-h),P(w,h),.0026);bar(P(0,-h),P(0,h*1.15),.0018);const k=at(i+3,.0105);LF([{c:ad(k,[T,-.005]),rx:.0195*B,rz:.0046,x:NN},{c:ad(k,[T,.005]),rx:.0195*B,rz:.0046,x:NN}],ld,{seg:6});
-  for(const j of[-3,-5]){const r=at(i+j,.0100);PP(r[0],r[1],r[2],.0034,.0034,.0034,mt,{lo:1})}}
+ {const i=Math.round(N*.215),p=at(i,.0115),p1=at(i+1,.0115),T=nz([p1[0]-p[0],p1[1]-p[1],p1[2]-p[2]]),F=nz(cr(NN,T)),w=.0128*B,h=.0098;const bar=(a,b,r)=>LF([{c:a,rx:r,rz:r},{c:b,rx:r,rz:r}],mt,{seg:6});const P=(u,v,z)=>ad(p,[NN,u],[T,v],[F,z||0]);
+  bar(P(-w,-h),P(w,-h),.0017);bar(P(-w,h),P(w,h),.0017);bar(P(-w,-h),P(-w,h),.0017);bar(P(w,-h),P(w,h),.0017);bar(P(0,-h),P(0,h*1.15),.0012);const k=at(i+3,.0105);LF([{c:ad(k,[T,-.005]),rx:.0122*B,rz:.0036,x:NN},{c:ad(k,[T,.005]),rx:.0122*B,rz:.0036,x:NN}],ld,{seg:6});
+  for(const j of[]){const r=at(i+j,.0100);PP(r[0],r[1],r[2],.0034,.0034,.0034,mt,{lo:1})}}
+ if(!SHC&&!q.away)return true;
  /* the backing plate and the holders */
  const back=Uv([0,0,1]),A=ax_,side=nz(cr(A,back)),inw=nz(cr(side,A)),sc=!!SHC,w0=sc?SHC.hw:.0155*SK,d0=sc?SHC.ht:.0155*SK,X=sc?XA_:side,b0=sc?SHC.A0:ANW,hg=!sc&&/axe|mace/.test(wt),t1=sc?.055*SK:hg?.075:-.075,t2=sc?Math.min(SHC.len*.40,.27):hg?.250:.115,bow=/bow$/.test(wt),gap=(sc?SHC.ht*1.3:d0)+.0065;
  const pc=t=>ad(b0,[A,t],[inw,gap]),m=(t1+t2)/2,hl=(t2-t1)/2+.040;
- LF([[-1,.010],[-.86,.024],[-.5,.031],[0,.029],[.5,.031],[.86,.024],[1,.010]].map(([u,w])=>({c:pc(m+u*hl),rx:w,rz:.0052,x:side})),le,{seg:10});LF([[-.90,.014],[-.5,.0255],[0,.0235],[.5,.0255],[.90,.014]].map(([u,w])=>({c:ad(pc(m+u*hl),[inw,-.0032]),rx:w,rz:.0040,x:side})),le1,{seg:10});
- for(const u of[-.80,.80])for(const e of[-1,1]){const p=ad(pc(m+u*hl),[side,e*.017],[inw,-.0060]);PP(p[0],p[1],p[2],.0034,.0034,.0028,mt,{lo:1})}
+ LF([[-1,.007],[-.86,.015],[-.5,.019],[0,.018],[.5,.019],[.86,.015],[1,.007]].map(([u,w])=>({c:pc(m+u*hl),rx:w,rz:.0052,x:side})),le,{seg:10});LF([[-.90,.009],[-.5,.0155],[0,.0140],[.5,.0155],[.90,.009]].map(([u,w])=>({c:ad(pc(m+u*hl),[inw,-.0032]),rx:w,rz:.0040,x:side})),le1,{seg:10});
+ for(const u of[-.80,.80])for(const e of[-1,1]){const p=ad(pc(m+u*hl),[side,e*.010],[inw,-.0052]);PP(p[0],p[1],p[2],.0034,.0034,.0028,mt,{lo:1})}
  for(const t of[t1,t2]){const cn=ad(b0,[A,t]),rx=w0*1.14+.0035,rz=d0*(sc?1.34:1.14)+.0035,bd=(hh,e,col)=>LF([{c:ad(cn,[A,-hh]),rx:rx+e,rz:rz+e,x:X},{c:ad(cn,[A,hh]),rx:rx+e,rz:rz+e,x:X}],col,{seg:14,open:1});bd(.0115,0,le1);bd(.0066,.0014,le);bd(.0128,-.0012,ld);
   const p=ad(cn,[inw,-(rz+.0030)]);for(const e of[-1,1]){LF([{c:ad(p,[side,-.0085],[A,e*.0085]),rx:.0018,rz:.0018},{c:ad(p,[side,.0085],[A,e*.0085]),rx:.0018,rz:.0018}],mt,{seg:5});LF([{c:ad(p,[side,e*.0085],[A,-.0085]),rx:.0018,rz:.0018},{c:ad(p,[side,e*.0085],[A,.0085]),rx:.0018,rz:.0018}],mt,{seg:5})}
   /* a short strap from the belt to each end of the plate */
