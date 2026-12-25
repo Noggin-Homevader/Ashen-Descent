@@ -2,6 +2,10 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.63.0
+- Abomination: the extra arms are remade from its own arms, with real shoulders, elbows and hands that hold their weapons.
+- Abomination: the extra arms are grafted one at a time (left or right). Each costs half what the pair did and gives half the bonus. Anyone who already has the pair keeps both.
+
 ## 3.62.0
 - Weapons sit properly in the fist: swords, daggers, greatswords, wands, maces and axes are held by the grip, not at the crossguard.
 - Two daggers: both held point-up toward the foe, with a matching off-hand slash.

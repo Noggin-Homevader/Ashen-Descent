@@ -18543,9 +18543,11 @@ const abCanMain=i=>!!i&&i.k=='gear'&&i.slot=='Weapon'&&ABMELEE.includes(i.wt);
 const abCanOff=i=>!!i&&i.k=='gear'&&i.slot=='Offhand'&&(i.ot=='shield'||!i.ot||['dagger','sword','axe','mace'].includes(i.wt));
 /* a second pair of arms (graft on the back) carries two more one-handed weapons */
 const abFour=()=>(abInit().gr||{}).back=='four';
+/* which of the two extra arms he has; a save from before they could be chosen has both */
+const abXA=()=>{const A=abInit(),on=abFour();return{l:on&&!(A.xa&&!A.xa.l),r:on&&!(A.xa&&!A.xa.r)}};
 function abGearStat(k){const A=abInit();let n=0;for(const s of(abFour()?['main','off','x1','x2']:['main','off'])){const g=A.eq[s];if(g&&g.st&&g.st[k])n+=g.st[k]}return n}
 function abEquip(i,to){const A=abInit(),x=P.inv[i];if(!x)return;let sl=abCanMain(x)?'main':abCanOff(x)?'off':null;
- if(to){if(!abFour())return;if(!abCanMain(x)||abTH(x))return toast('Its upper hands take one-handed weapons only.');sl=to}if(!sl)return toast('Your Abomination can only carry melee weapons and off-hands.');
+ if(to){if(!abXA()[to=='x1'?'l':'r'])return;if(!abCanMain(x)||abTH(x))return toast('Its extra arms take one-handed weapons only.');sl=to}if(!sl)return toast('Your Abomination can only carry melee weapons and off-hands.');
  if(lrq(x)>(A.lv||1)+5)return toast('Too heavy for it yet: needs it to be within 5 levels of L'+lrq(x)+'.');
  if(sl=='off'&&abTH(A.eq.main))return toast('It is holding a two-handed weapon. Take that off first.');
  P.inv.splice(i,1);const back=[];if(A.eq[sl])back.push(A.eq[sl]);if(sl=='main'&&abTH(x)&&A.eq.off){back.push(A.eq.off);delete A.eq.off}A.eq[sl]=x;
@@ -18595,7 +18597,7 @@ function abDraw(){if(!ABM.on)return;cInit();const A=abInit(),nec=P.cls=='Necroma
    <div class="abcol"><div class="kst"><span>Health <b>×${S.hp.toFixed(2)}</b></span><span>Damage <b>×${S.dm.toFixed(2)}</b></span><span>Armour <b>${p(Math.min(.75,.25+S.ar))}%</b></span>${S.fed?'<span class="fed">Well Fed</span>':''}</div>
    <p class="kn"><small>It takes 60% of the experience from every kill and grows up to your level. Below level 15 it is extra hardy.</small></p></div></div>`}
  else if(ABM.tab=='gear'){const inv=P.inv.map((x,i)=>({x,i})).filter(({x})=>abCanMain(x)||abCanOff(x));
-  body=`<div class="abg">${slot('main','Main hand')}${slot('off','Off hand')}${abFour()?slot('x1','Upper left hand')+slot('x2','Upper right hand'):''}</div><p class="kn">A two-handed weapon hits hardest (+32% base); a one-handed weapon with a shield trades damage for armour. Gear can be up to 5 levels above it. Strength and Vitality on the gear count too.</p>
+  body=`<div class="abg">${slot('main','Main hand')}${slot('off','Off hand')}${abXA().l?slot('x1','Extra left hand'):''}${abXA().r?slot('x2','Extra right hand'):''}</div><p class="kn">A two-handed weapon hits hardest (+32% base); a one-handed weapon with a shield trades damage for armour. Gear can be up to 5 levels above it. Strength and Vitality on the gear count too.</p>
    <h3 class="kh">From your bag</h3>`+(inv.length?`<div class="kgrid">`+inv.map(({x,i})=>`<div class="kc"><div>${iname(x)}</div><div class="kb"><button class="pri" onclick="abEquip(${i})" ${lrq(x)>(A.lv||1)+5?'disabled':''}>Give it ${abCanMain(x)?(abTH(x)?'(two-handed)':'(main hand)'):'(off hand)'}</button>${abFour()&&abCanMain(x)&&!abTH(x)?`<button onclick="abEquip(${i},'x1')" ${lrq(x)>(A.lv||1)+5?'disabled':''}>Upper left</button><button onclick="abEquip(${i},'x2')" ${lrq(x)>(A.lv||1)+5?'disabled':''}>Upper right</button>`:''}</div></div>`).join('')+'</div>':'<p class="abn">No melee weapons, shields or off-hands in your bag.</p>')}
  if(ABM.tab=='guide')body=`<div class="kbook"><div class="kpg"><h2>The Bonewright's Notes</h2><p><i>by Sister Morrow</i></p>
   <h3>I. What it is</h3><p>Flesh from many, held by thread and will. It walks where you walk and takes the blows meant for you. If it falls, it pulls itself together in 25 seconds, or at once when you call it.</p>
@@ -25009,30 +25011,43 @@ Object.assign(ABPART,{btusk:{n:'Great Tusk',r:['orc','gobtaur'],ic:'\u{1F417}'},
  hoof:{n:'Cloven Hoof',r:['minotaur','gobtaur'],ic:'\u{1F410}'},bpaw:{n:'Dire Paw',r:['bear','wolf','lynx'],ic:'\u{1F43B}'},talon:{n:'Great Talon',r:['bat','imp','dragon'],ic:'\u{1F985}'}});
 GSLOT.legs='Legs';
 A8.has=(s,k)=>!!CREPK['a8_'+s+'_'+k];
-/* ---- the second pair of arms: two bones of their own (14 left, 15 right), hung from the torso at the shoulder ---- */
-A8.X={sh:[.170,.852,-.205],H:[.372,.872,.182],a:[0,.9404,.3401],f:null};
-A8.arms=function(Bm){const M=Bm[0],st=A8.st||{},t=(st.t||Date.now())/1000,id=st.id||0,au=st.abu,mv=st.mv||0,R=p=>[p[0]/1.5,p[1]-.011,p[2]/1.5],ap=(M,p)=>[M[0]*p[0]+M[1]*p[1]+M[2]*p[2]+M[9],M[3]*p[0]+M[4]*p[1]+M[5]*p[2]+M[10],M[6]*p[0]+M[7]*p[1]+M[8]*p[2]+M[11]];
- A8.G=[];for(const q of[1,-1]){let k=Math.sin(t*1.3+id+q)*.05+Math.sin((st.ph||0)+q)*mv*.10;if(au>=0&&au<1){const u=Math.max(0,Math.min(1,(au-(q>0?0:.10))/.9));k+=u<.35?-.75*(u/.35):u<.62?-.75+1.75*((u-.35)/.27):1.0*(1-(u-.62)/.38)}
-  const p=ap(M,R([q*A8.X.sh[0],A8.X.sh[1],A8.X.sh[2]])),c=Math.cos(k),s=Math.sin(k),N=new Array(12);/* turn about the x axis through the shoulder: the fists come over and down */
-  for(let j=0;j<3;j++){N[j]=M[j];N[3+j]=c*M[3+j]-s*M[6+j];N[6+j]=s*M[3+j]+c*M[6+j]}const d=[M[9]-p[0],M[10]-p[1],M[11]-p[2]];N[9]=p[0]+d[0];N[10]=p[1]+c*d[1]-s*d[2];N[11]=p[2]+s*d[1]+c*d[2];
-  Bm[q>0?14:15]=N;const h=[q*A8.X.H[0],A8.X.H[1],A8.X.H[2]],n3=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},P0=ap(N,R(h)),P1=ap(N,R([h[0],h[1]+A8.X.a[1]*.05,h[2]+A8.X.a[2]*.05])),P2=ap(N,R([h[0],h[1]-A8.X.a[2]*.05,h[2]+A8.X.a[1]*.05]));
-  A8.G.push({q,p:P0,a:n3([P1[0]-P0[0],P1[1]-P0[1],P1[2]-P0[2]]),u:n3([P2[0]-P0[0],P2[1]-P0[1],P2[2]-P0[2]])})}};
+/* ---- the extra arms (3.63.0): each is a second copy of his own arm, shoulder, elbow, hand and graft included, sewn on low
+   beneath the first and carried forward. Left and right are grafted one at a time. ---- */
+A8.X={S:[.139,.795,0],E:[.184,.575,0],G:[.192,.385,.02],d:[-.048,-.122,0],up:[.72,-.69,-.05],fore:[.24,-.30,.92]};
+A8.arms=function(Bm,have){const M=Bm[0],st=A8.st||{},t=(st.t||Date.now())/1000,id=st.id||0,au=st.abu,mv=st.mv||0,X=A8.X,out=[];
+ const ap=(N,p)=>[N[0]*p[0]+N[1]*p[1]+N[2]*p[2]+N[9],N[3]*p[0]+N[4]*p[1]+N[5]*p[2]+N[10],N[6]*p[0]+N[7]*p[1]+N[8]*p[2]+N[11]];
+ /* P after Q */const mul=(P,Q)=>{const N=new Array(12);for(let r=0;r<3;r++){for(let c=0;c<3;c++)N[r*3+c]=P[r*3]*Q[c]+P[r*3+1]*Q[3+c]+P[r*3+2]*Q[6+c];N[9+r]=P[r*3]*Q[9]+P[r*3+1]*Q[10]+P[r*3+2]*Q[11]+P[9+r]}return N};
+ const nz=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],sub=(a,b)=>a.map((v,i)=>v-b[i]),add=(a,b)=>a.map((v,i)=>v+b[i]);
+ /* the turn that carries one direction onto another */
+ const turn=(a,b)=>{const v=cr(a,b),c=dt(a,b),k=1/(1+Math.max(c,-.999));return[v[0]*v[0]*k+c,v[0]*v[1]*k-v[2],v[0]*v[2]*k+v[1],v[1]*v[0]*k+v[2],v[1]*v[1]*k+c,v[1]*v[2]*k-v[0],v[2]*v[0]*k-v[1],v[2]*v[1]*k+v[0],v[2]*v[2]*k+c]};
+ /* a bone: the sculpt (arms hanging, as the pack is stored) turned by m about p, p landing on q, hung from the torso */
+ const bone=(m,p,q)=>{const n=[...m,0,0,0],r=ap(n,p);for(let i=0;i<3;i++)n[9+i]=q[i]-r[i];return mul(M,n)};
+ A8.G=[];for(const q of[1,-1]){if(!(q>0?have.l:have.r))continue;const b=q>0?2:5,m=v=>[q*v[0],v[1],v[2]];
+  let k=Math.sin(t*1.3+id+q*2)*.05+Math.sin((st.ph||0)+q+Math.PI)*mv*.10;if(au>=0&&au<1){const u=Math.max(0,Math.min(1,(au-(q>0?.08:.18))/.8));k+=u<.35?.9*(u/.35):u<.62?.9-1.5*((u-.35)/.27):-.6*(1-(u-.62)/.38)}
+  const S=m(X.S),E=m(X.E),rest=nz(sub(E,S)),du=nz(m(X.up)),f0=nz(m(X.fore)),ck=Math.cos(k),sk=Math.sin(k),df=nz([f0[0],f0[1]*ck+f0[2]*sk,f0[2]*ck-f0[1]*sk]);
+  const S2=add(S,m(X.d)),U1=turn(rest,du),E2=add(S2,ap([...U1,0,0,0],sub(E,S))),F1=turn(du,df),FA=[0,0,0,0,0,0,0,0,0];for(let i=0;i<3;i++)for(let j=0;j<3;j++)FA[i*3+j]=F1[i*3]*U1[j]+F1[i*3+1]*U1[3+j]+F1[i*3+2]*U1[6+j];
+  const up=bone(U1,S,S2),fa=bone(FA,E,E2),gone=[0,0,0,0,0,0,0,0,0,...ap(M,[0,.66,0])],B=Bm.slice();for(const j of[2,3,4,5,6,7])B[j]=gone;B[b]=up;B[b+1]=fa;B[b+2]=fa;B[0]=up;out.push(B);
+  const h=ap(fa,m(X.G)),D=v=>{const a=ap(M,v),o=ap(M,[0,0,0]);return nz(sub(a,o))};A8.G.push({q,p:h,a:D([q*.12,.90,.42]),u:D([0,-.42,.90])})}
+ return out};
+/* how many of the two he has */
+A8.armN=()=>{const x=abXA();return(x.l?1:0)+(x.r?1:0)};
 /* what those fists hold, drawn after the body */
 A8.carry=function(){const G=A8.G;A8.G=null;if(!G||window.ABSGO)return;const A=abInit()||{},_w=window.WABS;for(const g of G){const w=(A.eq||{})[g.q>0?'x1':'x2'];if(!w||!w.wt)continue;const K=1,gc=(typeof RC!='undefined'&&RC[w.r])||'#ffffff';CHM.skip(0);try{STFSUB=null;WTHM='f'}catch(_){}
   CHM.wsc(K);window.WABS=WABS=abgEuler(g.a,g.u);try{CHM.weapon(w.wt,typeof tMetal=='function'?tMetal(Math.min(4,w.r||0)):'#c8ccd2',[g.p[0]/K,g.p[1]/K,g.p[2]/K],0,null,g.q,Math.min(4,w.r||0),typeof wbOf=='function'?wbOf(w):w.wb,gc)}finally{window.WABS=WABS=_w;CHM.wsc(1/K)}}};
 /* cutting those arms away gives back what they held */
-A8.drop=function(){const A=abInit();if(!A||!A.eq||abFour())return;for(const s of['x1','x2'])if(A.eq[s]){P.inv.push(A.eq[s]);delete A.eq[s]}};
+A8.drop=function(){const A=abInit();if(!A||!A.eq)return;const x=abXA();for(const[s,h]of[['x1',x.l],['x2',x.r]])if(!h&&A.eq[s]){P.inv.push(A.eq[s]);delete A.eq[s]}};
 {const _g=abGraft,_u=abUngraft;abGraft=window.abGraft=function(){const r=_g.apply(this,arguments);A8.drop();return r};abUngraft=window.abUngraft=function(){const r=_u.apply(this,arguments);A8.drop();try{saveGame()}catch(e){}return r}}
 /* what he is wearing, place by place; anything without a pack falls back to his own */
 A8.parts=function(gr){const o={};for(const s in A8.DEF){const k=gr&&gr[s];o[s]=k&&A8.has(s,k)?k:A8.DEF[s]}if(window.ABHTEST)for(const k of ABHTEST){const G=GRAFT[k];if(G&&A8.has(G.s,k))o[G.s]=k}return o};
 A8.noHand=function(){if(!A8.has('hide','plain'))return false;return!!A8.NOH[A8.parts((abInit()||{}).gr).arms]};
 {const _o=window.ABHDRAW,FL=new Array(16).fill([.42,.40,.34,4.3]),W1=new Array(16).fill([1,1,1]),ONE=new Array(16).fill(1);
-window.ABHDRAW=function(o,Bm){if(o.cre||!A8.has('hide','plain'))return _o.apply(this,arguments);try{const A=abInit()||{},pt=A8.parts(A.gr);if(pt.back=='four'){Bm=Bm.slice();A8.arms(Bm);if(!((A.eq||{}).x1||(A.eq||{}).x2)&&A8.has('back','four0'))pt.back='four0'/* nothing to hold: the hands hang open */}
+window.ABHDRAW=function(o,Bm){if(o.cre||!A8.has('hide','plain'))return _o.apply(this,arguments);try{const A=abInit()||{},pt=A8.parts(A.gr);let XB=null;if(pt.back=='four'){const x=abXA();XB=A8.arms(Bm,x.l||x.r?x:{l:1,r:1});pt.back=null}
  if(window.ABSGO){/* the blueprint's gold highlight: only the picked part, in white */let s=null;if(ABSGO[1])s='head';else for(const q in pt){const G=GRAFT[pt[q]=='four0'?'four':pt[q]];if(G&&ABSGO[G.g]&&G.s==q){s=q;break}}
-  if(s&&pt[s])CHM.skE(CREP_pk('a8_'+s+'_'+pt[s]).hi,Bm,W1,ONE,ONE,1,1,1,0);return}
+  if(XB&&ABSGO[21]){for(const B of XB)CHM.skE(CREP_pk('a8_arms_'+pt.arms).hi,B,W1,ONE,ONE,1,1,1,0);return}if(s&&pt[s])CHM.skE(CREP_pk('a8_'+s+'_'+pt[s]).hi,Bm,W1,ONE,ONE,1,1,1,0);return}
  const c=CHM.K((EC2[abElem()]||['#9aff7a'])[0]),far=CHM.fr().hq<0,arm=(A.eq&&A.eq.main)&&!A8.noHand()&&!A8.OWN[pt.arms];
  for(const s in pt){const k=pt[s];if(!k)continue;const nm='a8_'+s+'_'+k,SG=A8.SG[s]||(A8.SG[s]=new Array(16).fill(1));if(s=='hide')SG[1]=A8.PATCH[pt.back]?0:1;if(s=='arms')SG[2]=arm?0:1;
-  if(!CREDRAW(nm,Bm,c,SG,4.3,far,A8.opt)){const g=CREP_pk(nm);CHM.skE(far?g.lo:g.hi,Bm,FL,SG,ONE,1,1,1,0)}}}
+  if(!CREDRAW(nm,Bm,c,SG,4.3,far,A8.opt)){const g=CREP_pk(nm);CHM.skE(far?g.lo:g.hi,Bm,FL,SG,ONE,1,1,1,0)}}
+ if(XB){const nm='a8_arms_'+pt.arms;for(const B of XB){const SG=new Array(16).fill(1);if(!CREDRAW(nm,B,c,SG,4.3,far,A8.opt)){const g=CREP_pk(nm);CHM.skE(far?g.lo:g.hi,B,FL,SG,ONE,1,1,1,0)}}}}
  catch(e){if(!A8.e){A8.e=1;console.warn('a8',e)}}}}
 /* standing with a weapon in both hands: bring the hands forward, off his belly, as far as his arms reach */
 A8.push=function(J,IK,U,B,two,ws){const O=U([0,0,0]),F=U([0,0,1]),f=[F[0]-O[0],F[1]-O[1],F[2]-O[2]],D=U([0,-1,0]),dn=[D[0]-O[0],D[1]-O[1],D[2]-O[2]],X=U([1,0,0]),x=[X[0]-O[0],X[1]-O[1],X[2]-O[2]];let k=1,L=[];
@@ -25044,6 +25059,24 @@ A8.push=function(J,IK,U,B,two,ws){const O=U([0,0,0]),F=U([0,0,1]),f=[F[0]-O[0],F
 /* 3.15.1: claws and stone fists keep their own hands when they hold a weapon: the haft runs through that grip. Only pincers, blades and hammers stand in for the hand */
 A8.OWN={claws:1,golem:1};
 (function hook(){if(!window.HANDDRAW||!window.COMP3D||!COMP3D.cabom){setTimeout(hook,400);return}const h=HANDDRAW;window.HANDDRAW=function(){if(window.HANDK&&A8.st&&A8.has('hide','plain')&&A8.OWN[A8.parts((abInit()||{}).gr).arms])return true;return h.apply(this,arguments)}})();
+
+/* ---- grafting them one at a time: each takes a Severed Arm and half of what the pair used to ---- */
+Object.assign(GRAFT.four,{n:'Extra Arms',d:'each arm holds one more weapon, +2% damage, +2% speed',m:{hide:15,silk:8}});ABPART.xarm.n='Severed Arm';
+Object.defineProperty(GRAFT.four,'fx',{configurable:true,enumerable:true,get(){const n=abInit()?A8.armN():2;return{dm:.02*n,sp:.02*n}}});
+A8.cost=own=>Math.round((abGraftCost('four')+(own?0:abPartCost('four')))/2);
+A8.can=()=>{const A=abInit(),G=GRAFT.four;for(const m in G.m)if(abHaveM(m)<G.m[m])return false;return P.gold>=A8.cost(((A.parts||{})[G.p]|0)>0)};
+window.abArm=function(sd){const A=abInit(),G=GRAFT.four,x=abXA(),own=((A.parts||{})[G.p]|0)>0;if(x[sd])return;if(!A8.can())return toast('You need the materials and '+A8.cost(own)+' Cinders.');
+ A.parts=A.parts||{};if(own)A.parts[G.p]--;for(const m in G.m){if(typeof kTake=='function')kTake(m,G.m[m]);else P.mats[m]-=G.m[m]}P.gold-=A8.cost(own);
+ A.gr=A.gr||{};A.gr.back='four';A.xa={l:x.l?1:0,r:x.r?1:0};A.xa[sd]=1;if(ABM.pv)delete ABM.pv.back;A8.drop();
+ toast('Sister Morrow sews a '+(sd=='l'?'left':'right')+' arm onto '+compName()+'.');compRefresh();try{saveGame()}catch(e){}abDraw()};
+window.abArmCut=function(sd){const A=abInit(),x=abXA();if(!x[sd])return;A.xa={l:x.l?1:0,r:x.r?1:0};A.xa[sd]=0;if(!A.xa.l&&!A.xa.r){delete A.gr.back;delete A.xa}A8.drop();
+ toast('The arm is cut away. The part does not survive it.');compRefresh();try{saveGame()}catch(e){}abDraw()};
+{const _d=abDraw;abDraw=window.abDraw=function(){const r=_d.apply(this,arguments);try{if(!ABM.on||ABM.tab!='graft'||(ABM.sel||'head')!='back')return r;const box=document.querySelector('#ovc .abom .abgr');if(!box)return r;
+ const card=[...box.querySelectorAll('.kc')].find(c=>{const b=c.querySelector('b');return b&&b.textContent==GRAFT.four.n});if(!card)return r;
+ const A=abInit(),G=GRAFT.four,x=abXA(),have=(A.parts||{})[G.p]|0,both=x.l&&x.r;
+ const need=card.querySelectorAll('small')[1];if(need)need.innerHTML='Each arm: <b>'+ABPART[G.p].n+' ('+have+' held)</b>, '+Object.entries(G.m).map(([m,n])=>`<span class="${abHaveM(m)>=n?'':'no'}">${n} ${MN[m]||m}</span>`).join(', ')+', '+A8.cost(have>0)+'c';
+ const kb=card.querySelector('.kb');if(kb)kb.innerHTML=[['l','Left'],['r','Right']].map(([k,n])=>x[k]?`<span class="ok">${n} grafted</span><button onclick="abArmCut('${k}')">Cut ${n.toLowerCase()}</button>`:`<button class="pri" ${A8.can()?'':'disabled'} onclick="abArm('${k}')">Graft ${n.toLowerCase()} arm</button>`).join(' ');
+ /* the per-arm price above already covers a jarred part */card.querySelectorAll('small').forEach(e=>{if(/in her jars/.test(e.textContent))e.textContent=both?'':'Without a Severed Arm in your bag, Sister Morrow supplies one in the price.'});card.classList.toggle('own',x.l||x.r)}catch(e){console.warn('abarm',e)}return r}}
 
 
 /* ==== mod 99zzm_cdcurve.js ==== */
