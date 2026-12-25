@@ -21608,13 +21608,22 @@ function tlKeepTick(n,dt){const kp=shopKeeperPos(),k=tlKeeper(n);if(k.x==null){k
   let lk=Object.assign({},typeof npcDress=='function'?npcDress(n.lk):n.lk);if(lk.hd=='bare')delete lk.hd;const work=k.st=='work';const ham=work&&k.ham;
   CHM.setF(k.x,0,k.z,54,k.yaw,0,0,null,0);(window.HERO3D||CHM.human)(lk,{mv:k.mv,ph:k.ph,bob:work?Math.sin(t/(ham?110:300))*.012:Math.sin(t/(tk?140:520))*(tk?.02:.012),id:13,t,ws:1,wt:ham?'mace':null,cast:(work&&Math.sin(t/(ham?65:420))>.2)||(tk&&Math.sin(t/400)>.3)?1:0});return true}}}catch(e){}return _nd.apply(this,arguments)};window.NPCDRAW=NPCDRAW}
 /* ---------------- townsfolk ---------------- */
+/* 3.68: the wards are split by retaining walls; the only way between them is up a staircase, so a walker whose goal is in
+   another ward first walks to the foot of the nearest stair, then straight up (or down) the middle of it */
+function tlWard(z){const B=TIERS.B;return z<B[0]-TIERS.RUN/2?0:z<B[1]-TIERS.RUN/2?1:2}
+function tlVia(f,tx,ty){if(!window.TIERS||!TIERS.on||!TIERS.st.length)return null;let on=null;for(const s of TIERS.st)if(Math.abs(f.x-s.x)<s.w/2-8&&f.y>s.z0-34&&f.y<s.z1+34){on=s;break}
+ const to=tlWard(ty);let at=tlWard(f.y);if(on&&f.y>on.z0-6&&f.y<on.z1+6){const lo=TIERS.B.indexOf(on.B);at=to>lo?lo:lo+1}
+ if(at==to)return null;const up=to>at,B=TIERS.B[up?at:at-1];let s=on&&on.B==B?on:null;
+ if(!s){let bd=1e9;for(const q of TIERS.st){if(q.B!=B)continue;const d=Math.abs(f.x-q.x)+Math.abs(tx-q.x);if(d<bd){bd=d;s=q}}}if(!s)return null;
+ const lane=Math.abs(f.x-s.x)<s.w/2-18&&(up?f.y>s.z0-34:f.y<s.z1+34);
+ return lane?[s.x+(f.id%3-1)*s.w*.2,up?s.z1+44:s.z0-44]:[s.x+(f.id%3-1)*s.w*.2,up?s.z0-26:s.z1+26]}
 const TLSK=['#e8c4a0','#d8a880','#c58a62','#a06a48','#7a4e34','#f0d8c0'],TLHR=['#2a1a10','#4a2e1a','#7a4a24','#c8a060','#8a8a8a','#e8e0d0','#3a2418','#a03a1a'],
  TLCL=['#6a4a2a','#4a5a3a','#3a4a6a','#7a3a2a','#5a4a5a','#8a7a5a','#3a5a5a','#6a6a5a','#7a5a3a','#4a3a2a'],TLTR=['#c8a060','#d8d0c0','#8a6a3a','#b03a2a','#4a7a9a','#e0c070'];
 function tlLook(role){const o={sk:tlP(TLSK),hr:tlP(TLHR),cl:tlP(TLCL),cl2:tlP(TLCL),tr:tlP(TLTR),ey:'#3a2a1a',hs:1};
  if(role=='guard'){o.cl='#5a5e66';o.cl2='#3a3e46';o.tr='#c8a040';o.hd='helm';o.cape='#7a2a2a'}
  else{const r=Math.random();if(r<.25)o.hd='hood';else if(r<.35)o.robe=1;if(Math.random()<.3&&role!='child')o.beard=1;if(Math.random()<.3)o.cape=tlP(TLCL)}
  try{return typeof npcDress=='function'?npcDress(o):o}catch(e){return o}}
-function tlFree(x,y,r){try{if(x<60||y<60||x>W-60||y>H-60)return false;for(const o of CPO)if(Math.hypot(o.x-x,o.y-y)<o.r+(r||14))return false;const R_=window.TOWNR||[];for(const q of R_)if(x>q[0]-10&&x<q[2]+10&&y>q[1]-10&&y<q[3]+10)return false;return true}catch(e){return false}}
+function tlFree(x,y,r){try{if(x<60||y<60||x>W-60||y>H-60)return false;if(window.TIERS&&TIERS.on)for(const B of TIERS.B)if(y>B-TIERS.RUN-40&&y<B+40)return false;/* never aim at a wall or a stair */for(const o of CPO)if(Math.hypot(o.x-x,o.y-y)<o.r+(r||14))return false;const R_=window.TOWNR||[];for(const q of R_)if(x>q[0]-10&&x<q[2]+10&&y>q[1]-10&&y<q[3]+10)return false;return true}catch(e){return false}}
 function tlPOI(){const L=[];try{for(const n of (window.CNPALL||CNP)){if(n&&n.x)L.push({x:n.x,y:n.y+56})}}catch(e){}try{L.push({x:FP.x+60,y:FP.y+40},{x:FP.x-60,y:FP.y+40})}catch(e){}try{if(portal)L.push({x:portal.x,y:portal.y+90})}catch(e){}return L.filter(p=>tlFree(p.x,p.y,10))}
 function tlSpot(near,rad){for(let t=0;t<60;t++){const x=near?near.x+tlR(-rad,rad):tlR(80,W-80),y=near?near.y+tlR(-rad,rad):tlR(80,H-80);if(tlFree(x,y,16))return{x,y}}return null}
 function tlBuild(){TWL.folk=[];const P0=tlPOI(),mk=(role,sp,sc)=>{const s=tlSpot(P0.length?tlP(P0):null,140)||tlSpot(null);if(!s)return null;const f={role,x:s.x,y:s.y,r:10,sp,sc:sc||1,lk:tlLook(role),ph:Math.random()*6,yaw:Math.random()*6,mv:0,st:'idle',t:tlR(.5,3),tx:s.x,ty:s.y,said:-99,id:TWL.folk.length};TWL.folk.push(f);return f};
@@ -21634,7 +21643,7 @@ function tlFolkTick(dt){const key=(typeof townTh=='function'?JSON.stringify(town
   if(f.role=='chat'&&f.home){if(f.st!='go'&&Math.hypot(f.x-f.home.x,f.y-f.home.y)>6){f.tx=f.home.x;f.ty=f.home.y;f.st='go'}
    if(f.st=='idle'&&f.mate){f.yaw=Math.atan2(f.mate.x-f.x,f.mate.y-f.y);f.t-=dt;if(f.t<=0){f.t=tlR(3,7);if(pd<600&&Math.random()<.6)tlSay(f,tlP(TLCHAT),3.6);f.gest=1.2}}}
   else if(f.st=='idle'){f.t-=dt;f.mv=0;if(f.t<=0){let t_=null;if(f.role=='guard'&&f.route&&f.route.length){f.ri=(f.ri+1)%f.route.length;t_=f.route[f.ri]}else if(f.role=='child'){const o=tlP(TWL.folk);t_=tlSpot(o,80)}else t_=Math.random()<.65&&P0.length?tlSpot(tlP(P0),60):tlSpot(null);if(t_){f.tx=t_.x;f.ty=t_.y;f.st='go'}else f.t=1}}
-  if(f.st=='go'){let tx=f.tx,ty=f.ty;try{const a=steer(f,tx,ty,dt);tx=a[0];ty=a[1]}catch(e){}
+  if(f.st=='go'){let tx=f.tx,ty=f.ty;const via=tlVia(f,tx,ty);if(via){tx=via[0];ty=via[1]}else try{const a=steer(f,tx,ty,dt);tx=a[0];ty=a[1]}catch(e){}
    /* step round the hero */
    if(pd<36){const ax=f.x-P.x,ay=f.y-P.y,l=pd||1;tx=f.x+ax/l*30-ay/l*20;ty=f.y+ay/l*30+ax/l*20}
    const dx=tx-f.x,dy=ty-f.y,L=Math.hypot(dx,dy);if(Math.hypot(f.tx-f.x,f.ty-f.y)<8||L<1){f.st='idle';f.t=f.role=='guard'?tlR(2,4):f.role=='child'?tlR(.3,1.5):tlR(2,7);f.mv=0}

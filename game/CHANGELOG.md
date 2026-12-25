@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.68.0
+- The Wizard Hat and Wide Hat are sized to the head, with the brim lifted so your face shows.
+- Face scars are redone as thin healed cuts.
+- Townsfolk use the staircases to get between the town's levels instead of catching on the walls.
+- Fixed a patch of skin showing through the shoulder of a shirt.
+
 ## 3.67.0
 - Mage robes, the Archmage Robe and the Mage Coat have their own shapes, for both bodies.
 - Furhide armour: the chest is back, the webbing between hips and arms is gone, and skin no longer breaks through the back.
