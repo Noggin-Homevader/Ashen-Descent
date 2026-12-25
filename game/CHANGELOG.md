@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.67.0
+- Mage robes, the Archmage Robe and the Mage Coat have their own shapes, for both bodies.
+- Furhide armour: the chest is back, the webbing between hips and arms is gone, and skin no longer breaks through the back.
+- The back strap is slimmer and darker, and no empty holders hang from it while your weapon is in hand.
+- A clean-shaven face no longer shows stubble.
+- Beards, brows and hairlines reworked, and skin no longer shows through the back of the shirt.
+
 ## 3.66.0
 - Party members and others in town now see your dyes, chosen looks and hidden helmet.
 
