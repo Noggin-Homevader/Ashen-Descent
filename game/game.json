@@ -13,7 +13,8 @@
       "requiredFiles": [
         "index.html",
         "creatures.js",
-        "creatures2.js"
+        "creatures2.js",
+        "creatures3.js"
       ],
       "preserve": []
     }
