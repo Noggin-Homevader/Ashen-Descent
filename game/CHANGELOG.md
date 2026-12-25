@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.65.0
+- Warrior chest armour has its own shapes, for both bodies:
+  - Battle Tunic: a quilted war coat over a mail hem, with a baldric, war belt, leather shoulders and bracers.
+  - Plate: a keel down the breast, guards at the neck, mail to the thigh and a sword belt.
+  - Furhide: a hide cuirass with a fur mantle, a great belt and a kilt of studded strips.
+
 ## 3.64.0
 - New: the Dyer's Station, in the armory.
   - Appearance: give any armour slot the look of a pattern you have learned, or hide your helmet. Free; your stats stay as they are.

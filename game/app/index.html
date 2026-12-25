@@ -26661,7 +26661,10 @@ window.GEARN=function(o,G,f){HGR.L=[];HGR.hide=[];HGR.skin=[];HGR.hat=0;if(!HGR.
   pm=C(o.pm,K('#8d939a')),cl=C(o.cl,K('#6a5a48')),tr=C(o.tr,K('#b08a3a')),lth=K('#4a3020'),M8=c=>[c[0]*.78,c[1]*.78,c[2]*.79],dye=g=>{const h=g&&g.th||{};return{m:C(h.m,pm),c:C(h.c,cl),l:C(h.l,lth),a:C(h.a,tr),g:C(h.g,C(h.a,tr))}},
   put=(n,d,g)=>HGR.L.push({n,d,g});
  const A=G.Armor,nm=A&&A.nm||'',k=f.plate?'aplate':f.mail?(f.robe?'arobe':f.coat?'acoat':'amail'):f.bare?null:f.robe?'arobe':f.coat?'acoat':A?'aleath':null;
- const sl=k=='arobe'?'arslv':k=='acoat'?'acslv':null;if(sl)HGR.has(sl);if(k&&HGR.has(k+s)&&(!sl||HGR.has(sl))){const d=dye(A);
+ /* 3.65.0 the Warrior's own three chests (cre/warrior.py); other classes keep the shared shapes */
+  const WAR=A&&A.gw=='h'?/Battle Tunic$/.test(nm)?'awgamb':/Furhide$/.test(nm)?'awhide':/Plate$/.test(nm)&&!/Aegis Plate$/.test(nm)?'awplate':null:null,own=WAR&&HGR.has(WAR+s);
+  if(own){const d=dye(A);R.armor=1;o.fur=null;/* the old fur neck roll would sit over the new collars */if(WAR=='awplate'){d.m=pm;d.c=C(A.th.c,cl);const g=[1,2],H=G.Hands&&G.Hands.sh;if(!H||H=='glove'||H=='wrap')g.push(3);put(WAR+s,d,g);HGR.hide=g.length>2?[2,3]:[2]}else{if(WAR=='awgamb'){d.c=cl;d.m=HGR.mix(pm,K('#5a5e66'),.35);HGR.hide=[1,2]}else HGR.hide=[];put(WAR+s,d,null)}}
+  const sl=k=='arobe'?'arslv':k=='acoat'?'acslv':null;if(sl)HGR.has(sl);if(!own&&k&&HGR.has(k+s)&&(!sl||HGR.has(sl))){const d=dye(A);
   if(k=='aplate'){d.m=pm;const g=[1,2],H=G.Hands&&G.Hands.sh;if(!H||H=='glove'||H=='wrap')g.push(3);d.c=C(A&&A.th.c,cl);put(k+s,d,g);R.armor=1;HGR.hide=g.length>2?[2,3]:[2]}
   else{if(k=='amail')d.m=HGR.mix(pm,K('#5a5e66'),.35);else d.c=cl;if(k=='arobe'||k=='acoat')d.l=C(o.sash,d.l);put(k+s,d,null);if(sl)put(sl,d,null);R.armor=1;HGR.hide=k=='amail'||k=='aleath'?(k=='amail'?[1,2]:[]):k=='arobe'?[1,2,3,4]:[1,2,3]}
   if(/Surcoat|Tunic|Mail|Brigandine/.test(nm)&&HGR.has('atab'+s)){const t=dye(A);put('atab'+s,t,null)}}
