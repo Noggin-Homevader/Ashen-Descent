@@ -2,6 +2,9 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.66.0
+- Party members and others in town now see your dyes, chosen looks and hidden helmet.
+
 ## 3.65.0
 - Warrior chest armour has its own shapes, for both bodies:
   - Battle Tunic: a quilted war coat over a mail hem, with a baldric, war belt, leather shoulders and bracers.
