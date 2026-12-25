@@ -26694,10 +26694,10 @@ window.GEARN=function(o,G,f){HGR.L=[];HGR.hide=[];HGR.skin=[];HGR.open=0;HGR.cov
  /* the head */
  {const H=G.Helm,hd=o.hd,hv=o.hv||'',d=dye(H),nm_=H&&H.nm||'',th=H&&H.th||{},v=H?H.v|0:9;let n=null;const add=[];d.m=C(o.hm,C(th.m,K('#b5bec7')));d.a=C(th.a,C(o.trim,tr));const hc=C(o.hcl,cl);
   if(hd=='helm'){if(!/Dragon|Drake|Wyrm/.test(nm_)){n=hv=='great'?'aegreat':hv=='sallet'?'aesallet':'aeopen';if(hv=='horn'||th.spk)add.push('aehorns');if(o.wings||v==3&&!th.spk&&hv!='horn')add.push('aewings');else if(v<=1&&!th.spk&&hv!='horn')add.push('aecrest')}}
-  else if(hd=='rhood')n=hv=='cowl'?'aecowl':'aehood';else if(hd=='hoodface')n=hv=='cap'?'aecap':hv=='antler'?null:'aemask';else if(hd=='plague')n='aeplague';else if(hd=='hat')n=hv=='point'?'aepoint':hv=='wide'?'aewide':null;else if(hd=='circ'){n=hv=='gem'?'aecirc':hv=='laurel'?'aelaurel':H?'aebone':null;/* some do not touch the head at all */if(H&&(/Halo|Orbit|Astral|Aureole|Nimbus|Float/.test(nm_)||v%5==3||(H.r|0)>=3&&v%5>1))n=hv=='gem'?(v%2?'aefshard':'aefrune'):hv=='laurel'?'aefrune':'aefcrown'}
+  else if(hd=='rhood')n=hv=='cowl'?'aecowl':/^m(point|half|star)$/.test(hv)?'ae'+hv:'aehood';else if(hd=='hoodface')n=hv=='cap'?'aecap':hv=='antler'?null:'aemask';else if(hd=='plague')n='aeplague';else if(hd=='hat')n=hv=='point'?'aepoint':hv=='wide'?'aewide':null;else if(hd=='circ'){n=hv=='gem'?'aecirc':hv=='laurel'?'aelaurel':H?'aebone':null;/* some do not touch the head at all */if(H&&(/Halo|Orbit|Astral|Aureole|Nimbus|Float/.test(nm_)||v%5==3||(H.r|0)>=3&&v%5>1))n=hv=='gem'?(v%2?'aefshard':'aefrune'):hv=='laurel'?'aefrune':'aefcrown'}
   /* animal hides (cre/pelt.py): the beast's own head, ears and forelegs, in its own colours; it takes the place of a plain mantle */
   const PH=o.hd=='pelt'?hv:o.hd=='hoodface'&&hv=='antler'?'stag':null;if(PH&&HGR.has('aep'+PH)){put('aep'+PH,d,null);R.helm=1;R.pelt=1;HGR.L=HGR.L.filter(e=>e.n!='asmantle')}
-  if(n&&HGR.has(n)){if(n=='aelaurel')d.c=th.mot||th.gem?d.a:C(th.pat?'#6aa888':'#5f9a3a',d.c);else if(hd!='helm'&&hd!='circ')d.c=hc;if(n=='aewide'){d.l=hc;d.c=d.a}if(n=='aeplague')d.l=K(hv=='bone'?'#d8ccb0':hv=='brass'?'#b08a3a':'#4a3a28');if(n=='aemask')d.l=HGR.mix(hc,K('#2a2018'),.55);if(n=='aecowl')d.l=HGR.mix(hc,K('#1a1420'),.4);if(o.ey&&!th.g&&hd=='plague')d.g=C(o.ey,d.g);if(add[0]=='aecrest')d.c=C(o.plume,C(th.c,K('#a03020')));put(n,d,/^ae(hood|cowl|mask|plague)$/.test(n)&&(R.shoulder&&/mantle|shawl/.test(G.Shoulder.sh))?[1]:null);for(const q of add)if(HGR.has(q))put(q,d,null);R.helm=1;HGR.hat=hd=='hat'||n=='aecap'||n=='aeopen'}}
+  if(n&&HGR.has(n)){if(n=='aelaurel')d.c=th.mot||th.gem?d.a:C(th.pat?'#6aa888':'#5f9a3a',d.c);else if(hd!='helm'&&hd!='circ')d.c=hc;if(n=='aewide'){d.l=K('#4a3424');d.c=HGR.mix(hc,K('#2a1c14'),.6);d.a=HGR.mix(d.a,K('#5a4a34'),.55)}else if(n=='aepoint'){d.c=HGR.mix(hc,K('#2a2426'),.66);d.l=K('#4a3424');d.a=HGR.mix(d.a,K('#5a4a34'),.55)}else if(/^aem(point|half|star)$/.test(n)){d.c=HGR.mix(hc,K('#201c24'),.3);d.l=K('#3a2a20');d.a=HGR.mix(d.a,K('#6a5a40'),.35)}if(n=='aeplague')d.l=K(hv=='bone'?'#d8ccb0':hv=='brass'?'#b08a3a':'#4a3a28');if(n=='aemask')d.l=HGR.mix(hc,K('#2a2018'),.55);if(n=='aecowl')d.l=HGR.mix(hc,K('#1a1420'),.4);if(o.ey&&!th.g&&hd=='plague')d.g=C(o.ey,d.g);if(add[0]=='aecrest')d.c=C(o.plume,C(th.c,K('#a03020')));put(n,d,/^ae(hood|cowl|mask|plague|mpoint|mstar)$/.test(n)&&(R.shoulder&&/mantle|shawl/.test(G.Shoulder.sh))?[1]:null);for(const q of add)if(HGR.has(q))put(q,d,null);R.helm=1;HGR.hat=hd=='hat'||n=='aecap'||n=='aeopen'}}
  for(const e of HGR.L){const g=e.n.slice(0,2)=='as'?G.Shoulder:e.n.slice(0,2)=='al'?G.Legs:null;/* a mantle of hide or cloth, breeches and skirts of whatever they are cut from */
   if(g&&(e.n=='asmantle'||e.n=='assmantle')&&g.gw!='c')e.d.c=e.d.l}
  return R};
@@ -26718,6 +26718,13 @@ window.FLOATB=function(n,Bm){const T=performance.now()/1000,H=Bm[1],k={aefshard:
 /* 3.53.0 a bare chest is a choice, bare hips are not: bare-chested heroes wear dark hide breeches, whatever their theme
    would dye them (a red-brown read as skin) */
 {const l=lookOf;lookOf=window.lookOf=function(){const r=l.apply(this,arguments);if(r&&r.o&&r.o.bare)r.o.lg='#2b2a26';return r}}
+
+/* 3.69.0 the Mage's three tall hats are now hoods; items found before keep their place and take the new name */
+{const NEW=[['Crooked Hat','Pointed Hood',{hd:'rhood',hv:'mpoint',hcl:'#3a2e5a',trim:'#b09050'}],['Magister Cap','Magister Hood',{hd:'rhood',hv:'mhalf',hcl:'#6a2430',trim:'#c0a058'}],['Starcaller Hat','Starcaller Cowl',{hd:'rhood',hv:'mstar',hcl:'#1e2a58',trim:'#b8c0d0'}]];
+ for(const [a,b,o] of NEW){const i=HELN.Mage.indexOf(a);if(i>=0){HELN.Mage[i]=b;HEL.Mage[i]=o}}
+ const l=lookOf;lookOf=window.lookOf=function(cls,eq){const H=eq&&eq.Helm;if(cls=='Mage'&&H&&H.n)for(const [a,b] of NEW)if(String(H.n).endsWith(a))H.n=String(H.n).slice(0,-a.length)+b;return l.apply(this,arguments)};
+ /* the Necromancer's Frost Hood wore a wizard's hat; it is a hood now */
+ const i=HELN.Necromancer.indexOf('Frost Hood');if(i>=0)HEL.Necromancer[i]={hd:'rhood',hv:'mpoint',hcl:'#3a4a5a',paint:1,ey:'#9fe8ff'}}
 
 
 /* ==== mod 99zzzp_ashk.js ==== */
