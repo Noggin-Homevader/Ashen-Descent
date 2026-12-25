@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.62.0
+- Weapons sit properly in the fist: swords, daggers, greatswords, wands, maces and axes are held by the grip, not at the crossguard.
+- Two daggers: both held point-up toward the foe, with a matching off-hand slash.
+- The armour you wear is what shows: a specialization no longer strips it (a Berserker in Plate wears plate; a Guardian in cloth wears cloth).
+
 ## 3.61.0
 - Bows at the ready: held low in front and canted, the drawing hand on the string with an arrow nocked, instead of hanging at your side.
 - Goblin, orc and skeleton guards now show the shields they carry.

@@ -2007,7 +2007,7 @@ Plaguebearer:{o:{tw:1.22,cloak:'#3a501a',ey:'#ff8a3a',sash:'#7a4a24',coat:1},mx:
 Spiritcaller:{o:{cape:'#2a6a58',hem:'#9be39b',stole:'#bff0d6',mant:'#3fa388',book:'#4a7a2a',bell:'#2a6a58',gem:'#9be39b',ps:0},h:{hd:'hoodface',hv:'antler',hcl:'#3fa388',trim:'#9be39b',beard:0},mx:.85},'Stonemender':{o:{cape:'#2a6a58',hem:'#9be39b',stole:'#bff0d6',mant:'#3fa388',book:'#4a7a2a',bell:'#2a6a58',gem:'#9be39b',ps:0},h:{hd:'hoodface',hv:'antler',hcl:'#3fa388',trim:'#9be39b',beard:0},mx:.85},
 Warchanter:{o:{cape:'#6a2a1a',hem:'#ffb347',stole:'#c8603a',mant:'#8a3a22',book:'#6a2a1a',bell:'#6a2a1a',gem:'#ffee55',ps:0},h:{hd:'hoodface',hv:'antler',hcl:'#8a3a22',trim:'#ffb347',beard:0},mx:.85},'Earthshaker':{o:{cape:'#6a2a1a',hem:'#ffb347',stole:'#c8603a',mant:'#8a3a22',book:'#6a2a1a',bell:'#6a2a1a',gem:'#ffee55',ps:0},h:{hd:'hoodface',hv:'antler',hcl:'#8a3a22',trim:'#ffb347',beard:0},mx:.85},'Stormwall':{o:{cape:'#6a2a1a',hem:'#ffb347',stole:'#c8603a',mant:'#8a3a22',book:'#6a2a1a',bell:'#6a2a1a',gem:'#ffee55',ps:0},h:{hd:'hoodface',hv:'antler',hcl:'#8a3a22',trim:'#ffb347',beard:0},mx:.85}};
 function subLook(o,cls,sn,eq){if(cls=='Mage'||cls=='Shaman'){o.mg=1;if(!o.hem)o.hem=o.tr||'#e0b030';if(!o.book)o.book='#7a2a2a'}if(sn===undefined)sn=(typeof P!='undefined'&&P&&P.cls==cls&&P.sub)?P.sub.n:null;const u=sn&&(SUB[cls]||[]).find(q=>q.n==sn),d=u&&SBX[sn];if(!d)return;if(d.h){if(eq){const q={};if(d.h.hr)q.hr=d.h.hr;if(d.h.ey)q.ey=d.h.ey;if(d.h.beard!==undefined&&!eq.Helm){q.beard=d.h.beard;if(d.h.bdc)q.bdc=d.h.bdc}Object.assign(o,q)}else Object.assign(o,d.h)}const p=u.pal||{};
-const a=p.a,b=p.b,c=p.c;o.cl=mx(o.cl,a,d.mx);o.cl2=mx(o.cl2||o.cl,b,d.mx);if(o.hcl)o.hcl=mx(o.hcl,a,d.mx*.9);if(!o.sash)o.sash=c;if(!o.pm||o.pm=='#8d939a')o.pm=mx(o.pm||'#8d939a',a,.25);Object.assign(o,d.o);if(d.o.cape)o.cape=mx(d.o.cape,a,.25);o.sg=sn;o.sgc=[a,b,c,p.X]}
+const a=p.a,b=p.b,c=p.c;o.cl=mx(o.cl,a,d.mx);o.cl2=mx(o.cl2||o.cl,b,d.mx);if(o.hcl)o.hcl=mx(o.hcl,a,d.mx*.9);if(!o.sash)o.sash=c;if(!o.pm||o.pm=='#8d939a')o.pm=mx(o.pm||'#8d939a',a,.25);{const w=Object.assign({},d.o);if(eq&&eq.Armor)for(const k of['bare','plate','ps','coll','slv','studs'])delete w[k];Object.assign(o,w)}if(d.o.cape)o.cape=mx(d.o.cape,a,.25);o.sg=sn;o.sgc=[a,b,c,p.X]}
 const orbit=(P,K,n,r,y,t,sp,sz,col,em)=>{for(let i=0;i<n;i++){const a=t/sp+i*6.283/n;P(Math.cos(a)*r,y+Math.sin(t/300+i*2)*.03,Math.sin(a)*r,sz,sz,sz,K(col),{em:em??1,lo:1,az:a,ax:a*.7})}};
 const rise=(P,K,n,x,y,z,t,h,sz,col,sp)=>{for(let i=0;i<n;i++){const u=((t/(sp||900)+i/n)%1);P(x+Math.sin(t/260+i*2.1)*.07,y+u*h,z+Math.cos(t/310+i*1.7)*.05,sz*(1-u*.6),sz*(1-u*.6),sz*(1-u*.6),K(col),{em:1,lo:1})}};
 
@@ -6244,15 +6244,15 @@ if(PNTD&&window.CAPEDRW&&HGR.on&&HGR.has('acape')){const C9=[U([0,.8,-.105*B])],
   const DUAL=!!(wt&&(wt=='dagger'||wt=='sword'||((wt=='axe'||wt=='mace')&&st.off&&st.off.dwt))&&st.off&&st.off.ot=='dagger'&&!st.bow),DGD=DUAL||(wt=='dagger'&&!st.off&&!o.shield);let DPZ=null;
   if(DGD){const s=ws||1,os_=-s,sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x),bump=(p,a_,b_,c_)=>p<a_||p>c_?0:p<b_?sm((p-a_)/(b_-a_)):1-sm((p-b_)/(c_-b_)),br=Math.sin(t*2.1+id)*.006,bob=Math.sin(ph*2)*mv*.012;
    const p=a&&a.p!=null?a.p:null,sw2=(a&&a.alt)?1:0,pA=p==null?-1:sw2?(p<.5?p+.5:p-.5):p;
-   const mG=[s*.135*B,.685+br+bob,.25],oG=[os_*.07*B,.775+br*1.3+bob,.2];
-   let mT=mG,oT=oG,mAx=1.25,mAz=-s*.2,oAx=Math.PI-.5,oAz=os_*.55;
+   const mG=[s*.135*B,.685+br+bob,.25],oG=[os_*.11*B,.69+br*1.3+bob,.19];
+   let mT=mG,oT=oG,mAx=1.25,mAz=-s*.2,oAx=1.25,oAz=-os_*.2;
    if(pA>=0){/* main: wind back, drive a straight thrust, recover */const e1=bump(pA,.1,.3,.5),w1=bump(pA,0,.08,.18);
     mT=[mG[0]+s*.03*B*w1-s*.095*B*e1,mG[1]+.07*e1,mG[2]-.07*w1+.23*e1];mAx=1.25+.3*e1;mAz=-s*.2+s*.14*e1;
     /* off: lift high and outside, then a backhand reverse-grip slash down across the body */
     const up=bump(pA,.3,.52,.62),q=pA<.52?0:sm((pA-.52)/.22),back=pA>.74?sm((pA-.74)/.26):0,sl=q*(1-back);
     const W0=[os_*.17*B,.87,.13],W1=[-os_*.03*B,.63,.37];
     oT=[oG[0]+(W0[0]-oG[0])*up+(W1[0]-oG[0])*sl,oG[1]+(W0[1]-oG[1])*up+(W1[1]-oG[1])*sl,oG[2]+(W0[2]-oG[2])*up+(W1[2]-oG[2])*sl];
-    oAx=Math.PI-.5+.5*up-.2*sl;oAz=os_*.55+os_*.25*up-os_*1.4*sl}
+    oAx=1.25-.9*up+1.0*sl;oAz=-os_*.2+os_*.5*up-os_*.9*sl}
    if(DUAL&&st.off.dwt&&(st.off.dwt!='dagger'||wt=='axe'||wt=='mace')){/* two real weapons: each hand holds its own, at different heights, and they strike in turn.
      A sword leads high with the point raised toward the foe (main) or waits low across the body to parry (off); an axe or mace
      is held low at the hip with its head up, ready to chop. */
@@ -6549,8 +6549,8 @@ if(PNTD&&window.CAPEDRW&&HGR.on&&HGR.has('acape')){const C9=[U([0,.8,-.105*B])],
   /* ---- weapon and off-hand, scaled to the new frame ---- */if(o.abh&&!o.nw)CHM.skip(0);
   try{STFSUB=o.sg;WTHM=st.wth||'f'}catch(_){}
   const WK=.66;
-  {const sb=shd>=.5&&st.off&&st.off.ot=='shield',wb_=shd>=.5&&AN&&!AN.hip;CAPEF(sb||wb_?(wb_?-.14:-.125):null,-1,sb&&!wb_?.92:2)}WGRIP=null;window.G2SH=(KIND=='2h'&&(wt=='axe'||wt=='mace')&&wOn&&wOn!='away'&&shd<.5)?-.095:0;if(st.wt&&handW){WSTANCE=wst;WABS=(wOn=='away'||shd>=.5)?{ax:AN.ax,az:AN.az,tw:AN.tw||0}:wabs;window.WAVG=shd<=0&&st.off&&st.off.ot=='shield'&&!offAway&&handO&&HUL.arms[handO[3]]&&window.SHGEO?SHGEO(HUL.arms[handO[3]],st.off.ob,B,U):null;try{CHM.weapon(st.wt,st.wc,handW,a&&!WABS?a.sw:0,a&&(!WABS||st.bow&&shd<.5)?a.wa:null,ws,st.wtr,st.wb,st.wgc)}finally{WSTANCE=null;WABS=null;window.SPSH=0;window.G2SH=0}}
-  let WG2=null;if(DUAL&&DPZ&&handO&&!offAway&&shd<=0){const G1=WGRIP;WABS=DPZ.o;try{CHM.weapon(st.off.dwt||'dagger',st.off.mc||'#aab4be',[handO[0],handO[1],handO[2]],0,null,-ws,st.off.tr||0,st.off.dwb||(/Dirk/.test(st.off.ob||'')?'Dagger|S:3':'Stiletto|S:1'),st.off.gc)}finally{WABS=null}WG2=WGRIP;WGRIP=G1}
+  {const sb=shd>=.5&&st.off&&st.off.ot=='shield',wb_=shd>=.5&&AN&&!AN.hip;CAPEF(sb||wb_?(wb_?-.14:-.125):null,-1,sb&&!wb_?.92:2)}WGRIP=null;window.G2SH=(KIND=='2h'&&(wt=='axe'||wt=='mace')&&wOn&&wOn!='away'&&shd<.5)?-.095:0;if(st.wt&&handW){WSTANCE=wst;WABS=(wOn=='away'||shd>=.5)?{ax:AN.ax,az:AN.az,tw:AN.tw||0}:wabs;window.WAVG=shd<=0&&st.off&&st.off.ot=='shield'&&!offAway&&handO&&HUL.arms[handO[3]]&&window.SHGEO?SHGEO(HUL.arms[handO[3]],st.off.ob,B,U):null;window.GRIN=wOn!='away'&&shd<.5;try{CHM.weapon(st.wt,st.wc,handW,a&&!WABS?a.sw:0,a&&(!WABS||st.bow&&shd<.5)?a.wa:null,ws,st.wtr,st.wb,st.wgc)}finally{WSTANCE=null;WABS=null;window.SPSH=0;window.G2SH=0;window.GRIN=0}}
+  let WG2=null;if(DUAL&&DPZ&&handO&&!offAway&&shd<=0){const G1=WGRIP;WABS=DPZ.o;window.GRIN=1;try{CHM.weapon(st.off.dwt||'dagger',st.off.mc||'#aab4be',[handO[0],handO[1],handO[2]],0,null,-ws,st.off.tr||0,st.off.dwb||(/Dirk/.test(st.off.ob||'')?'Dagger|S:3':'Stiletto|S:1'),st.off.gc)}finally{WABS=null;window.GRIN=0}WG2=WGRIP;WGRIP=G1}
   if(BRD&&BRD.k>.8){const n=BRD.nock,f=BRD.fw,P_=d=>add(n,mul(f,d));LF([{c:P_(-.012),rx:.0038,rz:.0038},{c:P_(.37),rx:.0038,rz:.0038}],kc('#a07c4e'),{seg:5});LF([{c:P_(.365),rx:.009,rz:.004},{c:P_(.415),rx:.001,rz:.001}],kc('#aab4be'),{seg:4});for(const o_ of[[0,.014],[.012,-.007],[-.012,-.007]]){const q=(d,m)=>add(P_(d),[o_[0]*m,o_[1]*m,0]);LF([{c:q(.0,.9),rx:.0016,rz:.008},{c:q(.055,.25),rx:.0016,rz:.002}],kc('#d8d0c0'),{seg:4})}}
   /* hands that hold the weapon close round its haft */
   for(const[Wr,Hd,sd,hc,met]of HDEF){const G_=WG2&&sd!=ws?WG2:WGRIP;let done=false;if(G_){const ga=G_.a,t=(Hd[0]-G_.o[0])*ga[0]+(Hd[1]-G_.o[1])*ga[1]+(Hd[2]-G_.o[2])*ga[2],Cp=add(G_.o,mul(ga,t)),dd=Math.hypot(Hd[0]-Cp[0],Hd[1]-Cp[1],Hd[2]-Cp[2]);if(XBO){const q=XBU(ga,sd),tr=sd==ws,C_=[0,1,2].map(i=>G_.o[i]+ga[i]*(tr?0:.17)+q.u[i]*(tr?-.03:-.022)),k_=tr?.55:.1,m_=[0,1,2].map(i=>q.c[i]+q.u[i]*k_),l_=Math.hypot(m_[0],m_[1],m_[2]);window.HUDIR=m_.map(v=>v/l_);try{if(tr&&window.XBGRIP)XBGRIP({G:G_,ga,q,LF,kc,Wr,Hd,sd,hc,met,H5:HAND5G,B});else HAND5G(Wr,Hd,sd,hc,met,C_,ga,tr?.0138:.0169)}finally{window.HUDIR=null}done=true}else if(dd<.08){HAND5G(Wr,Hd,sd,hc,met,Cp,ga,G_.r);done=true}}if(!done)HAND5(Wr,Hd,sd,hc,true,met)}
@@ -27114,6 +27114,14 @@ window.HARNESS=function(q){try{const{U,B,LF,PP,ws:s,ANW,ax_,XA_,SHC,o,G,wt,SK,kc
   /* a short strap from the belt to each end of the plate */
   const e0=pc(t);let bi=0,bd2=1e9;for(let i=0;i<N;i++){if(Math.sin(i/N*6.28319)>-.1)continue;const z=at(i,.006),d=(z[0]-e0[0])**2+(z[1]-e0[1])**2+(z[2]-e0[2])**2;if(d<bd2){bd2=d;bi=i}}const z=at(bi,.0085);if(bd2>.0006){const dir=nz(ad(z,[e0,-1])),wv=nz(cr(dir,back));LF([{c:e0,rx:.0105,rz:.0028,x:wv},{c:ad(ad(z,[e0,1]).map(v=>v/2),[back,-.004]),rx:.0105,rz:.0028,x:wv},{c:z,rx:.0105,rz:.0028,x:wv}],le,{seg:6});PP(z[0],z[1],z[2],.0050,.0050,.0044,mt,{lo:1})}}
  return true}catch(e){if(!window.HNERR){window.HNERR=String(e&&e.stack||e);console.warn('harness',e)}return false}}}
+
+
+/* ==== mod 99zzzu_grip.js ==== */
+/* ================= 3.62.0 HELD BY THE GRIP =================
+   Every weapon shape has its own origin, and on blades it sits at the crossguard, so the fist rode the guard with the handle
+   sticking out behind it. In hand, each is slid along itself until the fist is on the middle of the grip. */
+{const _wp=WPOSEOF,GR={sword:.052,dagger:.05,greatsword:.052,wand:.045,mace:.034,axe:.024};
+WPOSEOF=function(wt){const r=_wp.apply(this,arguments);try{const k=window.GRIN&&GR[wt];if(k){const A=WAXIS(r.ax,r.az);r.o=[r.o[0]+A[0]*k,r.o[1]+A[1]*k,r.o[2]+A[2]*k]}}catch(e){}return r}}
 
 
 /* ==== mod 99zzzu_town.js ==== */
