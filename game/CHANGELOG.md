@@ -2,6 +2,13 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.60.0
+Weapon handling, first batch: the two-handed weapons.
+- Two-handed axes and war hammers: both hands are on the haft, the lower at the grip end.
+- Spear: rear hand at the hip, lead hand forward, point toward the foe instead of across your face.
+- Scythe: held in both hands. Greatsword: guard lowered to the waist with the point toward the foe.
+- Arms raised overhead no longer fold the forearm and gauntlet downward.
+
 ## 3.59.0
 - Warriors: the skin and mail no longer stretch from the side to the arm. The bare chest and the mail shirt now have arms that move freely of the body.
 
