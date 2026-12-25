@@ -2113,7 +2113,7 @@ cv.width=ow;cv.height=oh;R3.setEnvO(e0);try{fit()}catch(e){}try{if(!GAL.on&&P)dr
 const SBST={Berserker:2,'Skald':2,Guardian:1,'Ironclad':1,'Red Mage':2,'Green Mage':0,'Black Mage':0,'Spellblade':0,'White Mage':1,'Tidebinder':1,Assassin:0,Trickster:2,'Hexweaver':2,'Duskwarden':2,Crusader:1,'Inquisitor':1,Warden:2,'Hearthkeeper':2,Hunter:2,'Beastwarden':2,Stormcaller:0,'Windwalker':0,Lich:1,Plaguebearer:2,Soulbinder:1,'Rimeseer':1};
 const VCOS={};function vEqFor(cls,sn,eq){const k=cls+'|'+sn,cos=VCOS[k]||(VCOS[k]=gEq(cls,1,true)[SBST[sn]||0]),r=Object.assign({},eq);for(const sl of['Armor','Helm','Shoulder','Hands','Legs','Feet','Offhand'])if(!r[sl]&&cos[sl])r[sl]=cos[sl];if(!r.Weapon&&cos.Weapon)r.Weapon=cos.Weapon;return r}
 const clsPort=(c,i)=>{const sn=SUB[c][i||0].n;return portrait('c2:'+c+':'+sn,c,vEqFor(c,sn,{}),sn)};
-const eqSig=()=>Object.keys(P.eq).sort().map(k=>k+P.eq[k].n+P.eq[k].r+(P.eq[k].sty||0)).join('|');
+const eqSig=()=>JSON.stringify(P.wd||0)+Object.keys(P.eq).sort().map(k=>k+P.eq[k].n+P.eq[k].r+(P.eq[k].sty||0)).join('|');
 const myPort=()=>portrait('p:'+P.cls+(P.sub?P.sub.n:'')+eqSig(),P.cls,P.eq,P.sub?P.sub.n:null);
 
 /*NEW SKILLS + TREES*/
@@ -27494,6 +27494,91 @@ const css=document.createElement('style');css.textContent='.vial{flex:none;width
  for(const ev of['keydown','keyup','keypress'])el.addEventListener(ev,e=>{e.stopPropagation();if(ev=='keydown'&&e.key=='Escape')C.close()});
  for(const ev of['mousedown','wheel','touchstart'])el.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
 }
+
+
+/* ==== mod 99zzzv_dyer.js ==== */
+/* ================= 3.64.0 THE DYER'S STATION =================
+   In the armory. APPEARANCE: each armour slot may wear the look of any pattern the hero has learned; the piece underneath,
+   its stats and its name are untouched. DYE: each piece may be recoloured. Either can be taken off again, or both.
+   Kept on the hero as P.wd = {ap:{slot:sty}, dye:{slot:key}, noHelm}. */
+var WD={on:false,tab:'ap',sl:'Armor',yaw:.5,
+ SL:['Armor','Helm','Shoulder','Hands','Legs','Feet','Cape'],AP:['Armor','Helm','Shoulder','Hands','Legs','Feet'],
+ C:{crimson:['Crimson','#9c1f24'],rust:['Rust','#a9501f'],amber:['Amber','#c88a1c'],gold:['Old Gold','#b59a3c'],moss:['Moss','#5f7a2c'],forest:['Forest','#1f5a36'],teal:['Teal','#1d6e6c'],azure:['Azure','#2d6fb4'],
+  navy:['Navy','#1f2f66'],violet:['Violet','#55348c'],plum:['Plum','#7a2a58'],rose:['Rose','#b45a70'],brown:['Umber','#5a3c24'],ivory:['Ivory','#ddd3bc'],steel:['Ash Grey','#7c8088'],black:['Pitch','#24222a']},
+ get(){const w=P.wd=P.wd||{};w.ap=w.ap||{};w.dye=w.dye||{};return w},
+ price:()=>Math.round((60+6*Math.max(1,P.lv||1))/5)*5,
+ /* the item a slot shows when it wears another pattern: same theme and rarity, the pattern's shape and name */
+ as(it,sl,sty){const p=patList(sl).find(o=>o.sty===sty);if(!p)return it;const w=String(it.n||'').split(' ')[0];return Object.assign({},it,{n:(typeof GTH!='undefined'&&GTH[w]?w+' ':'')+p.n,sty:p.sty})},
+ learned:sl=>patList(sl).filter(p=>patKnown(sl,p.id))};
+
+{const _l=lookOf;lookOf=window.lookOf=function(cls,eq,sn){
+ const w=typeof P!='undefined'&&P&&P.wd;if(!w||!eq||cls!=P.cls||!P.eq)return _l.apply(this,arguments);
+ /* only the hero's own pieces: shop stands, other players and the class screen keep their own */
+ const mine=WD.SL.filter(s=>eq[s]&&eq[s]===P.eq[s]);if(!mine.length)return _l.apply(this,arguments);
+ const own=eq===P.eq,use=own?eq:Object.assign({},eq),keep={};let r;
+ try{for(const s of mine){const sty=(w.ap||{})[s];if(sty!==undefined){keep[s]=use[s];use[s]=WD.as(use[s],s,sty)}}
+  r=_l.call(this,cls,use,sn)}finally{if(own)for(const s in keep)eq[s]=keep[s]}
+ try{const o=r.o,dye={};for(const s of mine){const k=(w.dye||{})[s];if(k&&WD.C[k])dye[s]=WD.C[k][1]}o.wdye=dye;
+  if(dye.Armor){const c=dye.Armor;if(!o.bare)o.cl=c;o.cl2=mx(c,'#000000',.4);o.pm=mx(o.pm||'#8d939a',c,.55);if(o.mail)o.mail=mx(o.mail,c,.5)}
+  if(dye.Helm){o.hm=mx(o.hm||'#8d939a',dye.Helm,.55);o.hcl=dye.Helm}
+  if(dye.Shoulder)o.pad=dye.Shoulder;if(dye.Hands)o.glm=dye.Hands;if(dye.Legs)o.lg=dye.Legs;if(dye.Feet)o.bt=dye.Feet;
+  if(dye.Cape){if(o.cape)o.cape=dye.Cape;if(o.cloak)o.cloak=dye.Cape}
+  if(w.noHelm&&mine.includes('Helm')){o.hd='bare';o.ani=0;delete o.hv;delete o.ey}}catch(e){console.warn('dyer',e)}
+ return r}}
+
+/* the sculpted pieces take the dye too */
+(function hook(){if(!window.GEARN){setTimeout(hook,300);return}const g=window.GEARN;window.GEARN=GEARN=function(o,G,f){const R=g.apply(this,arguments);try{const d=o.wdye;if(d&&R)for(const e of HGR.L){const n=e.n,
+ s=/^ae/.test(n)?'Helm':/^as(?!lv)/.test(n)?'Shoulder':/^ah/.test(n)?'Hands':/^al(?!eath)/.test(n)?'Legs':/^af/.test(n)?'Feet':'Armor';if(!d[s]||!e.d)continue;const c=CHM.K(d[s]);
+ e.d=Object.assign({},e.d,{m:HGR.mix(e.d.m,c,.62),c,l:HGR.mix(c,[0,0,0],.45)})}}catch(x){console.warn('dyer gear',x)}return R}})();
+
+/* ---- the window ---- */
+function wdOpen(){cmInit();WD.on=true;wdDraw();$('ov').hidden=false;try{AUD.ui()}catch(e){}}
+function wdSave(){try{saveGame(true)}catch(e){}wdDraw()}
+window.wdTab=t=>{WD.tab=t;if(t=='ap'&&!WD.AP.includes(WD.sl))WD.sl='Armor';wdDraw()};
+window.wdSlot=s=>{WD.sl=s;wdDraw()};
+window.wdTurn=d=>{WD.yaw+=d*.7854;wdPaint()};
+window.wdLook=v=>{const w=WD.get();if(v===null)delete w.ap[WD.sl];else w.ap[WD.sl]=v;if(WD.sl=='Helm')delete w.noHelm;wdSave()};
+window.wdHide=()=>{const w=WD.get();w.noHelm=!w.noHelm;wdSave()};
+window.wdDye=k=>{const w=WD.get();if(k===null){delete w.dye[WD.sl];return wdSave()}if(w.dye[WD.sl]==k)return;const c=WD.price();if(P.gold<c)return toast('Not enough Cinders');P.gold-=c;w.dye[WD.sl]=k;wdSave()};
+window.wdRevert=what=>{const w=WD.get();if(what!='dye'){w.ap={};delete w.noHelm}if(what!='ap')w.dye={};toast(what=='ap'?'Your gear shows its own shape again.':what=='dye'?'The dyes are washed out.':'Your gear looks as it did when you found it.');wdSave()};
+window.wdClose=()=>{WD.on=false;$('ov').hidden=true};
+
+function wdPaint(){const cv=document.querySelector('#ovc .wdy canvas');if(!cv||!R3.ready&&!R3.init())return;const c3=document.getElementById('c3');if(!c3)return;
+ const e0=R3.env(),W=c3.width,H=c3.height;R3.setEnvO({...R3.ENV.gal,fog:'#1c1a22',ou:'#1c1a22',amb:[.30,.29,.32],sun:[.42,.40,.36],gr:[[1,1,1],1.1,.2,.88]});
+ const ht=132,d=ht*.5/Math.tan(.3),eye=[0,68,d],vp=R3.M4.mul(R3.M4.persp(.6,W/H,4,4000),R3.M4.look(eye,[0,54,0]));
+ try{R3.begin(vp,eye,[0,1,0],true);R3.setLights([{x:-120,y:120,h:190,r:620,c:[.45,.4,.34]},{x:150,y:-100,h:130,r:560,c:[.4,.42,.5]},{x:60,y:160,h:110,r:420,c:[.22,.22,.25]}]);CHM.paint(true);CHM.hq(true);
+  const eq=Object.assign({},P.eq);delete eq.Weapon;delete eq.Offhand;gChar(P.cls,eq,0,WD.yaw,100,P.sub&&P.sub.n);CHM.flush();CHM.hq(false);R3.finish();
+  const x=cv.getContext('2d'),r=cv.width/cv.height,w=Math.min(W,H*r),h=w/r;x.drawImage(c3,(W-w)/2,(H-h)/2,w,h,0,0,cv.width,cv.height)}catch(e){console.warn('dyer view',e)}finally{CHM.hq(false);R3.setEnvO(e0)}}
+
+function wdDraw(){if(!WD.on||!P)return;const w=WD.get(),sl=WD.sl,it=P.eq[sl],slots=WD.tab=='ap'?WD.AP:WD.SL,nm=s=>(window.SLN&&SLN[s])||s;
+ let body='';
+ if(!it)body=`<p class="kn">You are wearing nothing in this slot. Put something on and come back.</p>`;
+ else if(WD.tab=='ap'){const L=WD.learned(sl),cur=w.ap[sl];
+  body=`<div class="wdg"><button class="${cur===undefined&&!(sl=='Helm'&&w.noHelm)?'pri':''}" onclick="wdLook(null)">As it is</button>`+L.map(p=>`<button class="${cur===p.sty&&!(sl=='Helm'&&w.noHelm)?'pri':''}" onclick="wdLook(${p.sty})">${p.n}</button>`).join('')
+   +(sl=='Helm'?`<button class="${w.noHelm?'pri':''}" onclick="wdHide()">No helmet</button>`:'')+`</div><p class="kn">${L.length} of ${patList(sl).length} ${nm(sl).toLowerCase()} patterns learned. Salvage gear, or study a pattern at the crafting bench, to unlock more. Changing appearance is free and keeps your stats.</p>`}
+ else{const cur=w.dye[sl];body=`<div class="wdg"><button class="${cur?'':'pri'}" onclick="wdDye(null)">Original</button>`+Object.entries(WD.C).map(([k,[n,c]])=>`<button class="wdc${cur==k?' pri':''}" onclick="wdDye('${k}')"><i style="background:${c}"></i>${n}</button>`).join('')+`</div><p class="kn">A dye costs ${WD.price()} Cinders (you have ${P.gold}). Going back to the original is free.</p>`}
+ $('ovc').innerHTML=`<div class="stall wdy" style="--a1:#33223a;--a2:#c9a0d8"><div class="awn"></div><h1 class="shopm">The Dyer's Station</h1>
+  <div class="wdr"><div class="wdv"><canvas width="360" height="440"></canvas><div><button onclick="wdTurn(-1)">◂ Turn</button><button onclick="wdTurn(1)">Turn ▸</button></div></div>
+  <div class="wdp"><div class="wdt"><button class="${WD.tab=='ap'?'pri':''}" onclick="wdTab('ap')">Appearance</button><button class="${WD.tab=='dye'?'pri':''}" onclick="wdTab('dye')">Dye</button></div>
+  <div class="wds">${slots.map(s=>`<button class="${s==sl?'on':''}" onclick="wdSlot('${s}')">${nm(s)}${(w.ap[s]!==undefined||w.dye[s]||s=='Helm'&&w.noHelm)?' •':''}</button>`).join('')}</div>${it?`<p><b>${iname(it)}</b></p>`:''}${body}</div></div>
+  <div class="it" style="margin-top:10px"><button onclick="wdRevert('ap')">Revert appearance</button><button onclick="wdRevert('dye')">Revert dyes</button><button onclick="wdRevert('both')">Revert both</button><button class="pri" onclick="wdClose()">Back to camp</button></div></div>`;
+ wdPaint();setTimeout(()=>{if(WD.on)wdPaint()},350)}
+{const st=document.createElement('style');st.textContent=`.wdy .wdr{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;text-align:left}.wdy .wdv{display:flex;flex-direction:column;align-items:center;gap:6px}.wdy canvas{width:300px;max-width:80vw;aspect-ratio:36/44;border:1px solid #6a5a7a;border-radius:10px;background:#1c1a22}
+.wdy .it button{flex:0 0 auto}.wdy .wdp{flex:1;min-width:280px;max-width:460px}.wdy .wdt,.wdy .wds,.wdy .wdg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.wdy .wds button.on{outline:2px solid #e0b8f0}.wdy .wdc i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid #0008}`;document.head.appendChild(st)}
+
+/* ---- where it stands: a vat and a drying line in the armory ---- */
+var WDPOS={x:205,z:375};
+{const _sd=shopDisp;shopDisp=function(){const r=_sd.apply(this,arguments);try{if(SHOPIN&&SHOPIN.id=='arm')r.push({k:'dye',x:WDPOS.x,z:WDPOS.z,h:44,r:36,cr:30,bd:1})}catch(e){}return r}}
+{const _s=STNOF;STNOF=function(d){if(d&&d.k=='dye')return["Use the Dyer's Station",'Change how your armour looks'];return _s.apply(this,arguments)}}
+{const _a=dispAct;dispAct=function(d){if(d&&d.k=='dye'){SHN=SHOPIN.id;stipHide();wdOpen();return true}return _a.apply(this,arguments)}}
+{const _t=dispTip;dispTip=function(d){if(d&&d.k=='dye')return`<b>The Dyer's Station</b><br><small>Wear the look of any pattern you have learned, and dye each piece. Your stats stay as they are.</small><span class="hint">Walk up and press F</span>`;return _t.apply(this,arguments)}}
+{const _b=window.BENCHDRAW;window.BENCHDRAW=BENCHDRAW=function(d,Q,K,T){if(!d||d.k!='dye')return _b&&_b.apply(this,arguments);try{const t=T/1000,x=d.x,z=d.z;CHM.setF(x,0,z,54,0,0,0,null,0);const wood=K('#5a3a22'),iron=K('#3c3c42');
+ /* the vat, its hoops and the dye in it */
+ Q(0,.20,0,.34,.20,.34,wood,{n:.85});for(const y of[.07,.32])Q(0,y,0,.352,.022,.352,iron,{n:.85});const hue=['#9c1f24','#2d6fb4','#1f5a36','#55348c'][Math.floor(t/4)%4];Q(0,.405,0,.30,.008,.30,K(hue),{n:.8,em:.25});
+ for(let i=0;i<3;i++){const u=(t*.6+i/3)%1;Q(Math.sin(i*2.4)*.14,.41+u*.02,Math.cos(i*2.4)*.14,.02*(1-u),.012,.02*(1-u),K(hue),{n:1,em:.4})}
+ /* the drying line behind, hung with cloth */
+ for(const s of[-1,1])Q(s*.62,.48,-.45,.035,.48,.035,wood,{n:.4});Q(0,.95,-.45,.64,.014,.014,wood,{n:.4});
+ ['#9c1f24','#c88a1c','#1d6e6c','#55348c'].forEach((c,i)=>{const sway=Math.sin(t*1.3+i)*.012;Q(-.42+i*.28,.70,-.45+sway,.10,.24-(i%2)*.04,.008,K(c),{n:.35})})}catch(e){}}}
 
 
 /* ==== mod 99zzzv_givers.js ==== */

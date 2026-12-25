@@ -2,6 +2,12 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.64.0
+- New: the Dyer's Station, in the armory.
+  - Appearance: give any armour slot the look of a pattern you have learned, or hide your helmet. Free; your stats stay as they are.
+  - Dye: recolour each piece from 16 colours, for Cinders.
+  - Revert appearance, dyes or both at any time, free.
+
 ## 3.63.0
 - Abomination: the extra arms are remade from its own arms, with real shoulders, elbows and hands that hold their weapons.
 - Abomination: the extra arms are grafted one at a time (left or right). Each costs half what the pair did and gives half the bonus. Anyone who already has the pair keeps both.
