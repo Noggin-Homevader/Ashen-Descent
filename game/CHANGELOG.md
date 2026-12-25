@@ -2,6 +2,9 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.59.0
+- Warriors: the skin and mail no longer stretch from the side to the arm. The bare chest and the mail shirt now have arms that move freely of the body.
+
 ## 3.58.0
 - A shot from a bow is now one thing: an arrow that carries its element (Wind Arrow spirals, lightning sparks), with no separate orb or lance flying alongside. This covers every bow shot and arrow skill.
 - Arrows have a proper pointed head and thin fletching.
