@@ -70,7 +70,7 @@ function run() {
     try {
       // Online is the normal way to play: make sure the game gets the server even if the first lookup failed.
       if (mpPrefs().mode === 'online' && !gameServer) {
-        try { if (await findOnline()) { gameServer = online.url; log(`multiplayer: online -> ${gameServer}`); pushMp(); } } catch (e) { log(`multiplayer: ${e.message}`); }
+        try { if (await findOnline() && mpPrefs().mode === 'online') { gameServer = online.url; log(`multiplayer: online -> ${gameServer}`); pushMp(); } } catch (e) { log(`multiplayer: ${e.message}`); }
       }
       // Stay on screen until the game window is up, then tuck into the tray until it closes (no empty gap between).
       let tucked = false;
@@ -156,14 +156,20 @@ function run() {
     if (!online && config) online = await mp.onlineServer((u, i) => net.fetch(u, i), config);
     return online;
   }
+  // Only the newest choice counts: an earlier lookup can still be waiting on a sleeping server when the mode changes.
+  let mpGen = 0;
   async function applyMp() {
+    const gen = ++mpGen;
     const { mode, join } = mpPrefs();
     if (mode === 'host') await host.start(); else await host.stop();
+    if (gen !== mpGen) return;
     if (mode === 'online') {
       await findOnline();
+      if (gen !== mpGen) return;
       // The game gets the address straight away; a sleeping server wakes while the game reconnects on its own.
       gameServer = online ? online.url : null;
       if (online) { onlineStatus = { checking: true }; pushMp(); onlineStatus = await mp.health((u, i) => net.fetch(u, i), online.url, 60000); }
+      if (gen !== mpGen) return;
     }
     gameServer = mode === 'online' ? (online && online.url) || null
       : mode === 'host' ? (host.running ? `ws://127.0.0.1:${host.port}` : null)
