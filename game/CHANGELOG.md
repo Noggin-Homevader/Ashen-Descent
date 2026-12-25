@@ -2,6 +2,11 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.69.0
+- The Wizard Hat and Wide Hat are remade much smaller, with a worn look.
+- Three tall Mage hats are now hoods: the Crooked Hat is the Pointed Hood, the Magister Cap is the Magister Hood and the Starcaller Hat is the Starcaller Cowl. Ones you already own change with them.
+- The Necromancer's Frost Hood is now a real hood.
+
 ## 3.68.0
 - The Wizard Hat and Wide Hat are sized to the head, with the brim lifted so your face shows.
 - Face scars are redone as thin healed cuts.
