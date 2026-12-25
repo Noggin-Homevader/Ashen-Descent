@@ -2,6 +2,9 @@
 
 Each release's section becomes its release notes in the launcher. Add a section for the new version before tagging.
 
+## 3.61.0
+- Bows at the ready: held low in front and canted, the drawing hand on the string with an arrow nocked, instead of hanging at your side.
+
 ## 3.60.0
 Weapon handling, first batch: the two-handed weapons.
 - Two-handed axes and war hammers: both hands are on the haft, the lower at the grip end.
