@@ -4971,7 +4971,7 @@ function mpPush(force){
  if(!MP.room||!P||!started)return;
  const eq=JSON.stringify(mpEq()),eqc=eq!==MP.lastEq;if(eqc)MP.lastEq=eq;
  const pa=MP.party,pp=mpPartyPeers();
- const L={v:1,ct:window.CLAN&&CLAN.clan?CLAN.clan.tag:'',fc:socCode(),n:mpNick(),cls:P.cls,sn:P.sub&&P.sub.n||'',lv:P.lv,sh:window.SHOPIN?SHOPIN.id:'',sx:window.SHOPIN?Math.round(P.x):0,sy:window.SHOPIN?Math.round(P.y):0,cp:camp?1:0,fl:camp?0:fl,x:camp?Math.round(window.SHOPIN?SHOPIN.ox:P.x):0,y:camp?Math.round(window.SHOPIN?SHOPIN.oy:P.y):0,fy:+(P._yaw||0).toFixed(2),sx:P.sex=='f'?'f':'m',lk:window.LOOKS?LOOKS(P.look):'',pc:pa?pa.code:null,po:pa&&pa.open?1:0,pn:pa?pa.name:null,pm:pa?pp.length:0,ph:pa&&pa.host?1:0,rd:pa&&pa.raid||'',rq:window.RAID&&RAID.q||''};
+ const L={v:1,ct:window.CLAN&&CLAN.clan?CLAN.clan.tag:'',fc:socCode(),n:mpNick(),cls:P.cls,sn:P.sub&&P.sub.n||'',lv:P.lv,sh:window.SHOPIN?SHOPIN.id:'',sx:window.SHOPIN?Math.round(P.x):0,sy:window.SHOPIN?Math.round(P.y):0,cp:camp?1:0,fl:camp?0:fl,x:camp?Math.round(window.SHOPIN?SHOPIN.ox:P.x):0,y:camp?Math.round(window.SHOPIN?SHOPIN.oy:P.y):0,fy:+(P._yaw||0).toFixed(2),sx:P.sex=='f'?'f':'m',lk:window.LOOKS?LOOKS(P.look):'',wd:window.WD?WD.pack():'',pc:pa?pa.code:null,po:pa&&pa.open?1:0,pn:pa?pa.name:null,pm:pa?pp.length:0,ph:pa&&pa.host?1:0,rd:pa&&pa.raid||'',rq:window.RAID&&RAID.q||''};
  const key=JSON.stringify(L);
  if(force||key!==MP.lastL||eqc){MP.lastL=key;const patch=Object.assign({},L);if(eqc||force)patch.eq=JSON.parse(eq);MP.room.presence(patch).catch(()=>{})}
  if(pa&&pa.rm){const live=MP.log.reduce((a,x)=>a+x[1],0)/4;const Q={v:1,n:mpNick(),cls:P.cls,lv:P.lv,x:MP.run?Math.round(P.x):0,y:MP.run?Math.round(P.y):0,ar:MP.run?1:0,gt:MP.gt?1:0,hp:Math.max(0,Math.round(P.hp)),mh:Math.round(mxh()),mp:Math.max(0,Math.round(P.mp)),mm:Math.round(mxm()),dm:Math.round(MP.dmg),dps:Math.round(live),fl:camp?0:fl,cp:camp?1:0,ho:pa.host?1:0,rd:pa.raid||'',j:pa.j,mn:mpMinOut(),sp:(window.SUPF?SUPF():0),hr:(typeof hotOn=='function'&&hotOn())?1:0,sb:window.HFXSB?HFXSB():0,bv:window.BUFBITS?BUFBITS():0};
@@ -5139,8 +5139,8 @@ function MPchars(t){
  for(const k in MP.av){
   const a=MP.av[k],d=a.d;if(!d||d.cp!=1)continue;
   a.x+=(a.tx-a.x)*.2;a.y+=(a.ty-a.y)*.2;
-  let eq=MP.lk[k];const sig=JSON.stringify(d.eq||0)+(d.sx||'')+(d.lk||'');
-  if(!eq||eq.sig!==sig){let lk=null;try{const c=String(d.cls||'');if(CL[c]){const e=mpSan(d.eq);lk=lookOf(c,e,String(d.sn||'').slice(0,30));if(lk){lk.o.sex=d.sx=='f'?'f':'m';if(d.lk&&window.LOOKP)LOOKAP(lk.o,LOOKP(d.lk,d.sx),d.eq)}}}catch(e){lk=null}eq=MP.lk[k]={sig,lk}}
+  let eq=MP.lk[k];const sig=JSON.stringify(d.eq||0)+(d.sx||'')+(d.lk||'')+(d.wd||'');
+  if(!eq||eq.sig!==sig){let lk=null;try{const c=String(d.cls||'');if(CL[c]){const e=mpSan(d.eq);if(window.WD)WD.peer=WD.san(d.wd);lk=lookOf(c,e,String(d.sn||'').slice(0,30));if(lk){lk.o.sex=d.sx=='f'?'f':'m';if(d.lk&&window.LOOKP)LOOKAP(lk.o,LOOKP(d.lk,d.sx),d.eq)}}}catch(e){lk=null}finally{if(window.WD)WD.peer=null}eq=MP.lk[k]={sig,lk}}
   if(!eq.lk)continue;
   const lk=eq.lk,st=chSt(a,a.x,a.y,undefined,undefined,true);Object.assign(st,lk.st);st.bow=!!(st.wt&&st.wt.endsWith('bow'));
   CHM.setF(a.x,0,a.y,54,a._yaw,0,0,null,lk.em);(window.HERO3D||CHM.human)(lk.o,st);
@@ -5284,7 +5284,7 @@ setInterval(window.MPNET=()=>{try{const r=MP.run;if(!r)return;
  else{mpFlushDmg();if(r.ask.length&&r.sn%1==0){mpEmit('evt',{k:'ask',n:r.ask.slice(0,20)});r.ask=[]}}
  r.sn=(r.sn||0)+(r.host?0:1)}catch(e){mpErr(e)}},100);
 /* ---------- ally rendering ---------- */
-function mpLookFor(peer){const a=MP.av[peer];if(!a||!a.d)return null;const d=a.d;let eq=MP.lk[peer];const sig=JSON.stringify(d.eq||0)+(d.sx||'')+(d.lk||'');if(!eq||eq.sig!==sig){let lk=null;try{const c=String(d.cls||'');if(CL[c]){lk=lookOf(c,mpSan(d.eq),String(d.sn||'').slice(0,30));if(lk){lk.o.sex=d.sx=='f'?'f':'m';if(d.lk&&window.LOOKP)LOOKAP(lk.o,LOOKP(d.lk,d.sx),d.eq)}}}catch(e){lk=null}eq=MP.lk[peer]={sig,lk}}return eq.lk}
+function mpLookFor(peer){const a=MP.av[peer];if(!a||!a.d)return null;const d=a.d;let eq=MP.lk[peer];const sig=JSON.stringify(d.eq||0)+(d.sx||'')+(d.lk||'')+(d.wd||'');if(!eq||eq.sig!==sig){let lk=null;try{const c=String(d.cls||'');if(CL[c]){if(window.WD)WD.peer=WD.san(d.wd);lk=lookOf(c,mpSan(d.eq),String(d.sn||'').slice(0,30));if(lk){lk.o.sex=d.sx=='f'?'f':'m';if(d.lk&&window.LOOKP)LOOKAP(lk.o,LOOKP(d.lk,d.sx),d.eq)}}}catch(e){lk=null}finally{if(window.WD)WD.peer=null}eq=MP.lk[peer]={sig,lk}}return eq.lk}
 function MPdg(vis){if(!MP.run)return;for(const k in MP.gh){const g=MP.gh[k];if(!g.in||!vis(g.x,g.y,30))continue;const lk=mpLookFor(k);if(!lk)continue;const pp=g.t0&&g.ad?(performance.now()-g.t0)/1000/g.ad:2,an=pp>=0&&pp<1,cat=g.am||'melee',aa=an?AA(cat,pp):[0,0,0],st=chSt(g,g.x,g.y,an?g.face.x:undefined,an?g.face.y:undefined,true);Object.assign(st,lk.st);st.bow=!!(st.wt&&st.wt.endsWith('bow'));st.cast=an&&cat!='melee'&&!st.bow?1:0;if(window.CGPARTY)CGPARTY(g,st,an?pp:-1,cat);if(an&&st.wt){const wa=WA(st.wt,cat,pp,g.cmb);st.atk={sw:wa?wa[0]:0,wa}}const fa=Math.sin(g._yaw||0),fb=Math.cos(g._yaw||0);CHM.hq(AHQ(g));CHM.setF(g.x+fa*aa[0]*.8,Math.max(0,-aa[1]*.4),g.y+fb*aa[0]*.8,54,g._yaw,0,0,null,lk.em);(window.HERO3D||CHM.human)(lk.o,st)}}
 function MPlabels(g){
  g.save();g.textAlign='center';
@@ -27511,15 +27511,20 @@ var WD={on:false,tab:'ap',sl:'Armor',yaw:.5,
  get(){const w=P.wd=P.wd||{};w.ap=w.ap||{};w.dye=w.dye||{};return w},
  price:()=>Math.round((60+6*Math.max(1,P.lv||1))/5)*5,
  /* the item a slot shows when it wears another pattern: same theme and rarity, the pattern's shape and name */
- as(it,sl,sty){const p=patList(sl).find(o=>o.sty===sty);if(!p)return it;const w=String(it.n||'').split(' ')[0];return Object.assign({},it,{n:(typeof GTH!='undefined'&&GTH[w]?w+' ':'')+p.n,sty:p.sty})},
+ as(it,sl,sty,cls){const k=P.cls;let p;try{P.cls=cls||k;p=patList(sl).find(o=>o.sty===sty)}finally{P.cls=k}if(!p)return it;const w=String(it.n||'').split(' ')[0];return Object.assign({},it,{n:(typeof GTH!='undefined'&&GTH[w]?w+' ':'')+p.n,sty:p.sty})},
+ /* what goes to party members, and what is taken from theirs */
+ peer:null,
+ /* kept short, the server allows each player 4 KB: "2-----|teal,,,,plum,,|0" */
+ pack(){const w=P&&P.wd;if(!w)return'';const a=w.ap||{},d=w.dye||{};if(!Object.keys(a).length&&!Object.keys(d).length&&!w.noHelm)return'';return WD.AP.map(s=>a[s]===undefined?'-':a[s]).join('')+'|'+WD.SL.map(s=>d[s]||'').join(',')+'|'+(w.noHelm?1:0)},
+ san(t){if(typeof t!='string'||!t||t.length>90)return null;const[a,d,h]=t.split('|'),o={ap:{},dye:{},noHelm:h=='1'},k=String(d||'').split(',');WD.AP.forEach((s,i)=>{const c=String(a||'')[i];if(c>='0'&&c<='9')o.ap[s]=+c});WD.SL.forEach((s,i)=>{if(Object.prototype.hasOwnProperty.call(WD.C,k[i]))o.dye[s]=k[i]});return o},
  learned:sl=>patList(sl).filter(p=>patKnown(sl,p.id))};
 
 {const _l=lookOf;lookOf=window.lookOf=function(cls,eq,sn){
- const w=typeof P!='undefined'&&P&&P.wd;if(!w||!eq||cls!=P.cls||!P.eq)return _l.apply(this,arguments);
- /* only the hero's own pieces: shop stands, other players and the class screen keep their own */
- const mine=WD.SL.filter(s=>eq[s]&&eq[s]===P.eq[s]);if(!mine.length)return _l.apply(this,arguments);
- const own=eq===P.eq,use=own?eq:Object.assign({},eq),keep={};let r;
- try{for(const s of mine){const sty=(w.ap||{})[s];if(sty!==undefined){keep[s]=use[s];use[s]=WD.as(use[s],s,sty)}}
+ /* a party member's choices come with them; otherwise only the hero's own pieces change: shop stands and the class screen keep their own */
+ const pw=WD.peer,w=pw||typeof P!='undefined'&&P&&P.wd;if(!w||!eq||typeof P=='undefined'||!P||!pw&&(cls!=P.cls||!P.eq))return _l.apply(this,arguments);
+ const mine=WD.SL.filter(s=>eq[s]&&(pw||eq[s]===P.eq[s]));if(!mine.length)return _l.apply(this,arguments);
+ const own=!pw&&eq===P.eq,use=own?eq:Object.assign({},eq),keep={};let r;
+ try{for(const s of mine){const sty=(w.ap||{})[s];if(sty!==undefined){keep[s]=use[s];use[s]=WD.as(use[s],s,sty,cls)}}
   r=_l.call(this,cls,use,sn)}finally{if(own)for(const s in keep)eq[s]=keep[s]}
  try{const o=r.o,dye={};for(const s of mine){const k=(w.dye||{})[s];if(k&&WD.C[k])dye[s]=WD.C[k][1]}o.wdye=dye;
   if(dye.Armor){const c=dye.Armor;if(!o.bare)o.cl=c;o.cl2=mx(c,'#000000',.4);o.pm=mx(o.pm||'#8d939a',c,.55);if(o.mail)o.mail=mx(o.mail,c,.5)}
