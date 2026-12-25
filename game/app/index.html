@@ -25951,6 +25951,7 @@ var FOLK={on:1,cur:0,
  tint(k,o,e){const L=FOLK.T[k=='goblinm'?'goblin':k=='skelm'?'skel':k];let t=L[Math.floor(FOLK.hash(e)*L.length)%L.length];if(e&&e.vr&&e.vr.pal){const a=CHM.K(e.vr.pal.a),m=(a[0]+a[1]+a[2])/3||.1;t=a.map(v=>.55+.6*v/m)}return t},
  draw(k,o,st,e){const c=FOLK.K[k];if(!FOLK.on||!c||!window.HERO3D||!FOLK.has(c.nm))return false;
   const q={race:'abom',abh:1,cre:k,st,bare:1,hero:0,sex:'m',sk:'#444444',gl:'#444444',glm:'#444444',cl:'#444444',cl2:'#444444',ey:'#ffffff',bulk:1,hunch:c.hunch,gcol:o.ey&&o.bone?o.ey:e&&e.vr&&e.vr.pal?e.vr.pal.c:null,tint:FOLK.tint(k,o,e),shield:o.shield,shieldc:o.shieldc};
+  /* a guard's shield is the real one, strapped to the arm: the old flat stand-in never drew on these bodies */if(o.shield&&!st.off&&!(st.wt&&st.bow)){st=Object.assign({},st,{off:{ot:'shield',ob:'Buckler',mc:o.shield,tr:1}});q.st=st;q.shield=null}
   const s=(o.bd&&o.bone?Math.max(1,Math.min(1.5,o.bd/1.0)):1),z=c.sc*(s>1.2?s*.9:1);CHM.wsc(z);FOLK.cur=1;try{HERO3D(q,st)}finally{FOLK.cur=0;CHM.wsc(1/z)}return q._ok!==false}};
 (function hook(){if(typeof CEL=='undefined'||typeof MON3D=='undefined'||typeof SKEL=='undefined'||!window.HANDDRAW||typeof CRIG=='undefined'||!window.BEAST3D||!window.SPIDER3D){setTimeout(hook,350);return}
  Object.assign(CEL.k,FOLK.K);
