@@ -1,0 +1,18 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1",
+	"FriendlyName": "Ashen Dungeon",
+	"Description": "Dungeon floor generation and boss fights for Ashen Descent.",
+	"Category": "Ashen Descent",
+	"CanContainContent": false,
+	"EnabledByDefault": false,
+	"Modules": [
+		{ "Name": "AshenDungeon", "Type": "Runtime", "LoadingPhase": "Default" }
+	],
+	"Plugins": [
+		{ "Name": "EnhancedInput", "Enabled": true },
+		{ "Name": "ProceduralMeshComponent", "Enabled": true },
+		{ "Name": "Niagara", "Enabled": true }
+	]
+}

@@ -1,0 +1,21 @@
+# made by Unreal or by the build, on each computer
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Build/
+.vs/
+*.sln
+# this computer's own
+.mcp.json
+.claude/
+# Epic's template pieces: they come with Unreal's Combat template and are not ours to hand out (see README)
+Content/Characters/
+Content/Variant_Combat/
+Content/LevelPrototyping/
+Content/ThirdPerson/
+Content/Input/
+Content/Collections/
+Content/Developers/
+Content/__ExternalActors__/
+Content/__ExternalObjects__/
