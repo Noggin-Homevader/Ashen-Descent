@@ -1,5 +1,6 @@
 #include "AshenSave.h"
 #include "AshenStyle.h"
+#include "AshenMeter.h"
 
 #include "AshenData.h"
 #include "Engine/GameInstance.h"
@@ -183,7 +184,7 @@ FString FAshenItem::Describe() const
 		}
 	};
 	Add(Damage, TEXT("+#% damage"));
-	Add(Health, TEXT("+# health"));
+	Add(Health * FAshenMeter::Told, TEXT("+# health"));
 	Add(Mana, TEXT("+# mana"));
 	Add(Armor, TEXT("+#% armor"));
 	Add(Crit, TEXT("+#% crit"));
@@ -391,7 +392,25 @@ bool UAshenGame::ChoosePet(FName Pet)
 	{
 		return false;
 	}
-	Hero().Pet = Pet;
+	FAshenCharacter& Who = Hero();
+	if (Who.Pet != Pet)
+	{
+		// Each keeps its own learning.
+		if (!Who.Pet.IsNone())
+		{
+			Who.PetLevels.Add(Who.Pet, Who.PetLevel);
+			Who.PetLearnt.Add(Who.Pet, Who.PetExperience);
+		}
+		const int32* Was = Who.PetLevels.Find(Pet);
+		// One that has never been out is no further behind than the one it takes over from.
+		Who.PetLevel = Was ? *Was : FMath::Max(Who.PetLevel, 1);
+		Who.PetExperience = Was ? Who.PetLearnt.FindRef(Pet) : 0;
+		if (Who.Training == Pet)
+		{
+			Who.Training = NAME_None;
+		}
+	}
+	Who.Pet = Pet;
 	Save();
 	return true;
 }
@@ -1044,13 +1063,15 @@ FString UAshenGame::Reward(int32 Floor, bool bBoss, FName Role, FName Race, bool
 	// The companion learns from every fight, faster while it is behind its master.
 	if (!CompanionKind().IsNone())
 	{
-		Who.PetExperience += FMath::RoundToInt(Worth * (1.f + Floor * 0.25f) * (1.f + 0.15f * FMath::Max(0, Who.Level - Who.PetLevel)));
+		Who.PetExperience += FMath::RoundToInt(Worth * (1.f + Floor * 0.25f) * (1.f + 0.15f * FMath::Max(0, Who.Level - Who.PetLevel)) * (1.f + 0.1f * TaughtOf(CompanionKind(), TEXT("xp"))));
 		while (Who.PetLevel < Who.Level && Who.PetExperience >= ExperienceFor(Who.PetLevel))
 		{
 			Who.PetExperience -= ExperienceFor(Who.PetLevel);
 			++Who.PetLevel;
 			Message += FString::Printf(TEXT("   Your companion is level %d"), Who.PetLevel);
 		}
+		Message += School(Worth * (1.f + Floor * 0.25f));
+		Message += FindManual(bBoss, bElite);
 	}
 	for (const FString& News : { QuestNews(TEXT("kill"), Race), bElite ? QuestNews(TEXT("elite"), Race) : FString(), bBoss ? QuestNews(TEXT("boss"), Race) : FString() })
 	{

@@ -437,7 +437,22 @@ const TArray<UAshenGame::FGraft>& UAshenGame::Grafts()
 		{ TEXT("spikes"), TEXT("back"), TEXT("Bone Spikes"), TEXT("bone:35,tusk:10"), TEXT("+6% armour, +8% health"), 0.f, 0.f, 0.06f, 0.08f },
 		{ TEXT("ecto"), TEXT("hide"), TEXT("Ectoplasm Veins"), TEXT("ecto:35,gel:10"), TEXT("+15% health"), 0.f, 0.f, 0.f, 0.15f },
 		{ TEXT("sigil"), TEXT("hide"), TEXT("Sigil Brands"), TEXT("sigil:30,ecto:10"), TEXT("+6% damage, +6% health"), 0.06f, 0.f, 0.f, 0.06f },
-		{ TEXT("mantle"), TEXT("hide"), TEXT("Pelt Mantle"), TEXT("pelt:35,hide:20"), TEXT("+10% health, +5% armour"), 0.f, 0.f, 0.05f, 0.1f } };
+		{ TEXT("mantle"), TEXT("hide"), TEXT("Pelt Mantle"), TEXT("pelt:35,hide:20"), TEXT("+10% health, +5% armour"), 0.f, 0.f, 0.05f, 0.1f },
+		{ TEXT("boar"), TEXT("head"), TEXT("Boar Head"), TEXT("tusk:35,hide:20"), TEXT("+6% damage, +8% health"), 0.06f, 0.f, 0.f, 0.08f },
+		{ TEXT("croc"), TEXT("head"), TEXT("Crocodile Head"), TEXT("hide:35,bone:20"), TEXT("+9% damage, +5% armour"), 0.09f, 0.f, 0.05f, 0.f },
+		{ TEXT("twins"), TEXT("head"), TEXT("Twin Heads"), TEXT("bone:30,ecto:15"), TEXT("+5% damage, speed and health"), 0.05f, 0.05f, 0.f, 0.05f },
+		{ TEXT("pincers"), TEXT("arms"), TEXT("Crab Pincers"), TEXT("tusk:25,gel:15"), TEXT("+9% damage, +7% armour"), 0.09f, 0.f, 0.07f, 0.f },
+		{ TEXT("hammers"), TEXT("arms"), TEXT("Iron Hammers"), TEXT("iron:40,bone:10"), TEXT("+16% damage"), 0.16f, 0.f, 0.f, 0.f },
+		{ TEXT("tentacles"), TEXT("back"), TEXT("Deep Tentacles"), TEXT("gel:35,ecto:15"), TEXT("+8% health, +6% damage"), 0.06f, 0.f, 0.f, 0.08f },
+		{ TEXT("tanks"), TEXT("back"), TEXT("Alchemist's Tanks"), TEXT("iron:25,gel:25"), TEXT("mends 0.6% health a second, +5% health"), 0.f, 0.f, 0.f, 0.05f, 0.006f },
+		{ TEXT("tomb"), TEXT("back"), TEXT("Chained Headstone"), TEXT("rune:25,iron:25"), TEXT("+10% armour, +5% health"), 0.f, 0.f, 0.1f, 0.05f },
+		{ TEXT("ooze"), TEXT("hide"), TEXT("Ooze Skin"), TEXT("gel:40"), TEXT("mends 1% health a second"), 0.f, 0.f, 0.f, 0.f, 0.01f },
+		{ TEXT("scales"), TEXT("hide"), TEXT("Drake Scales"), TEXT("hide:40,tusk:15"), TEXT("+10% armour, +5% health"), 0.f, 0.f, 0.1f, 0.05f },
+		{ TEXT("plates"), TEXT("hide"), TEXT("Riveted Iron"), TEXT("iron:45"), TEXT("+14% armour"), 0.f, 0.f, 0.14f, 0.f },
+		{ TEXT("fungus"), TEXT("hide"), TEXT("Fungal Bloom"), TEXT("gel:25,silk:20"), TEXT("mends 0.6% health a second, +8% health"), 0.f, 0.f, 0.f, 0.08f, 0.006f },
+		{ TEXT("hooves"), TEXT("legs"), TEXT("Goat Hooves"), TEXT("hide:30,tusk:10"), TEXT("+8% speed, +4% damage"), 0.04f, 0.08f, 0.f, 0.f },
+		{ TEXT("paws"), TEXT("legs"), TEXT("Beast Legs"), TEXT("pelt:35,bone:10"), TEXT("+12% speed"), 0.f, 0.12f, 0.f, 0.f },
+		{ TEXT("talons"), TEXT("legs"), TEXT("Raptor Talons"), TEXT("wing:25,tusk:15"), TEXT("+8% damage, +3% speed"), 0.08f, 0.03f, 0.f, 0.f } };
 	return All;
 }
 
@@ -554,12 +569,29 @@ void UAshenGame::PetPower(float& Damage, float& Health, float& Speed)
 			if (const FGraft* Graft = Grafts().FindByPredicate([&Sewn](const FGraft& Each) { return Sewn.Value == Each.Key; }))
 			{
 				Damage *= 1.f + Graft->Damage;
-				Health *= 1.f + Graft->Health;
+				Health *= (1.f + Graft->Health) * (1.f + Graft->Armor);
 				Speed *= 1.f + Graft->Speed;
 			}
 		}
 	}
+	else
+	{
+		// What the manuals taught it.
+		Damage *= 1.f + 0.05f * TaughtOf(Kind, TEXT("dm"));
+		Health *= (1.f + 0.06f * TaughtOf(Kind, TEXT("hp"))) * (1.f + 0.02f * TaughtOf(Kind, TEXT("ar")));
+	}
 	Damage *= 1.f + Totals().Followers / 100.f;
+}
+
+float UAshenGame::PetMend()
+{
+	float Mend = 0.f;
+	for (const TPair<FName, FName>& Sewn : Hero().Grafts)
+	{
+		const FGraft* Graft = CompanionKind() == TEXT("abom") ? Grafts().FindByPredicate([&Sewn](const FGraft& Each) { return Sewn.Value == Each.Key; }) : nullptr;
+		Mend += Graft ? Graft->Mend : 0.f;
+	}
+	return Mend;
 }
 
 FString UAshenGame::TryTrades(int32 Floor)

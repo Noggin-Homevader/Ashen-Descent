@@ -564,7 +564,7 @@ void AAshenRaid::Weather(float DeltaSeconds)
 		}
 		Place.Z = Place.Z < Middle.Z + 2.0 ? Middle.Z + Room.Z : Place.Z > Middle.Z + Room.Z ? Middle.Z + 4.0 : Place.Z;
 		Mote = FVector4(Place, Mote.W);
-		Placed.Add(FTransform(FQuat::Identity, Place, FVector((Land.Lie == 2 ? 0.035 : 0.022) * (0.6 + 0.8 * Mote.W))));
+		Placed.Add(FTransform(FQuat::Identity, Place, FVector((Land.Lie == 2 ? 0.035 : 0.022) * (0.6 + 0.8 * Mote.W) * FMath::Clamp((FVector::Dist(Place, Eye) - 110.0) / 260.0, 0.0, 1.0))));
 	}
 	Motes->BatchUpdateInstancesTransforms(0, Placed, true, true, true);
 }
@@ -578,8 +578,8 @@ void AAshenRaid::RaiseBoss()
 	Frame->RegisterComponent();
 	Body = NewObject<UAshenRaidBody>(this);
 	Body->RegisterComponent();
-	Body->Wear(Frame, Def->Key, Def->Scale * (1.f + .04f * FMath::Max(Tier - 1, 0)), 0.f, false);
-	if (Tier > 1)
+	Body->Wear(Frame, Def->Key, Def->Scale * (1.f + .04f * FMath::Max(Tier - 1, 0)), 0.f, false, Tier);
+	if (Tier > 1 && !Body->HasOwnFace())
 	{
 		Body->Steep(Face->Dye);
 	}
@@ -662,7 +662,7 @@ void AAshenRaid::Clear()
 	Pull = Push = 0.f;
 	Seeds.Reset();
 	ShadesFor = 0.f;
-	DashFor = -1.f;
+	DashFor = WheelFor = -1.f;
 }
 
 void AAshenRaid::Stagger(float Amount)
@@ -1174,6 +1174,24 @@ void AAshenRaid::Fight(float DeltaSeconds)
 			Hero->AddActorWorldOffset(FVector(To.GetSafeNormal(), 0.0) * Stride * .6f * DeltaSeconds, true);
 		}
 	}
+	if (WheelFor >= 0.f)
+	{
+		WheelFor += DeltaSeconds;
+		const double U = FMath::Min(1.f, WheelFor / WheelTime), V = U * U * (3.0 - 2.0 * U);
+		const FVector2D Was = At;
+		At = WheelFrom * FMath::Square(1.0 - V) + WheelBy * 2.0 * V * (1.0 - V) + DashFrom * V * V;
+		// It looks where it is going, and comes round onto the line as it reaches it.
+		const FVector2D Going = (At - Was).SizeSquared() > 0.01 ? (At - Was).GetSafeNormal() : (DashTo - DashFrom).GetSafeNormal();
+		const float Wanted = FMath::RadiansToDegrees(FMath::Atan2(Going.Y, Going.X)), Line = FMath::RadiansToDegrees(FMath::Atan2(DashTo.Y - DashFrom.Y, DashTo.X - DashFrom.X));
+		const float Aim = Wanted + FMath::FindDeltaAngleDegrees(Wanted, Line) * FMath::SmoothStep(0.55f, 0.95f, static_cast<float>(U));
+		Facing = FMath::UnwindDegrees(Facing + FMath::FindDeltaAngleDegrees(Facing, Aim) * (1.f - FMath::Exp(-DeltaSeconds * (5.f + 9.f * static_cast<float>(U)))));
+		if (U >= 1.0)
+		{
+			WheelFor = -1.f;
+			At = DashFrom;
+			Facing = Line;
+		}
+	}
 	if (DashFor >= 0.f)
 	{
 		DashFor += DeltaSeconds;
@@ -1362,8 +1380,21 @@ void AAshenRaid::PoseBoss(float DeltaSeconds)
 	Ease(P.Look, bAlive ? FMath::DegreesToRadians(FMath::Clamp(FMath::FindDeltaAngleDegrees(Facing, FMath::RadiansToDegrees(FMath::Atan2(ToHero.Y, ToHero.X))), -70.f, 70.f)) * -1.f : 0.f, 3.f);
 	Ease(P.Bend, FMath::Clamp(FacingPace / 60.f, -1.f, 1.f) * -1.f, 4.f);
 	Ease(P.Lean, bWalks ? 1.f : 0.f, 2.f);
-	Aloft = FMath::FInterpTo(Aloft, InTheAir() ? 1.f : 0.f, DeltaSeconds, InTheAir() ? 2.6f : 5.f);
+	// Up in a few strong beats after a crouch, and down with the wings held against the fall.
+	Aloft = FMath::FInterpConstantTo(Aloft, InTheAir() && CastFor > .28f ? 1.f : 0.f, DeltaSeconds, InTheAir() ? .55f + 1.5f * FMath::Sin(PI * FMath::Clamp(Aloft, .05f, .95f)) : .8f + 2.2f * FMath::Min(Aloft * 2.5f, 1.f));
 	P.Aloft = Aloft;
+	{
+		const bool bPass = DashFor >= 0.f && InTheAir(), bRising = InTheAir() && Aloft < .9f;
+		const float Turned = FMath::FindDeltaAngleDegrees(LastFacing, Facing) / FMath::Max(DeltaSeconds, .001f);
+		LastFacing = Facing;
+		const float Was = Height();
+		Ease(Stoop, bPass && K == TEXT("flight") ? FMath::Sin(PI * FMath::Clamp(DashFor / DashTime, 0.f, 1.f)) : 0.f, bPass ? 9.f : 4.f);
+		// Into the turn with one wing low; nose up as it climbs and down as it stoops.
+		Ease(P.Bank, Aloft > .3f ? FMath::Clamp(Turned / 190.f, -.62f, .62f) : 0.f, 3.2f);
+		Ease(P.Climb, Aloft > .05f ? FMath::Clamp((Height() - Was) / FMath::Max(DeltaSeconds, .001f) / 2400.f, -.42f, .42f) : 0.f, 5.f);
+		Ease(P.Glide, bPass || (WheelFor > WheelTime * .62f) ? 1.f : 0.f, 6.f);
+		P.Beat = FMath::Fmod(P.Beat + DeltaSeconds * (bRising ? 7.4f : Aloft > .5f ? 4.3f : 6.2f), UE_TWO_PI);
+	}
 	if (bCast || Down > 0.f || !bAlive)
 	{
 		FacingPace = Pace = 0.f;
@@ -1380,7 +1411,7 @@ void AAshenRaid::PoseBoss(float DeltaSeconds)
 	Ease(P.Turn, K == TEXT("frostbreath") ? -BreathWay * (-.9f + 1.8f * static_cast<float>(Rise(.1, .7, T))) * Bell
 		: K == TEXT("snapbreath") ? -FMath::Clamp(static_cast<float>(FMath::UnwindRadians(BreathAt - FMath::DegreesToRadians(Facing))), -1.75f, 1.75f) : 0.f, K == TEXT("snapbreath") ? 6.5f : 9.f);
 	P.Dig = Buried();
-	Frame->SetWorldLocationAndRotation(World(At, Aloft * 620.f), FRotator(0.f, Facing, 0.f));
+	Frame->SetWorldLocationAndRotation(World(At, Height()), FRotator(0.f, Facing, 0.f));
 	const FAshenLook Ground = FAshenLook::Of(TEXT("Earth"));
 	if (P.Dig < .1f && Aloft < .05f && bAlive)
 	{
@@ -1419,7 +1450,7 @@ void AAshenRaid::PoseBoss(float DeltaSeconds)
 	}
 	if (Boss && bAlive)
 	{
-		Boss->SetActorLocationAndRotation(World(At, 402.f - 900.f * FMath::Max(P.Dig - .7f, 0.f) + Aloft * 620.f), FRotator(0.f, Facing, 0.f), false, nullptr, ETeleportType::TeleportPhysics);
+		Boss->SetActorLocationAndRotation(World(At, 402.f - 900.f * FMath::Max(P.Dig - .7f, 0.f) + Height()), FRotator(0.f, Facing, 0.f), false, nullptr, ETeleportType::TeleportPhysics);
 	}
 
 	// Its light, and the day going out when it drinks it.
@@ -1512,7 +1543,7 @@ void AAshenRaid::PoseBoss(float DeltaSeconds)
 			{
 				const double Angle = BeamAt + I * UE_DOUBLE_TWO_PI / Arms;
 				const FVector2D Way(FMath::Cos(Angle), FMath::Sin(Angle));
-				Beam(World(At + Way * 70.0, Aloft * 620.f + 420.f), World(At + Way * 660.0, 30.f), CastFor > 1.2f ? 58.f : 16.f, CastFor > 1.2f ? .26f : .45f);
+				Beam(World(At + Way * 70.0, Height() + 420.f), World(At + Way * 660.0, 30.f), CastFor > 1.2f ? 58.f : 16.f, CastFor > 1.2f ? .26f : .45f);
 				if (CastFor > 1.2f)
 				{
 					Burst(At + Way * FMath::FRandRange(220.f, 640.f), 42.f, .5f);
@@ -1639,6 +1670,12 @@ void AAshenRaid::DrawZones()
 }
 
 // ---- the law of the field, and the moves of the later faces
+
+float AAshenRaid::Height() const
+{
+	// A pass comes down almost to the heads of those below, and goes up again at the end of it.
+	return Aloft * FMath::Lerp(620.f, 250.f, Stoop);
+}
 
 bool AAshenRaid::InTheAir() const
 {
@@ -1834,8 +1871,8 @@ void AAshenRaid::Echo(float Seconds)
 		Stands->RegisterComponent();
 		UAshenRaidBody* Shade = NewObject<UAshenRaidBody>(this);
 		Shade->RegisterComponent();
-		Shade->Wear(Stands, Def->Key, Def->Scale * .92f, 0.f, false);
-		Shade->Steep(Face->Dye * .3f);
+		Shade->Wear(Stands, Def->Key, Def->Scale * .92f, 0.f, false, Tier);
+		Shade->Steep((Shade->HasOwnFace() ? FLinearColor::White : Face->Dye) * .3f);
 		ShadeFrames.Add(Stands);
 		Shades.Add(Shade);
 	}

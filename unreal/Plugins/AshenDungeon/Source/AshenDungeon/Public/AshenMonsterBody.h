@@ -33,6 +33,10 @@ public:
 	void Arm(const FString& Weapon, bool bLeft, bool bUpright, bool bShield);
 	/** Puts another body on the same bones: one carved piece to each, named after it. */
 	void Husk(const TCHAR* Kind, const FLinearColor& Light);
+	/** The Abomination as he has been sewn together: one piece to a place, his own where nothing else is. */
+	void Patchwork(const TMap<FName, FName>& Sewn);
+	/** An empty suit of armour that holds itself together by its own light. */
+	void Suit(const FLinearColor& Light);
 	/** Steeps it in a colour, for what is no beast of flesh. */
 	void Steep(const FLinearColor& Dye);
 	/** Hangs a piece on a bone as it lies in the model's own space. */

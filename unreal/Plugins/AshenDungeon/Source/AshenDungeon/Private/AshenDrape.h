@@ -23,7 +23,7 @@ public:
 	/** How far it falls from the shoulders, in centimetres. */
 	void Cut(float Length);
 	/** Body carries a point of the resting figure to where it is now; rods and body are both in this component's own space. */
-	void Fall(const FTransform& Body, const TArray<FAshenRod>& Rods, bool bHeld, float DeltaTime);
+	void Fall(const FTransform& Body, const TArray<FAshenRod>& Rods, float Pressed, float DeltaTime);
 	void Dye(const FLinearColor& Cloth, const FLinearColor& Trim);
 
 private:

@@ -163,6 +163,12 @@ void UAshenKitComponent::HangScabbard(const TCHAR* Cut, FName Place, float Lengt
 	}
 }
 
+const FAshenItem* UAshenKitComponent::Carries(FName Slot) const
+{
+	UAshenGame* Game = UAshenGame::Get(this);
+	return Game ? Game->WornIn(Slot) : nullptr;
+}
+
 void UAshenKitComponent::DressArms()
 {
 	for (TArray<TObjectPtr<UStaticMeshComponent>>* Pieces : { &WeaponPieces, &ShieldPieces, &Carried, &Strings })
@@ -185,8 +191,8 @@ void UAshenKitComponent::DressArms()
 	UAshenGame* Game = UAshenGame::Get(this);
 	const FName Model = WeaponNames[Weapon];
 	const FName Right(TEXT("HandGrip_R")), Left(TEXT("HandGrip_L"));
-	const FAshenItem* Item = Game ? Game->WornIn(TEXT("Weapon")) : nullptr;
-	const FAshenItem* Off = Game ? Game->WornIn(TEXT("Offhand")) : nullptr;
+	const FAshenItem* Item = Carries(TEXT("Weapon"));
+	const FAshenItem* Off = Carries(TEXT("Offhand"));
 	const FString Base = Item ? Item->Base : FString();
 	const TCHAR* Fallback = Model == TEXT("Greataxe") ? TEXT("ga0") : Model == TEXT("Daggers") ? TEXT("dg0") : Model == TEXT("Staff") ? TEXT("st0") : Model == TEXT("Wand") ? TEXT("wd0")
 		: Model == TEXT("Spear") ? TEXT("sp0") : Model == TEXT("Bow") ? TEXT("lb0") : Model == TEXT("Crossbow") ? TEXT("xb0") : TEXT("sw0");
@@ -260,7 +266,9 @@ void UAshenKitComponent::DressArms()
 	}
 	USceneComponent* Hand = HeroBody ? HeroBody->Grip(bBow ? Left : Right) : nullptr;
 	USceneComponent* Rides = HeroBody ? HeroBody->Carry(Place) : nullptr;
-	if (UStaticMeshComponent* Piece = Hang(Mesh, bAway ? Rides : Hand, bAway ? FTransform(FQuat::Identity, FVector(0.0, 0.0, Place == TEXT("Back") ? -(Bounds.Min.Z + Bounds.Max.Z) * (bRelic ? 0.33 : 0.5) - (Is({ TEXT("ga"), TEXT("gm"), TEXT("ax"), TEXT("mc"), TEXT("wh") }) ? 9.0 : 0.0)
+	// Slung on the back it lies by its haft or its limbs: a broad head may press in a little.
+	const float Scale_ = bRelic ? 0.66f : 1.f, Inner = FMath::Clamp(static_cast<float>(Bounds.Max.Y) * Scale_, 0.5f, 4.f), Outer = FMath::Clamp(static_cast<float>(-Bounds.Min.Y) * Scale_, 0.5f, 4.f);
+	if (UStaticMeshComponent* Piece = Hang(Mesh, bAway ? Rides : Hand, bAway ? FTransform(FQuat::Identity, FVector(0.0, Place == TEXT("Back") ? -Inner : 0.0, Place == TEXT("Back") ? -(Bounds.Min.Z + Bounds.Max.Z) * (bRelic ? 0.33 : 0.5) - (Is({ TEXT("ga"), TEXT("gm"), TEXT("ax"), TEXT("mc"), TEXT("wh") }) ? 9.0 : 0.0)
 			// Head at the belt, haft down the thigh.
 			: Place == TEXT("Loop") ? 18.0 - Bounds.Max.Z * (bRelic ? 0.66 : 1.0) : 0.0), FVector(bRelic ? 0.66 : 1.0)) : InHand))
 	{
@@ -372,7 +380,7 @@ void UAshenKitComponent::DressArms()
 		USceneComponent* From = HeroBody ? (bAway ? HeroBody->Carry(TEXT("Shield")) : HeroBody->Grip(Left)) : nullptr;
 		const FVector Middle = Face ? Face->GetBoundingBox().GetCenter() * Size : FVector::ZeroVector;
 		const FQuat Lie = FRotator(0.f, 0.f, -90.f).Quaternion() * FRotator(-90.f, 0.f, 0.f).Quaternion();
-		if (UStaticMeshComponent* Piece = Hang(Face, From, bAway ? FTransform(FQuat::Identity, FVector(-Middle.X, bOnBack ? 7.0 : 2.0, -Middle.Z), FVector(Size)) : FTransform(Lie, FVector(0.f, 0.f, -3.f) + Lie.RotateVector(FVector::YAxisVector) * (RelicOf(Off) ? 7.0 : 0.0), FVector(Size))))
+		if (UStaticMeshComponent* Piece = Hang(Face, From, bAway ? FTransform(FQuat::Identity, FVector(-Middle.X, (bOnBack ? Place == TEXT("Back") ? Inner + Outer + 0.2 : 4.6 : 0.3) - (Face ? Face->GetBoundingBox().Min.Y * Size : 0.0), -Middle.Z), FVector(Size)) : FTransform(Lie, FVector(0.f, 0.f, -3.f) + Lie.RotateVector(FVector::YAxisVector) * (RelicOf(Off) ? 7.0 : 0.0), FVector(Size))))
 		{
 			// Turned a quarter about its face, so that a tall one stands tall.
 			ShieldPieces.Add(Piece);

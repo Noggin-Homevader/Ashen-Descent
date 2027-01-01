@@ -79,6 +79,8 @@ private:
 	UStaticMeshComponent* Put(const FString& Model, double Ahead, double Right, float Yaw, float Size = 1.f, bool bSolid = true, FVector* Where = nullptr);
 	void Grow(int32 Kind, double Ahead, double Right, int32 Town);
 	TArray<FPlace> Places;
+	/** How far off the ground things are put, for what stands on a floor of its own. */
+	double Raised = 0.0;
 	FTransform MarketFrame;
 	FTransform Frame;
 };

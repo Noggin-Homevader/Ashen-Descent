@@ -1,4 +1,5 @@
 #include "AshenPet.h"
+#include "AshenFloor.h"
 #include "AshenThreat.h"
 #include "AshenKitComponent.h"
 #include "AshenVoice.h"
@@ -51,6 +52,14 @@ void AAshenPet::Setup(FName InKind, const TCHAR* Model, const FString& Called)
 		Game->PetPower(Harder, Tougher, Faster);
 		Damage *= Harder;
 		Hardy = FMath::Max(Tougher, 0.5f);
+		Mends = Game->PetMend();
+		// The deeper it goes, the more the blood stirs in it.
+		if (const AAshenFloor* Below = Cast<AAshenFloor>(UGameplayStatics::GetActorOfClass(this, AAshenFloor::StaticClass())))
+		{
+			const float Stirred = 1.f + FMath::Min(0.6f, 0.01f * Below->FloorNumber);
+			Damage *= Stirred;
+			Hardy *= Stirred;
+		}
 		GetCharacterMovement()->MaxWalkSpeed *= Faster;
 	}
 
@@ -60,8 +69,8 @@ void AAshenPet::Setup(FName InKind, const TCHAR* Model, const FString& Called)
 		: FLinearColor(0.2f, 0.28f, 0.16f);
 	const float Size = Kind == TEXT("bear") ? 1.35f : Kind == TEXT("lynx") ? 0.85f : Kind == TEXT("abom") ? 1.5f : 1.f;
 
-	// The wolf and bear move like their wild kin; the lynx has no movement recorded yet.
-	const TCHAR* File = Kind == TEXT("wolf") ? TEXT("wolf") : Kind == TEXT("bear") ? TEXT("bear") : Kind == TEXT("lynx") ? TEXT("lynx2") : Kind == TEXT("abom") ? TEXT("abom2") : nullptr;
+	// The wolf and bear move like their wild kin; the lynx goes on the wolf's bones.
+	const TCHAR* File = Kind == TEXT("wolf") ? TEXT("wolf") : Kind == TEXT("bear") ? TEXT("bear") : Kind == TEXT("lynx") ? TEXT("lynx") : Kind == TEXT("abom") ? TEXT("abom2") : nullptr;
 	static int32 Counted = 0;
 	Order = ++Counted;
 	bCalled = !Called.IsEmpty();
@@ -84,6 +93,13 @@ void AAshenPet::Setup(FName InKind, const TCHAR* Model, const FString& Called)
 	if (!bMoves)
 	{
 		Body->DestroyComponent();
+	}
+	if (bMoves && bAbomination)
+	{
+		if (UAshenGame* Game = UAshenGame::Get(this))
+		{
+			Body->Patchwork(Game->Hero().Grafts);
+		}
 	}
 	const bool bModel = bMoves || !AshenModels::Wear(GetCapsuleComponent(), File, -40.f, 1.f).IsEmpty();
 	auto Part = [this, Size, bModel](const TCHAR* Shape, const FVector& At, const FVector& Scale, const FLinearColor& Color)
@@ -177,6 +193,14 @@ void AAshenPet::Guise(FName Called, FName Element)
 	auto Bear = [Body](const TCHAR* Weapon, bool bLeft, bool bUpright, bool bShield) { Body->Arm(Weapon, bLeft, bUpright, bShield); };
 	if (Is == TEXT("treant")) { Body->Husk(TEXT("treant"), Light); Size = 1.12f; }
 	else if (Is == TEXT("felem")) { Body->Husk(TEXT("elem"), Light); Size = 1.02f; }
+	else if (UAshenGame* Mine = UAshenGame::Get(this); Is == TEXT("guardian") && Mine && Mine->Hero().HeroClass == TEXT("Shaman"))
+	{
+		// The Shaman's is no angel: a suit of armour with nothing in it but light, that draws every eye.
+		Body->Suit(Light);
+		Bear(TEXT("sw10"), false, false, false);
+		Trade = TEXT("draw");
+		Size = 1.18f;
+	}
 	else if (Is == TEXT("guardian"))
 	{
 		Body->Steep(FMath::Lerp(FLinearColor(2.2f, 2.2f, 2.2f), Light * 3.f, 0.35f));
@@ -242,6 +266,7 @@ void AAshenPet::Tick(float DeltaSeconds)
 		}
 		return;
 	}
+	Health = FMath::Min(1.f, Health + Mends * DeltaSeconds);
 	Health = Unhurt > 5.f ? FMath::Min(1.f, Health + 0.06f * DeltaSeconds) : Health;
 
 	// Left behind, or fallen down a pit.

@@ -81,6 +81,8 @@ private:
 	TMap<FName, TObjectPtr<USceneComponent>> Carries;
 	/** Where a carried thing hangs at rest, on the body as it stands in the file. */
 	FTransform CarryRest(FName Place) const;
+	/** How far what is worn stands out behind, between the shoulders. */
+	float BackOut() const;
 
 	/** The game's own hands, which its body files leave off: left then right. */
 	UPROPERTY(Transient)
@@ -144,6 +146,18 @@ private:
 	bool Laden() const;
 
 	void PlaceCape(const TMap<FName, FTransform>& Pose, const TMap<FName, FQuat>& Turns, float DeltaTime);
+
+	/** A dodge fits the way it goes: a roll ahead, a backflip or a hop back, a cartwheel or a leap aside. */
+	enum class EVault : uint8 { None, Roll, Flip, Aerial, Hop, Leap };
+	EVault Vault = EVault::None;
+	/** How far through it is, how long it takes, which way it goes in the world, and the way the hero keeps looking. */
+	float VaultAt = 0.f, VaultTakes = 0.4f, VaultTuck = 0.f, VaultSplit = 0.f;
+	FVector VaultWay = FVector::ForwardVector;
+	float VaultYaw = 0.f, Faced = 0.f;
+	/** Armour: 0 light, 1 middling, 2 heavy. */
+	int32 VaultHeft = 0;
+	void MindVault(class ACharacter* Hero);
+	void Tumble(TMap<FName, FTransform>& Pose, TMap<FName, FQuat>& Turns);
 
 	float Limping = 0.f;
 	float OnBadLeg = 0.f;

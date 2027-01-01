@@ -188,17 +188,21 @@ float AAshenRaid::StartMove(FName Move)
 				DashFrom = Within(Through - Way * 620.0, 30);
 				DashTo = Within(Through + Way * 620.0, 30);
 				const FVector2D From = DashFrom, Along = DashTo - DashFrom;
-				Facing = FMath::RadiansToDegrees(FMath::Atan2(Along.Y, Along.X));
+				// Round by the near side of the field, in one sweep.
+				const FVector2D Ahead(FMath::Cos(FMath::DegreesToRadians(Facing)), FMath::Sin(FMath::DegreesToRadians(Facing)));
+				WheelFrom = At;
+				WheelBy = Within(At + Ahead * 260.0 + (DashFrom - At) * .35, 10);
+				WheelFor = 0.f;
+				WheelTime = 1.22f;
 				const FVector2D Aside = FVector2D(-Along.Y, Along.X).GetSafeNormal();
 				for (float U = 0.f; U <= 1.f; U += .062f)
 				{
 					for (int32 Row = -1; Row <= 1; ++Row)
 					{
-						Zone(From + Along * U + Aside * (Row * 66.0), 1.3f + U * .55f, 54, 1.8f);
+						Zone(From + Along * U + Aside * (Row * 66.0), 1.3f + U * .72f, 54, 1.8f);
 					}
 				}
-				At = From;
-				Later(1.25f, [this] { if (Able() && Casting == TEXT("flight")) { DashFor = 0.f; DashTime = .65f; } });
+				Later(1.25f, [this] { if (Able() && Casting == TEXT("flight")) { DashFor = 0.f; DashTime = .82f; } });
 			});
 		}
 		Later(1.5f + Passes * 2.5f, [this] { if (Able()) { Zone(At, 1.2f, 210, 2.2f); } });
@@ -493,8 +497,11 @@ float AAshenRaid::StartMove(FName Move)
 					Swap(DashFrom, DashTo);
 				}
 				const FVector2D From = DashFrom, Along = DashTo - DashFrom, Beside = Aside * (FMath::RandBool() ? 1.0 : -1.0);
-				Facing = FMath::RadiansToDegrees(FMath::Atan2(Along.Y, Along.X));
-				At = From;
+				const FVector2D Ahead(FMath::Cos(FMath::DegreesToRadians(Facing)), FMath::Sin(FMath::DegreesToRadians(Facing)));
+				WheelFrom = At;
+				WheelBy = Within(At + Ahead * 420.0 + (DashFrom - At) * .35, 10);
+				WheelFor = 0.f;
+				WheelTime = 1.12f;
 				const int32 Marks = FMath::Clamp(FMath::RoundToInt(Along.Size() / 92.0), 8, 28);
 				for (int32 Mark = 0; Mark <= Marks; ++Mark)
 				{

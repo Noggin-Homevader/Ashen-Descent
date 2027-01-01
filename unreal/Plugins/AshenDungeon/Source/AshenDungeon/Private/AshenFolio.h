@@ -45,7 +45,18 @@ public:
 private:
 	void Rebuild();
 	TSharedRef<SWidget> Contents();
+	/** The cover, which swings open when the book is taken up. */
+	TSharedRef<SWidget> FrontCover();
+	TSharedRef<SWidget> Spine();
+	/** To the chapter before or after. */
+	void StepChapter(int32 By);
+	/** The leaf last shown, to be turned. */
+	TSharedPtr<SWidget> LastLeaf;
+	int32 LastChapter = -1;
+	bool bOpening = true;
 	TSharedRef<SWidget> CharacterPage();
+	/** The Last Ember, lit or burnt out. */
+	TSharedRef<SWidget> EmberSlot();
 	TSharedRef<SWidget> SatchelPage();
 	TSharedRef<SWidget> SkillsPage();
 	TSharedRef<SWidget> ContractsPage();
@@ -100,8 +111,7 @@ private:
 	bool bSelecting = false;
 	TSet<int32> Ticked;
 	FString Notice;
-	/** The open tab of the tree, and the skill shown beside it. */
-	int32 SkillTab = 0;
+	/** The skill shown beside the tree. */
 	FName PickedSkill;
 	/** The key being given a skill. */
 	int32 PickingKey = INDEX_NONE;

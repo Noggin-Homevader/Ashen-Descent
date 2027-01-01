@@ -1041,7 +1041,7 @@ void AAshenTown::Weather(float DeltaSeconds)
 		At.Z += Up > Room.Z ? -Room.Z : Up < 0.0 ? Room.Z : 0.0;
 		Mote = FVector4(At, Mote.W);
 		const double Glimmer = Air.Shine > 1.f ? 0.55 + 0.45 * FMath::Sin(Now * (1.3 + Mote.W) + Mote.W * 50.0) : 1.0;
-		Placed.Add(FTransform(FQuat::Identity, At, FVector(Air.Size * (0.6 + 0.8 * Mote.W) * Glimmer)));
+		Placed.Add(FTransform(FQuat::Identity, At, FVector(Air.Size * (0.6 + 0.8 * Mote.W) * Glimmer * FMath::Clamp((FVector::Dist(At, Eye) - 110.0) / 260.0, 0.0, 1.0))));
 	}
 	Motes->BatchUpdateInstancesTransforms(0, Placed, true, true, true);
 }

@@ -775,6 +775,7 @@ void UAshenKitComponent::OpenFolio(int32 Chapter)
 	{
 		return;
 	}
+	Lesson(Chapter == 1 ? 4 : Chapter == 2 ? 9 : 30);
 	// The hero stands for their picture while the book is open.
 	CloseScreen();
 	Mirror = GetWorld()->SpawnActor<AAshenMirror>(GetOwner()->GetActorLocation(), GetOwner()->GetActorRotation());
@@ -1527,6 +1528,7 @@ void UAshenKitComponent::Attack()
 void UAshenKitComponent::StartSwing(int32 Step)
 {
 	ACharacter* Hero = Cast<ACharacter>(GetOwner());
+	Lesson(1);
 	SwingAfter = SwingStep;
 	SwingStep = Step;
 	SwingTime = 0.f;
@@ -1792,6 +1794,16 @@ float UAshenKitComponent::FilterDamage(float Damage, AActor* Causer)
 			AshenCombat::SetNumber(Causer, TEXT("Current HP"), FMath::Min(AshenCombat::GetNumber(Causer, TEXT("Current HP")) + Most * 0.05, Most));
 		}
 	}
+	if (Risen > GetWorld()->GetTimeSeconds())
+	{
+		// Just back from the dead: nothing takes hold for a moment.
+		return 0.f;
+	}
+	if (const AAshenFloor* Below = Floor(); Below && Below->FloorNumber <= 3 && HeroLevel() < 6)
+	{
+		// The first floors are kinder to the new, and less so with every level.
+		Damage *= 1.f - 0.45f * (6 - HeroLevel()) / 5.f;
+	}
 	bool bRang = false;
 	if (bBlocking && Causer)
 	{
@@ -1846,6 +1858,11 @@ float UAshenKitComponent::FilterDamage(float Damage, AActor* Causer)
 			const FAshenLook Fire = FAshenLook::Of(TEXT("Fire"));
 			AAshenSparks::Play(GetWorld(), Hero->GetActorLocation(), EAshenSpell::Nova, 420.f, 0.f, nullptr, &Fire);
 			Tell(TEXT("The Phoenix Feather burns up, and you do not."), 5.f);
+			return 0.f;
+		}
+		if (Damage >= AshenCombat::GetNumber(Hero, TEXT("Current HP")) && Game->BurnEmber())
+		{
+			Rise();
 			return 0.f;
 		}
 	}
@@ -1995,6 +2012,7 @@ void UAshenKitComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAc
 		if (bRolls && !bWasRolling)
 		{
 			AshenVoice::Play(this, TEXT("dodge"), 0.7f);
+			Lesson(2);
 		}
 		bWasRolling = bRolls;
 		const AAshenFloor* Below = Floor();
@@ -2034,6 +2052,7 @@ void UAshenKitComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAc
 		}
 		AshenVoice::Music(this, Field ? (Field->IsFighting() ? TEXT("boss") : TEXT("dungeon")) : !Below ? TEXT("camp") : AshenCombat::IsAlive(Below->GetBoss()) ? TEXT("boss") : TEXT("dungeon"));
 	}
+	GuideTick(DeltaTime);
 	MindSheath(DeltaTime);
 	TakeSupplies(DeltaTime);
 	GatherTick(DeltaTime);
@@ -2532,6 +2551,11 @@ void UAshenKitComponent::UpdateHud(float DeltaTime)
 	for (const TPair<FName, FVector2f>& Each : Ails)
 	{
 		Lasting(Each.Key, Each.Key == TEXT("burn") ? TEXT("Burning") : Each.Key == TEXT("poison") ? TEXT("Poisoned") : TEXT("Acid"), Each.Key == TEXT("burn") ? TEXT("\u2668") : TEXT("\u2620"), Each.Value.Y, false);
+	}
+	if (const int32 Step = AshenUi::Choices().bHints ? Game->StepNow() : INDEX_NONE; Step != INDEX_NONE)
+	{
+		const UAshenGame::FLesson& Now = UAshenGame::FirstSteps()[Step];
+		State.Quests.Add({ FString::Printf(TEXT("First steps: %s"), Now.Title), FString(Now.Goal).Replace(TEXT("{key}"), *AshenUi::KeyName(AshenUi::KeyFor(Now.Key))), Step, UAshenGame::FirstSteps().Num() });
 	}
 	for (const FAshenQuest& Quest : Game->Hero().Quests)
 	{

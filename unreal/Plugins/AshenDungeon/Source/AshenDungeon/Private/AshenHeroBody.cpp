@@ -472,7 +472,8 @@ void UAshenHeroBody::PlaceCape(const TMap<FName, FTransform>& Pose, const TMap<F
 			Rods.Add({ From->GetLocation(), To->GetLocation(), Limb.Thick });
 		}
 	}
-	Cape->Fall(CapeLie, Rods, Laden(), DeltaTime);
+	// Loaded, the cloth is pressed flat between the shoulders and what is slung there.
+	Cape->Fall(CapeLie, Rods, Laden() ? BackOut() + 2.2f : 0.f, DeltaTime);
 }
 
 bool UAshenHeroBody::Laden() const
@@ -592,13 +593,21 @@ USceneComponent* UAshenHeroBody::Carry(FName Place)
 	return Anchor;
 }
 
+float UAshenHeroBody::BackOut() const
+{
+	float Hip[24], Across[24];
+	UAshenStrap::Girth(Outfit, Hip, Across);
+	return FMath::Max3(Across[17], Across[18], Across[19]);
+}
+
 FTransform UAshenHeroBody::CarryRest(FName Place) const
 {
 	// The file's body faces +Y with its left at +X. A weapon runs along the anchor's Z, edge to its X.
 	const bool bSkirts = Outfit.ContainsByPredicate([](const FString& Part) { return Part.Contains(TEXT("robe")) || Part.Contains(TEXT("coat")) || Part.Contains(TEXT("arch")) || Part.Contains(TEXT("warm")); });
 	const bool bPlate = Outfit.ContainsByPredicate([](const FString& Part) { return Part.Contains(TEXT("plate")) || Part.Contains(TEXT("mail")); });
 	const float Bulk = bSkirts ? 7.f : bPlate ? 4.f : 0.f;
-	const float Behind = CapeLength > 0.f ? 7.f : 0.f;
+	// Where the back ends: over the plate or the coat, and over the cape if there is one. Things are laid on it by their own depth.
+	const float Out = BackOut() + (CapeLength > 0.f ? 3.f : 0.4f);
 	FVector At, Along, Edge;
 	// Close against whatever is worn there: how far it stands out from the middle, over the arc the scabbard lies along.
 	float Hip[24], Across[24];
@@ -641,27 +650,27 @@ FTransform UAshenHeroBody::CarryRest(FName Place) const
 	}
 	else if (Place == TEXT("Shield"))
 	{
-		At = FVector(0.f, -19.f - Behind, 124.f);
+		At = FVector(0.f, -Out, 124.f);
 		Along = FVector(0.0, 0.0, 1.0);
 		Edge = FVector(-1.0, 0.0, 0.0);
 	}
 	else if (Place == TEXT("Quiver"))
 	{
-		At = FVector(-3.f, -25.f - Behind, 121.f);
+		At = FVector(-3.f, -Out - 5.5f, 121.f);
 		Along = FVector(-0.4, 0.07, 0.91);
 		Edge = FVector(0.91, 0.0, 0.4);
 	}
 	else if (Place == TEXT("Blade"))
 	{
 		// A long blade: the hilt over the right shoulder, the point at the left hip.
-		At = FVector(-19.f, -19.f - Behind, 150.f);
+		At = FVector(-19.f, -Out - 2.2f, 150.f);
 		Along = FVector(0.5, 0.03, -0.86);
 		Edge = FVector(0.86, 0.0, 0.5);
 	}
 	else
 	{
 		// A haft or a bow: slung across, its head over the right shoulder.
-		At = FVector(-2.f, -21.f - Behind, 118.f);
+		At = FVector(-2.f, -Out, 118.f);
 		Along = FVector(-0.45, -0.05, 0.89);
 		Edge = FVector(0.89, 0.0, 0.45);
 	}
@@ -721,6 +730,7 @@ void UAshenHeroBody::TickComponent(float DeltaTime, ELevelTick TickType, FActorC
 	// The hero's right is -X.
 	const FQuat Roll = FQuat::FindBetweenNormals(FVector::UpVector, FVector(-FMath::Sin(Sway), 0.f, FMath::Cos(Sway)));
 
+	MindVault(Cast<ACharacter>(GetOwner()));
 	Driven = FMath::Lerp(Driven, bAlive ? Wanted.Drive : 0.f, 1.f - FMath::Exp(-18.f * DeltaTime));
 	TMap<FName, FTransform> Pose;
 	TMap<FName, FQuat> Turns;
@@ -752,7 +762,18 @@ void UAshenHeroBody::TickComponent(float DeltaTime, ELevelTick TickType, FActorC
 			}
 		}
 
-		if (!Link.Parent)
+		if (Vault != EVault::None)
+		{
+			// Its own movement, from the body as it stands: knees to the chest, or legs flung wide.
+			const FString Of(Link.Hero);
+			const bool bLeft = Of.EndsWith(TEXT("L"));
+			auto Bend = [](double Forward, double Outward) { return FQuat(FVector::YAxisVector, FMath::DegreesToRadians(Outward)) * FQuat(FVector::XAxisVector, FMath::DegreesToRadians(Forward)); };
+			const double T = VaultTuck, S = VaultSplit, Side = bLeft ? 1.0 : -1.0;
+			Turn = Of.StartsWith(TEXT("th")) ? Bend(112.0 * T + (bLeft ? 38.0 : -30.0) * S, -Side * (6.0 + 22.0 * S)) : Of.StartsWith(TEXT("sh")) ? Bend(-22.0 * T + (bLeft ? 30.0 : -38.0) * S, -Side * (6.0 + 22.0 * S))
+				: Of.StartsWith(TEXT("ft")) ? Bend(-10.0 * T - 24.0 * S, 0.0) : Of.StartsWith(TEXT("ua")) ? Bend(52.0 * T + 20.0 * S, -Side * (14.0 + 62.0 * S)) : Of.StartsWith(TEXT("fa")) || Of.StartsWith(TEXT("hd")) ? Bend(100.0 * T + 34.0 * S, -Side * (6.0 + 52.0 * S))
+				: Of == TEXT("head") ? Bend(-52.0 * T, 0.0) : Bend(-34.0 * T, 0.0);
+		}
+		else if (!Link.Parent)
 		{
 			// The hips give a little; the back gives more, further down.
 			const FVector Fallen(Reel.X * 0.45, Reel.Y * 0.45, 1.0);
@@ -790,7 +811,7 @@ void UAshenHeroBody::TickComponent(float DeltaTime, ELevelTick TickType, FActorC
 			// The hips carry the whole body, scaled to the shorter legs.
 			const FTransform* Hips = MannequinRest.Find(TEXT("pelvis"));
 			const float Scale = Hips ? Rest->GetLocation().Z / Hips->GetLocation().Z : 1.f;
-			Location = Rest->GetLocation() + (Hips ? (Now(TEXT("pelvis")).GetLocation() - Hips->GetLocation()) * Scale : FVector::ZeroVector);
+			Location = Rest->GetLocation() + (Hips && Vault == EVault::None ? (Now(TEXT("pelvis")).GetLocation() - Hips->GetLocation()) * Scale : FVector::ZeroVector);
 			// The hips go with a blow, forward and a little down.
 			Location += FVector(0.f, 15.f * Driven, -4.5f * FMath::Abs(Driven));
 			Location.Z -= 3.2f * OnBadLeg + 5.f * FMath::Min(Reel.Size(), 1.0);
@@ -799,8 +820,12 @@ void UAshenHeroBody::TickComponent(float DeltaTime, ELevelTick TickType, FActorC
 		Pose.Add(Link.Hero, FTransform(Turn * Rest->GetRotation(), Location, Rest->GetScale3D()));
 	}
 
-	PlantFeet(Pose, Turns);
+	if (Vault == EVault::None)
+	{
+		PlantFeet(Pose, Turns);
+	}
 	PlaceArms(Pose, Turns, DeltaTime);
+	Tumble(Pose, Turns);
 
 	const FTransform* HeadRest = HeroRest.Find(TEXT("head"));
 	const FTransform* HeadNow = Pose.Find(TEXT("head"));
@@ -811,9 +836,22 @@ void UAshenHeroBody::TickComponent(float DeltaTime, ELevelTick TickType, FActorC
 		return bFullHair && HeadRest ? AshenWear::Swell(Which, HeadRest->GetLocation()) : FTransform::Identity;
 	};
 
+	// A head is drawn in under a helm: whole under a closed one, at the back of the skull under the rest.
+	const bool bClosed = Outfit.Contains(TEXT("aegreat")) || Outfit.Contains(TEXT("aeplague")), bHelmed = bClosed || Outfit.Contains(TEXT("aesallet")) || Outfit.Contains(TEXT("aeopen"));
+	auto Tuck = [bClosed, bHelmed, HeadRest, &Swell](const FString& Which)
+	{
+		const bool bFace = Which.StartsWith(TEXT("hm")) || Which.StartsWith(TEXT("hf")), bBrow = Which.StartsWith(TEXT("kem")) || Which.StartsWith(TEXT("kef"));
+		if (!bHelmed || !HeadRest || !(bFace || Which.StartsWith(TEXT("k"))) || (bBrow && !bClosed))
+		{
+			return Swell(Which);
+		}
+		const FVector Middle = HeadRest->GetLocation() + FVector(0.0, bClosed ? 1.0 : 9.5, 9.0), Size = bClosed ? FVector(0.84, 0.82, 0.86) : FVector(0.97, 0.90, 0.97);
+		return Swell(Which) * FTransform(FQuat::Identity, Middle * (FVector::OneVector - Size), Size);
+	};
+
 	for (UStaticMeshComponent* Hair : LooseHair)
 	{
-		Hair->SetRelativeTransform(Swell(Hair->GetStaticMesh()->GetName()) * WithHead);
+		Hair->SetRelativeTransform(Tuck(Hair->GetStaticMesh()->GetName()) * WithHead);
 	}
 	for (UPoseableMeshComponent* Part : Parts)
 	{
@@ -828,7 +866,11 @@ void UAshenHeroBody::TickComponent(float DeltaTime, ELevelTick TickType, FActorC
 			const FTransform* Rest = HeroRest.Find(Link.Hero);
 			if (Bone && Rest && (bHair || bHat))
 			{
-				Part->SetBoneTransformByName(Link.Hero, *Rest * (bHat ? Hat : Swell(File)) * WithHead, EBoneSpaces::ComponentSpace);
+				Part->SetBoneTransformByName(Link.Hero, *Rest * (bHat ? Hat : Tuck(File)) * WithHead, EBoneSpaces::ComponentSpace);
+			}
+			else if (Bone && Rest && bHelmed && FCString::Strcmp(Link.Hero, TEXT("head")) == 0 && (File.StartsWith(TEXT("hm")) || File.StartsWith(TEXT("hf"))))
+			{
+				Part->SetBoneTransformByName(Link.Hero, *Rest * Tuck(File) * WithHead, EBoneSpaces::ComponentSpace);
 			}
 			else if (Bone)
 			{
@@ -865,9 +907,8 @@ void UAshenHeroBody::TickComponent(float DeltaTime, ELevelTick TickType, FActorC
 			const bool bHip = Each.Key == TEXT("Hip") || Each.Key == TEXT("HipBack") || Each.Key == TEXT("Loop") || Each.Key == TEXT("Front");
 			if (!bHip && Cape && CapeLength > 0.f)
 			{
-				// On the back it lies on the cape and goes where the cape goes. The folds stand out as far as 23 from the
-				// spine; this is outside the deepest of them, and square to the cloth.
-				const float Off = Each.Key == TEXT("Shield") ? -28.f : Each.Key == TEXT("Quiver") ? -33.f : -29.f;
+				// On the back it lies on the cape, which it presses flat, and is square to the cloth.
+				const double Off = At.GetLocation().Y;
 				const FVector Along = At.GetRotation().GetAxisZ(), Edge = At.GetRotation().GetAxisX();
 				const FQuat Flat = FRotationMatrix::MakeFromZX(FVector(Along.X, 0.0, Along.Z).GetSafeNormal(), FVector(Edge.X, 0.0, Edge.Z).GetSafeNormal(UE_SMALL_NUMBER, FVector::XAxisVector)).ToQuat();
 				Each.Value->SetRelativeLocationAndRotation(CapeLie.TransformPosition(FVector(At.GetLocation().X, Off, At.GetLocation().Z)), CapeLie.GetRotation() * Flat);
@@ -898,6 +939,77 @@ namespace
 
 	// Where a haft sits in the closed hand: this far along it, and this far off the palm.
 	constexpr float FistAlong = 8.f, FistOff = 3.63f;
+}
+
+void UAshenHeroBody::MindVault(ACharacter* Hero)
+{
+	const double Left = Hero ? AshenCombat::GetNumber(Hero, TEXT("DodgeTimeLeft")) : 0.0;
+	if (!Hero || Left <= 0.0 || !AshenCombat::IsAlive(Hero))
+	{
+		Vault = EVault::None;
+		VaultAt = -1.f;
+		Faced = Hero ? Hero->GetActorRotation().Yaw : 0.f;
+		return;
+	}
+	if (VaultAt < 0.f)
+	{
+		// Just begun. With a foe near, one looks where the camera looks; otherwise, where one was going.
+		VaultTakes = FMath::Max(Left, 0.15);
+		const FVector Going = Hero->GetVelocity().Size2D() > 40.f ? Hero->GetVelocity() : Hero->GetLastMovementInputVector();
+		VaultWay = Going.GetSafeNormal2D(UE_SMALL_NUMBER, Hero->GetActorForwardVector());
+		VaultYaw = Hero->GetController() && AshenCombat::EnemiesNear(Hero, Hero->GetActorLocation(), 1000.f).Num() > 0 ? Hero->GetControlRotation().Yaw : Faced;
+		const FVector Looks = FRotator(0.f, VaultYaw, 0.f).Vector();
+		const double Along = FVector::DotProduct(Looks, VaultWay);
+		const float Weight = AshenCombat::WeightOf(Hero);
+		VaultHeft = Weight < 88.f ? 0 : Weight < 104.f ? 1 : 2;
+		Vault = Along < -0.5 ? (VaultHeft == 0 ? EVault::Flip : EVault::Hop) : Along <= 0.5 ? (VaultHeft == 0 ? EVault::Aerial : EVault::Leap) : EVault::Roll;
+	}
+	VaultAt = FMath::Clamp(1.f - static_cast<float>(Left) / VaultTakes, 0.f, 1.f);
+	if (Vault != EVault::Roll)
+	{
+		// The eyes stay on the foe.
+		Hero->SetActorRotation(FRotator(0.f, VaultYaw, 0.f));
+	}
+	auto Ease = [](float From, float To, float At) { return FMath::SmoothStep(From, To, At); };
+	const float U = VaultAt, Rise = FMath::Sin(PI * U);
+	VaultTuck = Vault == EVault::Roll ? Ease(0.f, 0.24f, U) * (1.f - Ease(0.76f, 1.f, U)) : Vault == EVault::Flip ? 0.72f * Ease(0.12f, 0.34f, U) * (1.f - Ease(0.68f, 0.92f, U))
+		: Vault == EVault::Aerial ? 0.1f * Rise : Vault == EVault::Hop ? 0.22f * Rise : 0.3f * Rise;
+	VaultSplit = Vault == EVault::Aerial ? Rise : Vault == EVault::Leap ? 0.3f * Rise : 0.f;
+}
+
+void UAshenHeroBody::Tumble(TMap<FName, FTransform>& Pose, TMap<FName, FQuat>& Turns)
+{
+	const AActor* Hero = GetOwner();
+	const FTransform* Head = HeroRest.Find(TEXT("head"));
+	if (Vault == EVault::None || !Hero || !Head)
+	{
+		return;
+	}
+	const double Tall = Head->GetLocation().Z * 1.14, U = VaultAt, Rise = FMath::Sin(PI * U), Less = VaultHeft == 2 ? 0.7 : VaultHeft == 1 ? 0.88 : 1.0;
+	// How far round, how high the middle of the body, and about what height it turns.
+	double Round = 0.0, Middle = 0.5, About = 0.5;
+	switch (Vault)
+	{
+	case EVault::Roll: Round = FMath::SmoothStep(0.06, 0.92, U) * 2.0 * PI; Middle = 0.5 - 0.165 * VaultTuck + 0.05 * FMath::Sin(PI * FMath::Min(1.0, U * 3.2)); About = 0.5 - 0.03 * VaultTuck; break;
+	case EVault::Flip: Round = FMath::SmoothStep(0.10, 0.90, U) * 2.0 * PI; Middle = 0.5 + 0.40 * Rise; break;
+	case EVault::Aerial: Round = FMath::SmoothStep(0.08, 0.92, U) * 2.0 * PI; Middle = 0.5 + 0.26 * Rise; break;
+	case EVault::Hop: Round = -0.22 * Rise * Less; Middle = 0.5 + 0.13 * Rise * Less; break;
+	default: Round = 0.30 * Rise * Less; Middle = 0.5 + 0.21 * Rise * Less; break;
+	}
+	// The way it goes, in the mesh, which faces +Y with the hero's right at -X.
+	const FVector Own = Hero->GetActorRotation().UnrotateVector(VaultWay);
+	const FVector Way = FVector(-Own.Y, Own.X, 0.0).GetSafeNormal(UE_SMALL_NUMBER, FVector(0.0, 1.0, 0.0));
+	const FQuat Over(FVector::CrossProduct(FVector::UpVector, Way).GetSafeNormal(), Round);
+	const FVector Pivot(0.0, 0.15 * VaultTuck * Tall, About * Tall), Lift(0.0, 0.0, (Middle - About) * Tall);
+	for (TPair<FName, FTransform>& Each : Pose)
+	{
+		Each.Value.SetLocation(Pivot + Lift + Over.RotateVector(Each.Value.GetLocation() - Pivot));
+		Each.Value.SetRotation(Over * Each.Value.GetRotation());
+		if (FQuat* Turn = Turns.Find(Each.Key))
+		{
+			*Turn = Over * *Turn;
+		}
+	}
 }
 
 void UAshenHeroBody::PlantFeet(TMap<FName, FTransform>& Pose, TMap<FName, FQuat>& Turns)

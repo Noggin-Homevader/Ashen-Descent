@@ -35,6 +35,8 @@ public:
 	FString CalledName;
 
 private:
+	/** The share of its health it knits back each second, fighting or not. */
+	float Mends = 0.f;
 	float Health = 1.f, Down = 0.f, Unhurt = 0.f, Hardy = 1.f;
 	UPROPERTY() TObjectPtr<class UTextRenderComponent> Name3D;
 

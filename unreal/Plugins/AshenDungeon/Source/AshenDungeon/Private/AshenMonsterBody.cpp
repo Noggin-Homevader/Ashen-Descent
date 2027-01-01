@@ -1,4 +1,5 @@
 #include "AshenMonsterBody.h"
+#include "Components/PointLightComponent.h"
 
 #include "AshenCombat.h"
 #include "AshenDyes.h"
@@ -208,7 +209,8 @@ USceneComponent* UAshenMonsterBody::Wear(USceneComponent* Parent, const TCHAR* M
 	Kind_ = Model;
 	// The elementals stand on others' movement: stone walks as an orc does, and the rest hang in the air like a wraith.
 	const bool bElemental = FString(Model).StartsWith(TEXT("e")), bTailed = bElemental && FCString::Strcmp(Model, TEXT("estone"));
-	Rig = LoadRig(bTailed ? TEXT("wraith") : bElemental ? TEXT("orc") : Model);
+	// The lynx was made on the wolf's own bones, and goes as it goes.
+	Rig = LoadRig(bTailed ? TEXT("wraith") : bElemental ? TEXT("orc") : FCString::Strcmp(Model, TEXT("lynx")) == 0 ? TEXT("wolf") : Model);
 	const FString Name = FString(Model) + TEXT("_rigged");
 	USkeletalMesh* Asset = LoadObject<USkeletalMesh>(nullptr,
 		*FString::Printf(TEXT("/Game/AshenDescent/Rigged/%s/%s/SkeletalMeshes/%s.%s"), *Name, *Name, *Name, *Name), nullptr,
@@ -235,7 +237,7 @@ USceneComponent* UAshenMonsterBody::Wear(USceneComponent* Parent, const TCHAR* M
 		|| bElemental || Which == TEXT("cult") || Which == TEXT("wraith") || Which == TEXT("golem") || Which == TEXT("abom2");
 	bOwnBlows = Rig->bStill && Which != TEXT("taur");
 	bRears = Which == TEXT("bear");
-	Gain = Which == TEXT("wolf") ? 1.25f : Which == TEXT("spider") ? 1.1f : 1.f;
+	Gain = Which == TEXT("wolf") || Which == TEXT("lynx") ? 1.25f : Which == TEXT("spider") ? 1.1f : 1.f;
 	if (bRolls)
 	{
 		// A goblin from the waist up, grafted at the withers.
@@ -645,6 +647,68 @@ void UAshenMonsterBody::Husk(const TCHAR* Kind, const FLinearColor& Light)
 	}
 }
 
+void UAshenMonsterBody::Patchwork(const TMap<FName, FName>& Sewn)
+{
+	if (!Mesh)
+	{
+		return;
+	}
+	for (UPoseableMeshComponent* Each : Others)
+	{
+		Each->DestroyComponent();
+	}
+	Others.Reset();
+	const TPair<const TCHAR*, const TCHAR*> Places[] = { { TEXT("hide"), TEXT("plain") }, { TEXT("head"), TEXT("own") }, { TEXT("arms"), TEXT("none") }, { TEXT("legs"), TEXT("boots") }, { TEXT("back"), TEXT("") } };
+	for (const TPair<const TCHAR*, const TCHAR*>& Place : Places)
+	{
+		auto Find = [&Place](const FString& Key) -> USkeletalMesh*
+		{
+			const FString Name = FString::Printf(TEXT("abp_%s_%s"), Place.Key, *Key);
+			return Key.IsEmpty() ? nullptr : LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/AshenDescent/Rigged/abom_grafts/%s/%s/SkeletalMeshes/%s.%s"), *Name, *Name, *Name, *Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		};
+		const FName* Has = Sewn.Find(Place.Key);
+		USkeletalMesh* Piece = Has ? Find(Has->ToString()) : nullptr;
+		Piece = Piece ? Piece : Find(Place.Value);
+		if (Piece)
+		{
+			Others.Add(AddMesh(Mesh->GetAttachParent(), Piece));
+		}
+	}
+	// Without all of himself he keeps the body he came with.
+	if (Others.Num() < 4)
+	{
+		for (UPoseableMeshComponent* Each : Others)
+		{
+			Each->DestroyComponent();
+		}
+		Others.Reset();
+		return;
+	}
+	Mesh->SetVisibility(false, false);
+}
+
+void UAshenMonsterBody::Suit(const FLinearColor& Light)
+{
+	if (!Mesh)
+	{
+		return;
+	}
+	Husk(TEXT("spirit"), Light);
+	if (!Mesh->IsVisible())
+	{
+		// Nothing is in it but this.
+		UPointLightComponent* Soul = NewObject<UPointLightComponent>(Mesh->GetOwner());
+		Soul->SetupAttachment(Mesh);
+		Soul->IntensityUnits = ELightUnits::Candelas;
+		Soul->Intensity = 26.f;
+		Soul->AttenuationRadius = 360.f;
+		Soul->LightColor = (Light / FMath::Max(Light.GetMax(), 0.05f)).ToFColor(true);
+		Soul->CastShadows = false;
+		Soul->RegisterComponent();
+		Soul->SetRelativeLocation(FVector(0.f, 0.f, 120.f));
+	}
+}
+
 void UAshenMonsterBody::Steep(const FLinearColor& Dye)
 {
 	for (int32 Slot = 0; Mesh && Slot < Mesh->GetNumMaterials(); ++Slot)
@@ -924,6 +988,18 @@ void UAshenMonsterBody::TickComponent(float DeltaTime, ELevelTick TickType, FAct
 		{
 			const FTransform* By = Swung.Find(&Each);
 			Each.Piece->SetRelativeTransform(By ? *By : Each.At * (Was->Value.Inverse() * *Bone));
+		}
+	}
+	if (!bFolk)
+	{
+		for (UPoseableMeshComponent* Each : Others)
+		{
+			Each->SetRelativeTransform(Mesh->GetRelativeTransform());
+			for (const TPair<FName, FTransform>& Bone : Now)
+			{
+				Each->SetBoneTransformByName(Bone.Key, Bone.Value, EBoneSpaces::ComponentSpace);
+			}
+			Each->RefreshBoneTransforms();
 		}
 	}
 	if (bFolk)

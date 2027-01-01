@@ -68,7 +68,7 @@ void UAshenCape::Dye(const FLinearColor& Cloth, const FLinearColor& Trim)
 	}
 }
 
-void UAshenCape::Fall(const FTransform& Body, const TArray<FAshenRod>& Rods, bool bHeld, float DeltaTime)
+void UAshenCape::Fall(const FTransform& Body, const TArray<FAshenRod>& Rods, float Pressed, float DeltaTime)
 {
 	if (Long <= 0.f || !GetWorld())
 	{
@@ -107,7 +107,8 @@ void UAshenCape::Fall(const FTransform& Body, const TArray<FAshenRod>& Rods, boo
 		Solids.Add({ A, B - A, FMath::Max(FVector::DistSquared(A, B), 1.0), Rod.Thick * Size });
 	}
 	// What is slung on the back lies over it: nothing of the cape above the waist stands out past that.
-	const FVector Behind = Out.TransformVectorNoScale(FVector(0.0, -1.0, 0.0)).GetSafeNormal(), Held = Out.TransformPosition(FVector(0.0, -22.5, 120.0));
+	const FVector Behind = Out.TransformVectorNoScale(FVector(0.0, -1.0, 0.0)).GetSafeNormal(), Held = Out.TransformPosition(FVector(0.0, -Pressed, 120.0));
+	const bool bHeld = Pressed > 0.f;
 	const double Waist = Out.TransformPosition(FVector(0.0, 0.0, 84.0)).Z, Ground = Space.TransformPosition(FVector(0.0, 0.0, 2.0)).Z;
 
 	const float Whole = bSettle ? 0.75f : FMath::Min(DeltaTime, 0.05f);

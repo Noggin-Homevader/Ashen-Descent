@@ -332,9 +332,9 @@ int32 SAshenHud::OnPaint(const FPaintArgs& Args, const FGeometry& Geometry, cons
 		Text(Label, Middle, Y + R + 8.f * K, 10.f, Plain);
 	};
 	const float OrbY = Screen.Y - 100.f * K;
-	const FString Ward = State.Shield > 0.f ? FString::Printf(TEXT(" +%.0f"), State.Shield) : FString();
+	const FString Ward = State.Shield > 0.f ? FString::Printf(TEXT(" +%.0f"), State.Shield * FAshenMeter::Told) : FString();
 	Part(static_cast<int32>(AshenUi::EPart::Health));
-	Orb(FMath::Max(Left - 82.f * K, 62.f * K), OrbY, State.Health, State.MaxHealth, AshenUi::Colours[Ui.Health], 2, Ward, Ui.HealthVessel);
+	Orb(FMath::Max(Left - 82.f * K, 62.f * K), OrbY, State.Health * FAshenMeter::Told, State.MaxHealth * FAshenMeter::Told, AshenUi::Colours[Ui.Health], 2, Ward, Ui.HealthVessel);
 	Part(static_cast<int32>(AshenUi::EPart::Mana));
 	Orb(FMath::Min(Left + BarW + 82.f * K, Screen.X - 62.f * K), OrbY, State.Mana, State.MaxMana, AshenUi::Colours[Ui.Mana], 3, FString(), Ui.ManaVessel);
 	const int32 BarPart = static_cast<int32>(AshenUi::EPart::Bar);

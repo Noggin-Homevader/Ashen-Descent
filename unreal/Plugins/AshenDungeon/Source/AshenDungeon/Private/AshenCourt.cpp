@@ -240,7 +240,7 @@ UStaticMeshComponent* AAshenCourt::Put(const FString& Model, double Ahead, doubl
 	FHitResult Ground;
 	if (GetWorld()->LineTraceSingleByObjectType(Ground, At + FVector(0.0, 0.0, 420.0), At - FVector(0.0, 0.0, 400.0), FCollisionObjectQueryParams(ECC_WorldStatic)))
 	{
-		At = Ground.ImpactPoint;
+		At = Ground.ImpactPoint + FVector(0.0, 0.0, Raised);
 	}
 	if (Where)
 	{
@@ -392,15 +392,48 @@ void AAshenCourt::Lay(int32 Town, const FTransform& Middle, const FTransform& Ma
 		Name->SetTextRenderColor(FColor(255, 226, 160));
 	}
 	Frame = Middle;
-	Lamp(Open(TEXT("court_kitchen"), 480.0, -620.0, Back, TEXT("craft"), TEXT("Cooking"), TEXT("Cook at the court's fire"), 230.f, 60.0) + FVector(60.0, 0.0, 150.0), 46.f, FLinearColor(1.f, 0.5f, 0.18f));
-	Open(TEXT("court_saw"), 520.0, -60.0, Back, TEXT("craft"), TEXT("Sawmill"), TEXT("Work the sawmill"), 220.f, 150.0);
-	Open(TEXT("court_quarry"), 600.0, 560.0, Back, nullptr, nullptr, nullptr, 0.f, 0.0);
-	Lamp(Open(TEXT("court_smelter"), 560.0, 1080.0, Back, TEXT("craft"), TEXT("Smelting"), TEXT("Smelt ore in the furnace"), 210.f, 160.0) + FVector(-120.0, 0.0, 90.0), 40.f, FLinearColor(1.f, 0.45f, 0.14f));
-	Open(TEXT("court_herbs"), 520.0, 1530.0, Back, TEXT("craft"), TEXT("Herb bench"), TEXT("Work at the herb bench"), 190.f, 120.0);
-	const FVector Pool = Open(TEXT("court_pool"), 60.0, 2150.0, Back + 180.f, nullptr, nullptr, nullptr, 0.f, 0.0);
-	const FVector Fish = Open(TEXT("stall_fish"), 560.0, 2150.0, Back, TEXT("craft"), TEXT("Fishmonger"), TEXT("Trade with the fishmonger"), 200.f, 150.0);
+	// The artisans' hall: one roof over the saw, the herbs, the kitchen and the furnace, open to the street and to the yard behind.
+	constexpr double HallAhead = 560.0, HallRight = 300.0;
+	Raised = 11.5;
+	Open(TEXT("court_saw"), HallAhead, HallRight - 640.0, Back, TEXT("craft"), TEXT("Sawmill"), TEXT("Work the sawmill"), 220.f, 150.0);
+	Open(TEXT("hall_herbs"), HallAhead + 60.0, HallRight - 250.0, Back, TEXT("craft"), TEXT("Herb bench"), TEXT("Work at the herb bench"), 190.f, 120.0);
+	Lamp(Open(TEXT("hall_kitchen"), HallAhead, HallRight + 170.0, Back, TEXT("craft"), TEXT("Cooking"), TEXT("Cook at the hall's fire"), 220.f, 90.0) + FVector(60.0, 0.0, 150.0), 46.f, FLinearColor(1.f, 0.5f, 0.18f));
+	Lamp(Open(TEXT("court_smelter"), HallAhead, HallRight + 630.0, Back, TEXT("craft"), TEXT("Smelting"), TEXT("Smelt ore in the furnace"), 210.f, 160.0) + FVector(-120.0, 0.0, 90.0), 40.f, FLinearColor(1.f, 0.45f, 0.14f));
+	Raised = 0.0;
+	{
+		FVector Foot;
+		Put(TEXT("hall_frame"), HallAhead, HallRight, Back, 1.f, true, &Foot);
+		if (UStaticMeshComponent* Roof = Put(TEXT("hall_roof"), HallAhead, HallRight, Back, 1.f, true))
+		{
+			Roof->SetWorldLocation(Foot);
+			// The eye stays under the roof with whoever is beneath it.
+			Roof->SetCollisionResponseToChannel(ECC_Camera, ECR_Block);
+		}
+		struct FSign { double Along, Out, Up; const TCHAR* Text; float Size; };
+		// Along is the hall's length from its middle, Out toward the street.
+		static const FSign Signs[] = { { -640.0, 355.6, 348.0, TEXT("SAWMILL"), 27.f }, { -250.0, 355.6, 348.0, TEXT("HERBALIST"), 27.f }, { 170.0, 355.6, 348.0, TEXT("KITCHEN"), 27.f }, { 660.0, 355.6, 348.0, TEXT("SMELTER"), 27.f }, { 0.0, 398.0, 470.0, TEXT("ARTISANS' HALL"), 42.f } };
+		for (const FSign& Each : Signs)
+		{
+			UTextRenderComponent* Name = NewObject<UTextRenderComponent>(this);
+			Name->SetupAttachment(RootComponent);
+			Name->RegisterComponent();
+			Name->SetWorldLocationAndRotation(FVector(Frame.TransformPosition(FVector(HallAhead - Each.Out, HallRight + Each.Along, 0.0)).X, Frame.TransformPosition(FVector(HallAhead - Each.Out, HallRight + Each.Along, 0.0)).Y, Foot.Z + Each.Up), FRotator(0.f, Frame.Rotator().Yaw + 180.f, 0.f));
+			Name->SetText(FText::FromString(Each.Text));
+			Name->SetHorizontalAlignment(EHTA_Center);
+			Name->SetVerticalAlignment(EVRTA_TextCenter);
+			Name->SetWorldSize(Each.Size);
+			Name->SetTextRenderColor(FColor(255, 226, 160));
+		}
+		for (const double Along : { -430.0, -90.0, 430.0 })
+		{
+			Lamp(FVector(Frame.TransformPosition(FVector(HallAhead - 60.0, HallRight + Along, 0.0)).X, Frame.TransformPosition(FVector(HallAhead - 60.0, HallRight + Along, 0.0)).Y, Foot.Z + 330.0), 20.f, Warm);
+		}
+	}
+	Open(TEXT("court_quarry"), 600.0, 1660.0, Back, nullptr, nullptr, nullptr, 0.f, 0.0);
+	const FVector Pool = Open(TEXT("court_pool"), -40.0, 2500.0, Back + 180.f, nullptr, nullptr, nullptr, 0.f, 0.0);
+	const FVector Fish = Open(TEXT("stall_fish"), 560.0, 2400.0, Back, TEXT("craft"), TEXT("Fishmonger"), TEXT("Trade with the fishmonger"), 200.f, 150.0);
 	Lamp(Fish + FVector(-90.0, 90.0, 205.0), 14.f, Warm);
-	Open(TEXT("court_rack"), 420.0, 2520.0, Back + 90.f, nullptr, nullptr, nullptr, 0.f, 0.0);
+	Open(TEXT("court_rack"), 420.0, 2800.0, Back + 90.f, nullptr, nullptr, nullptr, 0.f, 0.0);
 	Open(TEXT("court_board"), -520.0, -900.0, Back, TEXT("craft"), TEXT("Professions"), TEXT("Read the artisans' board"), 210.f, 100.0);
 	if (UMaterialInterface* Liquid = AshenWild::Water(this, AshenWild::EWater::Mire))
 	{
@@ -422,18 +455,20 @@ void AAshenCourt::Lay(int32 Town, const FTransform& Middle, const FTransform& Ma
 	// The woodlot, the rock face and the beds, nearest the way in.
 	for (int32 Index = 0; Index < 3; ++Index)
 	{
-		Grow(1, -180.0 - (Index % 2) * 150.0, -330.0 + Index * 260.0, Town);
-		Grow(0, 330.0, 330.0 + Index * 170.0, Town);
+		// Timber at the saw's end of the hall, stone at the furnace's.
+		Grow(1, 240.0 + (Index % 2) * 260.0, -1010.0 - Index * 190.0, Town);
+		Grow(0, 340.0, 1440.0 + Index * 170.0, Town);
 	}
 	for (int32 Index = 0; Index < 2; ++Index)
 	{
-		Put(TEXT("court_bed"), -40.0 - Index * 210.0, 1380.0, 0.f, 1.f, true);
-		Grow(2, -40.0 - Index * 210.0, 1335.0, Town);
-		Grow(2, -40.0 - Index * 210.0, 1425.0, Town);
+		// The beds before the herb bench, with a way between them.
+		Put(TEXT("court_bed"), -60.0, 50.0 + (Index ? 190.0 : -190.0), Back, 1.f, true);
+		Grow(2, -60.0, 5.0 + (Index ? 190.0 : -190.0), Town);
+		Grow(2, -60.0, 95.0 + (Index ? 190.0 : -190.0), Town);
 	}
 	for (const double Side : { -1.0, 1.0 })
 	{
-		Put(TEXT("court_fence"), -470.0, 100.0 + Side * 540.0, Back, 1.f, true);
+		Put(TEXT("court_fence"), -470.0, 300.0 + Side * 700.0, Back, 1.f, true);
 	}
 }
 
@@ -509,7 +544,7 @@ bool AAshenCourt::Counter(int32 Which, FVector& At, float& Yaw) const
 		return false;
 	}
 	const bool bAcross = Which >= 4 && Which < 8;
-	const FVector Spot = Which == 8 ? FVector(588.0, 2170.0, 0.0) : FVector(bAcross ? -228.0 : 548.0, -2350.0 + (Which % 4) * 400.0 + 22.0, 0.0);
+	const FVector Spot = Which == 8 ? FVector(588.0, 2420.0, 0.0) : FVector(bAcross ? -228.0 : 548.0, -2350.0 + (Which % 4) * 400.0 + 22.0, 0.0);
 	const FTransform& Mine = Which == 8 ? Frame : MarketFrame;
 	At = Mine.TransformPosition(Spot);
 	Yaw = Mine.Rotator().Yaw + (bAcross ? 0.f : 180.f);

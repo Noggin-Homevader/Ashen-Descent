@@ -767,5 +767,6 @@ bool UAshenKitComponent::Cast_(const FName Id, const FAshenTreeRow& Skill, int32
 	}
 	Trace();
 	Say(Skill.DisplayName);
+	Lesson(5);
 	return true;
 }

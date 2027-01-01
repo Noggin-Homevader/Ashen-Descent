@@ -301,7 +301,7 @@ namespace
 		// Across is a bite that swings the whole neck; down and pounding are the forefeet's.
 		const double Wind = WindAll * (S.Style == 1 ? 1.25 : .45), Hit = HitAll * (S.Style == 1 ? 1.25 : .4), Stomp = S.Style >= 2 ? WindAll : 0, Swing = S.Style == 1 ? S.Side * (WindAll - HitAll) : 0, Fly = S.Aloft;
 		FChain C(Bones_hrim, M);
-		C.Root(Bones_hrim[0].A + FVector(0, .006 * Br + .022 * W * FMath::Abs(FMath::Sin(Ph)) - .50 * Dead + .10 * Up + .14 * Stomp - .05 * HitAll, .04 * S.Lean), Times(RY(.03 * W * FMath::Sin(Ph) + .10 * S.Bend), Times(RX(-.20 * Up - .34 * Stomp + .10 * HitAll + .16 * Fly), RZ(.22 * Dead - .07 * S.Bend - .22 * Fly * S.Bend))));
+		C.Root(Bones_hrim[0].A + FVector(0, .006 * Br + .022 * W * FMath::Abs(FMath::Sin(Ph)) - .50 * Dead + .10 * Up + .14 * Stomp - .05 * HitAll, .04 * S.Lean), Times(Times(RY(.03 * W * FMath::Sin(Ph) + .10 * S.Bend), RZ(S.Bank * Fly)), Times(Times(RX(-S.Climb * Fly), RX(-.20 * Up - .34 * Stomp + .10 * HitAll + .16 * Fly)), RZ(.22 * Dead - .07 * S.Bend - .22 * Fly * S.Bend))));
 		C.Set(1, RX(.015 * Br - .30 * Up + .06 * Low));
 		C.Set(2, Times(RY(.45 * Turn + .30 * S.Look * (1 - Dead) + .55 * Swing + .07 * FMath::Sin(T * .6) * (1 - Dead)), RX(.03 * Br - .14 * Up - .22 * Wind + .34 * Hit + .34 * Low + .45 * Dead)));
 		C.Set(3, Times(RY(.40 * Turn + .30 * S.Look * (1 - Dead) + .35 * Swing + .08 * FMath::Sin(T * .6 - .8) * (1 - Dead)), RX(-.04 * Br + .02 * Up - .16 * Wind + .26 * Hit + .26 * Low + .35 * Dead)));
@@ -348,11 +348,12 @@ namespace
 				M[I + 2] = Along(B[I + 2].A, B[I + 2].B, End, F + (End - Wrist));
 			}
 			const int32 V = Q > 0 ? 22 : 25;
-			const double Beat = FMath::Sin(T * 1.3) * (1 - Flap) * .04 + Flap * (.45 + .55 * FMath::Sin(T * 8.5)), Raised = Beat + (1 - Flap) * .42 * Up;
+			// Down hard and up easily: a wing as long as a street does not flutter. Gliding, they are held out flat and only tremble.
+			const double Still = S.Glide, Stroke = FMath::Sin(S.Beat + .45 * FMath::Sin(S.Beat)), Beat = FMath::Sin(T * 1.3) * (1 - Flap) * .04 + Flap * FMath::Lerp(.14 + .60 * Stroke, .20 + .02 * FMath::Sin(T * 5.0), Still), Raised = Beat + (1 - Flap) * .42 * Up;
 			// Dead, the wings settle open on the ground on either side of her.
 			C.Set(V, Times(RY(Q * (.12 * W + .10 * Up + .16 * Dead)), RZ(Q * (.62 * Raised * (1 - Dead) - .10 * Dead))));
-			C.Set(V + 1, RZ(Q * (.30 * Flap * FMath::Sin(T * 8.5 - .9) + .12 * Up - .05 * Dead)));
-			C.Set(V + 2, Times(RY(Q * .06 * Dead), RZ(Q * (.28 * Flap * FMath::Sin(T * 8.5 - 1.7) + .10 * Up - .04 * Dead))));
+			C.Set(V + 1, RZ(Q * (.27 * Flap * (1 - Still) * FMath::Sin(S.Beat - 1.0) - .06 * Flap * Still + .12 * Up - .05 * Dead)));
+			C.Set(V + 2, Times(RY(Q * .06 * Dead), RZ(Q * (.24 * Flap * (1 - Still) * FMath::Sin(S.Beat - 1.9) - .05 * Flap * Still + .10 * Up - .04 * Dead))));
 		}
 	}
 
@@ -409,12 +410,15 @@ UAshenRaidBody::UAshenRaidBody()
 	PrimaryComponentTick.bCanEverTick = true;
 }
 
-USceneComponent* UAshenRaidBody::Wear(USceneComponent* Parent, FName InKind, float Scale, float Feet, bool bInYoung)
+USceneComponent* UAshenRaidBody::Wear(USceneComponent* Parent, FName InKind, float Scale, float Feet, bool bInYoung, int32 Face)
 {
 	Kind = InKind;
 	bYoung = bInYoung;
 	const FString File = FString(Kind == TEXT("ash") ? TEXT("ashk") : *Kind.ToString()) + TEXT("_rigged");
-	USkeletalMesh* Asset = LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/AshenDescent/Rigged/%s/%s/SkeletalMeshes/%s.%s"), *File, *File, *File, *File), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	auto Find_ = [](const FString& Name) { return LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/AshenDescent/Rigged/%s/%s/SkeletalMeshes/%s.%s"), *Name, *Name, *Name, *Name), nullptr, LOAD_NoWarn | LOAD_Quiet); };
+	USkeletalMesh* Asset = Face > 1 ? Find_(File.Replace(TEXT("_rigged"), *FString::Printf(TEXT("%d_rigged"), Face))) : nullptr;
+	bOwnFace = Asset != nullptr;
+	Asset = Asset ? Asset : Find_(File);
 	if (!Asset || !Parent)
 	{
 		UE_LOG(LogTemp, Error, TEXT("Ashen: no body for the raid boss %s"), *File);

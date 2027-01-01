@@ -1,6 +1,9 @@
 #include "AshenFolio.h"
 #include "AshenKin.h"
+#include "AshenMeter.h"
 #include "AshenGrip.h"
+#include "AshenTree.h"
+#include "AshenUiOptions.h"
 
 #include "AshenFigure.h"
 #include "AshenSave.h"
@@ -21,6 +24,7 @@
 #include "Widgets/Layout/SWrapBox.h"
 #include "Widgets/Notifications/SProgressBar.h"
 #include "Widgets/SBoxPanel.h"
+#include "Widgets/SCanvas.h"
 #include "Widgets/SOverlay.h"
 #include "Widgets/SToolTip.h"
 #include "Widgets/Text/STextBlock.h"
@@ -69,6 +73,31 @@ namespace
 			}
 		}
 	}
+
+	/** Seconds since it was first looked at. A long frame, such as opening the book is, counts as a short one. */
+	struct FUnhurried
+	{
+		TSharedRef<FVector2d> Kept = MakeShared<FVector2d>(0.0, -1.0);
+		float Gone() const
+		{
+			const double Now = FPlatformTime::Seconds();
+			Kept->X += Kept->Y < 0.0 ? 0.0 : FMath::Min(Now - Kept->Y, 0.04);
+			Kept->Y = Now;
+			return static_cast<float>(Kept->X);
+		}
+	};
+
+	/** What is written under the title on each one's cover. */
+	const TCHAR* ClassMotto(FName HeroClass)
+	{
+		static const TMap<FName, const TCHAR*> All = { { TEXT("Warrior"), TEXT("Of Steel and Fury") }, { TEXT("Mage"), TEXT("Of Ash and Arcana") }, { TEXT("Rogue"), TEXT("Of Shadows Kept") }, { TEXT("Paladin"), TEXT("Of Oath and Ember") },
+			{ TEXT("Ranger"), TEXT("Of Bow and Wild") }, { TEXT("Necromancer"), TEXT("Of Bone and Silence") }, { TEXT("Shaman"), TEXT("Of Spirit and Storm") } };
+		const TCHAR* const* Found = All.Find(HeroClass);
+		return Found ? *Found : TEXT("A Chronicle of the Ashen Descent");
+	}
+
+	/** How wide the card beside the tree is, inside its frame. */
+	constexpr float CardWide = 232.f;
 
 	FLinearColor ElementColor(const FString& Element)
 	{
@@ -161,6 +190,11 @@ FReply SAshenFolio::OnKeyDown(const FGeometry& Geometry, const FKeyEvent& Event)
 	else if (Key == EKeys::K) Asked = EAshenChapter::Skills;
 	else if (Key == EKeys::J) Asked = EAshenChapter::Contracts;
 
+	if (Key == EKeys::LeftBracket || Key == EKeys::PageUp || Key == EKeys::RightBracket || Key == EKeys::PageDown)
+	{
+		StepChapter(Key == EKeys::LeftBracket || Key == EKeys::PageUp ? -1 : 1);
+		return FReply::Handled();
+	}
 	if (Key == EKeys::R || (Asked.IsSet() && Asked.GetValue() == Chapter))
 	{
 		OnClose.ExecuteIfBound();
@@ -190,6 +224,67 @@ FReply SAshenFolio::OnKeyDown(const FGeometry& Geometry, const FKeyEvent& Event)
 		}
 	}
 	return FReply::Unhandled();
+}
+
+void SAshenFolio::StepChapter(int32 By)
+{
+	// Five are written.
+	Chapter = static_cast<EAshenChapter>((static_cast<int32>(Chapter) + By + 5) % 5);
+	PickedBag = PickedWorn = INDEX_NONE;
+	Rebuild();
+}
+
+TSharedRef<SWidget> SAshenFolio::Spine()
+{
+	TSharedRef<SVerticalBox> Stitches = SNew(SVerticalBox);
+	for (int32 Index = 0; Index < 24; ++Index)
+	{
+		Stitches->AddSlot().FillHeight(1.f).HAlign(HAlign_Center).VAlign(VAlign_Center)[SNew(SBox).WidthOverride(2.f).HeightOverride(13.f)[SNew(SImage).Image(Box(Hex(TEXT("D8B06A"), 0.7f), Clear, 1.f, 0.f))]];
+	}
+	return SNew(SHorizontalBox)
+		+ SHorizontalBox::Slot().AutoWidth().Padding(0.f, 3.f)[SNew(SBox).WidthOverride(2.f)[SNew(SImage).Image(Box(Hex(TEXT("B7A684"), 0.55f), Clear, 0.f, 0.f))]]
+		+ SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(10.f)[SNew(SOverlay)
+			+ SOverlay::Slot()[SNew(SImage).Image(Box(Hex(TEXT("100804")), Hex(TEXT("B8893C")), 3.f, 1.f))]
+			+ SOverlay::Slot().Padding(0.f, 8.f)[Stitches]]]
+		+ SHorizontalBox::Slot().AutoWidth().Padding(0.f, 3.f)[SNew(SBox).WidthOverride(2.f)[SNew(SImage).Image(Box(Hex(TEXT("B7A684"), 0.55f), Clear, 0.f, 0.f))]];
+}
+
+TSharedRef<SWidget> SAshenFolio::FrontCover()
+{
+	const FAshenCharacter& Who = Game->Hero();
+	FLinearColor Leather, Ink;
+	ClassColors(Who.HeroClass, Leather, Ink);
+	const FLinearColor Gilt = Hex(TEXT("B8893C"));
+	TSharedRef<SOverlay> Face = SNew(SOverlay)
+		+ SOverlay::Slot()[SNew(SImage).Image(Box(Leather, Hex(TEXT("6E4A1E")), 14.f, 3.f))]
+		+ SOverlay::Slot().Padding(16.f)[SNew(SImage).Image(Box(Leather * 0.72f, Gilt, 10.f, 2.f))]
+		+ SOverlay::Slot().Padding(26.f)[SNew(SImage).Image(Box(Leather, Ink * 0.45f, 8.f, 1.f))]
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+		[
+			Plate(SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Picture(TEXT("Emblems/") + Who.HeroClass.ToString(), 168.f)]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 14.f, 0.f, 2.f)[Words(TEXT("THE ASHEN FOLIO"), 12, Ink * 0.8f, true)]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("The ") + AshenStyle::Said(Who.HeroClass), 34, Ink, true)]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(ClassMotto(Who.HeroClass), 14, FMath::Lerp(Ink, FLinearColor::White, 0.25f))]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 10.f, 0.f, 0.f)[Words(FString::Printf(TEXT("%s  ·  Level %d"), *Game->Path().DisplayName, Who.Level), 12, Ink * 0.8f, true)],
+				Leather * 0.6f, Ink * 0.7f, 10.f, FMargin(52.f, 30.f), 2.f)
+		];
+	for (int32 Corner = 0; Corner < 4; ++Corner)
+	{
+		Face->AddSlot().HAlign(Corner % 2 ? HAlign_Right : HAlign_Left).VAlign(Corner / 2 ? VAlign_Bottom : VAlign_Top).Padding(6.f)
+		[
+			SNew(SBox).WidthOverride(46.f).HeightOverride(46.f)[SNew(SImage).Image(Box(Gilt, Hex(TEXT("F0CE80")), 12.f, 2.f))]
+		];
+	}
+	// It swings open on the spine, darkening as it goes.
+	const FUnhurried Clock;
+	auto Open = [Clock] { const float U = FMath::Clamp((Clock.Gone() - 0.42f) / 0.55f, 0.f, 1.f); return U * U * (3.f - 2.f * U); };
+	Face->SetRenderTransformPivot(FVector2D(0.0, 0.5));
+	Face->SetRenderTransform(TAttribute<TOptional<FSlateRenderTransform>>::CreateLambda([Open]() -> TOptional<FSlateRenderTransform> { const float U = Open(); return FSlateRenderTransform(FScale2f(FMath::Max(FMath::Cos(U * UE_HALF_PI), 0.001f), 1.f + 0.05f * FMath::Sin(U * UE_PI))); }));
+	TSharedRef<SWidget> Whole = SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("NoBorder")).Padding(0.f)
+		.ColorAndOpacity_Lambda([Open] { const float L = 1.f - 0.62f * Open(); return FLinearColor(L, L, L, 1.f); })[Face];
+	Whole->SetVisibility(TAttribute<EVisibility>::CreateLambda([Open] { return Open() >= 1.f ? EVisibility::Collapsed : EVisibility::HitTestInvisible; }));
+	return Whole;
 }
 
 const FSlateBrush* SAshenFolio::Box(const FLinearColor& Fill, const FLinearColor& Edge, float Radius, float Border)
@@ -279,7 +374,8 @@ void SAshenFolio::Rebuild()
 	TSharedRef<SWidget> Body = Chapter == EAshenChapter::Character ? CharacterPage()
 		: Chapter == EAshenChapter::Satchel ? SatchelPage() : Chapter == EAshenChapter::Contracts ? ContractsPage() : Chapter == EAshenChapter::Bestiary ? BestiaryPage() : SkillsPage();
 
-	const FLinearColor Cover = Hex(TEXT("4A1D12"));
+	// Bound in its class's own leather.
+	const FLinearColor Cover = Leather;
 	const FLinearColor Gilt = Hex(TEXT("B8893C"));
 	auto Ornament = [this, Gilt]() { return Words(TEXT("◆"), 9, Gilt); };
 	auto Rule = [this, Gilt]() { return SNew(SBox).HeightOverride(1.5f)[SNew(SImage).Image(Box(Gilt, Clear, 0.f, 0.f))]; };
@@ -303,6 +399,69 @@ void SAshenFolio::Rebuild()
 			+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)[Rule()]
 		];
 
+	TSharedRef<SWidget> Leaf = Plate(
+		SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 10.f)[Heading]
+		+ SVerticalBox::Slot().FillHeight(1.f)
+		[
+			SNew(SScrollBox)
+			+ SScrollBox::Slot()[Body]
+		]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 6.f, 0.f, 0.f)
+		[
+			SNew(SOverlay)
+			+ SOverlay::Slot().HAlign(HAlign_Left)[Press(Words(FString(TEXT("‹  ")) + Titles[(Open + 4) % 5], 11, Gold, true), [this] { StepChapter(-1); })]
+			+ SOverlay::Slot().HAlign(HAlign_Center)[Words(FString::Printf(TEXT("❦  Chapter %s · %s  ❦"), Numbers[Open], Titles[Open]), 10, Dim)]
+			+ SOverlay::Slot().HAlign(HAlign_Right)[Press(Words(FString(Titles[(Open + 1) % 5]) + TEXT("  ›"), 11, Gold, true), [this] { StepChapter(1); })]
+		],
+		Page, Line, 6.f, FMargin(18.f, 12.f));
+	TSharedRef<SOverlay> Leaves = SNew(SOverlay);
+	const bool bTurns = LastLeaf.IsValid() && LastChapter != Open && AshenUi::Choices().bPages;
+	if (!bTurns)
+	{
+		Leaves->AddSlot()[Leaf];
+	}
+	else
+	{
+		// Forward, the old leaf lifts and folds away to the spine over the new one; backward, the chosen leaf comes over from the spine and covers the old.
+		const bool bForward = Open > LastChapter;
+		TSharedRef<SWidget> Old = LastLeaf.ToSharedRef();
+		if (const TSharedPtr<SWidget> Held = Old->GetParentWidget())
+		{
+			if (Held->GetType() == TEXT("SOverlay"))
+			{
+				StaticCastSharedPtr<SOverlay>(Held)->RemoveSlot(Old);
+			}
+			else if (Held->GetType() == TEXT("SBorder"))
+			{
+				StaticCastSharedPtr<SBorder>(Held)->ClearContent();
+			}
+		}
+		const FUnhurried Clock;
+		auto Gone = [Clock] { const float U = FMath::Clamp(Clock.Gone() / 0.46f, 0.f, 1.f); return U * U * (3.f - 2.f * U); };
+		TSharedRef<SWidget> Over = bForward ? Old : Leaf, Under = bForward ? Leaf : Old;
+		auto Bend = [Gone, bForward]() -> TOptional<FSlateRenderTransform>
+		{
+			const float U = bForward ? Gone() : 1.f - Gone(), Lift = FMath::Sin(U * UE_PI);
+			return FSlateRenderTransform(FScale2f(FMath::Max(FMath::Cos(U * UE_HALF_PI), 0.001f), 1.f + 0.035f * Lift));
+		};
+		TSharedRef<SWidget> Turning = SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("NoBorder")).Padding(0.f)
+			.ColorAndOpacity_Lambda([Gone, bForward] { const float U = bForward ? Gone() : 1.f - Gone(), L = 1.f - 0.45f * U; return FLinearColor(L, L, L, 1.f); })[Over];
+		Turning->SetRenderTransformPivot(FVector2D(0.0, 0.5));
+		Turning->SetRenderTransform(TAttribute<TOptional<FSlateRenderTransform>>::CreateLambda(Bend));
+		Leaves->AddSlot()[Under];
+		Leaves->AddSlot()
+		[
+			// The shadow the leaf throws on the page below it.
+			SNew(SImage).Image(Box(FLinearColor::Black, Clear, 6.f, 0.f)).ColorAndOpacity_Lambda([Gone] { return FLinearColor(0.f, 0.f, 0.f, 0.5f * FMath::Sin(Gone() * UE_PI)); }).Visibility(EVisibility::HitTestInvisible)
+		];
+		Leaves->AddSlot()[Turning];
+		Old->SetVisibility(TAttribute<EVisibility>::CreateLambda([Gone] { return Gone() >= 1.f ? EVisibility::Collapsed : EVisibility::HitTestInvisible; }));
+		AshenVoice::Play(Game.Get(), TEXT("page"), 0.7f);
+	}
+	LastLeaf = Leaf;
+	LastChapter = Open;
+
 	TSharedRef<SOverlay> Book = SNew(SOverlay)
 		+ SOverlay::Slot()
 		[
@@ -314,23 +473,11 @@ void SAshenFolio::Rebuild()
 				]
 				+ SHorizontalBox::Slot().AutoWidth().Padding(4.f, 0.f)
 				[
-					SNew(SBox).WidthOverride(8.f)[SNew(SImage).Image(Box(Hex(TEXT("100804")), Gilt, 3.f, 1.f))]
+					Spine()
 				]
 				+ SHorizontalBox::Slot().FillWidth(1.f)
 				[
-					Plate(
-						SNew(SVerticalBox)
-						+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 10.f)[Heading]
-						+ SVerticalBox::Slot().FillHeight(1.f)
-						[
-							SNew(SScrollBox)
-							+ SScrollBox::Slot()[Body]
-						]
-						+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 8.f, 0.f, 0.f)
-						[
-							Words(FString::Printf(TEXT("❦  Chapter %s · %s  ❦"), Numbers[Open], Titles[Open]), 10, Dim)
-						],
-						Page, Line, 6.f, FMargin(18.f, 12.f))
+					Leaves
 				],
 				Cover, Gilt, 8.f, FMargin(9.f), 2.f),
 				Hex(TEXT("2A1009")), Hex(TEXT("6E4A1E")), 14.f, FMargin(5.f), 2.f)
@@ -351,6 +498,14 @@ void SAshenFolio::Rebuild()
 	if (PickedBag != INDEX_NONE || PickedWorn != INDEX_NONE)
 	{
 		Book->AddSlot().HAlign(HAlign_Center).VAlign(VAlign_Center)[Popup()];
+	}
+	if (bOpening)
+	{
+		bOpening = false;
+		if (AshenUi::Choices().bPages)
+		{
+			Book->AddSlot()[FrontCover()];
+		}
 	}
 	Root->SetContent(Book);
 }
@@ -384,14 +539,20 @@ TSharedRef<SWidget> SAshenFolio::Contents()
 	];
 	List->AddSlot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 0.f, 0.f, 6.f)[Words(TEXT("—  CONTENTS  —"), 11, Gold, true)];
 
+	int32 Met = 0;
+	for (const TPair<FName, int32>& Each : Who.Slain)
+	{
+		// The kinds themselves, not their trades or elements.
+		Met += Each.Value > 0 && AshenData::Row<FAshenRaceRow>(TEXT("DT_Races"), Each.Key).DisplayName.Len() ? 1 : 0;
+	}
 	struct FEntry { const TCHAR* Number; const TCHAR* Name; const TCHAR* About; FString Count; };
 	const FEntry Entries[] = {
 		{ TEXT("I"), TEXT("Character"), TEXT("Arms, armour and attributes"), FString() },
 		{ TEXT("II"), TEXT("Satchel"), TEXT("Carried goods and materials"), FString::Printf(TEXT("%d/%d"), Who.Bag.Num(), Game->BagSpace()) },
-		{ TEXT("III"), TEXT("Skills"), TEXT("Talents, spells and the tree"), FString() },
+		{ TEXT("III"), TEXT("Skills"), TEXT("Talents, spells and the tree"), Who.SkillPoints > 0 ? FString::Printf(TEXT("+%d"), Who.SkillPoints) : FString() },
 		{ TEXT("IV"), TEXT("Contracts"), TEXT("Quests taken and guild standing"), FString::Printf(TEXT("%d/%d"), Who.Quests.Num(), Game->QuestPlaces()) },
-		{ TEXT("V"), TEXT("Bestiary"), TEXT("What you have met below"), FString() },
-		{ TEXT("VI"), TEXT("Fellowship"), TEXT("Not written yet"), FString() } };
+		{ TEXT("V"), TEXT("Bestiary"), TEXT("What you have met below"), FString::FromInt(Met) },
+		{ TEXT("VI"), TEXT("Fellowship"), TEXT("To be written with friends"), FString() } };
 	for (int32 Index = 0; Index < UE_ARRAY_COUNT(Entries); ++Index)
 	{
 		const FEntry& Entry = Entries[Index];
@@ -466,6 +627,24 @@ TSharedRef<SWidget> SAshenFolio::GearSlot(const FString& Label, const FAshenItem
 		PickedBag = INDEX_NONE;
 		Rebuild();
 	}, Tip);
+}
+
+TSharedRef<SWidget> SAshenFolio::EmberSlot()
+{
+	const bool bLit = Game->Hero().bEmber;
+	const FLinearColor Hue = bLit ? Hex(TEXT("FF9A3A")) : Hex(TEXT("4A4038"));
+	TSharedRef<SWidget> Cell = SNew(SBox).WidthOverride(76.f).HeightOverride(72.f)
+		[
+			Plate(SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Picture(TEXT("Stuff/ember"), 48.f, bLit ? 1.f : 0.25f)]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("Trinket"), 8, Plain)], Well, Hue, 8.f, FMargin(2.f))
+		];
+	Cell->SetToolTip(SNew(SToolTip).BorderImage(Box(Well, Hue, 8.f, 1.5f))
+		[
+			Words(FString(bLit ? TEXT("The Last Ember\nUnique trinket\n\nWhen you fall with no Phoenix Feather left, it burns out and you rise where you fell, whole again.") : TEXT("The Last Ember (burnt out)\nUnique trinket\n\nIt has been spent."))
+				+ TEXT("\n\nYou can carry only one. Another can only be lit at the Rekindling Table, in the Apothecary of Mirefen (floor 60) and of every other town after it."), 11, Plain, false, 320.f)
+		]);
+	return Cell;
 }
 
 TSharedRef<SWidget> SAshenFolio::CharacterPage()
@@ -546,7 +725,7 @@ TSharedRef<SWidget> SAshenFolio::CharacterPage()
 			+ SHorizontalBox::Slot().AutoWidth().Padding(3.f, 0.f)[Slot(TEXT("Weapon"), TEXT("Weapon"))]
 			+ SHorizontalBox::Slot().AutoWidth().Padding(3.f, 0.f)[Slot(Weapon && Weapon->IsTwoHanded() ? TEXT("Two-handed") : TEXT("Offhand"), TEXT("Offhand"))]
 			+ SHorizontalBox::Slot().AutoWidth().Padding(3.f, 0.f)[Slot(TEXT("Magic Bag"), NAME_None)]
-			+ SHorizontalBox::Slot().AutoWidth().Padding(3.f, 0.f)[Slot(TEXT("Trinket"), NAME_None)]
+			+ SHorizontalBox::Slot().AutoWidth().Padding(3.f, 0.f)[EmberSlot()]
 		];
 
 	const FAshenTotals Totals = Game->Totals();
@@ -565,19 +744,35 @@ TSharedRef<SWidget> SAshenFolio::CharacterPage()
 		];
 	};
 	Heading(TEXT("Combat"));
-	Number(TEXT("Health"), FString::Printf(TEXT("%.0f"), Game->BaseHealth() + Totals.Health));
+	Number(TEXT("Health"), FString::Printf(TEXT("%.0f"), (Game->BaseHealth() + Totals.Health) * FAshenMeter::Told));
 	Number(TEXT("Mana"), FString::Printf(TEXT("%.0f"), Game->BaseMana() + Totals.Mana));
 	Number(TEXT("Damage"), FString::Printf(TEXT("+%.0f%%"), Totals.Damage));
 	Number(TEXT("Armor"), FString::Printf(TEXT("%.0f%%"), Totals.Armor));
 	Number(TEXT("Crit"), FString::Printf(TEXT("%.0f%%"), Totals.Crit));
+	Number(TEXT("Critical damage"), FString::Printf(TEXT("+%.0f%%"), 100.f + Totals.CritDamage));
+	Number(TEXT("Cooldowns"), FString::Printf(TEXT("-%.0f%%"), Totals.CooldownCut));
 	Number(TEXT("Move speed"), FString::Printf(TEXT("+%.0f%%"), Totals.Speed));
 	Heading(TEXT("Attributes"));
 	const FAshenAttributes Attribute = Game->Attributes();
 	const TCHAR* AttributeNames[] = { TEXT("Strength"), TEXT("Dexterity"), TEXT("Vitality"), TEXT("Energy"), TEXT("Luck") };
+	const TCHAR* Gives[] = { TEXT("damage, and a little health and armor"), TEXT("speed"), TEXT("health and armor"), TEXT("mana and shorter cooldowns"), TEXT("critical blows and finer finds") };
+	const TCHAR* Hues[] = { TEXT("E8653A"), TEXT("62D65A"), TEXT("F0B040"), TEXT("5A8CFF"), TEXT("C870FF") };
 	for (int32 Index = 0; Index < 5; ++Index)
 	{
-		Number(AttributeNames[Index], FString::FromInt(Attribute.Value[Index]));
+		Numbers->AddSlot().AutoHeight().Padding(0.f, 2.f)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().Padding(0.f, 1.f, 7.f, 1.f)[SNew(SBox).WidthOverride(3.f)[SNew(SImage).Image(Box(Hex(Hues[Index]), Clear, 1.f, 0.f))]]
+			+ SHorizontalBox::Slot().FillWidth(1.f)
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight()[Words(AttributeNames[Index], 11, Hex(Hues[Index]), true)]
+				+ SVerticalBox::Slot().AutoHeight()[Words(Gives[Index], 8, Dim)]
+			]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Words(FString::FromInt(Attribute.Value[Index]), 13, Plain, true)]
+		];
 	}
+	Numbers->AddSlot().AutoHeight().Padding(0.f, 2.f)[Words(TEXT("They grow by themselves with every level."), 9, Dim)];
 	Numbers->AddSlot().AutoHeight().Padding(0.f, 4.f)
 	[
 		Words(FString::Printf(TEXT("Level %d   %d / %d experience"), Who.Level, Who.Experience, UAshenGame::ExperienceFor(FMath::Max(Who.Level, 1))), 10, Gold, true)
@@ -620,7 +815,7 @@ TSharedRef<SWidget> SAshenFolio::ItemCard(const FAshenItem& Item, bool bCompare)
 	{
 		if (Item.*Stat.Value > 0.f)
 		{
-			Add(FString::Printf(TEXT("+%.0f%s %s"), Item.*Stat.Value, Stat.bPercent ? TEXT("%") : TEXT(""), Stat.Name), 11, Plain, true);
+			Add(FString::Printf(TEXT("+%.0f%s %s"), Item.*Stat.Value * (Stat.Value == &FAshenItem::Health ? FAshenMeter::Told : 1.f), Stat.bPercent ? TEXT("%") : TEXT(""), Stat.Name), 11, Plain, true);
 		}
 	}
 	const FString Why = bCompare ? Game->CannotEquip(Item) : FString();
@@ -637,7 +832,7 @@ TSharedRef<SWidget> SAshenFolio::ItemCard(const FAshenItem& Item, bool bCompare)
 			const float Change = Item.*Stat.Value - Worn->*Stat.Value;
 			if (!FMath::IsNearlyZero(Change))
 			{
-				Add(FString::Printf(TEXT("%+.0f%s %s"), Change, Stat.bPercent ? TEXT("%") : TEXT(""), Stat.Name), 11, Change > 0.f ? Good : Bad, true);
+				Add(FString::Printf(TEXT("%+.0f%s %s"), Change * (Stat.Value == &FAshenItem::Health ? FAshenMeter::Told : 1.f), Stat.bPercent ? TEXT("%") : TEXT(""), Stat.Name), 11, Change > 0.f ? Good : Bad, true);
 			}
 		}
 	}
@@ -1320,13 +1515,13 @@ TSharedRef<SWidget> SAshenFolio::SkillCard()
 	const FAshenTreeRow* Skill = Game->SkillTree().Find(PickedSkill);
 	if (!Skill)
 	{
-		return Words(TEXT("Choose a skill to read it, learn it or put it on the bar."), 11, Dim, false, 270.f);
+		return Words(TEXT("Choose a skill to read it, learn it or put it on the bar."), 11, Dim, false, CardWide);
 	}
 	const int32 Rank = Game->Rank(PickedSkill);
 	TSharedRef<SVerticalBox> Card = SNew(SVerticalBox);
 	auto Add = [this, &Card](const FString& Text, int32 Size, const FLinearColor& Color, bool bBold = false)
 	{
-		Card->AddSlot().AutoHeight().Padding(0.f, 2.f)[Words(Text, Size, Color, bBold, 270.f)];
+		Card->AddSlot().AutoHeight().Padding(0.f, 2.f)[Words(Text, Size, Color, bBold, CardWide)];
 	};
 	Card->AddSlot().AutoHeight().HAlign(HAlign_Center)[Picture(TEXT("Skills/") + PickedSkill.ToString(), 64.f)];
 	Add(Skill->DisplayName, 15, ElementColor(Skill->Element), true);
@@ -1358,7 +1553,7 @@ TSharedRef<SWidget> SAshenFolio::SkillCard()
 	{
 		const int32 Place = Game->Hero().Bar.IndexOfByKey(PickedSkill);
 		Add(Place != INDEX_NONE ? FString::Printf(TEXT("On key %d. Put it on another:"), (Place + 1) % 10) : FString(TEXT("Put it on key:")), 11, Gold, true);
-		TSharedRef<SWrapBox> Keys = SNew(SWrapBox).PreferredSize(270.f).InnerSlotPadding(FVector2D(4.0, 4.0));
+		TSharedRef<SWrapBox> Keys = SNew(SWrapBox).PreferredSize(CardWide).InnerSlotPadding(FVector2D(4.0, 4.0));
 		for (int32 Index = 0; Index < UAshenGame::BarSize; ++Index)
 		{
 			const bool bHere = Index == Place;
@@ -1503,153 +1698,149 @@ TSharedRef<SWidget> SAshenFolio::SkillsPage()
 	}
 	const FAshenPathRow Way = Game->Path();
 
-	auto Full = [](const FString& Short)
-	{
-		return Short == TEXT("str") ? TEXT("Strength") : Short == TEXT("dex") ? TEXT("Dexterity") : Short == TEXT("vit") ? TEXT("Vitality")
-			: Short == TEXT("ene") ? TEXT("Energy") : TEXT("Luck");
-	};
-	const FString TabKeys[] = { TEXT("m"), TEXT("s"), TEXT("d") };
+	static const TCHAR* const TabKeys[] = { TEXT("m"), TEXT("d"), TEXT("s") };
 	const FString TabNames[] = {
 		(Way.Elements.IsValidIndex(0) ? Way.Elements[0] : FString(TEXT("Main"))) + TEXT(" arts"),
-		(Way.Elements.IsValidIndex(1) ? Way.Elements[1] : FString(TEXT("Second"))) + TEXT(" mastery"),
-		Way.Recommended.Num() > 1 ? FString::Printf(TEXT("%s & %s"), Full(Way.Recommended[0]), Full(Way.Recommended[1])) : FString(TEXT("Craft")) };
-	SkillTab = FMath::Clamp(SkillTab, 0, 2);
-	const FString TabUnder[] = { TEXT("Main element"), TEXT("Sub element"), TEXT("Dual stat") };
-	auto Learnt = [this, &Who](const FString& Key, int32 Column, int32& Of)
-	{
-		int32 Have = 0;
-		Of = 0;
-		for (const TPair<FName, FAshenTreeRow>& Each : Game->SkillTree())
+		[&Way]
 		{
-			if (Each.Value.Path == Who.Path && Each.Value.Tab == Key && (Column < 0 || Each.Value.Column == Column))
+			auto Full = [](const FString& Short) { return Short == TEXT("str") ? TEXT("Strength") : Short == TEXT("dex") ? TEXT("Dexterity") : Short == TEXT("vit") ? TEXT("Vitality") : Short == TEXT("ene") ? TEXT("Energy") : TEXT("Luck"); };
+			return Way.Recommended.Num() > 1 ? FString::Printf(TEXT("%s & %s"), Full(Way.Recommended[0]), Full(Way.Recommended[1])) : FString(TEXT("Craft"));
+		}(),
+		(Way.Elements.IsValidIndex(1) ? Way.Elements[1] : FString(TEXT("Second"))) + TEXT(" mastery") };
+	const FLinearColor TabHues[] = { Way.Elements.IsValidIndex(0) ? ElementColor(Way.Elements[0]) : Gold, Gold, Way.Elements.IsValidIndex(1) ? ElementColor(Way.Elements[1]) : Gold };
+
+	// Every skill of the path at once: three boughs of two branches, each skill hanging from the one below it.
+	struct FSpot { FName Id; const FAshenTreeRow* Skill; int32 Column; };
+	TArray<FSpot> Spots;
+	int32 Tiers[3] = { 1, 1, 1 }, Have[3] = {}, Of[3] = {};
+	for (const TPair<FName, FAshenTreeRow>& Each : Game->SkillTree())
+	{
+		if (Each.Value.Path != Who.Path)
+		{
+			continue;
+		}
+		for (int32 Bough = 0; Bough < 3; ++Bough)
+		{
+			if (Each.Value.Tab == TabKeys[Bough])
 			{
-				++Of;
-				Have += Game->Rank(Each.Key) > 0 ? 1 : 0;
+				Spots.Add({ Each.Key, &Each.Value, Bough * 2 + FMath::Clamp(Each.Value.Column, 0, 1) });
+				Tiers[Bough] = FMath::Max(Tiers[Bough], Each.Value.Tier + 1);
+				++Of[Bough];
+				Have[Bough] += Game->Rank(Each.Key) > 0 ? 1 : 0;
 			}
 		}
-		return Have;
-	};
-	TSharedRef<SHorizontalBox> Tabs = SNew(SHorizontalBox);
-	for (int32 Index = 0; Index < 3; ++Index)
+	}
+	if (PickedSkill.IsNone())
 	{
-		int32 Of = 0;
-		const int32 Have = Learnt(TabKeys[Index], -1, Of);
-		const FLinearColor Colour = Index < 2 && Way.Elements.IsValidIndex(Index) ? ElementColor(Way.Elements[Index]) : Gold;
-		const bool bOpen = Index == SkillTab;
-		Tabs->AddSlot().AutoWidth().Padding(0.f, 0.f, 6.f, 0.f)
+		for (const FSpot& Each : Spots)
+		{
+			if (Each.Column == 0 && Each.Skill->Tier == 0)
+			{
+				PickedSkill = Each.Id;
+			}
+		}
+	}
+	TArray<SAshenTree::FNode> Nodes;
+	TSharedRef<SCanvas> Hung = SNew(SCanvas);
+	for (const FSpot& Each : Spots)
+	{
+		const int32 Bough = Each.Column / 2, Rank = Game->Rank(Each.Id), Tier = Each.Skill->Tier;
+		const bool bCan = Game->CannotLearn(Each.Id).IsEmpty();
+		SAshenTree::FNode& Node = Nodes.AddDefaulted_GetRef();
+		Node.At = SAshenTree::Place(Each.Column, Tier, Tiers[Bough]);
+		Node.From = Tier > 0 ? SAshenTree::Place(Each.Column, Tier - 1, Tiers[Bough]) : SAshenTree::Root() - FVector2f(0.f, 14.f);
+		Node.Hue = ElementColor(Each.Skill->Element);
+		Node.Share = float(Rank) / UAshenGame::MaxRank;
+		Node.bLearnt = Rank > 0;
+		Node.bCan = bCan;
+		Node.bPicked = Each.Id == PickedSkill;
+		Node.bRoot = Tier == 0;
+		const FName Id = Each.Id;
+		const FString State = Rank ? FString::Printf(TEXT("%d/%d"), Rank, UAshenGame::MaxRank) : bCan ? FString(TEXT("Learn")) : Who.Level < UAshenGame::LevelFor(Each.Skill->Tab, Tier) ? FString::Printf(TEXT("Lv %d"), UAshenGame::LevelFor(Each.Skill->Tab, Tier)) : FString();
+		const FVector2D Middle(Node.At);
+		Hung->AddSlot().Position(Middle).Size(FVector2D(92.0, 92.0)).HAlign(HAlign_Center).VAlign(VAlign_Center)
 		[
-			Press(SNew(SBox).WidthOverride(150.f)
+			SNew(SBox).HAlign(HAlign_Center).VAlign(VAlign_Center)
+			[
+				SNew(SAshenGrip)
+				.Skill(Rank ? Id : FName())
+				.Seen(Icon(TEXT("Skills/") + Id.ToString()))
+				.OnPress([this, Id] { PickedSkill = Id; Rebuild(); })
 				[
-					Plate(SNew(SVerticalBox)
-						+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TabNames[Index], 12, bOpen ? Plain : Dim, true)]
-						+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(FString::Printf(TEXT("%s · %d/%d"), *TabUnder[Index], Have, Of), 9, Dim)]
-						+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 5.f, 0.f, 0.f)
-						[
-							SNew(SBox).HeightOverride(3.f)[SNew(SImage).Image(Box(bOpen ? Colour : Colour * 0.45f, Clear, 1.f, 0.f))]
-						],
-						bOpen ? Hex(TEXT("4A2E12"), 0.85f) : Well, bOpen ? Gold : Line, 7.f, FMargin(8.f, 5.f))
-				],
-				[this, Index]
-				{
-					SkillTab = Index;
-					PickedSkill = NAME_None;
-					Rebuild();
-				})
+					Picture(TEXT("Skills/") + Id.ToString(), 46.f, Rank || bCan ? 1.f : 0.32f)
+				]
+			]
+		];
+		Hung->AddSlot().Position(Middle + FVector2D(0.0, 27.0)).Size(FVector2D(92.0, 18.0)).HAlign(HAlign_Center).VAlign(VAlign_Center)
+		[
+			SNew(SBox).HAlign(HAlign_Center).Visibility(State.IsEmpty() ? EVisibility::Collapsed : EVisibility::HitTestInvisible)
+			[
+				Plate(Words(State, 8, bCan ? Good : Rank ? Plain : Dim, true), Page, Rank ? Gold : bCan ? Good : Line, 6.f, FMargin(6.f, 0.f), 1.f)
+			]
+		];
+		Hung->AddSlot().Position(Middle + FVector2D(0.0, 43.0)).Size(FVector2D(91.0, 16.0)).HAlign(HAlign_Center).VAlign(VAlign_Center)
+		[
+			SNew(SBox).HAlign(HAlign_Center).Visibility(EVisibility::HitTestInvisible)
+			[
+				SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)[Plate(Words(Each.Skill->DisplayName, 9, Rank ? Plain : Dim, true), Hex(TEXT("0A0604"), 0.72f), Clear, 5.f, FMargin(4.f, 0.f), 0.f)]
+			]
 		];
 	}
-	Tabs->AddSlot().FillWidth(1.f)[SNew(SSpacer)];
-	Tabs->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(0.f, 0.f, 10.f, 0.f)
-	[
-		Words(FString::Printf(TEXT("%d skill point%s"), Who.SkillPoints, Who.SkillPoints == 1 ? TEXT("") : TEXT("s")), 12, Gold, true)
-	];
-	Tabs->AddSlot().AutoWidth()
-	[
-		Choice(TEXT("Respec"), false, [this]
-		{
-			Game->Respec();
-			PickedSkill = NAME_None;
-			OnChanged.ExecuteIfBound();
-			Rebuild();
-		})
-	];
-
-	// Two columns; each skill needs the one above it.
-	TSharedRef<SHorizontalBox> Columns = SNew(SHorizontalBox);
-	for (int32 Column = 0; Column < 2; ++Column)
+	for (int32 Bough = 0; Bough < 3; ++Bough)
 	{
-		TSharedRef<SVerticalBox> List = SNew(SVerticalBox);
-		int32 Of = 0;
-		const int32 Have = Learnt(TabKeys[SkillTab], Column, Of);
-		const FString About = SkillTab == 2 ? FString(TEXT("Craft")) : Way.Elements.IsValidIndex(SkillTab) ? Way.Elements[SkillTab] : FString();
-		List->AddSlot().AutoHeight().HAlign(HAlign_Center)[Words(Column == 0 ? TEXT("✧") : TEXT("✲"), 14, Gold)];
-		List->AddSlot().AutoHeight().HAlign(HAlign_Center)[Words(FString::Printf(TEXT("%s %s   %d/%d"), *About, Column == 0 ? TEXT("arts") : TEXT("mastery"), Have, Of), 12, Plain, true)];
-		List->AddSlot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 0.f, 0.f, 8.f)[Words(Column == 0 ? TEXT("Skills of ") + About : TEXT("More ") + About + TEXT(" skills"), 9, Dim)];
-		for (int32 Tier = 0; Tier < 4; ++Tier)
-		{
-			for (const TPair<FName, FAshenTreeRow>& Each : Game->SkillTree())
-			{
-				const FAshenTreeRow& Skill = Each.Value;
-				if (Skill.Path != Who.Path || Skill.Tab != TabKeys[SkillTab] || Skill.Column != Column || Skill.Tier != Tier)
-				{
-					continue;
-				}
-				const FName Id = Each.Key;
-				const int32 Rank = Game->Rank(Id);
-				const bool bCan = Game->CannotLearn(Id).IsEmpty();
-				const FString State = Rank ? FString::Printf(TEXT("%d/%d"), Rank, UAshenGame::MaxRank)
-					: bCan ? FString(TEXT("0/15")) : FString::Printf(TEXT("Lv %d"), UAshenGame::LevelFor(Skill.Tab, Skill.Tier));
-				if (Tier > 0)
-				{
-					List->AddSlot().AutoHeight().HAlign(HAlign_Center)
-					[
-						SNew(SBox).WidthOverride(3.f).HeightOverride(16.f)[SNew(SImage).Image(Box(Rank ? Gold : Line, Clear, 1.f, 0.f))]
-					];
-				}
-				List->AddSlot().AutoHeight().HAlign(HAlign_Center)
-				[
-					Press(SNew(SBox).WidthOverride(128.f)
-						[
-							SNew(SVerticalBox)
-							+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
-							[
-								SNew(SAshenGrip)
-								.Skill(Rank ? Id : FName())
-								.Seen(Icon(TEXT("Skills/") + Id.ToString()))
-								.OnPress([this, Id] { PickedSkill = Id; Rebuild(); })
-								[
-									Plate(Picture(TEXT("Skills/") + Id.ToString(), 50.f, Rank || bCan ? 1.f : 0.35f),
-										Id == PickedSkill ? Hex(TEXT("4A2E12")) : Well, Id == PickedSkill ? Gold : Rank ? ElementColor(Skill.Element) : Line, 10.f, FMargin(6.f), Id == PickedSkill ? 3.f : 1.5f)
-								]
-							]
-							+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
-							[
-								Plate(Words(State, 9, bCan ? Good : Rank ? Plain : Dim, true), Page, Rank ? Gold : Line, 6.f, FMargin(7.f, 1.f))
-							]
-							+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(Skill.DisplayName, 10, Rank ? Plain : Dim, true, 124.f)]
-						],
-						[this, Id]
-						{
-							PickedSkill = Id;
-							Rebuild();
-						})
-				];
-			}
-		}
-		Columns->AddSlot().FillWidth(1.f).Padding(0.f, 0.f, 8.f, 0.f)[List];
+		Hung->AddSlot().Position(FVector2D(90.8 + 179.2 * Bough, 0.0)).Size(FVector2D(176.0, 34.0)).HAlign(HAlign_Center).VAlign(VAlign_Top)
+		[
+			SNew(SBox).HAlign(HAlign_Center).Visibility(EVisibility::HitTestInvisible)
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TabNames[Bough], 12, TabHues[Bough], true)]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(FString::Printf(TEXT("%d of %d learnt"), Have[Bough], Of[Bough]), 8, Dim)]
+			]
+		];
 	}
+	Hung->AddSlot().Position(FVector2D(SAshenTree::Root())).Size(FVector2D(52.0, 52.0)).HAlign(HAlign_Center).VAlign(VAlign_Center)[Picture(TEXT("Emblems/") + Who.HeroClass.ToString(), 52.f)];
 
 	return SNew(SVerticalBox)
-		+ SVerticalBox::Slot().AutoHeight()[Ways]
-		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 8.f)[Words(Way.Description, 10, Dim, false, 790.f)]
-		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 10.f)[Plate(KeysRow(), Well, Line, 9.f, FMargin(10.f, 8.f))]
-		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 8.f)[Tabs]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 6.f)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().FillWidth(1.f)
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight()[Ways]
+				+ SVerticalBox::Slot().AutoHeight()[Words(Way.Description, 10, Dim, false, 520.f)]
+			]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0.f, 0.f, 10.f, 0.f)
+			[
+				Words(FString::Printf(TEXT("%d skill point%s"), Who.SkillPoints, Who.SkillPoints == 1 ? TEXT("") : TEXT("s")), 12, Who.SkillPoints ? Good : Gold, true)
+			]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			[
+				Choice(TEXT("Respec"), false, [this]
+				{
+					Game->Respec();
+					PickedSkill = NAME_None;
+					OnChanged.ExecuteIfBound();
+					Rebuild();
+				})
+			]
+		]
 		+ SVerticalBox::Slot().AutoHeight()
 		[
 			SNew(SHorizontalBox)
-			+ SHorizontalBox::Slot().FillWidth(1.f)[Columns]
 			+ SHorizontalBox::Slot().AutoWidth()
 			[
-				SNew(SBox).WidthOverride(290.f)[Plate(SkillCard(), Well, Line, 9.f, FMargin(10.f))]
+				Plate(SNew(SBox).WidthOverride(SAshenTree::Wide).HeightOverride(SAshenTree::High)
+					[
+						SNew(SOverlay)
+						+ SOverlay::Slot()[SNew(SAshenTree).Nodes(Nodes)]
+						+ SOverlay::Slot()[Hung]
+					], Hex(TEXT("130C08")), Hex(TEXT("6E4A1E")), 10.f, FMargin(4.f))
 			]
-		];
+			+ SHorizontalBox::Slot().FillWidth(1.f).Padding(8.f, 0.f, 0.f, 0.f)
+			[
+				Plate(SNew(SBox).HeightOverride(SAshenTree::High - 12.f)[SNew(SScrollBox) + SScrollBox::Slot()[SkillCard()]], Well, Line, 9.f, FMargin(10.f))
+			]
+		]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 8.f, 0.f, 0.f)[Plate(KeysRow(), Well, Line, 9.f, FMargin(10.f, 6.f))];
 }

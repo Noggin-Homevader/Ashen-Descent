@@ -15,6 +15,7 @@ void FAshenMeter::Clear()
 
 FString FAshenMeter::Count(float Amount)
 {
+	Amount *= Told;
 	return Amount >= 1000000.f ? FString::Printf(TEXT("%.1fm"), Amount / 1000000.f) : Amount >= 10000.f ? FString::Printf(TEXT("%.1fk"), Amount / 1000.f)
 		: Amount >= 10.f ? FString::Printf(TEXT("%.0f"), Amount) : FString::Printf(TEXT("%.1f"), Amount);
 }

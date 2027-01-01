@@ -278,7 +278,24 @@ bool AAshenShop::Furnish(FName Id)
 			Benches.Add({ FName(Bench->GetStringField(TEXT("k"))), Place(Bench->GetNumberField(TEXT("x")), Bench->GetNumberField(TEXT("z")), 0.0), float(Bench->GetNumberField(TEXT("r")) * Scale), Bench->GetStringField(TEXT("tab")), Bench->GetStringField(TEXT("say")) });
 		}
 	}
-	else
+	if (bNew && Id == TEXT("sup") && UAshenGame::EmberTown(AAshenTown::Standing()))
+	{
+		// Between the wall and the way to the door, where nothing else stands.
+		const FVector At = Place(200.0, 150.0, 0.0);
+		if (UStaticMeshComponent* Table = Craft(TEXT("rekindle_table"), false))
+		{
+			Table->SetRelativeLocation(At);
+			if (UMaterialInstanceDynamic* Own = Cast<UMaterialInstanceDynamic>(Table->GetMaterial(0)))
+			{
+				Own->SetVectorParameterValue(TEXT("Rune"), FLinearColor(1.f, 0.36f, 0.06f));
+				Own->SetVectorParameterValue(TEXT("Gem"), FLinearColor(1.f, 0.5f, 0.12f));
+			}
+			Block(At + FVector(-48.0, -48.0, 0.0), At + FVector(48.0, 48.0, 160.0));
+			Lamp(At + FVector(0.0, 0.0, 135.0), 30.f, 620.f, FLinearColor(1.f, 0.42f, 0.12f));
+			Benches.Add({ FName(TEXT("ember")), At, 175.f, TEXT("Rekindling"), TEXT("Use the Rekindling Table") });
+		}
+	}
+	if (!bNew)
 	{
 		// What gives the room its colour: the forge, the cauldron, the hearth.
 		const TArray<TSharedPtr<FJsonValue>>& Row = One->GetArrayField(TEXT("hearth"));

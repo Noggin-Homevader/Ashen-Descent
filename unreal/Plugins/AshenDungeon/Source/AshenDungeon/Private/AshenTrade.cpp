@@ -1,4 +1,5 @@
 #include "AshenTrade.h"
+#include "AshenTown.h"
 #include "AshenZone.h"
 #include "AshenGuardian.h"
 
@@ -72,12 +73,12 @@ void SAshenTrade::Construct(const FArguments& Args)
 	else if (Id == TEXT("craft")) { Add(TEXT("Professions"), &SAshenTrade::Professions); Add(TEXT("Sawmill"), &SAshenTrade::Refining); Add(TEXT("Smelting"), &SAshenTrade::Refining); Add(TEXT("Herb bench"), &SAshenTrade::Refining); Add(TEXT("Fishmonger"), &SAshenTrade::Fishmonger); Add(TEXT("Cooking"), &SAshenTrade::Cooking); }
 	else if (Id.StartsWith(TEXT("stall_"))) { Add(Id == TEXT("stall_bread") ? TEXT("The baker") : Id == TEXT("stall_cheese") ? TEXT("The cheesemonger") : Id == TEXT("stall_fruit") ? TEXT("The fruit seller") : TEXT("The spice trader"), &SAshenTrade::Stall); }
 	else if (Id == TEXT("arm")) { Add(TEXT("Arms and armour"), &SAshenTrade::Wares); Add(TEXT("Sell"), &SAshenTrade::Selling); }
-	else if (Id == TEXT("sup")) { Add(TEXT("Potions and tonics"), &SAshenTrade::Potions); Add(TEXT("The cauldron"), &SAshenTrade::Alchemy); }
+	else if (Id == TEXT("sup")) { Add(TEXT("Potions and tonics"), &SAshenTrade::Potions); Add(TEXT("The cauldron"), &SAshenTrade::Alchemy); if (UAshenGame::EmberTown(AAshenTown::Standing())) { Add(TEXT("Rekindling"), &SAshenTrade::Rekindling); } }
 	else if (Id == TEXT("gam")) { Add(TEXT("Strongboxes"), &SAshenTrade::Boxes); Add(TEXT("Bone dice"), &SAshenTrade::Bones); Add(TEXT("Fortune"), &SAshenTrade::Fortune); }
 	else if (Id == TEXT("gld")) { Add(TEXT("Quest Board"), &SAshenTrade::Board); Add(TEXT("Your quests"), &SAshenTrade::Quests); Add(TEXT("Rank"), &SAshenTrade::Rank); Add(TEXT("Guild Shop"), &SAshenTrade::Armoury); Add(TEXT("Guild Store"), &SAshenTrade::Store); Add(TEXT("Bounties"), &SAshenTrade::Bounties); }
 	else if (Id == TEXT("tav")) { Add(TEXT("The table"), &SAshenTrade::Table); Add(TEXT("Cooking"), &SAshenTrade::Cooking); }
 	else if (Id == TEXT("arc")) { Add(TEXT("Crystals"), &SAshenTrade::Crystals); Add(TEXT("Enchanting"), &SAshenTrade::Enchanting); Add(TEXT("Scabbards"), &SAshenTrade::Scabbards); }
-	else if (Id == TEXT("kennel")) { Add(TEXT("Companions"), &SAshenTrade::Companion); Add(TEXT("Food"), &SAshenTrade::Food); Add(TEXT("Barding and collars"), &SAshenTrade::PetGear); }
+	else if (Id == TEXT("kennel")) { Add(TEXT("Companions"), &SAshenTrade::Companion); Add(TEXT("Training"), &SAshenTrade::Training); Add(TEXT("Food"), &SAshenTrade::Food); Add(TEXT("Barding and collars"), &SAshenTrade::PetGear); }
 	else if (Id == TEXT("charnel")) { Add(TEXT("Grafts"), &SAshenTrade::GraftPage); Add(TEXT("Barding and collars"), &SAshenTrade::PetGear); }
 	else { Add(TEXT("Sell"), &SAshenTrade::Selling); Add(TEXT("Salvage"), &SAshenTrade::Salvaging); Add(TEXT("Pouches and scrolls"), &SAshenTrade::Pouches); }
 
@@ -1543,6 +1544,53 @@ void SAshenTrade::Food()
 	}
 }
 
+void SAshenTrade::Training()
+{
+	const FAshenCharacter& Who = Game->Hero();
+	const bool bRanger = Who.HeroClass == TEXT("Ranger");
+	Say(bRanger ? TEXT("Leave a second companion here and Maren trains it: it learns half of what the one at your side learns. Each gains 6% health and 4.5% damage a level, and never passes your own level.") : TEXT("Only Rangers keep companions to train. But you may look."));
+	Ledger();
+	for (const FName Pet : { FName(TEXT("wolf")), FName(TEXT("lynx")), FName(TEXT("bear")) })
+	{
+		const FAshenPetRow Info = AshenData::Row<FAshenPetRow>(TEXT("DT_Pets"), Pet);
+		const bool bHere = Game->CompanionKind() == Pet, bLearns = Who.Training == Pet;
+		FString Knows;
+		for (const UAshenGame::FManual& Each : UAshenGame::ManualKinds())
+		{
+			if (const int32 Times = Game->TaughtOf(Pet, Each.Key))
+			{
+				Knows += FString::Printf(TEXT("\n%s %d of %d"), Each.Name, Times, UAshenGame::MostTaught);
+			}
+		}
+		Ware(FString(), Info.DisplayName, bHere || bLearns ? Gold : Plain, FString::Printf(TEXT("Level %d. "), Game->LevelOf(Pet)) + (bHere ? TEXT("At your side.") : bLearns ? TEXT("At school with Maren.") : TEXT("At rest.")) + Knows, bHere ? TEXT("with you") : bLearns ? TEXT("Bring it home") : TEXT("Train here"), bRanger && !bHere,
+			[this, Pet] { Do([this, Pet] { return Game->Train(Pet); }); }, FString(), bLearns);
+	}
+	Head(TEXT("Training Manuals"), TEXT("Rare finds from Guardians, named ones and leaders. Each teaches the companion at your side for good."));
+	Ledger();
+	for (const UAshenGame::FManual& Each : UAshenGame::ManualKinds())
+	{
+		const FName Key(Each.Key);
+		const int32 Held = Who.Manuals.FindRef(Key);
+		Ware(FString(), Each.Name, Held ? Good : Dim, FString::Printf(TEXT("%s, up to %d times. You have %d."), Each.Gives, UAshenGame::MostTaught, Held), TEXT("Read"), Held > 0 && bRanger, [this, Key] { Do([this, Key] { return Game->ReadManual(Key); }, true); });
+	}
+}
+
+void SAshenTrade::Rekindling()
+{
+	const bool bLit = Game->Hero().bEmber;
+	Head(TEXT("The Last Ember"), bLit ? TEXT("lit") : TEXT("burnt out"));
+	Say(TEXT("When you fall with no Phoenix Feather left, it burns out and you rise where you fell, whole again. You can carry only one, and it can be lit nowhere else."));
+	bool bAll = !bLit;
+	Ledger();
+	for (const UAshenGame::FEmberNeed& Each : Game->EmberBill())
+	{
+		const bool bHas = Each.Have >= Each.Need;
+		bAll &= bHas;
+		Ware(Has(IconOf(Each.Key)) ? IconOf(Each.Key) : FString(), Each.Name, bHas ? Good : Plain, TEXT("The table asks for this"), FString::Printf(TEXT("%d of %d"), Each.Have, Each.Need), bHas, [] {});
+	}
+	Body->AddSlot().AutoHeight().HAlign(HAlign_Left).Padding(0.f, 12.f)[Button(bLit ? TEXT("You already carry one") : TEXT("Light the ember"), bAll, [this] { Do([this] { return Game->LightEmber(); }, true); })];
+}
+
 void SAshenTrade::PetGear()
 {
 	Ledger();
@@ -1562,9 +1610,9 @@ void SAshenTrade::PetGear()
 void SAshenTrade::GraftPage()
 {
 	const FAshenCharacter& Who = Game->Hero();
-	Say(Who.HeroClass == TEXT("Necromancer") ? FString::Printf(TEXT("Your Abomination is level %d. One graft to a place: head, arms, back and hide. Each takes monster parts and %d Cinders; a new one replaces the old."), Who.PetLevel, (40 + 4 * FMath::Max(Who.Level, 1)) * 10)
+	Say(Who.HeroClass == TEXT("Necromancer") ? FString::Printf(TEXT("Your Abomination is level %d. One graft to a place: head, arms, back, hide and legs. Each takes monster parts and %d Cinders; a new one replaces the old."), Who.PetLevel, (40 + 4 * FMath::Max(Who.Level, 1)) * 10)
 		: FString(TEXT("Only a Necromancer has an Abomination to sew these onto. But you may look.")));
-	const TPair<const TCHAR*, const TCHAR*> Places[] = { { TEXT("head"), TEXT("Head") }, { TEXT("arms"), TEXT("Arms") }, { TEXT("back"), TEXT("Back") }, { TEXT("hide"), TEXT("Hide") } };
+	const TPair<const TCHAR*, const TCHAR*> Places[] = { { TEXT("head"), TEXT("Head") }, { TEXT("arms"), TEXT("Arms") }, { TEXT("back"), TEXT("Back") }, { TEXT("hide"), TEXT("Hide") }, { TEXT("legs"), TEXT("Legs") } };
 	for (const TPair<const TCHAR*, const TCHAR*>& Place : Places)
 	{
 		Head(Place.Value);

@@ -114,6 +114,10 @@ public:
 	float Pace() const;
 	/** Words that come up over the world for a few seconds. */
 	void ShowCard(const FString& Heading, const FString& Under);
+	/** The Last Ember burns out, and the hero stands up where they fell. */
+	void Rise();
+	/** One of a new hero's first steps was taken. */
+	void Lesson(int32 Step);
 
 	/** Through a shop's door, by its id; none is back out to the street. */
 	UFUNCTION(BlueprintCallable, Category = "Ashen")
@@ -199,6 +203,8 @@ private:
 	void SkillKey(int32 Skill) { UseSkill(Skill); }
 	/** Builds what is held, worn at the hip and slung on the back, in hand or put away. */
 	void DressArms();
+	/** What is in the hands that are to be dressed. */
+	const struct FAshenItem* Carries(FName Slot) const;
 	UStaticMeshComponent* Hang(UStaticMesh* Mesh, USceneComponent* From, const FTransform& At);
 	/** The scabbard the hero had made, cut to a blade this long. */
 	void HangScabbard(const TCHAR* Cut, FName Place, float Length);
@@ -233,6 +239,11 @@ private:
 	/** The weapon rides on the back, not at the hip. */
 	bool bOnBack = false;
 	bool bWasRolling = false;
+	/** Until when nothing can hurt the hero, after rising. */
+	double Risen = 0.0;
+	float Walked = 0.f, UntilLesson = 2.f;
+	FVector WalkedFrom = FVector::ZeroVector;
+	void GuideTick(float DeltaTime);
 	bool bStrikeWhenDrawn = false;
 	float Quiet = 0.f;
 	/** The player's own word on it, from the Z key, until the next fight or peace. */

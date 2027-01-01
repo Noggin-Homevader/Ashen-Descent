@@ -1,5 +1,6 @@
 #include "AshenSave.h"
 #include "AshenStyle.h"
+#include "AshenMeter.h"
 
 #include "AshenTrade.h"
 #include "AshenData.h"
@@ -222,7 +223,7 @@ FString UAshenGame::Numbers(const FAshenItem& Item)
 	{
 		if (*Stat > 0.f)
 		{
-			Text = Sum(Text, FString::Printf(TEXT("+%.0f%s"), *Stat, Names[Which]));
+			Text = Sum(Text, FString::Printf(TEXT("+%.0f%s"), *Stat * (Which == 1 ? FAshenMeter::Told : 1.f), Names[Which]));
 		}
 	}
 	for (const TPair<FName, float>& Each : Item.Effects)
@@ -1394,7 +1395,7 @@ TArray<FString> UAshenGame::SetLines(FName Set)
 			{
 				const FString Key(Stat.Key);
 				const bool bShare = Key == TEXT("crit") || Key == TEXT("spd") || Key == TEXT("cdr") || Key == TEXT("dmg") || Key == TEXT("arm");
-				Text = Sum(Text, FString::Printf(TEXT("+%.0f%s %s"), Stat.Value->AsNumber() * (Key == TEXT("hp") ? 0.1 : 1.0), bShare ? TEXT("%") : TEXT(""),
+				Text = Sum(Text, FString::Printf(TEXT("+%.0f%s %s"), Stat.Value->AsNumber() * (Key == TEXT("hp") ? 0.1 * FAshenMeter::Told : 1.0), bShare ? TEXT("%") : TEXT(""),
 					Key == TEXT("hp") ? TEXT("health") : Key == TEXT("mp") ? TEXT("mana") : Key == TEXT("dmg") ? TEXT("damage") : Key == TEXT("arm") ? TEXT("armor") : Key == TEXT("spd") ? TEXT("speed")
 					: Key == TEXT("cdr") ? TEXT("cooldown") : *Key));
 			}

@@ -123,6 +123,8 @@ private:
 	void Companion();
 	void Food();
 	void PetGear();
+	void Training();
+	void Rekindling();
 	void GraftPage();
 	void Pouches();
 	void Professions();

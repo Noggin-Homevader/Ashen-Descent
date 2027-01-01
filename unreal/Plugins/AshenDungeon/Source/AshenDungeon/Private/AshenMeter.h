@@ -48,6 +48,8 @@ struct FAshenMeter
 	TMap<FName, float> Given;
 
 	static FString Count(float Amount);
+	/** The fight is reckoned in eighths of what Ashen Descent reckons in; health and harm are told in its own numbers. */
+	static constexpr float Told = 8.f;
 
 private:
 	TArray<FVector2d> Recent;

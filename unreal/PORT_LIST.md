@@ -295,7 +295,7 @@ Seen working in the test copy unless a box is empty.
 - [x] The workbench as A.D's blueprint table (your note): every part and what it can be made of at once, the piece in chalk on blue paper, rarity and quality bars.
 - [x] The Quest Board as pinned notices by stars. Monster parts can be sold at the Trading Post.
 - [x] The Guild Shop from A.D, which was missing: gear and provisions by guild rank.
-- [ ] The Rekindling Table and The Last Ember (A.D, from floor 60): not brought over yet.
+- [x] The Rekindling Table and The Last Ember (1 January 2027, below).
 - [ ] Still missing from A.D's shops: training a second companion, training manuals, the material bag's upgrades (materials have no limit here).
 - [x] Raid attacks (your note): each has something of its own that lands. Slabs burst up, boulders roll, a tide comes in, a tongue lashes, icicles fall, glass and
       thorns break out, claws tear furrows, a door stands in the one safe quarter, the chant gathers overhead. The red on the ground is softer.
@@ -353,14 +353,14 @@ A.D is made of some 130 parts. Everything not listed here was found in the Unrea
 - [x] Every rank fights its own way: marked ground, spells that break, second wind, names, helpers, stagger bars.
 - [x] Cast times and a cast bar for the hero's bigger spells. Here one walks slowly while casting, where A.D breaks the spell off.
 - [x] The wolf's, bear's and lynx's three skills each.
-- [ ] Dodges that fit the way one goes: a dive, a backflip or hop, a side leap.
+- [x] Dodges that fit the way one goes: a roll ahead, a backflip or a hop back, a cartwheel or a leap aside, by the weight of what is worn.
 - [x] The SSS hunts: a sleeping terror in its lair, with the best hoard in the game.
-- [ ] The Guardian Spirit summon.
-- [ ] The Rekindling Table and The Last Ember, from floor 60.
+- [x] The Guardian Spirit summon: a suit of armour with nothing in it but light, which draws the foe.
+- [x] The Rekindling Table and The Last Ember, from floor 60.
 - [ ] More armour and helm looks for each class (A.D's fashion).
-- [ ] The Abomination's grafts seen on his body.
+- [x] The Abomination's grafts seen on his body, and A.D's other fifteen, legs too. Only the second pair of arms is left out.
 - [x] Elemental kinds in the bestiary.
-- [ ] A first-steps guide.
+- [x] A first-steps guide, for new heroes up to level 5.
 - [ ] Parties, clans and chat: these need the launcher's lobby.
 
 ### Your notes of 31 December 2026
@@ -381,6 +381,31 @@ A.D is made of some 130 parts. Everything not listed here was found in the Unrea
 - [x] Hrimvald: twice the ground, breath aimed over her shoulder, and two attacks from the air, from her first tier.
 - [x] The four raid bosses have four times the detail, and a hide of their own.
 - [ ] Playing together over the internet: not begun.
+
+### The night of 31 December 2026 to 1 January 2027
+- [x] The launcher opens the Unreal version, with your newest save. A.D is still installed beside it.
+- [x] The Unreal version is on GitHub, branch `unreal`.
+- [x] The Last Ember: every hero carries one. With no Phoenix Feather left it burns out and you rise where you fell. Another is lit at the
+      Rekindling Table, in the Apothecary of floor 60's town and every other town after.
+- [x] The Beast Pen trains a second companion, each companion has a level of its own, and Training Manuals teach them for good.
+- [x] The lynx moves, on the wolf's bones.
+- [x] A circlet, a crown of bone and a laurel wreath cut round the game's heads. Hoods, pelts and the crowns of fashion keep their old shape.
+- [x] The first three floors are kinder to heroes below level 6, as in A.D.
+- [ ] The Abomination's second pair of arms, and the weapons they hold.
+- [ ] Parties of 1 to 5: under way, by way of A.D's own party codes.
+
+### 1 January 2027: your notes from the launcher
+- [x] Health and damage are shown on A.D's own scale (eight times what was shown); the fights themselves are the same.
+- [x] Heads no longer come through helms.
+- [x] Shield, axe, sword and bow lie against the back or the cape, whatever is worn.
+- [x] The Artisans' Hall: one roof over the sawmill, herb bench, kitchen and smelter, in every town.
+- [x] Each raid boss has a body of its own at the second and third tier.
+- [x] Hrimvald wheels, banks, climbs and stoops instead of jumping from place to place.
+- [x] The plaza's black floor: undersides of paving lay on top of it. Laid afresh in all six towns.
+- [x] Snowflakes no longer swell up against the eye.
+- [x] The skill tree drawn as a tree, all of a path's skills at once.
+- [x] The Folio: a cover in its class's leather, turning pages, a way to the next chapter, fuller numbers. Pages can be set not to turn.
+- [ ] The Folio's sixth chapter, Fellowship: comes with parties.
 
 ### General
 - [x] Tall shields (kite, tower) were held on their side: now upright, point down.

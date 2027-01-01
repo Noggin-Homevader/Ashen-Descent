@@ -104,6 +104,8 @@ namespace AshenUi
 
 		bool bDamage = true;
 		bool bFloats = true;
+		/** The book opens its cover and turns its pages. */
+		bool bPages = true;
 		bool bMap = true;
 		bool bRoundMap = false;
 		bool bClassColours = true;
@@ -129,7 +131,7 @@ namespace AshenUi
 			Do(TEXT("Quality"), Quality); Do(TEXT("Smooth"), bSmooth); Do(TEXT("View"), View); Do(TEXT("Particles"), Particles); Do(TEXT("Shake"), bShake);
 			Do(TEXT("Brightness"), Brightness); Do(TEXT("Sharpness"), Sharpness); Do(TEXT("VSync"), bVSync); Do(TEXT("Limit"), Limit); Do(TEXT("Window"), Window);
 			Do(TEXT("Auto"), bAuto); Do(TEXT("Grit"), Grit); Do(TEXT("Raids"), Raids); Do(TEXT("Nearest"), bNearest); Do(TEXT("Mouse"), Mouse); Do(TEXT("Invert"), bInvert); Do(TEXT("LeftHanded"), bLeftHanded);
-			Do(TEXT("Damage"), bDamage); Do(TEXT("Floats"), bFloats); Do(TEXT("Map"), bMap); Do(TEXT("RoundMap"), bRoundMap); Do(TEXT("ClassColours"), bClassColours); Do(TEXT("Hints"), bHints);
+			Do(TEXT("Damage"), bDamage); Do(TEXT("Floats"), bFloats); Do(TEXT("Pages"), bPages); Do(TEXT("Map"), bMap); Do(TEXT("RoundMap"), bRoundMap); Do(TEXT("ClassColours"), bClassColours); Do(TEXT("Hints"), bHints);
 			Do(TEXT("Solid"), bSolid); Do(TEXT("Size"), Size); Do(TEXT("Cursor"), Cursor); Do(TEXT("CursorSize"), CursorSize);
 			Do(TEXT("Marker"), Marker); Do(TEXT("MarkerColour"), MarkerColour); Do(TEXT("MarkerSize"), MarkerSize);
 			for (int32 Part = 0; Part < static_cast<int32>(EPart::Count); ++Part)

@@ -397,6 +397,8 @@ void SAshenSettings::BuildInterface()
 	Pick(TEXT("Map"), { TEXT("Square"), TEXT("Round"), TEXT("Hidden") }, !Now.bMap ? 2 : Now.bRoundMap ? 1 : 0, [](int32 To) { AshenUi::Choices().bMap = To != 2; AshenUi::Choices().bRoundMap = To == 1; });
 	Switch(TEXT("Damage panel"), Now.bDamage, [](bool bOn) { AshenUi::Choices().bDamage = bOn; }, TEXT("How much you deal each second, and with what."));
 	Switch(TEXT("Combat numbers"), Now.bFloats, [](bool bOn) { AshenUi::Choices().bFloats = bOn; }, TEXT("Damage and healing rise off whoever it befalls."));
+	Switch(TEXT("Turning pages"), Now.bPages, [](bool bOn) { AshenUi::Choices().bPages = bOn; }, TEXT("The Folio opens its cover and turns its leaves."));
+	Switch(TEXT("First steps"), Now.bHints, [](bool bOn) { AshenUi::Choices().bHints = bOn; }, TEXT("Shows a new hero the way, one step at a time. It stops by itself at level 6."));
 	Switch(TEXT("Solid panels"), Now.bSolid, [](bool bOn) { AshenUi::Choices().bSolid = bOn; }, TEXT("Nothing shows through."));
 
 	Section(TEXT("Health and mana"));

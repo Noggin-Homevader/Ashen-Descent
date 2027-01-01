@@ -34,6 +34,8 @@ struct FAshenRaidPose
 	float Lean = 0.f;
 	/** Off the ground, on the wing. */
 	float Aloft = 0.f;
+	/** How it leans into a turn in the air, whether its nose is up or down, how far it glides with still wings, and where in the beat they are. */
+	float Bank = 0.f, Climb = 0.f, Glide = 0.f, Beat = 0.f;
 	/** Its feet, in its own space: where they are planted, whatever the body does above them. */
 	TArray<FVector> Foot;
 	/** How far each is through a step: nothing while it stands. */
@@ -53,7 +55,9 @@ public:
 	UAshenRaidBody();
 
 	/** Kind: skarn, ash, vhool or hrim. A young one minds its own owner's movement; a boss is told its pose. */
-	USceneComponent* Wear(USceneComponent* Parent, FName Kind, float Scale, float Feet, bool bYoung);
+	USceneComponent* Wear(USceneComponent* Parent, FName Kind, float Scale, float Feet, bool bYoung, int32 Face = 1);
+	/** Whether this face of it has a body of its own, and needs no steeping in another colour. */
+	bool HasOwnFace() const { return bOwnFace; }
 
 	FAshenRaidPose Pose;
 	/** Lays the pose on the bones. */
@@ -75,7 +79,7 @@ public:
 private:
 	UPROPERTY(Transient) TObjectPtr<UPoseableMeshComponent> Mesh;
 	FName Kind;
-	bool bYoung = false;
+	bool bYoung = false, bOwnFace = false;
 	float Age = 0.f;
 	float Blow = -1.f;
 	bool bWasSwinging = false;

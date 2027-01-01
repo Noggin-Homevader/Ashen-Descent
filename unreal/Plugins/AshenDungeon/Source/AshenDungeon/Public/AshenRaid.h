@@ -274,6 +274,11 @@ private:
 	/** A dash: before it is nothing, then from one place to another. */
 	float DashFor = -1.f, DashTime = 1.f;
 	FVector2D DashFrom, DashTo;
+	/** Going round through the air to where the next pass begins: from where, by way of where, and how far through. */
+	float WheelFor = -1.f, WheelTime = 1.f, Stoop = 0.f, LastFacing = 0.f;
+	FVector2D WheelFrom, WheelBy;
+	/** How high it is now, over the field. */
+	float Height() const;
 	float SnapFor = 0.f;
 	float BreathAt = 0.f, BreathWay = 1.f, UntilPuff = 0.f, UntilSign = 0.f;
 	float Dim = 0.f;

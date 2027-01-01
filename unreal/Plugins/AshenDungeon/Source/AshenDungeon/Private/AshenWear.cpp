@@ -227,6 +227,13 @@ void AshenWear::Colour(UMeshComponent* Part, const FString& InName, const TArray
 	if (!Name.StartsWith(TEXT("a")) || Name.StartsWith(TEXT("aepbear")) || Name.StartsWith(TEXT("aepstag")) || Name.StartsWith(TEXT("aepwolf"))
 		|| Name == TEXT("aehorns") || Name == TEXT("aebone"))
 	{
+		if (FLinearColor Own; Name == TEXT("aebone") && Look->GetVectorParameterValue(FMaterialParameterInfo(TEXT("MetalC")), Own))
+		{
+			// Old bone, bound on with hide.
+			Look->SetVectorParameterValue(TEXT("Cloth"), FLinearColor(0.58f, 0.50f, 0.36f));
+			Look->SetVectorParameterValue(TEXT("Leather"), FLinearColor(0.09f, 0.045f, 0.025f));
+			Look->SetScalarParameterValue(TEXT("Dyed"), 1.f);
+		}
 		return;
 	}
 	Apply(Palette.For(Name));

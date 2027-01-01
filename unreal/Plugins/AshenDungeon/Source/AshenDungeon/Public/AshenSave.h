@@ -214,8 +214,20 @@ struct FAshenCharacter
 	UPROPERTY() TMap<FName, int32> RaidTiers;
 	UPROPERTY() TMap<FName, int32> RaidMarks;
 	UPROPERTY() TMap<FName, int32> RaidDry;
-	/** What is sewn onto the Abomination, by place: head, arms, back and hide. */
+	/** What is sewn onto the Abomination, by place: head, arms, back, hide and legs. */
 	UPROPERTY() TMap<FName, FName> Grafts;
+	/** The Last Ember: every hero carries one. It is given back once, and then only the Rekindling Table can light another. */
+	UPROPERTY() bool bEmber = true;
+	/** What a new hero has done for the first time, one bit for each of the first steps; and whether the Ember has been spoken of. */
+	UPROPERTY() int32 Lessons = 0;
+	UPROPERTY() bool bEmberTold = false;
+	/** The Ranger's other companions: how far each has come, and which of them is left at the Beast Pen to learn. */
+	UPROPERTY() TMap<FName, int32> PetLevels;
+	UPROPERTY() TMap<FName, int32> PetLearnt;
+	UPROPERTY() FName Training;
+	/** Training Manuals not yet read, and what each companion has been taught, as "wolf_hp". */
+	UPROPERTY() TMap<FName, int32> Manuals;
+	UPROPERTY() TMap<FName, int32> Taught;
 };
 
 /** Everything that is kept: three character slots and the stash they share. */
@@ -513,9 +525,43 @@ public:
 	// The companion
 	struct FPetGear { const TCHAR* Name; int32 Level; int32 Price; float Health; float Damage; float Armor; };
 	static const TArray<FPetGear>& PetGear(bool bCollar);
-	struct FGraft { const TCHAR* Key; const TCHAR* Place; const TCHAR* Name; const TCHAR* Needs; const TCHAR* About; float Damage; float Speed; float Armor; float Health; };
+	struct FGraft { const TCHAR* Key; const TCHAR* Place; const TCHAR* Name; const TCHAR* Needs; const TCHAR* About; float Damage; float Speed; float Armor; float Health; float Mend = 0.f; };
 	static const TArray<FGraft>& Grafts();
-	FString SewGraft(FName Key);
+	UFUNCTION(BlueprintCallable, Category = "Ashen") FString SewGraft(FName Key);
+	/** The share of its health the Abomination knits back every second. */
+	float PetMend();
+
+	// The Beast Pen's school: AshenEmber.cpp
+	struct FManual { const TCHAR* Key; const TCHAR* Name; const TCHAR* Gives; };
+	static const TArray<FManual>& ManualKinds();
+	static constexpr int32 MostTaught = 5;
+	int32 TaughtOf(FName Pet, const TCHAR* Manual);
+	UFUNCTION(BlueprintCallable, Category = "Ashen") int32 LevelOf(FName Pet);
+	UFUNCTION(BlueprintCallable, Category = "Ashen") FString ReadManual(FName Manual);
+	UFUNCTION(BlueprintCallable, Category = "Ashen") FString Train(FName Pet);
+	/** A fight teaches the one at school half of what the other learns. Returns what to tell the player. */
+	FString School(float Worth);
+	FString FindManual(bool bBoss, bool bElite);
+
+	// The Last Ember
+	struct FEmberNeed { FName Key; FString Name; int32 Have = 0, Need = 0; };
+	/** Whether this town's apothecary keeps a Rekindling Table: the fourth town's, and every other one after. */
+	static bool EmberTown(int32 Town) { return Town >= 3 && (Town - 3) % 2 == 0; }
+	TArray<FEmberNeed> EmberBill();
+	UFUNCTION(BlueprintCallable, Category = "Ashen") FString LightEmber();
+	/** Burns it out in the hero's place. False if there is none to burn. */
+	bool BurnEmber();
+
+	/** For testing: gives what is asked for ("ember", "dark", "manuals", "new") and says how things stand. */
+	UFUNCTION(BlueprintCallable, Category = "Ashen") FString TryEmber(const FString& What);
+
+	// The first steps
+	struct FLesson { const TCHAR* Title; const TCHAR* Goal; const TCHAR* Key; };
+	static const TArray<FLesson>& FirstSteps();
+	/** Which step a new hero is on; none when there are no more, or for a hero who knows the way. */
+	int32 StepNow();
+	/** Something was done for the first time. True if it was the step they were on. */
+	bool StepDone(int32 Step);
 	FString FeedPet(FName Food);
 	FString BuyPetGear(bool bCollar);
 	/** How much harder the companion hits, how much more it stands, and how much faster it goes: all 1 to begin with. */
