@@ -168,7 +168,7 @@
     $('locCancel').hidden = !!first;
     $('locT').textContent = first ? 'Choose where to install' : 'Change install location';
     $('locP').textContent = first
-      ? 'Ashen Descent, its updates and your saves are stored on the drive you choose. The game needs about 100 MB.'
+      ? 'Ashen Descent, its updates and your saves are stored on the drive you choose. The Windows game needs about 3 GB, and about 9 GB free while it updates.'
       : LOC.installed ? 'Your game and saves will be moved to the drive you choose. The launcher restarts when the move is done.' : 'Choose where the game will be installed.';
     $('locOk').textContent = first ? 'Install here' : LOC.installed ? 'Move here' : 'Use this drive';
     const cur = LOC.drives.find((x) => LOC.root.toUpperCase().startsWith(x.letter.toUpperCase()));

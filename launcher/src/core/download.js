@@ -9,7 +9,10 @@
  */
 const fs = require('fs');
 const fsp = fs.promises;
+const path = require('path');
 const crypto = require('crypto');
+const { pipeline } = require('stream/promises');
+const { Transform } = require('stream');
 const { LauncherError } = require('./errors');
 const { networkError } = require('./github');
 
@@ -154,4 +157,50 @@ async function download(o) {
   return { path: dest, reused: false };
 }
 
-module.exports = { download, sha256File, Speed };
+/**
+ * Download a package that was cut into pieces and join it. Every piece is resumable and checked on its own, so an
+ * interrupted download only repeats the piece it was in; the joined file is checked against the whole package.
+ * Takes download()'s options, with `parts` ([{url,file,size,sha256}], in order) instead of `url`.
+ */
+async function downloadParts(o) {
+  const { dest, size: total, sha256, parts } = o;
+  const dir = path.dirname(dest), joined = `${dest}.part`;
+  if ((await size(dest)) === total && (await sha256File(dest)) === sha256) return { path: dest, reused: true };
+  await rmf(dest); await rmf(`${joined}.json`);
+  let before = 0;
+  for (const p of parts) {
+    const base = before;
+    await download({
+      ...o, url: p.url, dest: path.join(dir, p.file), size: p.size, sha256: p.sha256,
+      onProgress: (e) => o.onProgress && o.onProgress({ ...e, received: base + e.received, total }),
+    });
+    before += p.size;
+    o.onProgress && o.onProgress({ received: before, total, speed: 0, resumed: false });
+  }
+  const hash = crypto.createHash('sha256');
+  try {
+    await rmf(joined);
+    for (const p of parts) {
+      await pipeline(
+        fs.createReadStream(path.join(dir, p.file)),
+        new Transform({ transform(c, _e, cb) { hash.update(c); cb(null, c); } }),
+        fs.createWriteStream(joined, { flags: 'a' }),
+        { signal: o.signal },
+      );
+    }
+  } catch (e) {
+    await rmf(joined).catch(() => {});
+    if (o.signal && o.signal.aborted) throw new LauncherError('aborted', 'The download was cancelled.');
+    throw new LauncherError('install', `The downloaded pieces could not be joined (${e.code || e.message}).`, { detail: e.code === 'ENOSPC' ? 'The disk is full.' : 'Check folder permissions or antivirus software.', cause: e });
+  }
+  if (hash.digest('hex') !== sha256) {
+    await rmf(joined);
+    for (const p of parts) await rmf(path.join(dir, p.file));
+    throw new LauncherError('integrity', 'The downloaded package failed its checksum.', { detail: 'It was deleted. Retry to download it again.' });
+  }
+  await fsp.rename(joined, dest);
+  for (const p of parts) await rmf(path.join(dir, p.file));
+  return { path: dest, reused: false };
+}
+
+module.exports = { download, downloadParts, sha256File, Speed };

@@ -18,7 +18,9 @@
  *     "executable": "index.html",                relative to the install folder
  *     "args": [],                                launch arguments
  *     "requiredFiles": ["index.html"],           must exist after extraction
- *     "preserve": ["saves/", "settings.ini"]     user files inside the install folder kept across updates
+ *     "preserve": ["saves/", "settings.ini"],    user files inside the install folder kept across updates
+ *     "parts": [{ "file": "….zip.001", "size": 1, "sha256": "…" }, …]   optional: the package cut into pieces,
+ *                in order, because GitHub takes at most 2 GiB per file. size and sha256 above are the joined package's.
  *   }]
  * }
  */
@@ -55,7 +57,23 @@ function validateBuild(b, i) {
   const pre = b.preserve == null ? [] : b.preserve;
   if (!Array.isArray(pre)) throw fail(`${at}.preserve must be a list.`);
   const preserve = pre.map((r) => { try { return safeRelative(r, 'preserved path', { allowDirSuffix: true }); } catch (e) { throw fail(`${at}.preserve: ${e.message}`); } });
-  return { os, arch, runtime, file: b.file, size: b.size, sha256: b.sha256.toLowerCase(), executable, args: args.slice(), requiredFiles, preserve };
+  const build = { os, arch, runtime, file: b.file, size: b.size, sha256: b.sha256.toLowerCase(), executable, args: args.slice(), requiredFiles, preserve };
+  if (b.parts != null) build.parts = validateParts(b, at);
+  return build;
+}
+
+/** The pieces of a package that is too big for one release file: "<file>.001", "<file>.002", … */
+function validateParts(b, at) {
+  if (!Array.isArray(b.parts) || b.parts.length < 2 || b.parts.length > 99) throw fail(`${at}.parts must list 2 to 99 pieces.`);
+  const parts = b.parts.map((p, i) => {
+    const want = `${b.file}.${String(i + 1).padStart(3, '0')}`;
+    if (!p || p.file !== want) throw fail(`${at}.parts[${i}].file must be "${want}".`);
+    if (!Number.isSafeInteger(p.size) || p.size <= 0) throw fail(`${at}.parts[${i}].size must be a positive whole number of bytes.`);
+    if (typeof p.sha256 !== 'string' || !/^[a-f0-9]{64}$/i.test(p.sha256)) throw fail(`${at}.parts[${i}].sha256 must be 64 hexadecimal characters.`);
+    return { file: p.file, size: p.size, sha256: p.sha256.toLowerCase() };
+  });
+  if (parts.reduce((n, p) => n + p.size, 0) !== b.size) throw fail(`${at}.parts do not add up to ${b.size} bytes.`);
+  return parts;
 }
 
 /**

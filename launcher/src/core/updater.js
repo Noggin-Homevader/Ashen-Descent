@@ -12,7 +12,7 @@ const { EventEmitter } = require('events');
 const semver = require('./semver');
 const { GitHubClient, FileCache } = require('./github');
 const { findLatest } = require('./select');
-const { download } = require('./download');
+const { download, downloadParts } = require('./download');
 const { Installer } = require('./installer');
 const { InstallLock } = require('./lock');
 const { GameRunner } = require('./game');
@@ -168,8 +168,8 @@ class Updater extends EventEmitter {
       this._set({ phase: 'downloading', message: `${label}…`, updatePending: false, progress: { kind: 'download', received: 0, total, speed: 0, fraction: 0 }, canPlay: false });
       for (let attempt = 0; ; attempt++) {
         try {
-          await download({
-            fetch: this.o.fetch, url: latest.asset.url, dest, size: total, sha256: latest.build.sha256,
+          await (latest.asset.parts ? downloadParts : download)({
+            fetch: this.o.fetch, url: latest.asset.url, parts: latest.asset.parts, dest, size: total, sha256: latest.build.sha256,
             signal: this.ac.signal, stallTimeoutMs: this.config.downloadStallTimeoutMs, userAgent: `AshenDescentLauncher/${this.o.launcherVersion}`,
             onProgress: (p) => this._set({ phase: 'downloading', message: `${label}…`, progress: { kind: 'download', received: p.received, total: p.total, speed: p.speed, fraction: p.total ? p.received / p.total : 0 } }),
           });

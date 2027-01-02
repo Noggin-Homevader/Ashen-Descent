@@ -54,13 +54,21 @@ async function findLatest({ github, config, platform, launcherVersion, allowPrer
     }
     const build = pickBuild(manifest.builds, platform);
     if (!build) { skip(`no build for ${platform.os}/${platform.arch}`); continue; }
-    const asset = assets.find((a) => a && a.name === build.file);
-    if (!asset || !asset.browser_download_url) { skip(`asset ${build.file} is missing`); continue; }
-    if (asset.state && asset.state !== 'uploaded') { skip(`asset ${build.file} is not fully uploaded`); continue; }
-    if (Number.isFinite(asset.size) && asset.size !== build.size) { skip(`asset ${build.file} is ${asset.size} bytes, manifest says ${build.size}`); continue; }
+    // One file, or every piece of a package that was cut up (see manifest.js "parts").
+    const files = [];
+    let problem = null;
+    for (const f of build.parts || [build]) {
+      const asset = assets.find((a) => a && a.name === f.file);
+      if (!asset || !asset.browser_download_url) problem = `asset ${f.file} is missing`;
+      else if (asset.state && asset.state !== 'uploaded') problem = `asset ${f.file} is not fully uploaded`;
+      else if (Number.isFinite(asset.size) && asset.size !== f.size) problem = `asset ${f.file} is ${asset.size} bytes, manifest says ${f.size}`;
+      if (problem) break;
+      files.push({ url: asset.browser_download_url, file: f.file, size: f.size, sha256: f.sha256 });
+    }
+    if (problem) { skip(problem); continue; }
     return {
       version: manifest.version, tag, build,
-      asset: { url: asset.browser_download_url, size: build.size, name: build.file },
+      asset: { url: files[0].url, size: build.size, name: build.file, parts: build.parts ? files : null },
       notes: manifest.releaseNotes || (typeof r.body === 'string' ? r.body : ''),
       publishedAt: r.published_at || null, htmlUrl: r.html_url || null,
       prerelease: !!r.prerelease || semver.isPrerelease(manifest.version), stale, skipped,
