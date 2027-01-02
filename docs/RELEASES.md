@@ -68,6 +68,7 @@ keep it until a newer version is published; they never downgrade automatically.
 | `builds[].executable` | Path of the program (or `index.html` for web builds), relative to the install folder. |
 | `builds[].args` | Arguments passed to the game on every launch. |
 | `builds[].requiredFiles` | Files that must exist after unpacking. The executable is always required. |
+| `builds[].parts` | Optional, launcher 1.6.0 or newer. The package cut into pieces named `<file>.001`, `<file>.002`, …, each with its own `file`, `size` and `sha256`. Used when the package is larger than the 2 GiB GitHub allows per file. `size` and `sha256` of the build then describe the joined package, which is not attached itself. Set `minLauncherVersion` to `1.6.0` so older launchers skip the release. |
 | `builds[].preserve` | Player files that live **inside** the install folder and must survive updates, e.g. `["saves/", "settings.ini"]`. A trailing `/` means a folder. Not needed for web builds, whose saves live in the launcher's profile folder. |
 
 **How a build is chosen.** For the player's computer the launcher prefers, in order: an exact OS and CPU match;
@@ -84,6 +85,14 @@ release is skipped in favour of the newest working one, and the skip is written 
 paths, `..`, drive letters, symbolic links, duplicate names, encrypted entries or ZIP64 records. It also checks
 every file's CRC-32 and size. `tools/package-game.js` writes archives that meet all of these rules and re-checks
 them with the launcher's own code.
+
+## Releasing the Unreal version
+
+`node tools/package-native.js --app <build folder> --version 4.1.0 --notes <markdown file> --out <empty folder>` writes
+the pieces, the manifest and the checksums for a packaged Windows build, and checks them. Publish them as release
+`v4.1.0` with "latest" turned off. They are made on the developer's PC: the build is too large for the
+repository, so the Game release workflow does not make this kind of release. Keep `game/game.json` as it is;
+computers without a Windows build in the newest release keep getting the newest `any`/`any` one.
 
 ## Adding native builds later
 

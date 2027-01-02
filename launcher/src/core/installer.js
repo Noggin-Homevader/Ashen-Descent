@@ -291,7 +291,7 @@ class Installer {
       if (/-[0-9a-f]{8}$/.test(n)) await this._rm(path.join(L.staging, n));
     }
     for (const n of await fsp.readdir(L.downloads).catch(() => [])) {
-      if (/\.zip(\.part(\.json)?)?$/i.test(n)) await this._rm(path.join(L.downloads, n));
+      if (/\.zip(\.\d{3})?(\.part(\.json)?)?$/i.test(n)) await this._rm(path.join(L.downloads, n));
     }
   }
 
